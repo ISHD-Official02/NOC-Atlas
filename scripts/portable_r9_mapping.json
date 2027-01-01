@@ -15,7 +15,7 @@
     "transform": "copy"
   },
   {
-    "src": "CHANGELOG_SIGNAL_DEFINITIVO_2026-11-28.md",
+    "src": "docs/release/history/CHANGELOG_SIGNAL_DEFINITIVO_2026-11-28.md",
     "dst": "docs/release/CHANGELOG_SIGNAL_DEFINITIVO_2026-11-28.md",
     "transform": "copy"
   },
@@ -35,37 +35,37 @@
     "transform": "tool"
   },
   {
-    "src": "LEGGIMI_EXE_ONLY.txt",
+    "src": "docs/guide/LEGGIMI_EXE_ONLY.txt",
     "dst": "docs/guide/LEGGIMI_EXE_ONLY.txt",
     "transform": "copy"
   },
   {
-    "src": "LEGGIMI_GUI_SMARTPHONE_2026-11-20.txt",
+    "src": "docs/guide/LEGGIMI_GUI_SMARTPHONE_2026-11-20.txt",
     "dst": "docs/guide/LEGGIMI_GUI_SMARTPHONE_2026-11-20.txt",
     "transform": "copy"
   },
   {
-    "src": "LEGGIMI_LARGE_SCALE_1000_TARGETS.txt",
+    "src": "docs/guide/LEGGIMI_LARGE_SCALE_1000_TARGETS.txt",
     "dst": "docs/guide/LEGGIMI_LARGE_SCALE_1000_TARGETS.txt",
     "transform": "copy"
   },
   {
-    "src": "LEGGIMI_LARGE_SCALE_2000_TARGETS.txt",
+    "src": "docs/guide/LEGGIMI_LARGE_SCALE_2000_TARGETS.txt",
     "dst": "docs/guide/LEGGIMI_LARGE_SCALE_2000_TARGETS.txt",
     "transform": "copy"
   },
   {
-    "src": "LEGGIMI_RIMOZIONE_MULTIPLA_2000.txt",
+    "src": "docs/guide/LEGGIMI_RIMOZIONE_MULTIPLA_2000.txt",
     "dst": "docs/guide/LEGGIMI_RIMOZIONE_MULTIPLA_2000.txt",
     "transform": "copy"
   },
   {
-    "src": "LEGGIMI_SCREENSHOT_AUTOMATICI.txt",
+    "src": "docs/guide/LEGGIMI_SCREENSHOT_AUTOMATICI.txt",
     "dst": "docs/guide/LEGGIMI_SCREENSHOT_AUTOMATICI.txt",
     "transform": "copy"
   },
   {
-    "src": "LEGGIMI_SIGNAL_MASTER.txt",
+    "src": "docs/guide/LEGGIMI_SIGNAL_MASTER.txt",
     "dst": "docs/guide/LEGGIMI_SIGNAL_MASTER.txt",
     "transform": "copy"
   },
@@ -365,22 +365,22 @@
     "transform": "copy"
   },
   {
-    "src": "CHANGELOG_SIGNAL_HOVERFIX_R7_2026-11-28.txt",
+    "src": "docs/release/history/CHANGELOG_SIGNAL_HOVERFIX_R7_2026-11-28.txt",
     "dst": "docs/release/CHANGELOG_SIGNAL_HOVERFIX_R7_2026-11-28.txt",
     "transform": "copy"
   },
   {
-    "src": "CHANGELOG_R9_2026-11-30.md",
+    "src": "docs/release/history/CHANGELOG_R9_2026-11-30.md",
     "dst": "docs/release/CHANGELOG_R9_2026-11-30.md",
     "transform": "copy"
   },
   {
-    "src": "LEGGIMI_R9_SCREENSHOT_RTT.txt",
+    "src": "docs/guide/LEGGIMI_R9_SCREENSHOT_RTT.txt",
     "dst": "docs/guide/LEGGIMI_R9_SCREENSHOT_RTT.txt",
     "transform": "copy"
   },
   {
-    "src": "CHANGELOG_MEMORYFIX_R8_2026-11-28.txt",
+    "src": "docs/release/history/CHANGELOG_MEMORYFIX_R8_2026-11-28.txt",
     "dst": "docs/release/CHANGELOG_MEMORYFIX_R8_2026-11-28.txt",
     "transform": "copy"
   },

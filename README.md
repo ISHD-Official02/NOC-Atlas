@@ -231,6 +231,9 @@ This program will not transfer any information to other networked systems unless
 - [Engineering Audit F2 — portable release instructions](docs/release/LEGGIMI_PORTABLE_AUDIT_F2_2026-12-31.txt)
 - [Repository structure and historical material](REPOSITORY_GUIDE.md)
 - [Historical build audits, changelogs and test notes](reports/archive_root/)
+- [Historical release changelogs](docs/release/history/)
+- [Portable documentation and guides](docs/guide/)
+- [Historical HTTPS / VPN validation](docs/security/)
 - [Full historical technical notes](README.txt)
 - [Security policy](SECURITY.md)
 - [Contribution guidelines](CONTRIBUTING.md)
@@ -254,7 +257,7 @@ Please **do not disclose vulnerabilities or secrets in public issues**. Follow [
 
 NOC Atlas is released under the **GNU General Public License version 3 only (GPL-3.0-only)**.
 
-See [LICENSE](LICENSE), [COPYING](COPYING) and [COPYRIGHT.txt](COPYRIGHT.txt). Bundled third-party components retain their own licenses, including the MIT-licensed QR code component documented in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
+See [LICENSE](LICENSE), [COPYING](COPYING) and [COPYRIGHT.txt](docs/licenses/COPYRIGHT.txt). Bundled third-party components retain their own licenses, including the MIT-licensed QR code component documented in [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt).
 
 **Copyright © 2026–2027 ISHD Official.**
 

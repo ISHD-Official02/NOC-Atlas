@@ -230,6 +230,7 @@ This program will not transfer any information to other networked systems unless
 - [Engineering Audit F2 — technical report](docs/qa/Engineering_Audit_F2_2026-12-31/REPORT.md)
 - [Engineering Audit F2 — portable release instructions](docs/release/LEGGIMI_PORTABLE_AUDIT_F2_2026-12-31.txt)
 - [Repository structure and historical material](REPOSITORY_GUIDE.md)
+- [Historical build audits, changelogs and test notes](reports/archive_root/)
 - [Full historical technical notes](README.txt)
 - [Security policy](SECURITY.md)
 - [Contribution guidelines](CONTRIBUTING.md)

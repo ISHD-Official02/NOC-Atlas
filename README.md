@@ -46,17 +46,32 @@ NOC Atlas is **portable**: no traditional installer, mandatory cloud account, or
 
 ### Interface preview
 
-![NOC Atlas monitoring dashboard, Atlas Signal Master and operational panels](docs/qa/Signal_Definitivo_2026-11-28/integrated_dashboard_dark.png)
+**NOC Command Center — Deep Blue (January 2027)**
 
-*Atlas Signal Master and Live Monitor — representative QA capture using demonstration measurements.*
+![NOC Atlas v1.0.0 dashboard with live network health, monitored targets and incidents](docs/noc-atlas-2027-dashboard.png)
+
+*Main dashboard — current NOC Atlas interface, captured during a live monitoring session.*
 
 <details>
-<summary><strong>View WinMTR multi-target diagnostics screenshot</strong></summary>
-<br>
+<summary><strong>View three more screenshots — Atlas Signal Master, WinMTR and Destinations</strong></summary>
 
-![NOC Atlas WinMTR multi-target view, route health and diagnostic panels](docs/qa/Engineering_Audit_F2_2026-12-31/evidenze/desktop_mtr_nuova.png)
+#### Atlas Signal Master · Live Monitor
 
-*WinMTR route diagnostics — representative engineering-test capture with documentation IP addresses.*
+![NOC Atlas Atlas Signal Master showing live RTT, jitter, packet loss and historical latency chart](docs/noc-atlas-2027-live-monitor.png)
+
+*Live Monitor — interactive latency graph with per-target measurements and monitoring controls.*
+
+#### WinMTR multi-target diagnostics
+
+![NOC Atlas WinMTR multi-target route analysis with hop-by-hop RTT and packet loss](docs/noc-atlas-2027-winmtr.png)
+
+*WinMTR — multiple diagnostic targets, hop statistics and end-to-end route health.*
+
+#### Destination management
+
+![NOC Atlas destination management with searchable monitor list, filters and bulk operations](docs/noc-atlas-2027-destinations.png)
+
+*Destinations — monitoring inventory, selection tools, import/export and target management.*
 
 </details>
 

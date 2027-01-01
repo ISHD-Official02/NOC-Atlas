@@ -201,6 +201,8 @@ LAN and private-VPN access are optional and must be explicitly configured. Users
 
 See [Security Policy](SECURITY.md) for security boundaries and vulnerability reporting.
 
+This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+
 ### Official resources
 
 - [GitHub repository](https://github.com/ISHD-Official02/NOC-Atlas)

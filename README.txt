@@ -227,3 +227,12 @@ HTTPS-ONLY UI + PRIMO AVVIO PULITO - 11/09/2026 (STATO CORRENTE)
 - Screenshot, monitoraggio, WinMTR, storico, grafici, LAN/VPN/Tailscale e autenticazione non sono stati rimossi o degradati.
 - Versione applicazione invariata: 1.0.0-stable.
 - QA: docs\security\HTTPS_ONLY_CLEAN_FIRST_RUN_QA_CLOSURE_2026-09-11.txt
+
+ACKNOWLEDGMENTS
+===============
+
+Developed and maintained by ISHD Official.
+
+AI-assisted development:
+- OpenAI — ChatGPT
+- Anthropic — Claude

@@ -1,0 +1,49 @@
+BUILD AUDIT - v10.0.23 Windows NOC Command Center Safe Target Suspension Controls
+
+Base verificata:
+- v10.0.20 stabile confermata dall'utente.
+
+Candidate scartate:
+- v10.0.21 bocciata.
+- v10.0.22 bocciata.
+
+Strategia:
+- Non toccare Dashboard/Home approvata.
+- Non replicare binding diretto alle API globali /api/latency/start e /api/latency/stop.
+- Evitare nuovo controllo globale invasivo del motore.
+- Usare sospensione conservativa dei target running.
+
+File modificati principali:
+- internal/core/app.go
+- internal/server/router.go
+- web/index.html
+- web/app.js
+- web/style.css
+- web/sw.js
+- VERSION.txt
+- README.txt
+- CHANGELOG.txt
+- docs/BUILD_INFO_v10.0.23.txt
+
+QA eseguito:
+- node --check web/app.js
+- parsing HTML
+- parsing JSON IT/EN
+- go test ./...
+- go vet ./...
+- build Windows x64 produzione
+- build Windows x64 debug
+- runtime locale Linux
+- GET /api/health
+- GET /api/app/status
+- GET /api/targets/suspension/state
+- POST /api/targets/suspension/suspend-all
+- POST /api/targets/suspension/resume
+- pause/resume ripetuti 10 volte via API
+- import CSV QA 350 righe
+- export inventory/latency/report smoke
+- unzip integrity Source
+- unzip integrity EXE_ONLY
+
+Nota:
+- Verifica grafica finale da eseguire su Windows reale con 300+ destinazioni.

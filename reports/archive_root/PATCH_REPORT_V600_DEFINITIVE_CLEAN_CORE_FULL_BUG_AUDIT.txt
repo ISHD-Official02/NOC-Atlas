@@ -1,0 +1,22 @@
+NOC Material Pro Network Suite v6.0.0 Windows Definitive Clean Core + Full Bug Audit Edition
+
+Base:
+- v5.0.12 Windows Static Sections HTML Structure Restore Fix
+
+Scopo:
+- Creare una nuova base definitiva Windows x64 mantenendo le funzioni della v5.0.12 e aggiungendo audit anti-regressione.
+
+Interventi:
+- Versioning backend/frontend aggiornato.
+- Router frontend rinforzato.
+- Guardie anti view mancanti / view vuote.
+- Audit runtime di navigazione.
+- Cache-buster frontend aggiornato.
+- Header no-store/no-cache per asset embedded.
+- Alias NOCMaterialPro.exe e NOCMaterialPro_DEBUG.exe aggiunti.
+- Script .cmd mantenuti e aggiornati.
+- BUG_AUDIT_REPORT_v6.0.0.md incluso.
+
+Conferme:
+- Monitor, grafico latenze, WinMTR, Dashboard Access, /connect, smartphone/LAN, NOC Wall, Events, Reports, Settings, Diagnostica app e backend ICMP reale mantenuti.
+- v5.0.8, v5.0.10 e v5.0.11 non sono state usate come base stabile.

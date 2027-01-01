@@ -1,0 +1,33 @@
+BUILD AUDIT - v10.0.81 Windows NOC Command Center Android Clean One Finger Horizontal Scroll Fix
+
+Versione tecnica:
+10.0.81-windows-android-clean-one-finger-horizontal-scroll-fix
+
+Base reale usata:
+v10.0.68 Windows NOC Command Center Android Text Cleanup And Secondary Nav Polish Fix.
+
+Motivo della base pulita:
+Le patch v10.0.69-v10.0.80 avevano accumulato workaround sullo scroll Android: card view, transform-pan, rail visibili, wrapper artificiali e listener touch globali. Questa build rimuove quella strada e conserva le funzionalità Android buone già approvate.
+
+Funzionalità mantenute:
+- bottom navigation Android smartphone;
+- pulsante ☰ rimosso su smartphone Android;
+- Impostazioni con Altre sezioni;
+- Destinazioni / Strumenti & Export / Diagnostica app raggiungibili da smartphone;
+- layout desktop/tablet invariato;
+- Samsung Browser non forzato dalla patch perché indicato come funzionante;
+- backend Go, ICMP, ICMPv6, WinMTR engine, LAN, scheduler, storico/grafici e screenshot WYSIWYG invariati.
+
+Fix v10.0.81:
+- una sola modalità pulita android-nonsamsung-clean-scroll-v1081;
+- scope: smartphone Android non Samsung;
+- tabelle reali mantenute;
+- WinMTR resta tabella reale sui browser Android non Samsung;
+- nessuna card obbligatoria;
+- nessuna barra Scorri tabella;
+- nessun transform-pan;
+- superfici tabellari isolate con overflow-x:auto;
+- fallback touch per-wrapper per lo scroll orizzontale a un dito;
+- touch-action ripulito sugli antenati e controllato solo sulle tabelle interessate.
+
+Verifiche previste: node --check, JSON i18n, go test, go vet, cross-build Windows amd64, checksum ZIP.

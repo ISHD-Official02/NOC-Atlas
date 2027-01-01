@@ -1,0 +1,522 @@
+[
+  {
+    "profile": "notebook",
+    "viewport": [
+      1440,
+      900
+    ],
+    "browser_engine": "Chromium",
+    "ua_kind": "desktop",
+    "views": [
+      {
+        "view": "dashboard",
+        "method": "click",
+        "doc": 1440,
+        "scroll": 1440,
+        "active": "view-dashboard"
+      },
+      {
+        "view": "latency",
+        "method": "click",
+        "doc": 1440,
+        "scroll": 1440,
+        "active": "view-latency"
+      },
+      {
+        "view": "mtr",
+        "method": "click",
+        "doc": 1440,
+        "scroll": 1440,
+        "active": "view-mtr"
+      },
+      {
+        "view": "events",
+        "method": "click",
+        "doc": 1440,
+        "scroll": 1440,
+        "active": "view-events"
+      },
+      {
+        "view": "settings",
+        "method": "click",
+        "doc": 1440,
+        "scroll": 1440,
+        "active": "view-settings"
+      },
+      {
+        "view": "destinations",
+        "method": "click",
+        "doc": 1440,
+        "scroll": 1440,
+        "active": "view-destinations"
+      },
+      {
+        "view": "about",
+        "method": "click",
+        "doc": 1440,
+        "scroll": 1440,
+        "active": "view-about"
+      }
+    ],
+    "rotation": false,
+    "theme_count": 5,
+    "page_errors": [],
+    "route_target_rows": 1,
+    "download_dispatch": true
+  },
+  {
+    "profile": "phone-portrait",
+    "viewport": [
+      384,
+      832
+    ],
+    "browser_engine": "Chromium",
+    "ua_kind": "chrome",
+    "views": [
+      {
+        "view": "dashboard",
+        "method": "click",
+        "doc": 384,
+        "scroll": 384,
+        "active": "view-dashboard"
+      },
+      {
+        "view": "latency",
+        "method": "click",
+        "doc": 384,
+        "scroll": 384,
+        "active": "view-latency"
+      },
+      {
+        "view": "mtr",
+        "method": "click",
+        "doc": 384,
+        "scroll": 384,
+        "active": "view-mtr"
+      },
+      {
+        "view": "events",
+        "method": "click",
+        "doc": 384,
+        "scroll": 384,
+        "active": "view-events"
+      },
+      {
+        "view": "settings",
+        "method": "click",
+        "doc": 384,
+        "scroll": 384,
+        "active": "view-settings"
+      },
+      {
+        "view": "destinations",
+        "method": "click",
+        "doc": 384,
+        "scroll": 384,
+        "active": "view-destinations"
+      },
+      {
+        "view": "about",
+        "method": "click",
+        "doc": 384,
+        "scroll": 384,
+        "active": "view-about"
+      }
+    ],
+    "rotation": true,
+    "theme_count": 5,
+    "page_errors": [],
+    "route_target_rows": 1,
+    "download_dispatch": true
+  },
+  {
+    "profile": "phone-landscape",
+    "viewport": [
+      832,
+      384
+    ],
+    "browser_engine": "Chromium",
+    "ua_kind": "chrome",
+    "views": [
+      {
+        "view": "dashboard",
+        "method": "click",
+        "doc": 832,
+        "scroll": 832,
+        "active": "view-dashboard"
+      },
+      {
+        "view": "latency",
+        "method": "click",
+        "doc": 832,
+        "scroll": 832,
+        "active": "view-latency"
+      },
+      {
+        "view": "mtr",
+        "method": "click",
+        "doc": 832,
+        "scroll": 832,
+        "active": "view-mtr"
+      },
+      {
+        "view": "events",
+        "method": "click",
+        "doc": 832,
+        "scroll": 832,
+        "active": "view-events"
+      },
+      {
+        "view": "settings",
+        "method": "click",
+        "doc": 832,
+        "scroll": 832,
+        "active": "view-settings"
+      },
+      {
+        "view": "destinations",
+        "method": "click",
+        "doc": 832,
+        "scroll": 832,
+        "active": "view-destinations"
+      },
+      {
+        "view": "about",
+        "method": "click",
+        "doc": 832,
+        "scroll": 832,
+        "active": "view-about"
+      }
+    ],
+    "rotation": true,
+    "theme_count": 5,
+    "page_errors": [],
+    "route_target_rows": 1,
+    "download_dispatch": true
+  },
+  {
+    "profile": "tablet-portrait",
+    "viewport": [
+      800,
+      1280
+    ],
+    "browser_engine": "Chromium",
+    "ua_kind": "chrome",
+    "views": [
+      {
+        "view": "dashboard",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-dashboard"
+      },
+      {
+        "view": "latency",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-latency"
+      },
+      {
+        "view": "mtr",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-mtr"
+      },
+      {
+        "view": "events",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-events"
+      },
+      {
+        "view": "settings",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-settings"
+      },
+      {
+        "view": "destinations",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-destinations"
+      },
+      {
+        "view": "about",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-about"
+      }
+    ],
+    "rotation": true,
+    "theme_count": 5,
+    "page_errors": [],
+    "route_target_rows": 1,
+    "download_dispatch": true
+  },
+  {
+    "profile": "tablet-landscape",
+    "viewport": [
+      1280,
+      800
+    ],
+    "browser_engine": "Chromium",
+    "ua_kind": "chrome",
+    "views": [
+      {
+        "view": "dashboard",
+        "method": "click",
+        "doc": 1280,
+        "scroll": 1280,
+        "active": "view-dashboard"
+      },
+      {
+        "view": "latency",
+        "method": "click",
+        "doc": 1280,
+        "scroll": 1280,
+        "active": "view-latency"
+      },
+      {
+        "view": "mtr",
+        "method": "click",
+        "doc": 1280,
+        "scroll": 1280,
+        "active": "view-mtr"
+      },
+      {
+        "view": "events",
+        "method": "click",
+        "doc": 1280,
+        "scroll": 1280,
+        "active": "view-events"
+      },
+      {
+        "view": "settings",
+        "method": "click",
+        "doc": 1280,
+        "scroll": 1280,
+        "active": "view-settings"
+      },
+      {
+        "view": "destinations",
+        "method": "click",
+        "doc": 1280,
+        "scroll": 1280,
+        "active": "view-destinations"
+      },
+      {
+        "view": "about",
+        "method": "click",
+        "doc": 1280,
+        "scroll": 1280,
+        "active": "view-about"
+      }
+    ],
+    "rotation": true,
+    "theme_count": 5,
+    "page_errors": [],
+    "route_target_rows": 1,
+    "download_dispatch": true
+  },
+  {
+    "profile": "tablet-portrait-edge-ua",
+    "viewport": [
+      800,
+      1280
+    ],
+    "browser_engine": "Chromium",
+    "ua_kind": "edge",
+    "views": [
+      {
+        "view": "dashboard",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-dashboard"
+      },
+      {
+        "view": "latency",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-latency"
+      },
+      {
+        "view": "mtr",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-mtr"
+      },
+      {
+        "view": "events",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-events"
+      },
+      {
+        "view": "settings",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-settings"
+      },
+      {
+        "view": "destinations",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-destinations"
+      },
+      {
+        "view": "about",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-about"
+      }
+    ],
+    "rotation": true,
+    "theme_count": 5,
+    "page_errors": [],
+    "route_target_rows": 1,
+    "download_dispatch": true
+  },
+  {
+    "profile": "tablet-portrait-samsung-ua",
+    "viewport": [
+      800,
+      1280
+    ],
+    "browser_engine": "Chromium",
+    "ua_kind": "samsung",
+    "views": [
+      {
+        "view": "dashboard",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-dashboard"
+      },
+      {
+        "view": "latency",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-latency"
+      },
+      {
+        "view": "mtr",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-mtr"
+      },
+      {
+        "view": "events",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-events"
+      },
+      {
+        "view": "settings",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-settings"
+      },
+      {
+        "view": "destinations",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-destinations"
+      },
+      {
+        "view": "about",
+        "method": "click",
+        "doc": 800,
+        "scroll": 800,
+        "active": "view-about"
+      }
+    ],
+    "rotation": true,
+    "theme_count": 5,
+    "page_errors": [],
+    "route_target_rows": 1,
+    "download_dispatch": true
+  },
+  {
+    "profile": "phone-portrait-samsung-ua",
+    "viewport": [
+      384,
+      832
+    ],
+    "browser_engine": "Chromium",
+    "ua_kind": "samsung",
+    "views": [
+      {
+        "view": "dashboard",
+        "method": "click",
+        "doc": 384,
+        "scroll": 384,
+        "active": "view-dashboard"
+      },
+      {
+        "view": "latency",
+        "method": "click",
+        "doc": 384,
+        "scroll": 384,
+        "active": "view-latency"
+      },
+      {
+        "view": "mtr",
+        "method": "click",
+        "doc": 384,
+        "scroll": 384,
+        "active": "view-mtr"
+      },
+      {
+        "view": "events",
+        "method": "click",
+        "doc": 384,
+        "scroll": 384,
+        "active": "view-events"
+      },
+      {
+        "view": "settings",
+        "method": "click",
+        "doc": 384,
+        "scroll": 384,
+        "active": "view-settings"
+      },
+      {
+        "view": "destinations",
+        "method": "click",
+        "doc": 384,
+        "scroll": 384,
+        "active": "view-destinations"
+      },
+      {
+        "view": "about",
+        "method": "click",
+        "doc": 384,
+        "scroll": 384,
+        "active": "view-about"
+      }
+    ],
+    "rotation": true,
+    "theme_count": 5,
+    "page_errors": [],
+    "route_target_rows": 1,
+    "download_dispatch": true
+  }
+]

@@ -1,0 +1,24 @@
+﻿Scenario,Metric,BaselineMedian,BaselineMin,BaselineMax,NewMedian,NewMin,NewMax,Repetitions
+"380 destinazioni, 1 browser",startup_s,1.365,1.282,1.419,1.413,1.271,1.48,5
+"380 destinazioni, 1 browser",cpu_dashboard_pct,3.93,3.47,4.47,4.13,3.6,4.53,5
+"380 destinazioni, 1 browser",cpu_latency_pct,2.0,1.8,2.2,2.07,1.8,2.47,5
+"380 destinazioni, 1 browser",probes_sent,645,619,654,641,636,653,5
+"380 destinazioni, 1 browser",elapsed_s,56.8,54.4,57.8,56.6,56.1,57.8,5
+"380 destinazioni, 1 browser",skips,0,0,0,0,0,0,5
+"533 destinazioni, 4 browser",startup_s,1.846,1.804,2.19,1.802,1.725,1.879,5
+"533 destinazioni, 4 browser",cpu_dashboard_pct,14.73,13.13,16.47,13.53,12.93,16.86,5
+"533 destinazioni, 4 browser",cpu_latency_pct,10.33,9.27,13.46,10.33,9.53,12.87,5
+"533 destinazioni, 4 browser",probes_sent,1017,989,1048,1000,994,1041,5
+"533 destinazioni, 4 browser",elapsed_s,63.7,62.1,65.5,62.5,62.3,65.2,5
+"533 destinazioni, 4 browser",skips,0,0,0,0,0,0,5
+"533 destinazioni, API",api_changes_ms,7.02,6.34,7.49,6.21,5.72,6.52,5
+"533 destinazioni, API",api_light_ms,5.98,5.56,6.46,5.75,5.27,5.78,5
+"533 destinazioni, API",api_summary_ms,4.38,4.14,4.72,4.22,4.02,4.42,5
+"533 destinazioni, API",api_ops_ms,6.67,6.3,7.14,6.43,6.18,6.66,5
+"533 destinazioni, API",api_worst_ms,3.14,3.02,3.38,3.29,2.96,3.36,5
+"533 destinazioni, API",api_inventory_ms,4.56,4.17,5.51,4.39,4.14,4.5,5
+"533 destinazioni, API",api_mtr_ms,1.42,1.19,1.45,1.37,1.28,1.41,5
+"533 destinazioni, API",api_analytics24h_ms,2.68,2.44,3.04,2.61,2.41,4.53,5
+"533 destinazioni, API",rss_picco_mb,392,385,398,396,387,419,5
+"533 destinazioni, API",thread,7,7,7,7,7,8,5
+"533 destinazioni, API",handle,10,10,10,10,10,10,5

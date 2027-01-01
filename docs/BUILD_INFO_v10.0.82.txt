@@ -1,0 +1,31 @@
+BUILD INFO - v10.0.82 Windows NOC Command Center Android Native One Finger Horizontal Scroll Gesture Cleanup Fix
+
+Versione tecnica:
+10.0.82-windows-android-native-one-finger-horizontal-scroll-gesture-cleanup-fix
+
+Base reale usata:
+v10.0.81, a sua volta ricostruita sulla base Android pulita v10.0.68.
+
+Causa concreta corretta:
+- la v10.0.81 applicava touch-action:none ai wrapper, alle tabelle e alle celle;
+- installava contemporaneamente listener touch e pointer non-passive;
+- chiamava preventDefault() durante il drag;
+- alcuni wrapper gestivano sia overflow X sia overflow Y.
+Questa combinazione poteva impedire il gesto orizzontale nativo a un dito nei browser Android non-Samsung.
+
+Fix v10.0.82:
+- rimossi tutti i listener manuali touchstart/touchmove/touchend e pointerdown/pointermove/pointerup dal fix tabelle;
+- nessun preventDefault() sullo scroll tabellare;
+- nessun touch-action:none su wrapper, table, th o td della modalità v10.0.82;
+- scroll orizzontale affidato esclusivamente a overflow-x:auto nativo;
+- overflow-y:hidden sui wrapper tabellari, così lo scroll verticale resta alla pagina e non compete con l’asse X;
+- WinMTR mantiene la tabella reale e non le card sui browser Android non-Samsung;
+- Samsung Internet non viene modificato;
+- nessun controllo visibile, card forzata, transform-pan o rail aggiunto.
+
+Funzionalità mantenute:
+- bottom navigation Android;
+- pulsante ☰ rimosso;
+- Impostazioni > Altre sezioni;
+- Destinazioni / Strumenti & Export / Diagnostica app;
+- backend Go, ICMP/ICMPv6, WinMTR IPv6, scheduler, storico/grafici, LAN, sicurezza e screenshot WYSIWYG invariati.

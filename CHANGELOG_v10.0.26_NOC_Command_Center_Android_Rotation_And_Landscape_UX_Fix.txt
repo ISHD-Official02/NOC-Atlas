@@ -1,0 +1,48 @@
+=== v10.0.26 Windows NOC Command Center Android Rotation And Landscape UX Fix ===
+
+Base usata:
+- v10.0.25 Mobile Destination List And Chart Axis Polish.
+
+Motivo della patch:
+- Correggere il comportamento Android/Samsung Browser con rotazione automatica.
+- Rendere stabile il passaggio portrait/landscape senza modificare il motore.
+
+Problema rilevato:
+- In landscape Samsung Browser poteva non essere trattato come mobile perché la larghezza supera i 767px.
+- Alcuni canvas/grafici potevano mantenere dimensioni precedenti dopo orientationchange.
+- Bottom navigation e safe-area potevano non essere ricalcolate correttamente.
+
+File modificati:
+- web/app.js: helper viewport/orientation, classi body dinamiche, ricalcolo grafici/layout, versione.
+- web/style.css: blocco scoped v10.0.26 per portrait/landscape/compact-height.
+- web/index.html: versione/about.
+- web/sw.js: cache.
+- internal/core/app.go: versione.
+- README/VERSION/docs/audit/checksum.
+
+Miglioramenti frontend:
+- Android/Samsung Browser riconosciuto come mobile anche in landscape basso.
+- Classi dinamiche: android-mobile, mobile-portrait, mobile-landscape, mobile-compact-height, mobile-rotating.
+- Variabili CSS viewport: --app-vh, --visual-vh, --visual-vw, --mobile-nav-height.
+- Ricalcolo layout con resize, orientationchange e visualViewport.resize.
+- Grafico Latenze Live ridimensionato in landscape e con asse X più pulito.
+- Bottom nav più compatta in landscape.
+- Destinazioni/Monitor/WinMTR più utilizzabili in orientamento orizzontale.
+
+Cosa NON è stato toccato:
+- backend Go;
+- API operative;
+- API sospensione/ripresa target;
+- Avvia/Ferma monitoraggio v10.0.23;
+- scheduler 300+;
+- core ICMP;
+- Packet Loss RAW;
+- WinMTR engine/calcoli;
+- storico/eventi/import/export/CSV;
+- sicurezza LAN/token;
+- logiche desktop.
+
+Risultato:
+- micro-patch solo UI/CSS/frontend orientation;
+- nessun refactoring backend;
+- verifica finale consigliata su Samsung Browser/Android reale con rotazione automatica attiva.

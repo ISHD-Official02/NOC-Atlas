@@ -1,0 +1,108 @@
+NOC Atlas v1.0.0 Stable
+Graph Continuity + Program-Only Screenshot QA Closure
+Date: 2026-09-14
+
+VERSION STATE
+=============
+Application version remains unchanged:
+- Product version: v1.0.0
+- Runtime version: 1.0.0-stable
+
+USER-REPORTED SYMPTOMS
+======================
+1. The 6-hour Monitor graph could contain a long empty interval even though the
+   application remained open and the UI still displayed ENGINE RUNNING.
+2. A Screenshot action must leave the PNG only in the NOC Atlas program data
+   tree, not create a second automatic copy in browser/device Downloads.
+
+GRAPH CONTINUITY CORRECTION
+===========================
+The graph renderer itself is not changed and no missing samples are fabricated.
+The backend now has a narrow latency-scheduler continuity watchdog:
+- runs independently every 15 seconds while the process is alive;
+- detects ENGINE RUNNING with an absent/exited Central Paced Scheduler;
+- also detects a scheduler that stops making runtime progress beyond a
+  conservative threshold derived from the fastest enabled monitor interval;
+- for the normal 30-second / 250+ target profile, the stale threshold is about
+  2 minutes 30 seconds;
+- long user-configured intervals are respected so the watchdog does not restart
+  a healthy low-frequency monitor;
+- repair clears only transient in-flight/next-check scheduling gates and replans
+  the same enabled targets;
+- destinations, settings, thresholds, counters and existing history are not reset;
+- continuity repair count and last repair time are exposed in diagnostics.
+
+This closes a backend failure mode compatible with the reported screenshots:
+the UI could still represent the monitoring engine as running while the central
+scheduler had exited or stopped progressing, leaving no new history samples.
+Without the original runtime log/data directory the exact historical trigger of
+that specific 13/09 interval cannot be proven retroactively.
+
+Important: an already-existing blank interval is intentionally not reconstructed
+or interpolated. If Windows actually suspends/hibernates the machine, no network
+measurement can be collected during that OS suspension; the watchdog resumes the
+scheduler after the process is executing again.
+
+PROGRAM-FOLDER-ONLY SCREENSHOT CORRECTION
+=========================================
+The normal Screenshot action now has exactly one automatic output:
+  data/exports/screenshots/<generated-name>.png
+
+The frontend no longer starts the authenticated browser attachment download after
+the server-side PNG write. This prevents an automatic duplicate in Windows or
+Android browser Downloads. The existing authenticated PNG download endpoint is
+kept only as an explicit/manual export API for compatibility and diagnostics; it
+is not invoked by the Screenshot button.
+
+The server-side behavior remains protected:
+- PNG validation;
+- sanitized generated filename;
+- path traversal rejection;
+- atomic file write;
+- screenshot retention cleanup;
+- existing authentication/session boundary.
+
+FRONTEND CACHE CLOSURE
+======================
+Static asset cache-busters and the Service Worker cache namespace were advanced to:
+  1.0.0-stable-continuity-screenshot-r8
+  noc-atlas-1.0.0-stable-continuity-screenshot-r8
+This forces browsers with an older NOC Atlas cache to load the corrected frontend
+without changing the application version.
+
+QA EXECUTED
+===========
+- Go toolchain: go1.27.1 linux/amd64: PASS
+- gofmt on modified Go sources: PASS
+- go vet ./...: PASS
+- go test ./...: PASS
+- go test -shuffle=on -count=5 ./...: PASS
+- race detector internal/core: PASS
+- race detector internal/network: PASS
+- race detector internal/server: PASS
+- HTTPS/auth transport JavaScript regression: PASS
+- Android unified horizontal-scroll regression: PASS
+- Stable graph JavaScript regression: PASS
+- screenshot program-folder-only regression: PASS
+- two independent Windows GUI builds byte-for-byte identical: PASS
+- two independent Windows DEBUG builds byte-for-byte identical: PASS
+- Windows GUI PE: x86-64, GUI subsystem: PASS
+- Windows DEBUG PE: x86-64, console subsystem: PASS
+- build metadata: Go 1.27.1, GOOS=windows, GOARCH=amd64, CGO_ENABLED=0: PASS
+- no -s/-w stripping, no packer/UPX introduced: PASS
+
+FINAL WINDOWS BINARIES
+======================
+NOCAtlas.exe SHA-256:
+f8b131a10496e2f05e7ca13f5a560b39fbd42a3be8df61db80c9a263cf452a12
+
+NOCAtlas_DEBUG.exe SHA-256 (Source package only):
+4c899641d15ffae6e23f4169fc3245a0712626aa7496e7e2dc6f2ad22106fa9e
+
+NATIVE TEST NOTE
+================
+The Windows PE files were cross-compiled and structurally/test-suite validated in
+this Linux build environment. The final long-duration confirmation of the reported
+runtime continuity issue still requires the user's real Windows 10/11 machine with
+its real 290-target workload. The new watchdog is designed specifically so a
+scheduler stop/stall cannot silently remain in ENGINE RUNNING for hours.

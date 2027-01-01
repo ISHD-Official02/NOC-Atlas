@@ -1,0 +1,283 @@
+NOTA 13/12/2026 — RTT NATIVE / ROUTE CLEAN: candidata Windows x64, compilata e verificata in laboratorio. Leggere docs/qa/RTT_Native_Route_Clean_2026-12-13/REPORT.md e CHANGELOG.md. Conservare la RTT Native originale e una copia completa dei dati. Arrestare il programma, estrarre in una cartella nuova, verificare gli hash prima di copiare data. Non sovrascrivere la build originale. Testare Windows e browser/dispositivi reali prima dell’adozione. Le note sottostanti sono storiche.
+
+NOTA 09/12/2026 — ADAPTIVE DEEP BLUE: candidata Windows x64 compilata e verificata in laboratorio. Prima dell'utilizzo leggere docs/qa/Adaptive_DeepBlue_2026-12-09/REPORT.md. Conservare la GUI Fluid originale e il backup dei dati. Le note sottostanti sono storiche.
+
+NOTA 30/11/2026 — R10: consultare BUILD_INFO.txt, CHANGELOG_R10_2026-11-30.md e docs/qa/Responsive_Capture_r10_2026-11-30/REPORT_R10.md. Le indicazioni R9 seguenti sono storiche.
+NOTA 30/11/2026 — R9: il testo seguente e storico. Per la candidata corrente consultare BUILD_INFO.txt, CHANGELOG_R9_2026-11-30.md, LEGGIMI_R9_SCREENSHOT_RTT.txt e i report QA r9. Nel pacchetto EXE_ONLY tali documenti sono in docs/release, docs/guide e docs/qa.
+
+NOC ATLAS v1.0.0 STABLE - SECURITY TOOLCHAIN REFRESH 2026-10-23
+=================================================================
+STATO DEL PACCHETTO: CANDIDATA DI TEST (non convalidata su Windows nativo).
+Versione applicativa invariata: 1.0.0-stable / v1.0.0 Stable.
+Compiler reale: Go 1.27.3 linux/amd64, target Windows/amd64, CGO_ENABLED=0.
+Go ufficiale SHA-256 (linux/amd64): 65efbc80fdc1fa2cd2631cad5b481777a68e8725f34e89f50fc6ac714e379b40
+GUI NOCAtlas.exe SHA-256: 40e3b7c671c7ad4e99a537f3b2314a2cd9717e67d1c74993dcda3c2b31b3756c
+DEBUG NOCAtlas_DEBUG.exe SHA-256: 02651adda300e1d2a3bb0d4cea7fc8ec4c90560e55f185c6991a924347d4ecc4 (solo Source)
+Build: go build -buildvcs=false -trimpath -ldflags="-H=windowsgui" -o NOCAtlas.exe .
+DEBUG: go build -buildvcs=false -trimpath -o NOCAtlas_DEBUG.exe .
+Entrambe le build sono risultate identiche in due compilazioni indipendenti.
+Nessuna modifica ai file Go applicativi, alla UI HTML/CSS/JS, ai launcher operativi,
+ai motori ICMP/WinMTR o ai dati e percorsi di produzione.
+Adattati SOLTANTO i riferimenti operativi del compilatore in build script, CI e check script,
+oltre alla documentazione tecnica di questo refresh. go.mod rimane go 1.27.1 come requisito minimo
+del codice; la build di sicurezza richiede esplicitamente Go 1.27.3 tramite script/CI.
+Il codice non include Windows Native Service. Modalita Portable soltanto.
+Non sono stati aggiunti CSV, target preconfigurati, servizi o strumenti di telemetria.
+Sicurezza libreria standard: correttivi Go 1.27.2/1.27.3 integrati nella compilazione;
+vulnerabilita applicative indipendenti non possono essere dichiarate tutte risolte.
+Validazioni: Go vet/test/race (Linux), Go vet cross-Windows, regressioni JS;
+Windows 10, ICMP nativo, LAN, Tailscale, Android e burn-in 72 ore da testare realmente.
+AVVERTENZA: NON sovrascrivere i dati esistenti. Testare in cartella isolata;
+conservare sempre EXE + Source originali del 25/09/2026 per il rollback.
+LICENZA: NOC Atlas adotta la GNU GPL versione 3 (GPL-3.0-only);
+i componenti di terze parti conservano le rispettive licenze (THIRD_PARTY_LICENSES.txt).
+Le sezioni riportate dopo questo avviso descrivono il percorso storico fino al 25/09/2026
+e possono contenere hash/versioni riferiti a release precedenti, non al binario corrente.
+=================================================================
+
+DOCUMENTAZIONE STORICA CONSERVATA (FINO AL 25/09/2026)
+
+NOC Atlas v1.0.0 Stable - Windows x64 EXE ONLY
+==============================================
+
+ORGANIZZAZIONE DOCUMENTAZIONE - 25/09/2026
+=========================================
+- Nessuna funzionalita e stata rimossa o modificata.
+- NOCAtlas.exe e lo stesso binario validato del 14/09/2026.
+- I report tecnici passivi sono raccolti nella cartella docs per rendere la root piu ordinata.
+- Launcher, strumenti LAN/firewall, data e file principali della Stable restano nella posizione originale.
+
+
+Eseguibile principale: NOCAtlas.exe
+
+Questa e la prima release stabile di NOC Atlas. La release include hardening del Packet
+Loss RAW, WinMTR, downtime e storico long-range, preservando i fix Android della linea v10.0.95.
+
+Per provare il programma:
+1. estrai tutto lo ZIP in una cartella locale;
+2. per l'uso sul PC avvia AVVIA_LOCALE.cmd;
+3. per l'accesso da smartphone/tablet usa AVVIA_LAN_PRODUZIONE.cmd e segui
+   la procedura HTTPS/LAN prevista da NOC Atlas e dal firewall di Windows.
+
+Il pacchetto operativo EXE_ONLY conserva tutti i launcher, gli strumenti di
+diagnostica LAN e gli script di configurazione/verifica della release completa.
+
+Non riutilizzare data/ o file di test provenienti da pacchetti di sviluppo quando vuoi fare
+una prova pulita. Per un upgrade da una versione precedente, invece, conserva la cartella dati.
+
+Manutenzione 07/09/2026:
+- versione applicazione invariata: 1.0.0-stable;
+- prima Password Admin gestita senza passaggio del plaintext attraverso l'espansione cmd.exe;
+- aggiunti LICENSE, THIRD_PARTY_LICENSES.txt e audit di manutenzione;
+- corretto il confine di Stop del Central Paced Scheduler: i ping gia in-flight della vecchia
+  generazione vengono scartati come stale e non possono cambiare PAUSED o aggiungere history;
+- NOCAtlas.exe e stato realmente ricompilato dalla sorgente corretta con Go 1.23.2;
+- SHA-256 NOCAtlas.exe: d904c55e0876276cf5019ed4299f87f12f4ca6952f323a40726f2effcbfaa81f
+
+Manutenzione 08/09/2026:
+- versione applicazione sempre invariata: 1.0.0-stable;
+- export CSV irrobustiti contro formula injection e serializzazione grafico corretta con encoding/csv;
+- tentativo di validazione IPv4 nel launcher successivamente ritirato dopo falsi rifiuti
+  reali su Windows; lo stato corrente usa il launcher known-good del 07/09;
+- regole firewall NOC Atlas raggruppate e rimozione resa selettiva;
+- Stop Generation Safety ritestato 100/100 PASS e non modificato;
+- NOCAtlas.exe ricompilato dalla sorgente aggiornata;
+- SHA-256 NOCAtlas.exe: 58f9fc4a0d547ab6f5378192e5b108bbbcf7f37c0d73715acc211fca4f578ef2
+
+Manutenzione 08/09/2026 - secondo hardening:
+- versione applicazione sempre invariata: 1.0.0-stable;
+- /connect non bypassa piu il controllo localhost/LAN/VPN privata;
+- client LAN privato: HTTP 200; client IPv4 pubblico: HTTP 403;
+- regression test /connect ripetuti 100/100 PASS;
+- documentazione e policy hash riallineate ai binari correnti;
+- NOCAtlas.exe ricompilato dalla sorgente aggiornata con Go 1.23.2;
+- Go 1.27.1 resta il target del refresh toolchain controllato;
+- SHA-256 NOCAtlas.exe: 56ce8e8ff147371efa91a5166f59bc4fb16fd776fbfb1ac8b3616b21737856eb
+Manutenzione 08/09/2026 - rollback launcher LAN alla base nota funzionante:
+- versione applicazione sempre invariata: 1.0.0-stable;
+- dopo due falsi rifiuti IPv4 osservati su Windows, rimossa completamente la validazione IPv4
+  aggiunta durante l'hardening;
+- AVVIA_LAN_PRODUZIONE.cmd ripristinato byte-per-byte alla variante v1.0.0 Stable del 07/09
+  che risultava gia funzionante nell'uso reale;
+- SHA-256 launcher: 35156ab2088fb8f8bdb88b541d507cd65695ffdddc908df5f562a651ae6fa4da;
+- nessuna modifica a motore ICMP, scheduler, grafici, CSV, Stop Generation Safety o /connect.
+
+Manutenzione 08/09/2026 - ownership ID e trasporto token API:
+- versione applicazione sempre invariata: 1.0.0-stable;
+- nuovi Monitor e target WinMTR ricevono ID generati dal server; ID CREATE inviati dal client ignorati;
+- collisioni ID rifiutate senza sovrascrivere dati; UPDATE senza ID rifiutato;
+- normali API frontend: token solo in X-NOC-Token, non duplicato nella query string;
+- query token backend ammesso solo su export/report GET/HEAD usati come download/navigazioni browser;
+- AVVIA_LAN_PRODUZIONE.cmd non modificato rispetto alla variante known-good ripristinata.
+- SHA-256 NOCAtlas.exe: 52864f6d34de1f7743a5d4bd2afc3609cc083fe98a4b137e53d3c8dd4e029209;
+- SHA-256 NOCAtlas_DEBUG.exe: 1297d0bc12f07d443d2e1f77725bd5f2d06ae18a7fd625b887274056138e4ba1.
+
+STATO CORRENTE DEFINITIVO DEL PACCHETTO - FINAL CLOSURE 08/09/2026
+------------------------------------------------------------------
+Le sezioni precedenti documentano le passate manutenzioni. Per i binari inclusi in questo
+pacchetto prevale lo stato seguente:
+- versione applicazione: 1.0.0-stable, invariata;
+- compilatore reale: Go 1.27.1 linux/amd64, target Windows x64, CGO disabled;
+- go.mod baseline: go 1.27.1;
+- lifecycle ID Monitor/WinMTR e import collision-safe completato;
+- rate limiter bounded e non aggirabile tramite path arbitrari;
+- nessuna API/export accetta piu il token in query; download autenticati via fetch + Blob;
+- bootstrap monouso via #token= verso sessione HttpOnly SameSite=Lax; il segreto non autentica API/export come bearer;
+- launcher LAN non modificato rispetto alla variante known-good verificata su Windows.
+- SHA-256 NOCAtlas.exe: 74f99ba51d946b4f6747d6b8850ca2a9b5d6971115c2ee7d57aeb877b4980d1b;
+- SHA-256 NOCAtlas_DEBUG.exe: 54531dd7118362d9437251e2adcd5ff2bbd8997ccf02e34a3794f6ccbbd7e044;
+- SHA-256 AVVIA_LAN_PRODUZIONE.cmd: 35156ab2088fb8f8bdb88b541d507cd65695ffdddc908df5f562a651ae6fa4da.
+
+Vedere docs\release\STABLE_RELEASE_VERIFICATION.txt e docs\release\FINAL_CLOSURE_AUDIT_2026-09-08.txt per la verifica completa.
+
+
+SECURITY & DETERMINISM CLOSURE - 08/09/2026
+--------------------------------------------
+- versione applicazione invariata: 1.0.0-stable;
+- bootstrap locale nel fragment #token=, mai in ?token=;
+- token bootstrap monouso: primo exchange 200, replay 401;
+- normali API/export autenticate solo tramite sessione HttpOnly/password login;
+- Service Worker: cache limitata alla allowlist statica, query/path arbitrari esclusi;
+- import Monitor con host duplicato ambiguo: SKIP deterministico + errore esplicito;
+- BUILD_WINDOWS_X64.cmd esegue anche stable_v100_auth_transport_test.js;
+- Go 1.27.1: vet/test/race/shuffle/stress PASS; doppio rebuild Windows byte-per-byte identico;
+- SHA-256 NOCAtlas.exe: 74f99ba51d946b4f6747d6b8850ca2a9b5d6971115c2ee7d57aeb877b4980d1b;
+- SHA-256 NOCAtlas_DEBUG.exe: 54531dd7118362d9437251e2adcd5ff2bbd8997ccf02e34a3794f6ccbbd7e044;
+- SHA-256 AVVIA_LAN_PRODUZIONE.cmd: 35156ab2088fb8f8bdb88b541d507cd65695ffdddc908df5f562a651ae6fa4da.
+
+
+CSRF & Session Closure - 10/09/2026
+------------------------------------
+- versione applicazione invariata: 1.0.0-stable;
+- browser write API protette con exact Origin + Fetch Metadata boundary;
+- stesso host/IP ma porta differente: richiesta mutativa browser rifiutata con HTTP 403;
+- cambio password/impostazioni di sicurezza: tutte le vecchie sessioni revocate e sessione admin corrente ruotata;
+- metodo HTTP centralizzato: write POST-only, read GET-only, 405 con Allow sui metodi errati;
+- NOCAtlas.exe pubblico NON-STRIPPED (nessun -s/-w) per la policy AV-friendly;
+- launcher LAN aggiornato e verificato per HTTPS-first;
+- SHA-256 NOCAtlas.exe: 13c7722c4febf912aa15b23eb227406a01001dea82891ecfd7b49203d8d7819d;
+- SHA-256 NOCAtlas_DEBUG.exe: 2c6a0daa5f1877b59b962637e8f55916a777386cfa83ee4c85823e1cf2fe729b;
+- SHA-256 AVVIA_LAN_PRODUZIONE.cmd: 35156ab2088fb8f8bdb88b541d507cd65695ffdddc908df5f562a651ae6fa4da.
+
+PRECEDENTE CLOSURE - HTTP + HTTPS + Tailscale - 10/09/2026
+--------------------------------------
+- HTTP resta disponibile come prima.
+- Da Impostazioni / Dashboard Access puoi abilitare HTTPS nativo in parallelo; porta default 55281.
+- Dopo una modifica del listener/porta/certificato, riavvia NOC Atlas quando richiesto.
+- Senza cert/key personalizzati viene usato un certificato locale self-signed: il browser puo mostrare
+  un avviso di attendibilita. E comportamento atteso per un certificato locale non installato come trusted.
+- Per HTTPS privato via Tailscale, lascia disponibile il listener HTTP locale e configura Tailscale Serve,
+  per esempio con porta HTTP 55280:
+    tailscale serve --bg --https=443 http://127.0.0.1:55280
+    tailscale serve status
+- Apri l'URL https://...ts.net indicato da Tailscale. Non usare Funnel se vuoi accesso solo dal tailnet.
+- Per accesso remoto Tailscale non usare la modalita "Solo questo PC": scegli una modalita remota/LAN
+  prevista da NOC Atlas e mantieni l'autenticazione Admin.
+
+SHA-256 NOCAtlas.exe: 6e7e305c90b71c4b02576c1ead11042ac40558d18fdfcfd34dc15b5118e61099
+
+HTTPS-FIRST PREDEFINITO - 10/09/2026
+====================================
+- Default: Solo HTTPS, porta 55281.
+- HTTP LAN/VPN: disattivato per default.
+- 127.0.0.1:55280 resta solo come backend locale Tailscale Serve/recovery e reindirizza la navigazione
+  HTTP diretta verso HTTPS quando TLS e operativo.
+- Impostazioni > Dashboard Access permette di scegliere manualmente Solo HTTPS / HTTP + HTTPS / Solo HTTP.
+- Tailscale: tailscale serve --bg --https=443 http://127.0.0.1:55280
+- Una seconda apertura dell'EXE non avvia piu un secondo backend.
+- SHA-256 NOCAtlas.exe finale: fd8aaa6e2319c3f0b7a17d3e152bfe4e48434d3d25d9b0ff99c3613dd44244b5
+
+HTTPS-ONLY DEFINITIVO - 11/09/2026 (STATO CORRENTE, SUPERA LE SEZIONI PRECEDENTI)
+=================================================================================
+- Versione applicazione invariata: 1.0.0-stable.
+- NOC Atlas avvia esclusivamente il listener HTTPS nativo.
+- Nessun listener HTTP viene avviato, nemmeno su 127.0.0.1.
+- Le modalita HTTP + HTTPS e Solo HTTP sono state rimosse dalla UI e dal runtime.
+- La porta HTTP legacy e ritirata; la porta dashboard predefinita e HTTPS 55281.
+- Se TLS/HTTPS non puo partire, NOC Atlas termina con errore esplicito: non esiste fallback plaintext.
+- LAN/VPN/Tailscale restano disponibili tramite HTTPS nativo, con password Admin richiesta per accesso non locale.
+- Tailscale va usato tramite IP Tailscale o MagicDNS sulla porta HTTPS configurata; non serve un backend HTTP locale.
+- Screenshot, WinMTR, monitoraggio ICMP, storico, import/export, Android e funzioni gia presenti restano preservati.
+- Nessun CSV/lista destinazioni predefinita e incluso nel pacchetto: le destinazioni vengono inserite/importate manualmente dall'utente.
+
+BUILD HTTPS-ONLY FINALE GENERATA - 11/09/2026
+---------------------------------------------
+NOCAtlas.exe SHA-256: 69d3ce00bbc63fc3e4459cc4b6fc934feeaee00490ff2e6b4e6f1149809a0f23
+QA: docs\security\HTTPS_ONLY_TRANSPORT_QA_CLOSURE_2026-09-11.txt
+
+
+HTTPS-ONLY UI + PRIMO AVVIO PULITO - 11/09/2026 (STATO CORRENTE)
+=================================================================
+- Nel menu Protocollo dashboard rimane una sola voce: Solo HTTPS - predefinito.
+- Le voci HTTP + HTTPS e Solo HTTP legacy/compatibilita non sono presenti nella UI attiva.
+- La cache Service Worker usa un nuovo namespace, cosi il browser sostituisce la vecchia UI dopo l'aggiornamento.
+- Una installazione/cartella dati nuova parte con 0 destinazioni Monitor e 0 target WinMTR.
+- La struttura runtime data resta completa: settings.json, events.json, monitors.json, mtr_targets.json e le cartelle exports/screenshots, history, reports, logs, backup e settings vengono mantenute/ricreate.
+- monitors.json e mtr_targets.json partono come array vuoti []; non vengono rimossi i file/cartelle necessari a screenshot, export, storico e runtime.
+- Nessun CSV di destinazioni e incluso nel pacchetto e nessun CSV viene generato al primo avvio.
+- L'utente finale aggiunge/importa manualmente le proprie destinazioni.
+- Screenshot, monitoraggio, WinMTR, storico, grafici, LAN/VPN/Tailscale e autenticazione non sono stati rimossi o degradati.
+- Versione applicazione invariata: 1.0.0-stable.
+- QA: docs\security\HTTPS_ONLY_CLEAN_FIRST_RUN_QA_CLOSURE_2026-09-11.txt
+
+
+FINAL TEST CANDIDATE 1 - 12/09/2026
+===================================
+- Prima candidata finale destinata ai test reali Windows/Android/LAN/Tailscale.
+- Versione applicazione invariata: v1.0.0 / 1.0.0-stable.
+- Nessuna modifica a codice, funzioni, motore ICMP, WinMTR, screenshot, grafici,
+  storico, Android, autenticazione o accesso remoto.
+- Eseguibile GUI verificato con due build indipendenti e riallineato tra Source
+  ed EXE_ONLY.
+- Nessun CSV o destinazione predefinita incluso o generato al primo avvio.
+- SHA-256 NOCAtlas.exe:
+  d5108eaa5affca96dd5fabfe880b00f3ba22dcdef05aba7a07da44426f16fe71
+- Dettagli: docs\qa\FINAL_TEST_CANDIDATE_1_QA_CLOSURE_2026-09-12.txt
+
+
+SCREENSHOT LOCALE + PRIMO AVVIO SENZA CSV - 12/09/2026
+=======================================================
+- Versione invariata: v1.0.0 / 1.0.0-stable.
+- Screenshot completo salva il PNG in data\exports\screenshots sul PC che esegue NOC Atlas.
+- Dal 14/09/2026 il pulsante Screenshot NON crea piu una seconda copia automatica nei Download del browser/dispositivo.
+- L'endpoint autenticato di download PNG resta disponibile solo per export/manuale compatibile e non viene invocato dal pulsante Screenshot.
+- Il pacchetto non contiene alcun file CSV o elenco destinazioni predefinito.
+- Al primo avvio: 0 destinazioni Monitor, 0 target WinMTR e 0 CSV generati.
+- Import/export CSV resta disponibile solo quando viene richiesto manualmente.
+- Dettagli: docs\qa\SCREENSHOT_LOCAL_SAVE_AND_CSV_CLEAN_FIRST_RUN_QA_CLOSURE_2026-09-12.txt
+
+
+SCROLL ORIZZONTALE ANDROID CROSS-BROWSER - 13/09/2026
+======================================================
+- Versione invariata: v1.0.0 / 1.0.0-stable.
+- Preservate le correzioni screenshot locale e primo avvio senza CSV.
+- Ripristinato lo scroll orizzontale nativo a un dito del workspace Android.
+- Chrome/Chrome Beta, Edge, Firefox e Samsung Internet usano la stessa policy.
+- Tabelle larghe e WinMTR mantengono uno scrollport indipendente.
+- Nessun trascinamento JavaScript, packer, offuscamento o stripping.
+- NOCAtlas.exe SHA-256:
+  a9147a338560cf2b0b4b61311e850c23cc2286cef3c50dd078c592efdbb3eb73
+
+SCROLL LATERALE DOCUMENTO ANDROID - 13/09/2026
+===============================================
+- Versione invariata: v1.0.0 / 1.0.0-stable.
+- L'intera area centrale Android scorre lateralmente tramite il documento.
+- Larghezza reale e limitata sia in portrait sia in landscape.
+- Chrome/Chrome Beta, Edge, Firefox e Samsung Internet usano lo stesso percorso.
+- Bottom navigation, tabelle e WinMTR conservano i rispettivi comportamenti.
+- Nessuna modifica a backend, monitoraggio, screenshot, dati, HTTPS o desktop.
+- Dettagli: docs\qa\ANDROID_DOCUMENT_HORIZONTAL_SCROLL_QA_CLOSURE_2026-09-13.txt
+- NOCAtlas.exe SHA-256:
+  f31009150272691924fd9189d235fb40689559d94e5e710febfdb4f96b20d958
+
+CONTINUITA MONITOR + SCREENSHOT SOLO CARTELLA PROGRAMMA - 14/09/2026
+===================================================================
+- Versione invariata: v1.0.0 / 1.0.0-stable.
+- Watchdog backend contro arresto/stallo silenzioso del Central Paced Scheduler
+  mentre la GUI continua a mostrare ENGINE RUNNING.
+- Ripristino limitato alla pianificazione runtime degli stessi target, senza
+  cancellare storico, contatori, soglie o destinazioni.
+- Screenshot completo: unica copia automatica in data\exports\screenshots.
+- Nessuna copia automatica nei Download del browser Windows/Android.
+- Dettagli: docs\qa\GRAPH_CONTINUITY_AND_PROGRAM_ONLY_SCREENSHOT_QA_CLOSURE_2026-09-14.txt
+- SHA-256 NOCAtlas.exe: f8b131a10496e2f05e7ca13f5a560b39fbd42a3be8df61db80c9a263cf452a12

@@ -1,0 +1,58 @@
+//go:build !windows
+
+package network
+
+import (
+	"context"
+	"hash/fnv"
+	"fmt"
+	"strings"
+	"sync/atomic"
+	"time"
+)
+
+var synthN atomic.Uint64
+
+// Deterministic synthetic network used only by the lab binaries.
+func Ping(ctx context.Context, target string, timeout time.Duration, size int, ttl int, mode IPMode) PingResult {
+	h := fnv.New32a()
+	h.Write([]byte(target))
+	x := h.Sum32()
+	n := synthN.Add(1)
+	r := PingResult{Target: target, IP: target}
+	base := time.Duration(4+x%60)*time.Millisecond + time.Duration((n*2654435761)%3000)*time.Microsecond
+	hops := 6 + int(x%6)
+	wait := base
+	lost := x%10 == 0 && n%20 == 0
+	if ttl > 0 && ttl < hops {
+		wait = base * time.Duration(ttl) / time.Duration(hops)
+		lost = ttl == 3
+	}
+	if lost {
+		wait = timeout
+	}
+	t := time.NewTimer(wait)
+	defer t.Stop()
+	select {
+	case <-ctx.Done():
+		r.StatusText = "CANCELLED"
+		return r
+	case <-t.C:
+	}
+	if lost {
+		r.Status, r.StatusText, r.TimedOut = 11010, "TIMEOUT", true
+		return r
+	}
+	r.RTT, r.RTTMs, r.RTTMsExact, r.RTTSource = wait, wait.Milliseconds(), float64(wait.Milliseconds()), "synthetic"
+	if ttl > 0 && ttl < hops {
+		r.TTLExpired, r.Status, r.StatusText = true, 11013, "TTL EXPIRED"
+		if strings.Contains(target, ":") {
+			r.ReplyIP = fmt.Sprintf("2001:db8:feed:%x::%x", x%255, ttl)
+		} else {
+			r.ReplyIP = fmt.Sprintf("10.%d.0.%d", x%255, ttl)
+		}
+		return r
+	}
+	r.OK, r.StatusText, r.ReplyIP = true, "OK", target
+	return r
+}

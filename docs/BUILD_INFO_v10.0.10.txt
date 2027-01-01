@@ -1,0 +1,5 @@
+NOC Material Pro Network Suite v10.0.10
+Version: 10.0.10-windows-noc-command-center-destinations-full-height-list-layout-fix
+Base: v10.0.9 Windows NOC Command Center Engine Status And Destinations Layout Runtime Fix
+Scope: frontend/UI layout-only, pagina Destinazioni
+Core ICMP / scheduler 300+ / Packet Loss RAW / WinMTR / backend: non modificati

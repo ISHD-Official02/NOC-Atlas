@@ -1,0 +1,17 @@
+BUILD INFO - v10.0.47 Windows NOC Command Center Resizable Sidebar And Content Width Layout Fix
+
+Versione:
+10.0.47-windows-noc-command-center-resizable-sidebar-and-content-width-layout-fix
+
+Base:
+NOCMaterialPro_NetworkSuite_v10.0.46_Windows_NOC_Command_Center_Unused_Status_Wall_And_Global_Search_Removal_Source.zip
+
+Output:
+- NOCMaterialPro_NetworkSuite_v10.0.47_Windows_NOC_Command_Center_Resizable_Sidebar_And_Content_Width_Layout_Fix_Source.zip
+- NOCMaterialPro_NetworkSuite_v10.0.47_Windows_NOC_Command_Center_Resizable_Sidebar_And_Content_Width_Layout_Fix_WIN_x64_EXE_ONLY.zip
+
+Tipo patch:
+Micro-patch frontend/layout conservativa: sidebar sinistra ridimensionabile, persistenza larghezza e protezione anti-schiacciamento per Live Monitor con sidebar completa.
+
+Data build:
+2026-09-03

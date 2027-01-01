@@ -1,0 +1,29 @@
+BUILD INFO - v10.0.83 Windows NOC Command Center Chrome Android Deterministic One Finger Horizontal Scroll Fix
+
+Versione tecnica:
+10.0.83-windows-chrome-android-deterministic-one-finger-horizontal-scroll-fix
+
+Base reale usata:
+v10.0.82 Windows NOC Command Center Android Native One Finger Horizontal Scroll Gesture Cleanup Fix.
+
+Motivo della nuova strategia:
+- il percorso overflow-x:auto puro della v10.0.82 passa il test Chromium Android emulato;
+- sul Chrome Android reale dell'utente il gesto orizzontale a un dito continua però a non funzionare, mentre sugli altri browser funziona;
+- questo indica una differenza di gesture arbitration reale di Chrome Android, non l'assenza di overflow orizzontale nel DOM.
+
+Fix v10.0.83:
+- Chrome Android smartphone: touch-action: pan-y pinch-zoom sulla superficie orizzontale;
+- Pointer Events passivi per pointerdown/pointermove/pointerup/pointercancel;
+- riconoscimento dell'intento X con soglia/dominanza, senza intercettare i gesti verticali;
+- aggiornamento diretto e limitato di scrollLeft;
+- piccolo trascinamento inerziale finale, confinato al range reale dello scroller;
+- nessun preventDefault();
+- nessun touch-action:none;
+- nessun listener Touch Events;
+- nessuna gesture globale;
+- target interattivi (button/link/input/select/textarea/label) esclusi dall'avvio del drag;
+- Edge/Firefox Android: percorso nativo v10.0.82;
+- Samsung Internet: invariato.
+
+Ambito non modificato:
+backend Go, ICMP/ICMPv6, Packet Loss RAW, jitter, scheduler, WinMTR engine, storico/grafici, LAN, sicurezza, screenshot WYSIWYG, desktop e tablet.

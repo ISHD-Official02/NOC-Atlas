@@ -1,0 +1,32 @@
+BUILD AUDIT - v10.0.33 Windows NOC Command Center Mobile Screenshot Export Polish
+
+Base verificata:
+- v10.0.32 Android Landscape Chart Clipping Fix
+
+Scope dichiarato:
+- solo frontend/UI screenshot/export.
+- nessuna modifica funzionale a backend, API operative, scheduler, ICMP, Packet Loss RAW, WinMTR engine, storico/eventi/import/export dati.
+
+Audit modifiche:
+- web/app.js: versione, menu screenshot, modalità screenshot pulita, scope vista corrente, nome sezione automatico, classi temporanee con ripristino.
+- web/style.css: CSS scoped screenshot v10.0.33.
+- web/index.html/web/sw.js/internal/core/app.go: solo versione/cache/about.
+
+QA eseguito:
+- node --check web/app.js: OK
+- parsing HTML: OK
+- parsing JSON: OK
+- controllo CSS: OK
+- go test -timeout 60s ./...: OK
+- go vet ./...: OK
+- build Windows x64 produzione/debug: OK
+- runtime locale: OK
+- API health/status/suspension: OK
+- pause/resume 10 cicli: OK
+- import CSV 350 righe: OK
+- export smoke: OK
+- screenshot save API smoke: OK
+- ZIP integrity: OK
+
+Nota:
+- la verifica visuale della cattura screenshot reale va eseguita su browser Android/Windows reali, usando il pulsante Screenshot completo e le nuove opzioni pulite.

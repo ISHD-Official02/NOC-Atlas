@@ -1,0 +1,11 @@
+BUILD INFO - v10.0.38 Windows NOC Command Center WinMTR Table And Chrome Android Scroll Fix
+
+Versione: 10.0.38-windows-noc-command-center-winmtr-table-and-chrome-android-scroll-fix
+Data build: 2026-08-02
+Base: v10.0.34 Windows NOC Command Center Android Screenshot And Mobile Visual Final Lock
+
+Obiettivo:
+- Screenshot completo a click singolo.
+- Rimozione menu screenshot multi-opzione.
+- Android header/dropdown "NOC Command Center" fit fix.
+- Rifinitura export screenshot mantenendo layout normale invariato.

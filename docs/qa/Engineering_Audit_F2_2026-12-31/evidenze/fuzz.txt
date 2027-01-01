@@ -1,0 +1,4 @@
+PASS
+ok  	nocmaterialpro.local/suite/internal/core	21.025s
+PASS
+ok  	nocmaterialpro.local/suite/internal/core	21.018s

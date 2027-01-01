@@ -1,0 +1,20 @@
+Build: NOCMaterialPro_NetworkSuite_v8.1.0_Windows_Operations_Intelligence_300Plus_Edition
+Date: 2026-07-13 13:17:36
+Base: v8.0.3
+
+Tests:
+- node --check web/app.js: OK
+- node --check web/sw.js: OK
+- go test ./...: OK
+- go vet ./...: OK
+- go test -race ./...: OK
+- Windows x64 GUI build: OK
+- Windows x64 DEBUG build: OK
+
+Artifacts:
+- NOCMaterialPro_NetworkSuite_v8.1.0_Windows_Operations_Intelligence_300Plus_Edition_Source.zip
+- NOCMaterialPro_NetworkSuite_v8.1.0_Windows_Operations_Intelligence_300Plus_Edition_WIN_x64_EXE_ONLY.zip
+c2eeaa31ca8dddf26a5bdc2546bb2f50a1a17690390e0565b63243dc494e4c38  NOCMaterialPro.exe
+a1557136bc94eca221c75b603b96280c3ffbe6e202b57f1beb2f1b68918e4c6a  NOCMaterialPro_DEBUG.exe
+c2eeaa31ca8dddf26a5bdc2546bb2f50a1a17690390e0565b63243dc494e4c38  NOCMaterialPro_NetworkSuite_v8.1.0_Windows_Operations_Intelligence_300Plus_Edition.exe
+a1557136bc94eca221c75b603b96280c3ffbe6e202b57f1beb2f1b68918e4c6a  NOCMaterialPro_NetworkSuite_v8.1.0_Windows_Operations_Intelligence_300Plus_Edition_DEBUG.exe

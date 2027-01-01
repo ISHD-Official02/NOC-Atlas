@@ -1,0 +1,20 @@
+SECURITY NOTES
+==============
+
+Implementato:
+- Bind esplicito su 127.0.0.1.
+- Middleware local-only con controllo IP loopback.
+- Header di sicurezza base: X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy.
+- Token crypto/rand 32 byte.
+- Fingerprint token in API info/diagnostica.
+- /api/health libero; API sensibili protette.
+- Rate limit locale leggero.
+- Sanitizzazione nomi download.
+- CSV injection mitigation sui principali export CSV.
+- Backup .bak su scrittura JSON atomica.
+- Log sanitizzati e rotation.
+
+Limiti noti:
+- Firma digitale EXE non applicata in questo ambiente perché richiede certificato di code signing.
+- govulncheck non era disponibile nell'ambiente di build; da eseguire su macchina di rilascio con tool installato.
+- La sicurezza è pensata per uso locale. Non abilitare accesso remoto senza ulteriori controlli.

@@ -1,0 +1,14 @@
+﻿ID,Severity,Area,Description,Reason,State
+RES-F2-01,P3,ICMP/WinMTR IPv6,Indirizzi link-local con zona (fe80::1%12) non accettati,Funzione assente anche nella baseline; serve una prova su interfacce reali,NOT TESTED
+RES-F2-02,P3,CSS (protetto),"Quattro variabili usate e mai definite: --surface-2, --accent2, --surface-elevated, --input. Le regole relative non hanno effetto",style.css è protetto: la correzione richiede la tua autorizzazione,BLOCKED
+RES-F2-03,P3,CSS (protetto),Finestra desktop fra 768 e 1020 px poco leggibile,style.css è protetto,BLOCKED
+RES-F2-04,P3,WinMTR,Nel ciclo in cui si perde la sonda al TTL del target la riga finale appare al TTL successivo; al ciclo dopo torna al suo posto,Comportamento previsto da un test esistente; i contatori sono corretti,DOCUMENTATO
+RES-F2-05,P3,WinMTR,Percorsi bilanciati di lunghezza diversa con un router silenzioso possono far attribuire al target una sonda non persa,I due casi sono indistinguibili con le sole risposte ICMP; servono entrambe le condizioni,DOCUMENTATO
+RES-F2-06,P3,Prestazioni,Un thread di sistema per ogni ping sincrono in corso,Le API usate sono sincrone; limitato dalla concorrenza impostata,DOCUMENTATO
+RES-F2-07,P3,GUI,Il salvataggio da una scheda non aggiornata può sovrascrivere impostazioni cambiate altrove,Serve una revisione delle impostazioni lato API,APERTO
+RES-F2-08,P3,GUI,"favicon.ico assente (404), alcuni testi in inglese, funzioni JavaScript non usate",Nessun effetto sulle misure,APERTO
+RES-F2-09,P3,Script CMD,Righe terminate con LF: su cmd.exe i salti a etichetta possono fallire in casi particolari,"Gli script funzionano nel tuo uso; sospetto non riprodotto, file non modificati",SUSPECTED
+RES-F2-10,P3,Sicurezza,CSP con 'unsafe-inline'; nessun elenco di Host ammessi,"Mitigato da autenticazione, controllo Origin, cookie SameSite e certificato",DOCUMENTATO
+RES-F2-11,P3,Sicurezza,Chiave TLS locale protetta dai permessi della cartella,Cartella nel profilo utente; ACL da verificare su Windows,NOT TESTED
+RES-F2-12,P3,Distribuzione,EXE privo di firma Authenticode: possibile avviso SmartScreen,La firma richiede il tuo certificato,DOCUMENTATO
+RES-F2-13,P3,Avvio,Se il server HTTPS non parte resta un processo senza finestra,Presente anche nella baseline,APERTO

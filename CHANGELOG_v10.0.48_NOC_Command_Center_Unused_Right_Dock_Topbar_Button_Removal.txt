@@ -1,0 +1,18 @@
+v10.0.48 Windows NOC Command Center Unused Right Dock Topbar Button Removal
+
+Modifiche v10.0.48:
+- Rimosso dalla topbar il pulsante quadrato inutilizzato del pannello destro Monitor/Eventi.
+- Rimossa la relativa associazione JavaScript dedicata al pulsante topbar `rightDockTopBtn`.
+- Aggiornato il testo delle Impostazioni: il pannello destro resta controllabile dal comando interno del pannello e dallo shortcut Ctrl+E.
+- Mantenuta invariata la funzionalità del pannello destro Monitor/Eventi nella pagina Live Monitor.
+- Mantenuta invariata la sidebar ridimensionabile introdotta in v10.0.47.
+- Aggiornati titolo pagina, cache-busting frontend, service worker cache e stringhe About alla v10.0.48.
+
+Non modificato:
+- Core ICMP e scheduler.
+- Dashboard, Live Monitor, Destinazioni, Diagnostica, Eventi, Strumenti & Export, Impostazioni.
+- WinMTR Lite e report MTR.
+- Storico e grafici 15m/1h/6h/24h/7d/30d.
+- Screenshot completo WYSIWYG.
+- Sicurezza locale/LAN/admin/read-only.
+- Import/export e dati runtime.

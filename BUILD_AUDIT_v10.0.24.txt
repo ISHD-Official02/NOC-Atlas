@@ -1,0 +1,46 @@
+BUILD AUDIT - v10.0.24 Windows NOC Command Center Mobile Responsive Layout Polish
+
+Base: v10.0.23 Safe Target Suspension Controls.
+Scope: solo UI/CSS/frontend responsive + versione/cache/documentazione.
+Backend/API/scheduler/core ICMP/Packet Loss RAW/WinMTR engine: non modificati funzionalmente.
+
+QA previsto/eseguito:
+- node --check web/app.js
+- parsing HTML
+- parsing JSON IT/EN
+- go test ./...
+- go vet ./...
+- build Windows x64 produzione/debug
+- runtime locale
+- /api/health
+- /api/app/status
+- /api/targets/suspension/state
+- /api/targets/suspension/suspend-all
+- /api/targets/suspension/resume
+- import/export smoke
+- viewport responsive static analysis 360x800, 390x844, 412x915, 430x932
+- zip integrity
+
+Risultati eseguiti nell'ambiente di build:
+- node --check web/app.js: OK
+- parsing HTML: OK
+- parsing JSON web: OK
+- controllo bilanciamento CSS/commenti: OK
+- go test ./...: OK
+- go vet ./...: OK
+- build Windows x64 produzione: OK
+- build Windows x64 debug: OK
+- runtime locale Linux: OK
+- /api/health: OK
+- /api/app/status: OK
+- /api/targets/suspension/state: OK
+- /api/targets/suspension/suspend-all: OK
+- /api/targets/suspension/resume: OK
+- import CSV smoke: OK
+- export inventory/latency/report smoke: OK
+- verifica runtime index: OK
+- verifica statica selettori responsive 360/390/412/430: OK
+
+Nota QA mobile:
+- Chromium headless nel container non ha completato lo screenshot per limiti DBus/zygote dell'ambiente sandbox.
+- La verifica grafica finale resta da fare su Samsung Browser/Android reale.

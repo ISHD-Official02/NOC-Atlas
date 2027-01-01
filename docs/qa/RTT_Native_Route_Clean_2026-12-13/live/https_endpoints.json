@@ -1,0 +1,65 @@
+[
+  {
+    "path": "/api/app/status",
+    "status": 200,
+    "bytes": 1551,
+    "content_type": "application/json; charset=utf-8",
+    "attachment": null
+  },
+  {
+    "path": "/api/latency/export/csv",
+    "status": 200,
+    "bytes": 176,
+    "content_type": "text/csv; charset=utf-8",
+    "attachment": "attachment; filename=\"LatencyMonitor_20261213_133223.csv\""
+  },
+  {
+    "path": "/api/latency/export/json",
+    "status": 200,
+    "bytes": 2,
+    "content_type": "application/json; charset=utf-8",
+    "attachment": "attachment; filename=\"LatencyHistory.json\""
+  },
+  {
+    "path": "/api/latency/export/txt",
+    "status": 200,
+    "bytes": 0,
+    "content_type": "text/plain; charset=utf-8",
+    "attachment": "attachment; filename=\"LatencyMonitor.txt\""
+  },
+  {
+    "path": "/api/latency/events/export/txt",
+    "status": 200,
+    "bytes": 0,
+    "content_type": "text/plain; charset=utf-8",
+    "attachment": "attachment; filename=\"LatencyEvents_20261213_133223.txt\""
+  },
+  {
+    "path": "/api/incidents/export",
+    "status": 200,
+    "bytes": 0,
+    "content_type": "text/plain; charset=utf-8",
+    "attachment": "attachment; filename=\"Incidents_20261213_133223.txt\""
+  },
+  {
+    "path": "/api/mtr/export/csv?targets=1",
+    "status": 200,
+    "bytes": 77,
+    "content_type": "text/csv; charset=utf-8",
+    "attachment": "attachment; filename=\"WinMTR_Targets_20261213_133223.csv\""
+  },
+  {
+    "path": "/api/mtr/export/md",
+    "status": 200,
+    "bytes": 481,
+    "content_type": "text/markdown; charset=utf-8",
+    "attachment": "attachment; filename=\"WinMTR_Report.md\""
+  },
+  {
+    "path": "/api/mtr/export/txt",
+    "status": 200,
+    "bytes": 335,
+    "content_type": "text/plain; charset=utf-8",
+    "attachment": "attachment; filename=\"WinMTR_Report.txt\""
+  }
+]

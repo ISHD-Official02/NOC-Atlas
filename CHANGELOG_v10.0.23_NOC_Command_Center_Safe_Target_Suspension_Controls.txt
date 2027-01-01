@@ -1,0 +1,65 @@
+=== v10.0.23 Windows NOC Command Center Safe Target Suspension Controls ===
+
+Problema rilevato:
+- L'utente ha bisogno di avviare e fermare manualmente il monitoraggio.
+- Le implementazioni precedenti v10.0.21 e v10.0.22 sono state bocciate perché troppo invasive o non coerenti con il comportamento stabile della v10.0.20.
+
+Base:
+- Ripartenza esclusiva da v10.0.20 Windows NOC Command Center Dashboard KPI Text Spacing And Readability Fix.
+- v10.0.21 e v10.0.22 ignorate e non usate come base.
+
+Approccio scelto:
+- Nuovo approccio conservativo: Safe Target Suspension Controls.
+- I nuovi pulsanti non chiamano /api/latency/start e /api/latency/stop.
+- Non viene introdotto un nuovo stato globale invasivo del motore.
+- Vengono sospese solo le destinazioni che erano effettivamente running al momento della richiesta.
+- Al resume vengono riattivate solo le destinazioni ricordate dalla sospensione manuale.
+- Le destinazioni già in pausa prima della sospensione restano in pausa.
+
+API aggiunte:
+- GET  /api/targets/suspension/state
+- POST /api/targets/suspension/suspend-all
+- POST /api/targets/suspension/resume
+
+Backend:
+- Aggiunto stato in memoria per ricordare le destinazioni sospese manualmente.
+- Aggiunti metodi:
+  - TargetSuspensionStatus()
+  - SuspendRunningLatencyTargets()
+  - ResumeSuspendedLatencyTargets()
+- La sospensione invalida la generazione scheduler per scartare risultati tardivi come stale/no-sample, evitando incremento di Packet Loss RAW.
+- Non vengono cancellati storico, grafici, destinazioni o configurazioni.
+
+Frontend:
+- Aggiunta sezione Monitoraggio nella pagina Destinazioni.
+- Aggiunti pulsanti:
+  - Ferma monitoraggio
+  - Avvia monitoraggio
+- Aggiunto stato compatto:
+  - Stato
+  - Scheduler
+  - Target running/abilitati
+- Aggiunte funzioni frontend:
+  - computeLocalTargetSuspensionStatus()
+  - syncTargetSuspensionControls()
+  - loadTargetSuspensionState()
+  - suspendAllDestinations()
+  - resumeSuspendedDestinations()
+
+Preservato:
+- Dashboard/Home v10.0.20.
+- Grafici e KPI Dashboard.
+- Live Monitor layout/grafico latenze.
+- WinMTR.
+- Diagnostica.
+- Storico/Stato.
+- Import/export backend.
+- Packet Loss RAW.
+- Core ICMP salvo invalidazione safe di risultati stale durante sospensione.
+- Scheduler 300+ salvo sospensione/ripresa conservativa dei soli target running.
+
+Non implementato:
+- Esegui check ora non implementato in questa versione per evitare burst o duplicazioni nel pacer 300+.
+
+Risultato:
+- Build candidata conservativa v10.0.23 pronta per test reale Windows.

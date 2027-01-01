@@ -1,0 +1,92 @@
+=== v10.0.20 Windows NOC Command Center Dashboard KPI Text Spacing And Readability Fix ===
+
+Base di partenza:
+- v10.0.17 Windows NOC Command Center Dashboard Scheduler Metric Grid Readability Fix
+
+Problema / opportunità rilevata:
+- Il pannello grande "NOC Health Trend" nella Home occupava spazio verticale e orizzontale senza offrire abbastanza valore operativo, perché basato su sessione corrente e non su storico persistente.
+- L'informazione utile del trend è già sintetizzabile nella KPI Health globale e nella barra Priorità adesso.
+
+Obiettivo patch:
+- Rimuovere solo il pannello/grafico NOC Health Trend dalla Home.
+- Mantenere una Dashboard più corta, più diretta e meno ridondante.
+- Conservare i grafici più utili: Stato target, Problemi principali e Health per gruppo Top 5.
+
+File modificati:
+- web/index.html
+- web/app.js
+- web/style.css
+- web/sw.js
+- internal/core/app.go
+- README.txt
+- LEGGIMI_EXE_ONLY.txt
+- VERSION.txt
+- CHANGELOG.txt
+- CHANGELOG_v10.0.20_NOC_Command_Center_Dashboard_Health_Trend_Removal_And_KPI_Focus_Polish.txt
+- BUILD_AUDIT_v10.0.20.txt
+- docs/BUILD_INFO_v10.0.20.txt
+
+Classi CSS aggiunte/modificate:
+- dashboard-health-trend-removed
+- dashboard-kpi-focus-polish
+
+Funzioni JS modificate:
+- renderDashboardCompactHome(): non richiama più renderDashboardHealthTrend() nella Home.
+- La logica dati dei grafici rimanenti non è stata modificata.
+
+Cosa è stato rimosso:
+- Pannello grande "NOC Health Trend".
+- Grafico linea Health Score sessione corrente.
+- Selettore Sessione / 15 min del pannello.
+- Legenda del pannello NOC Health Trend.
+
+Cosa è stato mantenuto:
+- KPI superiori.
+- Barra Priorità adesso.
+- Stato target.
+- Problemi principali.
+- Health per gruppo Top 5.
+- Scheduler & ritardi.
+- Target non testati / in ritardo Top 5.
+- Peggiori destinazioni Top 5.
+- Incidenti recenti Top 5.
+- Azioni rapide.
+
+Cosa NON è stato toccato:
+- Destinazioni.
+- Lista destinazioni.
+- Azioni destinazioni.
+- Live Monitor.
+- Storico / Stato.
+- Diagnostica / WinMTR.
+- Engine Status.
+- topbar / sidebar / navigazione generale.
+- backend / API.
+- core ICMP.
+- scheduler reale 300+.
+- Packet Loss RAW.
+- WinMTR.
+- storico, eventi, import/export backend.
+- grafico latenze Live Monitor.
+
+Test eseguiti:
+- node --check web/app.js
+- parsing HTML
+- parsing JSON IT/EN
+- go test ./...
+- go vet ./...
+- build Windows x64 produzione
+- build Windows x64 debug
+- runtime locale Linux per verifica API
+- /api/health
+- /api/app/status
+- /api/operations/summary
+- import CSV QA 350 righe
+- verifica presenza classe dashboard-health-trend-removed
+- verifica assenza pannello dashboardHealthTrendPanel dalla Home
+- verifica presenza grafici Stato target / Problemi principali / Health per gruppo Top 5
+- integrità ZIP finali
+
+Risultato finale:
+- v10.0.20 Windows NOC Command Center Dashboard KPI Text Spacing And Readability Fix pronta per test reale Windows.
+- Home più corta e più focalizzata sui dati realmente utili.

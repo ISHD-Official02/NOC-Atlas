@@ -1,0 +1,50 @@
+BUILD AUDIT - v10.0.26 Windows NOC Command Center Android Rotation And Landscape UX Fix
+
+Base:
+- NOCMaterialPro_NetworkSuite_v10.0.25_Windows_NOC_Command_Center_Mobile_Destination_List_And_Chart_Axis_Polish_Source.zip
+
+Scope:
+- Solo frontend responsive/orientation per Android/Samsung Browser.
+- Nessuna modifica funzionale a backend/API/scheduler/core ICMP/Packet Loss RAW/WinMTR engine/storico/eventi/import/export.
+
+File principali modificati:
+- web/app.js
+- web/style.css
+- web/index.html
+- web/sw.js
+- internal/core/app.go solo versione
+- README.txt / VERSION.txt / CHANGELOG.txt / docs
+
+Verifiche eseguite:
+- node --check web/app.js: OK
+- parsing HTML web/index.html: OK
+- parsing JSON web: OK
+- controllo CSS statico/bilanciamento graffe: OK
+- go test -timeout 60s ./...: OK
+- go vet ./...: OK
+- build Windows x64 produzione: OK
+- build Windows x64 debug: OK
+- build runtime Linux locale: OK
+- avvio runtime locale --no-browser --port=0: OK
+- /api/health: OK, versione v10.0.26 corretta
+- /api/app/status: OK
+- /api/targets/suspension/state: OK
+- /api/targets/suspension/suspend-all: OK
+- /api/targets/suspension/resume: OK
+- pause/resume ripetuti 10 cicli: OK
+- /api/operations/summary: OK
+- import CSV smoke: OK
+- export inventory CSV: OK
+- export latency CSV: OK
+- export operations report: OK
+- ZIP integrity Source: OK
+- ZIP integrity EXE_ONLY: OK
+
+QA mobile/orientation:
+- Implementato supporto frontend a portrait/landscape, resize, orientationchange e visualViewport.resize.
+- Aggiunte classi android-mobile/mobile-portrait/mobile-landscape/mobile-compact-height/mobile-rotating.
+- Verifica Chromium headless con URL runtime locale tentata, ma bloccata dalla sandbox/policy con ERR_BLOCKED_BY_ADMINISTRATOR su 127.0.0.1.
+- Verifica grafica finale richiesta su Samsung Browser/Android reale.
+
+Risultato:
+- Candidata v10.0.26 generata con patch solo UI/CSS/frontend orientation.

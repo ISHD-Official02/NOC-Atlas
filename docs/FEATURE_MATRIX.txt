@@ -1,0 +1,20 @@
+FEATURE MATRIX - v2.1 Sentinel Command Stable
+============================================
+
+Dashboard: OK
+Latency Monitor: OK
+100+ hosts: OK
+Import TXT/CSV: OK
+Global/per-monitor start/stop: OK
+Status page: OK
+Incidents: OK
+Recovery events: OK
+Exports CSV/JSON/TXT/Markdown: OK
+WinMTR Lite multi-target: OK
+MTR reports/sessions/exports: OK
+Diagnostics: OK
+Localhost-only security: OK
+Token API: OK
+OneClick x64 EXE: OK
+Debug EXE: OK
+Sentinel Command UI restyle: OK

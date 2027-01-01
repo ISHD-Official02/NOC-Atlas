@@ -1,0 +1,48 @@
+BUILD AUDIT - v10.0.89 Windows NOC Command Center Full Stability Security Performance Audit Fix
+
+BASE AUDITATA
+- v10.0.88 Chrome Android Stable One Finger Live Table Scroll Fix.
+
+BUG REALI CORRETTI
+1. Frontend resize debounce collision: un unico timer veniva condiviso da layout e chart redraw; un handler poteva cancellare l'altro.
+2. Resume/initial refresh duplicati: visibilitychange e startup potevano generare refresh ridondanti.
+3. Heartbeat forced retry: possibili retry paralleli/duplicati durante backend offline.
+4. Security logging: logWriter ignorava FileName e instradava security.log verso events.log.
+5. WinMTR Resolve DNS: LookupAddr veniva eseguito sotto il mutex globale e poteva bloccare API/scheduler.
+6. WinMTR PTR: lookup reso asincrono con timeout 1.2 s, cache positiva/negativa e deduplica in-flight per non rallentare il ciclo hop.
+7. WinMTR scheduler protection: skippedPings e maxSchedulerDelay erano cumulativi/storici e potevano mantenere il throttling per tutta la sessione dopo un solo evento.
+8. Screenshot: filename con precisione al secondo poteva essere sovrascritto da un secondo salvataggio ravvicinato.
+9. HTTP lifecycle: aggiunti timeout completi, MaxHeaderBytes e shutdown graceful.
+10. WinMTR frontend: durante touch/momentum vengono sospesi anche relayout, detail redraw e canvas; chart ridisegnati solo a dati/dimensioni mutate.
+11. Firewall cleanup: RIMUOVI_REGOLA_FIREWALL.cmd non rimuoveva i nomi recenti LAN LocalSubnet/LAN Port; ora copre regole correnti e storiche recenti.
+
+OTTIMIZZAZIONI
+- timer layout e grafici separati;
+- clock UI sospeso quando la scheda è nascosta;
+- PTR cache limitata a 512 entry con TTL;
+- meno DOM/layout/canvas churn WinMTR;
+- nessuna modifica manuale scrollLeft durante gesture.
+
+VERIFICHE
+- go test ./...: PASS
+- go test -race ./...: PASS
+- go vet ./...: PASS
+- gofmt: PASS
+- node --check web/app.js: PASS
+- node --check web/sw.js: PASS
+- manifest.webmanifest + i18n IT/EN: PASS
+- HTML: 316 ID, nessun duplicato; data-view validi; chiavi i18n letterali complete.
+- test screenshot same-second collision: PASS
+- test security.log routing: PASS
+- test MTR historical-throttle regression: PASS
+- test PTR cache/apply: PASS
+- Chrome Android touch stress con renderer reale, update 10 Hz: PASS dopo 3 s e 8 s; righe DOM stabili.
+
+NOTA
+La v10.0.89 è una release di stabilizzazione/audit: non dichiara l'assenza matematica di ogni possibile bug futuro, ma corregge tutti i difetti concreti individuati durante questa verifica e aggiunge test di regressione dedicati.
+PACKAGING FINALE
+- Rimossa dal root della release la copia residua BUG_AUDIT_REPORT_v6.0.4.generated.md; l'eventuale copia storica resta confinata nell'archivio reports/archive_root.
+- EXE GUI e DEBUG ricompilati dalla copia finale v10.0.89 prima della generazione SHA-256.
+- SHA256SUMS.txt e CHECKSUMS.txt rigenerati dopo ogni modifica finale e verificati con sha256sum -c.
+- Pacchetti Source ed EXE_ONLY vengono ricreati da zero e verificati dopo estrazione.
+

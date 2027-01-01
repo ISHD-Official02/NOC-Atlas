@@ -1,0 +1,10 @@
+FAIL J01 percentuali minime: ottenuto ["0,0%","0,1%","0,1%","0,0%","0,0%","0,0%","100,0%","100,0%","100,0%","12,3%"] atteso ["0,0%","0,1%","0,05%","0,01%","0,001%","0,0004%","99,96%","99,999%","100,0%","12,3%"]
+FAIL J02 RTT e jitter 0 ms dopo aggiornamento: ottenuto [7,7,3] atteso [null,null,null]
+FAIL J03 Loss senza sonde inviate: ottenuto "0,0%" atteso "N/D"
+FAIL J04 intervallo 90 s: ottenuto ["45s","1m","2m","5m"] atteso ["45s","1m","1m 30s","5m"]
+FAIL J05 colonne Timeout e DNS: ottenuto ["0","0"] atteso ["3","2"]
+FAIL J06 filtro Senza gruppo: ottenuto 0 atteso 1
+FAIL J07 PNG WinMTR senza target confermato: ottenuto ["0,0%","0,0%"] atteso ["N/D","N/D"]
+FAIL J08 sessione WinMTR senza risposte non disegnata a 0 ms: ottenuto [0,9] atteso [9]
+FAIL J09 tendenza calcolata davvero su 15 minuti: ottenuto "confronto con 6 campioni prima (circa 15 s)" atteso 30
+FAIL J10 eventi di monitor omonimi separati: ottenuto true atteso false

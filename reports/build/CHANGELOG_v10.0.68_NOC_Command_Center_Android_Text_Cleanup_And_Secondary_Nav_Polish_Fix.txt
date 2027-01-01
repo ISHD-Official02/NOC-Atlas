@@ -1,0 +1,13 @@
+NOC Material Pro Network Suite v10.0.81 Windows NOC Command Center Android Clean One Finger Horizontal Scroll Fix
+
+Base: v10.0.67 Windows NOC Command Center Android Hamburger Removal And Secondary Navigation Fix
+
+Correzioni:
+- Corretto il bug dei file lingua: About e nota IPv6 non tornano più a v10.0.66 quando viene caricato l'i18n.
+- Aggiornato il brand sidebar/tablet a v10.0.81.
+- Aggiunto layer CSS v10.0.81 per nascondere di default il pannello Android secondario e mostrarlo solo su smartphone Android.
+- Rifinito lo stato attivo della bottom navigation: Destinazioni, Strumenti & Export e Diagnostica app mantengono attivo Impostazioni quando aperti dai collegamenti secondari.
+- Puliti testi e commenti che potevano ancora far pensare al vecchio drawer aperto dal pulsante ☰.
+
+Non modificato:
+Backend Go, ICMP, ICMPv6, WinMTR IPv6, LAN, screenshot, scheduler, grafici, storico, Dashboard desktop, Live Monitor desktop, sidebar regolabile desktop/tablet e sicurezza locale/LAN.

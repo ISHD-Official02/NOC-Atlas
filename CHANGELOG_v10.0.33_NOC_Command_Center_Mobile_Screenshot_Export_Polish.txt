@@ -1,0 +1,106 @@
+NOC Material Pro Network Suite
+v10.0.33 Windows NOC Command Center Mobile Screenshot Export Polish
+
+Base usata:
+- NOCMaterialPro_NetworkSuite_v10.0.32_Windows_NOC_Command_Center_Android_Landscape_Chart_Clipping_Fix_Source.zip
+
+Motivo della patch:
+- dopo la stabilizzazione mobile v10.0.32, il layout smartphone risulta buono; l'area rimasta da migliorare è l'esportazione screenshot pulita.
+- gli screenshot fatti dal sistema operativo dello smartphone includono barra browser, barre Android e aree non utili per report/condivisione.
+- la patch migliora la cattura interna della GUI tramite DOM/app senza alterare il monitoraggio.
+
+Problema screenshot rilevato:
+- necessità di catturare Dashboard, Monitor, Destinazioni e WinMTR senza elementi esterni del browser.
+- necessità di una modalità pulita che possa nascondere la bottom navigation mobile durante la cattura.
+- necessità di nomi file più chiari per report PNG.
+
+File modificati:
+- web/app.js
+- web/style.css
+- web/index.html
+- web/sw.js
+- internal/core/app.go (solo versione)
+- README.txt
+- VERSION.txt
+- CHECKSUMS.txt / SHA256SUMS.txt
+
+Funzioni screenshot aggiunte/modificate:
+- menu screenshot ampliato con:
+  - Screenshot pulito
+  - Vista corrente pulita
+  - Screenshot completo
+  - Solo monitor selezionato
+  - Senza pannello laterale
+  - Solo grafico
+- modalità temporanea/reversibile con classi:
+  - screenshot-clean-v1033
+  - screenshot-hide-navigation
+  - screenshot-exporting-v1033
+  - screenshot-scope-current
+- sezione filename più chiara con prefissi:
+  - NOC_Dashboard
+  - NOC_Monitor_Live
+  - NOC_Destinazioni
+  - NOC_WinMTR
+  - NOC_Eventi
+- preservazione try/finally per ripristino UI dopo la cattura.
+
+CSS screenshot aggiunto/modificato:
+- blocco scoped v10.0.33 Mobile Screenshot Export Polish.
+- nasconde bottom navigation mobile solo durante le modalità pulite.
+- disattiva animazioni/transizioni durante la cattura.
+- nasconde menu screenshot/toast/tooltip dal clone esportato.
+- rende visibile/non clippato il grafico Latenze Live nello screenshot.
+- mantiene sfondo e tema NOC Command Center.
+
+Migliorie Android:
+- screenshot interno alla GUI: non include barra indirizzi o barra inferiore del browser.
+- modalità pulita senza bottom navigation mobile quando richiesto.
+- preservato lo scroll Chrome Android v10.0.30.
+- preservato il fix grafico landscape v10.0.32.
+
+Migliorie Windows senza cambiare layout:
+- il comando screenshot resta disponibile anche su desktop.
+- la cattura avviene dal DOM dell'app senza modificare il layout desktop normale.
+
+Cosa NON è stato toccato:
+- backend operativo
+- API operative
+- API sospensione/ripresa target
+- Avvia/Ferma monitoraggio
+- scheduler 300+
+- core ICMP
+- Packet Loss RAW
+- WinMTR engine/calcoli
+- storico/eventi
+- import/export dati
+- CSV
+- sicurezza LAN/token
+- layout Android normale
+- layout Windows desktop
+
+Test eseguiti:
+- node --check web/app.js
+- parsing HTML
+- parsing JSON web/i18n
+- controllo CSS/braces
+- go test -timeout 60s ./...
+- go vet ./...
+- build Windows x64 produzione
+- build Windows x64 debug
+- runtime locale
+- /api/health
+- /api/app/status
+- /api/targets/suspension/state
+- /api/targets/suspension/suspend-all
+- /api/targets/suspension/resume
+- pause/resume 10 cicli
+- import CSV 350 righe
+- export inventory / latency / report smoke
+- screenshot save API smoke PNG
+- runtime index HTML
+- integrità ZIP Source
+- integrità ZIP EXE ONLY
+
+Risultato finale:
+- v10.0.33 aggiunge un export screenshot più pulito e adatto a report/condivisione, senza toccare motore, API, scheduler, Packet Loss RAW, WinMTR, storico/import/export dati o layout mobile/desktop approvati.

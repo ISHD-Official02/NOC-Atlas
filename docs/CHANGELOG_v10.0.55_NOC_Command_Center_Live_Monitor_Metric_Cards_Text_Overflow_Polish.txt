@@ -1,0 +1,9 @@
+NOC Material Pro Network Suite v10.0.55 - Live Monitor Metric Cards Text Overflow Polish
+
+- Ripristinata la geometria desktop del Live Monitor come nel riferimento grafico precedente approvato.
+- Mantenuto grafico centrale ampio con pannello Monitor/Eventi laterale proporzionato.
+- Ripristinata la riga desktop da sei card metriche senza compressioni inutili.
+- Rimossa la regressione grafica della v10.0.53 sulle larghezze desktop/intermedie.
+- Mantenuti i miglioramenti per titoli IPv6 lunghi.
+- Nessuna modifica a ICMPv6, IPv4, LAN, screenshot, WinMTR, storico, scheduler o sicurezza.
+- Status Page, NOC Wall, ricerca globale e pulsanti topbar inutilizzati restano rimossi.

@@ -1,0 +1,26 @@
+BUILD INFO - v10.0.62 Windows NOC Command Center Android Tablet Margin And Landscape Breakpoint Final Fix
+
+Versione interna:
+10.0.62-windows-android-tablet-margin-and-landscape-breakpoint-final-fix
+
+Base:
+- v10.0.61 Android Smartphone Tablet Navigation And Layout Final Restore Fix.
+
+Scopo:
+- Hotfix frontend Android layout/navigation.
+- Correggere margin-left residuo su tablet Android verticale/orizzontale.
+- Rendere coerenti breakpoint JavaScript/CSS per smartphone Android landscape fino a 1060x620 px.
+- Mantenere il drawer/Menu completo su smartphone in verticale e orizzontale.
+- Evitare vecchie regole mobile/Android che schiacciano contenuto, pulsanti e tabelle.
+- Nessuna modifica a backend, ICMP, WinMTR, IPv6, LAN, screenshot, scheduler o storico.
+
+Verifiche previste/eseguite:
+- node --check web/app.js
+- JSON i18n/manifest
+- CSS braces balanced
+- gofmt
+- go test ./...
+- build Windows amd64 GUI/DEBUG
+- smoke test HTTP locale
+- smoke test LAN mode
+- checksum e ZIP integrity

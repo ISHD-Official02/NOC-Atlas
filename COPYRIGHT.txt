@@ -1,0 +1,12 @@
+NOC Atlas - Copyright and Licensing Notice
+
+Copyright (c) 2026-2027 ISHD Official
+GitHub account: ISHD-Official02
+
+NOC Atlas original project materials are licensed under the GNU General Public License version 3 only (GPL-3.0-only), to the extent that the project copyright holder has the rights to license them.
+
+The complete license text is provided in LICENSE and COPYING.
+
+Third-party components remain subject to their own copyright notices and applicable licenses. See THIRD_PARTY_LICENSES.txt.
+
+No ownership of third-party materials is claimed by this notice.

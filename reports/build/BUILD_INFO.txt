@@ -1,0 +1,15 @@
+NOC Atlas v1.0.0 Stable Portable Windows x64 - Engineering Audit Phase 2
+BUILD DATE: 2026-12-31
+BUILD ID: engineering-audit-f2-20261231
+VERSION: 1.0.0-stable
+STATUS: BUILD CANDIDATA - NOT EXECUTED ON WINDOWS - DOES NOT REPLACE THE BASELINE
+BASE: engineering-audit-20261226, NOCAtlas.exe c9eb5bacc767cf79f354a4489db76f6595947292eceaaff1f2077abe0eb83272
+TOOLCHAIN: Go 1.27.5 linux/amd64 -> windows/amd64; CGO_ENABLED=0; GOTOOLCHAIN=local; GOAMD64=v1; GOFLAGS, GOEXPERIMENT and build tags empty
+GO ARCHIVE SHA256: 174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
+COMMAND: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 GOTOOLCHAIN=local go build -trimpath -buildvcs=false -ldflags=-H=windowsgui -o NOCAtlas.exe .
+DEPENDENCIES: standard library only (go.mod without require, no go.sum)
+SHA256(NOCAtlas.exe)=5b45aad647372e48cc39209239051e543ddcc2306fdc82590ce0f06df69847af
+SHA256(NOCAtlas_DEBUG.exe)=c19bb0fa32f166b9efc4ab07ad686c5118eb63d141a22a7beeb4f2e37e3e61c6
+Second independent GUI and DEBUG build: byte-for-byte identical.
+Renderer segment and style.css unchanged.
+Report: docs/qa/Engineering_Audit_F2_2026-12-31/REPORT.md

@@ -1,0 +1,138 @@
+NOTA SUCCESSIVA - HTTPS-FIRST DEFAULT
+=======================================
+Questo documento fotografa la closure Dual Transport precedente. Il default e stato successivamente
+portato a Solo HTTPS nella stessa v1.0.0. Vedi HTTPS_FIRST_DEFAULT_TRANSPORT_QA_CLOSURE_2026-09-10.txt.
+
+NOC Atlas v1.0.0 Stable
+HTTP + HTTPS + Tailscale Dual Transport QA Closure
+Data: 10/09/2026
+Versione applicazione: 1.0.0-stable (INVARIATA)
+
+OBIETTIVO
+---------
+Aggiungere HTTPS senza sostituire o rimuovere HTTP e rendere NOC Atlas compatibile con
+Tailscale Serve HTTPS, mantenendo autenticazione, CSRF, sessioni, LAN/VPN e tutte le funzioni
+esistenti della Stable.
+
+ARCHITETTURA FINALE
+-------------------
+1. HTTP nativo resta attivo e indipendente sulla porta Dashboard HTTP configurata.
+2. HTTPS nativo e opzionale e gira in parallelo su una seconda porta (default 55281).
+3. Il fallimento del listener/certificato HTTPS NON impedisce l'avvio del listener HTTP.
+4. Tailscale Serve puo terminare TLS sulla porta HTTPS del tailnet e inoltrare internamente a
+   http://127.0.0.1:<porta-http-NOC>.
+5. Tailscale Funnel NON e necessario per l'uso privato nel tailnet e non viene configurato da NOC Atlas.
+
+HTTPS NATIVO
+------------
+Nuove impostazioni persistenti e retrocompatibili:
+- dashboardHttpsEnabled: false per default;
+- dashboardHttpsPort: 55281 per default;
+- dashboardTlsCertFile / dashboardTlsKeyFile: opzionali.
+
+Modalita certificato:
+- senza file custom: NOC Atlas genera e riutilizza un certificato locale ECDSA P-256 self-signed;
+- SAN inclusi: localhost, hostname locale, loopback e indirizzi privati/VPN locali rilevati;
+- certificato rigenerato quando necessario (scadenza prossima o SAN non piu sufficienti);
+- chiave privata scritta nel data-dir TLS e non inclusa nei pacchetti di release;
+- con certificato/key custom: entrambi i file devono essere indicati e devono formare una coppia valida.
+
+Nota: un certificato self-signed locale puo produrre l'avviso del browser finche la CA/cert non viene
+considerata attendibile dal dispositivo. Questo non riguarda Tailscale Serve, che gestisce il proprio TLS.
+
+TAILSCALE SERVE
+---------------
+Configurazione raccomandata (esempio con porta HTTP NOC 55280):
+
+  tailscale serve --bg --https=443 http://127.0.0.1:55280
+  tailscale serve status
+
+Aprire quindi l'URL HTTPS *.ts.net mostrato da Tailscale Serve.
+Per mantenere il servizio privato al tailnet NON usare Funnel.
+
+TRUST BOUNDARY DEL REVERSE PROXY
+--------------------------------
+NOC Atlas usa X-Forwarded-Proto, X-Forwarded-Host e X-Forwarded-For esclusivamente quando
+il peer TCP immediato e loopback. Header forwarded inviati direttamente da client LAN/remoti
+vengono ignorati. Questo impedisce a un client remoto di dichiararsi falsamente HTTPS o localhost.
+
+CSRF / ORIGIN
+-------------
+La validazione same-origin considera lo schema e l'host esterni effettivi. Quando Tailscale Serve
+termina TLS su HTTPS e inoltra a localhost via HTTP, una richiesta browser con Origin HTTPS viene
+validata contro l'origine HTTPS esterna invece che contro il trasporto HTTP interno.
+Non e stato disabilitato o indebolito il controllo CSRF.
+
+SESSIONI HTTP/HTTPS
+-------------------
+- HTTP: cookie noc_session, HttpOnly, SameSite=Lax.
+- HTTPS/Tailscale Serve: cookie noc_session_secure, HttpOnly, Secure, SameSite=Lax.
+- I due nomi sono separati per evitare interferenze tra HTTP e HTTPS sullo stesso hostname,
+  poiche i cookie non sono separati per numero di porta.
+- Logout e rotazione sessione rispettano il trasporto corrente.
+
+ACCESS MODE
+-----------
+Se Dashboard Access e impostato su "Solo questo PC", un client remoto inoltrato da un proxy
+loopback viene ancora riconosciuto come remoto e riceve 403. Per Tailscale Serve utilizzare
+una modalita di accesso remota/LAN prevista dalla configurazione NOC Atlas e mantenere
+l'autenticazione Admin obbligatoria.
+
+CLI AGGIUNTA
+------------
+--https
+--no-https
+--https-port=<porta>
+--tls-cert=<file>
+--tls-key=<file>
+--https-strict-port
+
+Il bootstrap locale resta via HTTP + fragment #token= per preservare il flusso monouso gia validato.
+
+TEST ESEGUITI - Go 1.27.1
+-------------------------
+PASS: gofmt
+PASS: go vet ./...
+PASS: go test ./...
+PASS: node --check web/app.js
+PASS: node --check web/sw.js
+PASS: web/stable_v100_graph_test.js
+PASS: web/stable_v100_auth_transport_test.js
+PASS: test automatici TLS: generazione/reuse/SAN/custom pair error
+PASS: Tailscale proxy simulation con Origin HTTPS, X-Forwarded-* trusted da loopback
+PASS: spoof X-Forwarded-* da peer LAN ignorato/rifiutato
+PASS: local-mode + client remoto forwarded -> 403
+PASS: sessioni HTTP/HTTPS separate
+PASS: smoke runtime HTTP e HTTPS simultanei -> HTTP 200 / HTTPS 200
+PASS: handshake TLS nativo con TLS >= 1.2
+PASS: login simulato Tailscale Serve -> cookie noc_session_secure; HttpOnly; Secure; SameSite=Lax
+PASS: API autenticata tramite proxy simulato
+PASS: doppio rebuild Windows x64 deterministico byte-per-byte
+
+BUILD WINDOWS x64
+-----------------
+Toolchain: go1.27.1 linux/amd64
+Target: windows/amd64
+CGO: disabled
+GUI flags: -trimpath -ldflags="-H=windowsgui" (non-stripped; nessun -s/-w)
+DEBUG flags: -trimpath
+Nessun packer, UPX, offuscamento o self-extractor.
+
+SHA-256 BINARI FINALI
+---------------------
+NOCAtlas.exe:
+6e7e305c90b71c4b02576c1ead11042ac40558d18fdfcfd34dc15b5118e61099
+
+NOCAtlas_DEBUG.exe:
+49c9e0c59759e8271fb3dbc02d9bc9a213a6c6884b1f564bf4874478d7268d61
+
+LIMITI DELLA VERIFICA IN QUESTA BUILD
+-------------------------------------
+La validazione runtime HTTP/HTTPS/Tailscale proxy e stata eseguita sul runtime Linux della stessa
+sorgente e con la stessa Go 1.27.1. I PE Windows x64 sono stati realmente cross-compilati e verificati
+come PE32+ GUI/console e con rebuild deterministico, ma l'esecuzione interattiva nativa su Windows
+resta da confermare sul PC Windows reale dell'utente.
+
+La sorgente Stable corrente conserva il backend ICMP Windows specifico; questa chiusura non dichiara
+una nuova release Linux funzionalmente equivalente del motore ICMP. Il pacchetto Go Linux fornito e
+stato usato per test, riproducibilita e cross-build Windows.

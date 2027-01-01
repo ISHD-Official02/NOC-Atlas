@@ -1,0 +1,94 @@
+BUILD AUDIT - v10.0.40 Windows NOC Command Center Packaging Metadata And Minor Cleanup Fix
+
+Base esclusiva:
+- v10.0.39 Windows NOC Command Center Stability And Security Final Audit Fix.
+
+Data audit/package:
+- 2026-08-06
+
+Scope modifiche applicate:
+- Aggiunta risorsa Windows VERSIONINFO agli EXE Windows x64 generati, senza launcher esterni e senza packer.
+- Metadati EXE aggiunti: FileDescription, ProductName, CompanyName, FileVersion, ProductVersion, InternalName, OriginalFilename.
+- Corretto riferimento visibile residuo nella sidebar GUI: NOC COMMAND CENTER v10.0.38 -> NOC COMMAND CENTER v10.0.40.
+- Aggiornati riferimenti versione correnti in VERSION, README, CHANGELOG, LEGGIMI_EXE_ONLY, BUILD_INFO, batch CMD principali, cache busting frontend e service worker.
+- Aggiunta validazione PNG backend piu robusta per screenshot: oltre a header/limiti/sanitizzazione/path traversal, il backend esegue png.DecodeConfig prima del salvataggio.
+- Aggiunto cleanup test-only per impedire residui runtime/test sotto internal/core/history dopo go test.
+- Packaging finale preparato con esclusione di residui runtime/log/cache/storico/screenshot.
+- Checksum finali rigenerati in SHA256SUMS.txt e CHECKSUMS.txt.
+
+Non modificato:
+- Core ICMP.
+- Calcolo Packet Loss RAW.
+- Logica jitter.
+- Scheduler 200/300/500+ e pacing centrale.
+- WinMTR Lite e contatori per-hop.
+- Dashboard KPI.
+- Monitor/Latenze Live.
+- Destinazioni.
+- Import/export CSV/JSON/TXT/report.
+- Sospensione/ripresa target.
+- Storico runtime reale ed eventi.
+- Screenshot WYSIWYG frontend.
+- Mobile layout Android, Chrome Android, Samsung Browser Android, Edge Android e Firefox Android.
+- CSS responsive, grafici e tooltip.
+- API principali.
+- Modalita LAN/admin/read-only e fallback sicuro su 127.0.0.1.
+
+Metadati EXE verificati:
+- NOCMaterialPro.exe: PE32+ Windows GUI x64, Resource Directory presente, VERSIONINFO presente.
+- NOCMaterialPro_DEBUG.exe: PE32+ Windows console x64, Resource Directory presente, VERSIONINFO presente.
+- FileDescription: NOC Material Pro Network Suite.
+- ProductName: NOC Material Pro Network Suite.
+- CompanyName: NOC Material Pro.
+- FileVersion/ProductVersion: 10.0.40.0.
+- InternalName: NOCMaterialPro.
+- OriginalFilename: NOCMaterialPro.exe.
+- Manifest/icona: non aggiunti per evitare cambiamenti non necessari; la richiesta era di aggiungerli solo se utili e non invasivi.
+
+Test eseguiti:
+Frontend/statico:
+- node --check web/app.js: OK
+- node --check web/sw.js: OK
+- parsing JSON web/i18n/it.json: OK
+- parsing JSON web/i18n/en.json: OK
+- parsing JSON web/manifest.webmanifest: OK
+- parsing HTML web/index.html: OK
+- controllo bilanciamento parentesi CSS web/style.css: OK, 4322 aperture e 4322 chiusure
+- controllo versione visibile GUI/cache busting: OK, v10.0.40 presente
+
+Backend Go:
+- go version: go1.23.2 linux/amd64
+- go mod verify: OK, all modules verified
+- go mod tidy su copia temporanea: OK, go.mod invariato e go.sum non creato
+- go test ./...: OK
+- go vet ./...: OK
+- go test -race ./...: OK
+- build Windows x64 produzione: OK
+- build Windows x64 debug: OK
+- build Linux runtime smoke: OK
+
+Smoke runtime locale:
+- Avvio locale su 127.0.0.1 porta 18140 con --no-browser: OK
+- /api/health: OK, versione 10.0.40 corretta
+- /api/app/status con token: OK
+- /api/settings senza token: OK, HTTP 401
+- Import CSV smoke 2 righe: OK, imported=2, skipped=0
+- Export latency CSV: OK
+- Suspend all targets: OK
+- Resume targets: OK
+- Reset grafici latency: OK
+- Screenshot PNG valido 1x1: OK
+- Screenshot con header PNG ma contenuto malformato: OK, rifiutato con HTTP 400 grazie alla nuova validazione DecodeConfig
+- WinMTR stop endpoint: OK
+- Shutdown endpoint: OK
+
+Limiti test ambiente:
+- EXE Windows non eseguito nativamente nel container Linux.
+- Task Manager reale Windows, icona/proprieta file nel file explorer e consumo RAM reale vanno verificati su Windows 10 Pro.
+- Test Android reale su Samsung Browser/Chrome/Edge/Firefox non eseguito in questo ambiente; il mobile layout non e stato modificato.
+- ICMP reale Windows non testabile nel smoke Linux; il motore ICMP Windows non e stato modificato.
+
+Conclusione audit:
+- Patch chirurgica e a basso rischio.
+- Migliora riconoscibilita Windows/Task Manager e pulizia minore senza cambiare il comportamento operativo.
+- Nessuna modifica alle parti delicate gia stabili della v10.0.39.

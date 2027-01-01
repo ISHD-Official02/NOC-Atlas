@@ -1,0 +1,19 @@
+NOCMaterialPro NetworkSuite v10.0.6
+Windows NOC Command Center Monitor Side Panel Scroll And Overflow Fix
+
+Tipo intervento: micro-patch frontend/UI conservativa.
+
+Correzioni principali:
+- pannello laterale Monitor/Latenze con scroll verticale interno pulito;
+- sezione Opzioni avanzate e gestione destinazioni raggiungibile fino in fondo;
+- Destination Manager rifinito con pulsanti compatti e non tagliati;
+- input import/export e filtri allineati senza overflow orizzontale;
+- monitor list mantenuta utilizzabile anche con 300+ target;
+- comportamento desktop/notebook e tablet/mobile preservato.
+
+Vincoli rispettati:
+- core ICMP non modificato intenzionalmente;
+- scheduler 300+ non modificato intenzionalmente;
+- Packet Loss RAW non modificato intenzionalmente;
+- WinMTR logic non modificata intenzionalmente;
+- storico, eventi, import/export e gestione target backend non modificati intenzionalmente.

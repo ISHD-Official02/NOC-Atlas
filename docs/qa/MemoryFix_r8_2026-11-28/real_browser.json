@@ -1,0 +1,127 @@
+{
+  "old": {
+    "registered": "1",
+    "points": 363,
+    "period": "7d",
+    "canvas_sha256": "8e8e1b9b7b3b41b93d06b6556ea8a9b0bb5e3021975f0458a936a66b0d79ea8f",
+    "stats": [
+      "34,8 ms",
+      "33,9 ms",
+      "27,1 ms",
+      "41,0 ms",
+      "0,0%",
+      "N/D"
+    ],
+    "tooltip": {
+      "shown": true,
+      "content": "Bucket: 28/11/2026, 07:59:00 \u2192 28/11/2026, 08:03:00\nCampioni: 8 (8 validi)\nMedia bucket: 35,62 ms\nMin/Max bucket: 28,99 ms / 39,86 ms\nUltimo valido bucket: 35,8 ms\nPacket Loss RAW: 0,0%\nTimestamp max: 28/11/2026, 08:01:30\nOra ultimo valido: 28/11/2026, 08:02:30\nSentICMP/RecvICMP: 8 / 8\nJitter medio: N/D",
+      "transition": "0s",
+      "animation": "none",
+      "bounds": [
+        667.796875,
+        703.328125,
+        1021.546875,
+        907.859375
+      ],
+      "clipped": false
+    },
+    "errors": []
+  },
+  "new": {
+    "registered": "1",
+    "points": 363,
+    "period": "7d",
+    "canvas_sha256": "8e8e1b9b7b3b41b93d06b6556ea8a9b0bb5e3021975f0458a936a66b0d79ea8f",
+    "stats": [
+      "34,8 ms",
+      "33,9 ms",
+      "27,1 ms",
+      "41,0 ms",
+      "0,0%",
+      "N/D"
+    ],
+    "tooltip": {
+      "shown": true,
+      "content": "Bucket: 28/11/2026, 07:59:00 \u2192 28/11/2026, 08:03:00\nCampioni: 8 (8 validi)\nMedia bucket: 35,62 ms\nMin/Max bucket: 28,99 ms / 39,86 ms\nUltimo valido bucket: 35,8 ms\nPacket Loss RAW: 0,0%\nTimestamp max: 28/11/2026, 08:01:30\nOra ultimo valido: 28/11/2026, 08:02:30\nSentICMP/RecvICMP: 8 / 8\nJitter medio: N/D",
+      "transition": "0s",
+      "animation": "none",
+      "bounds": [
+        667.796875,
+        703.328125,
+        1021.546875,
+        907.859375
+      ],
+      "clipped": false
+    },
+    "errors": [],
+    "live": {
+      "before": 1795896000000,
+      "after": 1795896042163,
+      "tooltip": {
+        "shown": true,
+        "content": "Bucket: 28/11/2026, 08:19:00 \u2192 28/11/2026, 08:23:00\nCampioni: 8 (8 validi)\nMedia bucket: 33,38 ms\nMin/Max bucket: 27,14 ms / 37,94 ms\nUltimo valido bucket: 35,41 ms\nPacket Loss RAW: 0,0%\nTimestamp max: 28/11/2026, 08:21:30\nOra ultimo valido: 28/11/2026, 08:22:30\nSentICMP/RecvICMP: 8 / 8\nJitter medio: N/D",
+        "transition": "0s",
+        "animation": "none",
+        "bounds": [
+          675.796875,
+          715.328125,
+          1028.21875,
+          919.859375
+        ],
+        "clipped": false
+      },
+      "pass": true
+    },
+    "periods": [
+      {
+        "period": "15m",
+        "shown": true,
+        "labels": true,
+        "clipped": false
+      },
+      {
+        "period": "1h",
+        "shown": true,
+        "labels": true,
+        "clipped": false
+      },
+      {
+        "period": "3h",
+        "shown": true,
+        "labels": true,
+        "clipped": false
+      },
+      {
+        "period": "6h",
+        "shown": true,
+        "labels": true,
+        "clipped": false
+      },
+      {
+        "period": "12h",
+        "shown": true,
+        "labels": true,
+        "clipped": false
+      },
+      {
+        "period": "24h",
+        "shown": true,
+        "labels": true,
+        "clipped": false
+      },
+      {
+        "period": "7d",
+        "shown": true,
+        "labels": true,
+        "clipped": false
+      },
+      {
+        "period": "30d",
+        "shown": true,
+        "labels": true,
+        "clipped": false
+      }
+    ],
+    "focus": true
+  }
+}

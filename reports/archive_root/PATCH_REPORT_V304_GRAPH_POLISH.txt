@@ -1,0 +1,10 @@
+NOC Material Pro Network Suite v3.0.4 - Graph Polish
+
+Modifiche principali:
+- Colore linea latenza impostato su blu/cyan #2F7BFF.
+- Area chart con fill blu trasparente.
+- Ultimo punto verde per monitor UP.
+- Formattazione italiana con virgola per latenze e percentuali.
+- Card/grafico: 1 decimale; tooltip: fino a 2 decimali.
+- Asse Y con decimali nei range stretti.
+- Etichetta ultimo valore resa più leggibile.

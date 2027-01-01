@@ -1,0 +1,8 @@
+NOC Material Pro Network Suite
+v10.0.28 Windows NOC Command Center Android Landscape Space Optimization
+
+Base: v10.0.27 Android Mobile UX Consolidation.
+Tipo patch: UI/CSS/frontend landscape.
+Target: Android/Samsung Browser in orizzontale con altezza ridotta.
+
+Preservato: backend, API, Avvia/Ferma monitoraggio, scheduler 300+, core ICMP, Packet Loss RAW, WinMTR engine/calcoli, storico, eventi, import/export e CSV.

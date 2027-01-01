@@ -1,0 +1,18 @@
+BUILD INFO - v10.0.41 Windows NOC Command Center Right Monitor List Windows 11 Layout Fix
+
+Versione applicativa:
+10.0.41-windows-noc-command-center-right-monitor-list-windows11-layout-fix
+
+Base obbligatoria:
+- v10.0.40 Windows NOC Command Center Packaging Metadata And Minor Cleanup Fix
+
+Pacchetti finali:
+- NOCMaterialPro_NetworkSuite_v10.0.41_Windows_NOC_Command_Center_Right_Monitor_List_Windows11_Layout_Fix_Source.zip
+- NOCMaterialPro_NetworkSuite_v10.0.41_Windows_NOC_Command_Center_Right_Monitor_List_Windows11_Layout_Fix_WIN_x64_EXE_ONLY.zip
+
+Scope:
+- Micro-patch UI/layout per Lista operativa del pannello destro su Windows 11 Pro/scaling browser.
+- Nessuna modifica al motore ICMP, Packet Loss RAW, jitter, scheduler, WinMTR, backend/API, mobile layout o screenshot WYSIWYG frontend.
+
+Note:
+- Vedere BUILD_AUDIT_v10.0.41.txt per test e limiti dell'ambiente.

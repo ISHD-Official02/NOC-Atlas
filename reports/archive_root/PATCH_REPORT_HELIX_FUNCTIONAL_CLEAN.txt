@@ -1,0 +1,20 @@
+NOC Material Pro Network Suite v2.9 Helix Ops Right Dock Stable
+
+Obiettivo:
+- Ridurre la confusione funzionale dopo il restyling Helix Ops.
+- Separare chiaramente Monitoraggio, Diagnostica, Eventi/Alert, Strumenti e Impostazioni.
+
+Modifiche principali:
+- Sidebar riorganizzata in gruppi funzionali.
+- Overview avviata come pagina iniziale con mappa operativa.
+- Latenze rinominata e mantenuta come pagina live principale.
+- Status Page rinominata Stato servizi.
+- WinMTR spostato concettualmente in Diagnostica Percorso / WinMTR.
+- Incidenti separati dalla Timeline eventi.
+- Export e report raggruppati in Strumenti & Export.
+- Impostazioni divise in categorie: Generale/Tema, Performance, Monitoraggio/Storico, Alert/Soglie.
+- Quick navigation dalla Overview verso le funzioni principali.
+- Mantenuta la GUI Helix Ops Light/Dark mode.
+
+Nota:
+- Il motore di monitoraggio, sicurezza locale, WinMTR, storico ed export restano quelli della v2.6 stabile.

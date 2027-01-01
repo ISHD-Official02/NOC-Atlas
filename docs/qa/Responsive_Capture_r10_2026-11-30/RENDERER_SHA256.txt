@@ -1,0 +1,4 @@
+web/style.css (r9=r10)  4a6c25bd44dd6a46776d214700b049eb921904fc10504d728be8c8d743fb3c73
+JS drawHistoryCharts..mobileViewportMetrics (r9=r10)  c1734d1bc36afb4159e7979d4a9bbedc57e7ff9dbb3f7f7550b4b0f0e28e9650
+71 Go sources byte-identical
+NOCAtlas.exe (r10)  27e6074ed5f373adbfaba74fe667e7dc3a0fb8583463c409429b0edc33e95a68

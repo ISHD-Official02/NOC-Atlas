@@ -1,0 +1,86 @@
+=== v10.0.16 Windows NOC Command Center Dashboard Scheduler Layout And Card Proportion Fix ===
+
+Base di partenza:
+- v10.0.15 Windows NOC Command Center Dashboard System Card Cleanup And Scheduler Focus Polish
+
+Tipo patch:
+- Micro-patch frontend/UI limitata SOLO a Home / Dashboard / Centro controllo monitoraggio.
+
+Problema rilevato:
+- La card “Scheduler & ritardi” risultava troppo compressa dopo la rimozione della card Stato sistema.
+- Le metriche Worker, Coda, Burst max/target e Fairness 120s potevano essere troppo strette.
+- Profilo e Modalità potevano essere troncati o poco leggibili.
+- Alcune card operative della Dashboard avevano proporzioni migliorabili.
+
+Obiettivo:
+- Correggere layout, proporzioni e leggibilità della Dashboard senza aggiungere funzioni.
+- Mantenere rimossa la card grande Stato sistema.
+- Mantenere i 4 grafici della Home.
+
+File modificati:
+- web/app.js
+- web/style.css
+- web/index.html
+- web/sw.js
+- internal/core/app.go
+- README.txt
+- VERSION.txt
+- CHANGELOG.txt
+- CHANGELOG_v10.0.16_NOC_Command_Center_Dashboard_Scheduler_Layout_And_Card_Proportion_Fix.txt
+- BUILD_AUDIT_v10.0.16.txt
+- docs/BUILD_INFO_v10.0.16.txt
+
+Funzioni JS modificate:
+- renderDashboard(): solo markup della card Scheduler & ritardi.
+
+Classi/CSS aggiunti o rifiniti:
+- dashboard-scheduler-layout-fix
+- dashboard-card-proportion-fix
+- dashboard-scheduler-metric-row
+- dashboard-scheduler-meta-row
+- dashboard-scheduler-readable
+- dashboard-health-group-readable
+- dashboard-target-delay-polish
+- dashboard-top5-row-polish
+- dashboard-actions-grid-polish
+
+Cosa è stato corretto:
+- Scheduler & ritardi ora usa una struttura più leggibile con riga metriche e riga descrittiva.
+- Worker, Coda, Burst max/target e Fairness 120s sono più leggibili.
+- Profilo e Modalità hanno più spazio e tooltip title.
+- Health per gruppo Top 5 e righe Top 5 sono state rese più pulite.
+- Target non testati / in ritardo, Peggiori destinazioni, Incidenti recenti e Azioni rapide ricevono solo micro-polish visuale.
+
+Cosa NON è stato toccato:
+- Destinazioni
+- Lista destinazioni
+- Azioni destinazioni
+- Live Monitor
+- Storico / Stato
+- Diagnostica / WinMTR
+- Engine Status
+- topbar/sidebar/navigazione generale
+- backend/API
+- core ICMP
+- scheduler reale 300+
+- Packet Loss RAW
+- WinMTR
+- storico/eventi/import/export backend
+- grafico latenze Live Monitor
+
+Test richiesti/eseguiti:
+- node --check web/app.js
+- parsing HTML
+- parsing JSON IT/EN
+- go test ./...
+- go vet ./...
+- build Windows x64 produzione
+- build Windows x64 debug
+- runtime locale API /api/health, /api/app/status, /api/operations/summary
+- verifica card Stato sistema non reintrodotta
+- verifica Scheduler & ritardi presente
+- verifica 4 grafici Dashboard presenti
+- verifica integrità ZIP finali
+
+Risultato finale:
+- v10.0.16 Windows NOC Command Center Dashboard Scheduler Layout And Card Proportion Fix pronta per test reale Windows.

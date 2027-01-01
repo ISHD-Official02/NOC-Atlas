@@ -1,0 +1,17 @@
+NOC Material Pro Network Suite v10.0.51 - Full Screenshot And LAN Access Restore Fix
+
+Base: v10.0.50 Windows NOC Command Center ICMPv6 Crash Guard And Source Address Fix.
+
+Correzioni principali:
+- Screenshot completo WYSIWYG: espansione delle aree scrollabili durante la cattura, in modo da includere il contenuto reale e non solo la porzione visibile.
+- Calcolo altezza screenshot rafforzato: include contenitori interni con overflow/scroll e aumenta il limite verticale protetto.
+- Accesso LAN: listener IPv4 esplicito tcp4 per bind 127.0.0.1 / 0.0.0.0, evitando ambiguità dual-stack dopo l’introduzione IPv6.
+- Accesso LAN IPv6 locale: consentiti client IPv6 globali solo se appartenenti allo stesso prefisso /64 locale del PC.
+- Script AVVIA_LAN_PRODUZIONE: aggiorna automaticamente la regola Windows Firewall per rete privata prima dell’avvio LAN.
+
+Invariati:
+- Ping IPv6 reale della v10.0.50.
+- IPv4, Auto IPv4-first, Dashboard, Live Monitor, Destinazioni, WinMTR IPv4, Eventi, export, grafici 15m/1h/6h/24h/7d/30d, sidebar ridimensionabile, topbar pulita e sicurezza admin/read-only.
+
+Note test:
+- Validare su Windows reale: screenshot completi delle pagine lunghe e accesso smartphone da http://IP_LAN_PC:PORTA/.

@@ -1,0 +1,39 @@
+seconda istanza rifiutata                        PASS
+login richiesto                                  PASS
+API senza sessione = 401                         PASS
+password errata respinta                         PASS
+login corretto                                   PASS
+cookie Secure/HttpOnly/SameSite                  PASS (1)
+aggiunta destinazione                            PASS
+modifica                                         PASS
+eliminazione                                     PASS
+HTML in un nome non eseguito                     PASS
+export latency/export/csv                        PASS (200, 4518 byte)
+export latency/export/json                       PASS (200, 48182824 byte)
+export latency/export/txt                        PASS (200, 2089 byte)
+export latency/report/md                         PASS (200, 19 byte)
+export mtr/export/csv                            PASS (200, 85 byte)
+export mtr/export/json                           PASS (200, 832 byte)
+export incidents/export                          PASS (200, 199 byte)
+export targets/inventory/export/csv              PASS (200, 4781 byte)
+export targets/inventory/export/md               PASS (200, 5628 byte)
+export latency/history/export/csv                PASS (200, 142204 byte)
+export latency/history/export/json               PASS (200, 1431337 byte)
+export reliability/export/csv                    PASS (200, 3909 byte)
+export operations/report                         PASS (200, 2716 byte)
+grafico live                                     PASS (98586)
+grafico 1h                                       PASS (98584)
+grafico 24h                                      PASS (1137531)
+grafico 7d                                       PASS (1139893)
+grafico 30d                                      PASS (1139894)
+screenshot singolo                               PASS
+screenshot multipli, richiesti                   3 destinazioni × 1 periodi × 1 configurazioni = 3 PNG
+screenshot multipli                              PASS (3/3 in 3s)
+layout tablet_verticale                          PASS
+layout tablet_orizzontale                        PASS
+layout telefono                                  PASS
+layout telefono_stretto                          PASS
+chiusura pulita                                  PASS
+configurazione e password dopo il riavvio        PASS (31)
+password mai scritta in chiaro                   PASS
+errori JavaScript                                PASS

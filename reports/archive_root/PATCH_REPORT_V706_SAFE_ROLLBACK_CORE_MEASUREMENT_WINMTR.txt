@@ -1,0 +1,12 @@
+Patch v7.0.6 - Safe Rollback Core Measurement WinMTR Audit Fix
+
+Base: v7.0.4 stabile.
+Scartata: v7.0.5.
+
+Scope:
+- ICMP raw audit
+- WinMTR raw audit
+- loss formula clarification
+- report validation
+
+No UI/theme/screenshot/CSV/LAN/layout changes.

@@ -1,0 +1,15 @@
+PATCH REPORT - NEBULA SENTINEL UI
+
+Versione: v2.4.0 Nebula Sentinel Performance Clear
+
+Interventi effettuati:
+- Restyling completo in direzione blu/viola premium.
+- Aggiunto tema Nebula Sentinel con gradienti controllati, soft glass e glow leggero.
+- Aggiornata versione frontend/backend.
+- Aggiunte sparkline reali nella monitor list laterale.
+- Rifiniti card, sidebar, topbar, grafico, timeline e tabelle.
+- Aggiunto riferimento docs/NEBULA_SENTINEL_REFERENCE.png.
+- Mantenute funzioni complete del motore precedente.
+
+Obiettivo:
+Portare la GUI più vicino allo screen scelto, evitando effetto gaming e mantenendo un aspetto da software NOC premium.

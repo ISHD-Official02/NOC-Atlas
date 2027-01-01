@@ -1,0 +1,9 @@
+NOC Atlas v1.0.0 Stable Portable Windows x64 - Premium GUI DockFix
+DATE: 2026-11-20
+VERSION: 1.0.0-stable
+STATUS: TEST CANDIDATE
+COMPILER: Go 1.27.3 linux/amd64 -> windows/amd64
+PE: PE32+ Windows x64 GUI (windowsgui), CGO_ENABLED=0
+SOURCE BASE: Premium GUI 2026-11-20
+CHANGES: UI dock responsive and cache/regr. tests only; Go untouched
+SHA256 NOCAtlas.exe: fa8f09fbeaf58bba46e74a9fe4654b2a9a2f450812beaa1fd3df32a33babb828

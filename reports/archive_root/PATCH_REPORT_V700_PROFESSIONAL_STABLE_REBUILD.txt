@@ -1,0 +1,21 @@
+NOC Material Pro Network Suite v7.0.0
+Windows Professional Stable Rebuild
+
+Base:
+- v6.0.5 Windows Definitive Screenshot True Theme Exact UI Audit Fix
+
+Scope:
+- Rebuild controllata senza rimozione funzionalità.
+- Aggiornamento versione backend/frontend.
+- Hardening sicurezza token/password.
+- Ordinamento deterministico screenshot list.
+- Test server aggiuntivi.
+- Report audit/parity/performance.
+
+Non modificati:
+- ICMP engine
+- WinMTR/traceroute engine
+- import CSV
+- LAN/smartphone access
+- grafici live
+- funzione screenshot WYSIWYG approvata in v6.0.5

@@ -1,0 +1,29 @@
+NOC Material Pro Network Suite v10.0.61 Windows NOC Command Center Android Smartphone Tablet Navigation And Layout Final Restore Fix
+
+Base: v10.0.60 Windows NOC Command Center Android Section Access And Navigation Restore Fix.
+
+Correzioni principali:
+- Aggiunto layer Android v10.0.61 più conservativo e più forte del vecchio CSS mobile.
+- Smartphone Android verticale: tutte le sezioni restano raggiungibili tramite drawer/menu laterale.
+- Smartphone Android orizzontale: il drawer/menu funziona anche sopra 767 px, fino alla fascia tipica 850/900/960/1024 px.
+- Tablet Android: gestione estesa fino a 1280 px con sidebar visibile/compatta e senza bottom navigation forzata.
+- Touch target Android ripristinati a dimensioni usabili: niente pulsanti compressi a 22/24/32 px.
+- Blocco scroll pagina dietro al drawer mobile quando il menu laterale è aperto.
+- Live Monitor Android: grafico e pannello Monitor/Eventi non si schiacciano in landscape smartphone.
+- WinMTR Android: tabelle e hop restano scrollabili dentro il loro contenitore.
+- Nessuno scroll orizzontale generale della pagina.
+
+Invariati:
+- IPv6 latenze ICMPv6.
+- WinMTR IPv6 hop-by-hop.
+- Normalizzazione indirizzi IPv6 WinMTR.
+- IPv4 / Auto IPv4-first.
+- LAN.
+- Screenshot WYSIWYG.
+- Dashboard desktop e Live Monitor desktop.
+- Destinazioni, Eventi, Export, Impostazioni.
+- Sidebar regolabile e topbar pulita.
+- Core ICMP, scheduler, Packet Loss RAW, jitter e storico/grafici 15m/1h/6h/24h/7d/30d.
+
+Nota:
+- Il rendering Android fisico va confermato sul dispositivo reale, soprattutto su Chrome Android, Samsung Internet, Edge Android e Firefox Android.

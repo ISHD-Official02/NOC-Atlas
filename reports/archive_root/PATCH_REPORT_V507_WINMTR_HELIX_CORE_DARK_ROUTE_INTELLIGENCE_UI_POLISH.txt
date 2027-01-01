@@ -1,0 +1,23 @@
+NOC Material Pro Network Suite v5.0.9 Windows WinMTR Helix Core Dark Readability + Route Intelligence UI Polish
+
+Base: v5.0.0 Definitive Clean Core Edition.
+Scope: patch limitata alla sezione WinMTR Lite Multi Target.
+
+Modifiche principali:
+- Nuove metric cards WinMTR in stile Helix Core Dark Dashboard UI.
+- Route Health panel con distinzione tra loss verso target finale e ICMP filtering su hop intermedi.
+- Vista tabella Comfort come default, con font piu grande, righe piu leggibili e contrasto migliorato.
+- Badge stato OK / LOSS / TIMEOUT / RATE LIMITED / N/D rifiniti.
+- Loss % con colore progressivo e mini-barra visiva.
+- Pannello laterale Dettaglio Hop cliccabile.
+- Filtri rapidi: Tutti, problemi, loss, timeout, rate limited, target finale e route changes.
+- Legenda stato e export WinMTR CSV / HTML / PNG / TXT / MD.
+- Classificazione UI intelligente degli hop intermedi rate-limited quando gli hop successivi rispondono.
+
+Invariato:
+- Monitor principale.
+- Grafico latenze principale.
+- Dashboard Access, LAN e /connect.
+- NOC Wall, Events, Reports, Settings.
+- Backend ICMP reale e motore WinMTR esistente.
+- Struttura Windows e script .cmd, aggiornati solo per puntare ai nuovi EXE.

@@ -1,0 +1,104 @@
+NOC Atlas v1.0.0 Stable
+Screenshot Local Save + CSV-Clean First Run QA Closure
+Date: 2026-09-12
+
+SUPERSEDED SCREENSHOT DELIVERY NOTE - 14/09/2026
+=================================================
+The two-output automatic delivery documented below is historical. In the current
+v1.0.0 Stable candidate the Screenshot button automatically writes only the
+program-side copy under data/exports/screenshots and no longer starts a second
+browser/device download. The authenticated download endpoint remains available
+for explicit/manual export compatibility. See:
+docs\qa\GRAPH_CONTINUITY_AND_PROGRAM_ONLY_SCREENSHOT_QA_CLOSURE_2026-09-14.txt
+
+
+VERSION STATE
+=============
+Application version remains unchanged:
+- Product version: v1.0.0
+- Runtime version: 1.0.0-stable
+
+REQUESTED CORRECTIONS
+=====================
+1. Screenshots must actually be saved locally.
+2. A first program launch must not create or include any CSV file.
+
+SCREENSHOT CORRECTION
+=====================
+The screenshot flow now has two explicit outputs after one click:
+
+1. Durable PC/server copy
+   data/exports/screenshots/<generated-name>.png
+
+2. Local browser/device copy
+   After the durable write succeeds, the browser downloads the same PNG using
+   the filename returned by NOC Atlas. On a Windows browser this reaches the
+   configured Downloads destination; when the dashboard is used over LAN from
+   Android, the download is made on that Android device.
+
+The new download route:
+- is protected by the existing NOC Atlas session/authentication boundary;
+- accepts GET only;
+- serves PNG attachments only;
+- accepts a single safe filename, never a path;
+- rejects slash/backslash traversal and non-PNG names;
+- uses no-store and nosniff response protections.
+
+The original screenshot rendering, WYSIWYG capture, privacy masking, PNG
+validation, atomic server-side write and retention behavior remain preserved.
+
+FRONTEND CACHE CLOSURE
+======================
+The static asset and Service Worker namespace was changed from
+https-only-data-r3 to https-only-data-r4. This does not alter v1.0.0; it only
+forces browsers that already used NOC Atlas to load the corrected JavaScript.
+
+CSV-CLEAN FIRST RUN
+===================
+- No default destination CSV is included.
+- No pre-populated latency or WinMTR destination is included.
+- monitors.json starts as [].
+- mtr_targets.json starts as [].
+- CSV import/export remains available only when explicitly requested by the user.
+- No startup path calls a CSV export or writes a CSV file.
+- A real fresh runtime launch was executed from a new portable directory.
+- Result over the entire new runtime directory: 0 files with .csv extension.
+- Source package precheck: 0 files with .csv extension.
+- EXE_ONLY package precheck: 0 files with .csv extension.
+
+QA RESULTS
+==========
+- gofmt: PASS
+- go vet ./...: PASS
+- go test ./...: PASS
+- go test -shuffle=on -count=10 ./...: PASS
+- go test -race ./...: PASS
+- node --check web/app.js: PASS
+- node --check web/sw.js: PASS
+- stable graph regression: PASS
+- HTTPS-only/auth transport regression: PASS
+- screenshot save response includes protected download URL: PASS
+- saved screenshot download returns byte-identical PNG attachment: PASS
+- traversal/non-PNG screenshot download rejection: PASS
+- fresh portable HTTPS runtime launch: PASS
+- fresh runtime CSV count: 0 (PASS)
+- two independent Windows GUI builds byte-for-byte identical: PASS
+- two independent Windows DEBUG builds byte-for-byte identical: PASS
+- PE targets: Windows x64 GUI and Windows x64 console: PASS
+- Go metadata: go1.27.1, GOOS=windows, GOARCH=amd64, CGO_ENABLED=0: PASS
+
+FINAL WINDOWS BINARIES
+======================
+NOCAtlas.exe SHA-256:
+9ad0e7109b5f50ebb7834e6ca2172625f50952604e5ddec70517fcbd93614519
+
+NOCAtlas_DEBUG.exe SHA-256 (Source package only):
+390bd9fe57765e463e0af856eed0afd51bfda62d712cf15403560ae6faba09eb
+
+NATIVE TEST NOTE
+================
+The automated checks prove server persistence, authenticated attachment
+delivery, PNG identity, cache refresh and zero-CSV clean startup. The remaining
+final confirmation is the user's real Windows/Android browser test because the
+final Downloads destination and download permission are controlled by the
+browser and operating system.

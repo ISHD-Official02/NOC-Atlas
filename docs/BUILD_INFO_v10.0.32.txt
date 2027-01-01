@@ -1,0 +1,11 @@
+NOC Material Pro Network Suite v10.0.32 Windows NOC Command Center Android Landscape Chart Clipping Fix
+
+Tipo: micro-patch UI/CSS/frontend Android landscape.
+Base: v10.0.31 Windows NOC Command Center Android Final Density And Toolbar Fit.
+
+Obiettivo:
+Correggere il taglio del grafico Latenze Live in Android landscape su Samsung Browser e Chrome Android/Chrome Beta, mantenendo invariati Windows desktop, Android portrait, backend, API, scheduler, Avvia/Ferma monitoraggio, Packet Loss RAW, WinMTR engine, storico, eventi e import/export.
+
+Output attesi:
+- NOCMaterialPro_NetworkSuite_v10.0.32_Windows_NOC_Command_Center_Android_Landscape_Chart_Clipping_Fix_Source.zip
+- NOCMaterialPro_NetworkSuite_v10.0.32_Windows_NOC_Command_Center_Android_Landscape_Chart_Clipping_Fix_WIN_x64_EXE_ONLY.zip

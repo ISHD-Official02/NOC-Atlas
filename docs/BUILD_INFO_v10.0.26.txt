@@ -1,0 +1,5 @@
+v10.0.26 Windows NOC Command Center Android Rotation And Landscape UX Fix
+
+Micro-patch mobile/orientation per Android/Samsung Browser.
+Partenza: v10.0.25.
+Obiettivo: correggere rotazione automatica portrait/landscape, viewport dinamica, bottom nav e canvas/grafici senza modifiche funzionali.

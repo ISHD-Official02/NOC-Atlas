@@ -1,0 +1,12 @@
+NOC Material Pro Network Suite v10.0.82 Windows NOC Command Center Android Native One Finger Horizontal Scroll Gesture Cleanup Fix
+
+- Mantiene tutte le funzionalità della base Android approvata.
+- Rimossi dal fix tabellare Android non-Samsung i listener touch/pointer manuali della v10.0.81.
+- Rimosso preventDefault() dalla catena di gesture delle tabelle.
+- Eliminato touch-action:none da wrapper, table, th e td della modalità corrente.
+- Scroll orizzontale affidato al browser con overflow-x:auto e -webkit-overflow-scrolling:touch.
+- I wrapper tabellari non gestiscono più anche uno scroll verticale interno: overflow-y:hidden; lo scroll verticale resta alla pagina.
+- WinMTR resta tabella reale sui browser Android non-Samsung.
+- Samsung Internet invariato.
+- Nessuna card obbligatoria, transform-pan, rail, pulsante o slider aggiunto.
+- Backend e motori di monitoraggio invariati.

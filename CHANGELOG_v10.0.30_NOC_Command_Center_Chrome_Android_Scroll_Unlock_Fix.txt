@@ -1,0 +1,91 @@
+v10.0.32 Windows NOC Command Center Android Landscape Chart Clipping Fix
+
+Base usata:
+- NOCMaterialPro_NetworkSuite_v10.0.29_Windows_NOC_Command_Center_Android_Cross_Browser_UX_Optimization_Source.zip
+
+Motivo della patch:
+- Il video Android mostrava che Samsung Browser nella v10.0.29 scrollava e gestiva il layout meglio, mentre Google Chrome Android poteva restare bloccato nella parte alta senza scroll verticale naturale.
+
+Scope:
+- Patch solo UI/CSS/frontend mirata a Google Chrome Android.
+- Nessuna ottimizzazione generale non richiesta.
+- Nessuna modifica a Windows desktop.
+- Nessuna modifica a Samsung Browser Android se già funzionante.
+
+Problema tecnico investigato:
+- Possibile interferenza tra body/html height/overflow, main container, mobile landscape/compact height, bottom navigation, visualViewport e touch-action su Chrome Android.
+- In particolare, Chrome Android può bloccarsi quando il body rimane con overflow hidden e il contenitore principale viene trasformato in layout mobile/landscape con overflow non adatto allo scroll naturale.
+
+File modificati:
+- web/style.css
+- web/app.js
+- web/index.html
+- web/sw.js
+- internal/core/app.go solo versione
+- README.txt
+- CHANGELOG.txt
+- VERSION.txt
+- docs/BUILD_INFO_v10.0.30.txt
+- BUILD_AUDIT_v10.0.30.txt
+- CHECKSUMS/SHA256SUMS rigenerati
+
+CSS Chrome Android aggiunto/modificato:
+- Nuovo blocco scoped: v10.0.30 - Chrome Android Scroll Unlock Fix.
+- Regole limitate a body/html con classi chrome-android-scroll-unlock-v1030, chrome-android e android-mobile.
+- Ripristino overflow-y:auto su html/body Chrome Android.
+- Rimozione height/max-height rigide sui contenitori principali in Chrome Android.
+- Main/view/shell/app impostati per scroll naturale senza bloccare il contenuto.
+- touch-action: pan-y sui contenitori scrollabili e canvas/grafici.
+- padding-bottom/scroll-padding-bottom regolato rispetto alla bottom navigation mobile.
+- Correzioni specifiche per portrait, landscape e compact-height Chrome Android.
+
+Helper JS browser/mobile/orientation:
+- Aggiunta classe dinamica chrome-android-scroll-unlock-v1030 solo quando il client è Chrome Android + mobile.
+- Il rilevamento Chrome Android resta distinto da Samsung Browser, Edge Android e Firefox Android.
+- Nessun nuovo polling dati.
+- Nessun reset grafici/storico.
+- Nessun listener duplicato aggiunto.
+
+Cosa è stato corretto nello scroll Chrome Android:
+- La pagina può tornare a usare lo scroll verticale naturale.
+- Dashboard, Destinazioni, Monitor, WinMTR ed Eventi non restano vincolati alla sola prima schermata.
+- La bottom navigation resta cliccabile ma non deve bloccare lo scroll del contenuto.
+- Le gesture verticali su grafici/canvas vengono lasciate passare come pan-y.
+
+Cosa è stato preservato:
+- Windows desktop invariato.
+- Samsung Browser Android invariato o praticamente invariato.
+- Backend Go invariato funzionalmente.
+- API operative e API sospensione/ripresa target invariate.
+- Avvia/Ferma monitoraggio invariato.
+- Scheduler 300+ invariato.
+- Core ICMP invariato.
+- Packet Loss RAW invariato.
+- WinMTR engine e calcoli invariati.
+- Storico, eventi, import/export e CSV invariati.
+- Sicurezza LAN/token invariata.
+
+Test eseguiti:
+- node --check web/app.js
+- parsing HTML
+- parsing JSON web
+- controllo CSS
+- go test ./...
+- go vet ./...
+- build Windows x64 produzione
+- build Windows x64 debug
+- runtime locale
+- /api/health
+- /api/app/status
+- /api/targets/suspension/state
+- /api/targets/suspension/suspend-all
+- /api/targets/suspension/resume
+- pause/resume 10 cicli
+- /api/operations/summary
+- import CSV smoke
+- export inventory / latency / report smoke
+- integrità ZIP Source
+- integrità ZIP EXE ONLY
+
+Nota QA:
+- La verifica grafica finale va fatta su Google Chrome Android reale, sia portrait sia landscape, perché il bug è specifico del comportamento touch/scroll reale di Chrome Android.

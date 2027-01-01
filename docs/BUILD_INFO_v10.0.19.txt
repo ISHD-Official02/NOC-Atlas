@@ -1,0 +1,19 @@
+BUILD AUDIT v10.0.20 Windows NOC Command Center Dashboard KPI Text Spacing And Readability Fix
+
+Base: v10.0.18 Dashboard Health Trend Removal And KPI Focus Polish.
+Scope: Home/Dashboard KPI row only.
+
+QA previsto:
+- node --check web/app.js
+- parsing HTML
+- parsing JSON IT/EN
+- go test ./...
+- go vet ./...
+- build Windows x64 produzione/debug
+- runtime locale /api/health, /api/app/status, /api/operations/summary
+- import CSV QA 350 righe
+- export smoke test
+- zip integrity
+
+Non modificato:
+Destinazioni, Live Monitor, WinMTR, Engine Status, backend/API, core ICMP, scheduler reale, Packet Loss RAW, storico/eventi/import/export backend.

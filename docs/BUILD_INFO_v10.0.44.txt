@@ -1,0 +1,17 @@
+BUILD INFO - v10.0.44 Windows NOC Command Center Long Range Graph Clarity And Partial History Fix
+
+Versione:
+10.0.44-windows-noc-command-center-long-range-graph-clarity-and-partial-history-fix
+
+Base:
+NOCMaterialPro_NetworkSuite_v10.0.43_Windows_NOC_Command_Center_24h_7d_30d_Graph_Range_And_Last_Sample_Fix_Source.zip
+
+Output:
+- NOCMaterialPro_NetworkSuite_v10.0.44_Windows_NOC_Command_Center_Long_Range_Graph_Clarity_And_Partial_History_Fix_Source.zip
+- NOCMaterialPro_NetworkSuite_v10.0.44_Windows_NOC_Command_Center_Long_Range_Graph_Clarity_And_Partial_History_Fix_WIN_x64_EXE_ONLY.zip
+
+Tipo patch:
+Micro-patch frontend grafico storico 24h/7d/30d e footer grafico.
+
+Data build:
+2026-08-13

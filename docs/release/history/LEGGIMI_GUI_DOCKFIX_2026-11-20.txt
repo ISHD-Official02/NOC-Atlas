@@ -1,0 +1,17 @@
+NOC Atlas v1.0.0 Stable Portable Windows x64 - Premium GUI DockFix
+Data: 20/11/2026 | Go 1.27.3 | Stato: TEST CANDIDATE
+
+Build correttiva unica che conserva il pannello Destinazioni/Eventi a comparsa.
+Miglioramenti: nomi delle destinazioni leggibili, barra inferiore separata
+dallo scorrimento, ricerca con bordo unico, migliore utilizzo delle altezze
+su smartphone in orizzontale, accorgimenti per schermi molto stretti.
+Nessuna modifica ai file Go, alle dipendenze, al motore ICMP/WinMTR,
+allo scheduler, HTTPS, storico o alle funzionalita' di screenshot.
+
+Installazione prudente: non sovrascrivere l'installazione operativa.
+Eseguire il backup della cartella data e configurazioni; estrarre la nuova ZIP
+in una cartella separata; non avviare piu' istanze contemporaneamente.
+Eseguire collaudo reale su Windows, DOOGEE Tab E3 e Galaxy S25 Ultra.
+I test automatici NON sono una certificazione universale di assenza regressioni.
+
+La versione applicativa rimane 1.0.0-stable.

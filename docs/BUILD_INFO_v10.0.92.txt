@@ -1,0 +1,14 @@
+BUILD INFO - v10.0.92 Windows NOC Command Center Android Monitor Landscape Full Width Plot And Footer Final Fix
+
+Versione tecnica:
+10.0.92-windows-android-monitor-landscape-full-width-plot-and-footer-final-fix
+
+Base:
+v10.0.91 Windows NOC Command Center Android Monitor Portrait Landscape Graph Layout Final Fix
+
+Ambito:
+- correzione esclusivamente Android landscape nella schermata Monitor, indipendente dalla classificazione phone/tablet;
+- canvas sincronizzato alla larghezza finale reale della chart shell;
+- ResizeObserver dedicato per assestamento tardivo Samsung Internet/Chrome dopo rotazione;
+- footer storico completamente contenuto e non tagliato;
+- portrait, tablet, desktop, backend e motori di rete invariati.

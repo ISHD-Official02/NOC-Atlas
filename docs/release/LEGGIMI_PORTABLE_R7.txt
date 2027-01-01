@@ -1,0 +1,25 @@
+NOC Atlas v1.0.0 Stable Portable Windows x64 — r7 HoverFix
+
+AVVIO
+- NOCAtlas.exe: applicazione Portable, senza installazione.
+- AVVIA_LOCALE.cmd: accesso locale.
+- AVVIA_LAN_PRODUZIONE.cmd: accesso LAN HTTPS; richiama automaticamente tools\CONFIGURA_FIREWALL_PRIVATO.cmd.
+- data\: configurazioni, storico, certificati, log ed esportazioni. Cartella vuota nel pacchetto; non cancellare o sovrascrivere i dati esistenti.
+
+STRUTTURA
+- docs\guide\: tutte le guide LEGGIMI e README precedenti.
+- docs\release\: BUILD_INFO, VERSION, CHANGELOG e documentazione release.
+- docs\licenses\: licenze e avvisi di terze parti.
+- docs\qa\: evidenze e rapporti; docs\security\ e docs\maintenance\: documenti conservati.
+- tools\: strumenti CMD di configurazione firewall, diagnostica, reset e verifica integrita.
+- SHA256SUMS.txt: manifest dei file della distribuzione (esclusi manifest stesso e data runtime).
+- tools\VERIFY_SHA256.cmd: verifica manifest dalla radice, anche se lanciato dalla sottocartella.
+
+I riferimenti alle vecchie guide e agli script nella radice, nei documenti storici, corrispondono ora ai percorsi qui indicati. Tutti i documenti originali sono conservati.
+
+AGGIORNAMENTO
+Chiudere NOC Atlas e verificare che il processo sia terminato. Conservare una copia completa della cartella precedente, inclusa data. Estrarre il nuovo ZIP in una cartella separata; verificare SHA256 prima di copiare i dati. Copiare data dalla vecchia installazione alla nuova. Avviare un'unica istanza. Per l'accesso LAN usare AVVIA_LAN_PRODUZIONE.cmd per aggiornare la regola firewall al percorso del nuovo EXE. Se il browser mostra ancora il vecchio frontend, chiudere le schede precedenti e ricaricare (Ctrl+F5 su desktop).
+
+R7: soltanto binding tooltip del grafico Atlas Signal e riordino del pacchetto. Nessuna modifica al motore, alle misurazioni, al renderer o al CSS approvato. Vedi docs\qa\Signal_HoverFix_r7_2026-11-28\REPORT_R7.md. Test nativi Windows ancora necessari.
+
+R8 MemoryFix: struttura EXE_ONLY identica alla r7; memoria dello storico ottimizzata. Nessuna modifica al frontend o ai motori. Vedi docs\release\CHANGELOG_v1.0.0_STABLE.txt. Per il collaudo operativo preservare una copia della cartella data e non avviare due istanze.

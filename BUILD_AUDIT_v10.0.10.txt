@@ -1,0 +1,20 @@
+NOC Material Pro Network Suite v10.0.10
+Build audit - Destinations Full Height List Layout Fix
+
+Scope dichiarato:
+- Solo pagina Destinazioni
+- Solo layout lista destinazioni + ricalcolo altezza dedicato
+- Engine Status preservato dalla v10.0.9
+- Nessuna modifica a Live Monitor, Storico/Stato, Diagnostica/WinMTR, core ICMP, scheduler 300+, Packet Loss RAW, storico, eventi o backend
+
+Controlli:
+- JavaScript syntax: OK
+- HTML parse: OK
+- JSON i18n parse: OK
+- Go tests: OK
+- Go vet: OK
+- Windows x64 production build: OK
+- Windows x64 debug build: OK
+- Layout headless inline con 321 destinazioni simulate: OK
+- ZIP source integrity: OK
+- ZIP EXE only integrity: OK

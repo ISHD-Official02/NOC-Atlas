@@ -1,0 +1,149 @@
+[
+  {
+    "test": "Avvio Linux e bootstrap",
+    "result": "PASS",
+    "details": null
+  },
+  {
+    "test": "Health pubblico HTTPS",
+    "result": "PASS",
+    "details": "1.0.0-stable"
+  },
+  {
+    "test": "API senza sessione rifiutata",
+    "result": "PASS",
+    "details": null
+  },
+  {
+    "test": "HTTP in chiaro non utilizzabile",
+    "result": "PASS",
+    "details": 400
+  },
+  {
+    "test": "Bootstrap autenticato",
+    "result": "PASS",
+    "details": null
+  },
+  {
+    "test": "Bootstrap monouso",
+    "result": "PASS",
+    "details": null
+  },
+  {
+    "test": "Sessione amministratore",
+    "result": "PASS",
+    "details": null
+  },
+  {
+    "test": "Asset incorporato index.html",
+    "result": "PASS",
+    "details": "725080ba046331ebd067a426d91fb8112af00fb35e30d7890cbbacacbd659432"
+  },
+  {
+    "test": "Asset incorporato app.js",
+    "result": "PASS",
+    "details": "21b73ddf4f1b3ed53d62a07bbf7f814759ea24148d70d2ae64aa556548764ae7"
+  },
+  {
+    "test": "Asset incorporato style.css",
+    "result": "PASS",
+    "details": "4a6c25bd44dd6a46776d214700b049eb921904fc10504d728be8c8d743fb3c73"
+  },
+  {
+    "test": "Asset incorporato sw.js",
+    "result": "PASS",
+    "details": "87bcfeaaa7d80745491e97c67a64ac4501f4b1f98bcda4038c8164b3483bc43d"
+  },
+  {
+    "test": "Seconda istanza bloccata Linux",
+    "result": "PASS",
+    "details": null
+  },
+  {
+    "test": "Scrittura cross-origin bloccata",
+    "result": "PASS",
+    "details": null
+  },
+  {
+    "test": "Aggiunta Loopback IPv4",
+    "result": "PASS",
+    "details": "m_12ca17b49af2289436f3"
+  },
+  {
+    "test": "Aggiunta Loopback IPv6",
+    "result": "PASS",
+    "details": "m_eff8e7ca506627fe15dd"
+  },
+  {
+    "test": "API stato monitor m_12ca17b49af2289436f3",
+    "result": "PASS",
+    "details": {
+      "sent": 0,
+      "received": 0,
+      "state": "WARNING",
+      "lastLatencyMs": 0,
+      "lossPercent": 0
+    }
+  },
+  {
+    "test": "API storico m_12ca17b49af2289436f3",
+    "result": "PASS",
+    "details": 5977
+  },
+  {
+    "test": "API stato monitor m_eff8e7ca506627fe15dd",
+    "result": "PASS",
+    "details": {
+      "sent": 0,
+      "received": 0,
+      "state": "WARNING",
+      "lastLatencyMs": 0,
+      "lossPercent": 0
+    }
+  },
+  {
+    "test": "API storico m_eff8e7ca506627fe15dd",
+    "result": "PASS",
+    "details": 5129
+  },
+  {
+    "test": "PNG batch salvato/scaricato hybrid_full_area-on",
+    "result": "PASS",
+    "details": "exports/Screenshot_Automatici/20261130_015100_a1b2c3d4/7d/hybrid_full_area-on_m_12ca17b49af2289436f3_7d_2026-11-30_00-54-57_000_494dcc4e.png"
+  },
+  {
+    "test": "PNG batch salvato/scaricato light_full_area-on",
+    "result": "PASS",
+    "details": "exports/Screenshot_Automatici/20261130_015100_a1b2c3d4/30d/light_full_area-on_m_12ca17b49af2289436f3_30d_2026-11-30_00-54-57_000_51255061.png"
+  },
+  {
+    "test": "PNG manuale separato",
+    "result": "PASS",
+    "details": "exports/screenshots/monitor_manual_2026-11-30_00-54-57_000_2fac6853.png"
+  },
+  {
+    "test": "PNG non valido rifiutato",
+    "result": "PASS",
+    "details": null
+  },
+  {
+    "test": "Browser Chromium HTTPS locale",
+    "result": "BLOCK",
+    "details": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://127.0.0.1:55419/\nCall log:\n  - navigating to \"https://127.0.0.1:55419/\", waiting until \"load\"\n"
+  },
+  {
+    "test": "Arresto e salvataggio",
+    "result": "PASS",
+    "details": null
+  },
+  {
+    "test": "Riavvio e persistenza delle destinazioni",
+    "result": "PASS",
+    "details": null
+  },
+  {
+    "test": "Arresto finale",
+    "result": "PASS",
+    "details": null
+  }
+]

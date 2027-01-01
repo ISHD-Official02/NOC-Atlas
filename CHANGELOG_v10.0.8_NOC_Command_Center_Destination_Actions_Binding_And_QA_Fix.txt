@@ -1,0 +1,32 @@
+=== v10.0.8 Windows NOC Command Center Destination Actions Binding And QA Fix ===
+
+Obiettivo:
+- Micro-patch frontend/UI e binding azioni nella pagina Destinazioni.
+- Verifica collegamento reale dei pulsanti spostati dal vecchio pannello Live Monitor.
+
+Correzioni:
+- Sezione rinominata da IMPORT a IMPORT / EXPORT.
+- Aggiunto input file dedicato nella pagina Destinazioni: destImportFile.
+- Pulsante Importa TXT/CSV/DOCX collegato a file picker reale.
+- Supporto file picker: .txt, .csv, .docx.
+- Import automatico su selezione file usando la pipeline backend già esistente /api/latency/monitors/import.
+- Export CSV/JSON/TXT stabilizzati tramite export-link token-aware.
+- Contatore selezionati sincronizzato anche nel badge Azioni destinazioni.
+- Pulsanti needs-selection disabilitati correttamente con 0 selezionate.
+- Checkbox “elimina anche lo storico” letta dalla pagina Destinazioni e sincronizzata con il vecchio campo compatibilità.
+- Stato import mostrato sotto il pulsante Import / Export.
+
+Vincoli rispettati:
+- Motore ICMP non modificato intenzionalmente.
+- Scheduler 300+ non modificato intenzionalmente.
+- Packet Loss RAW non modificato intenzionalmente.
+- WinMTR logic non modificata intenzionalmente.
+- Storico, eventi, import/export backend non modificati intenzionalmente.
+
+Test eseguiti nell'ambiente di build:
+- node --check web/app.js OK.
+- Parsing HTML web/index.html OK.
+- go test ./... OK.
+- go vet ./... OK.
+- Build Windows x64 OK.
+- ZIP integrity test OK.

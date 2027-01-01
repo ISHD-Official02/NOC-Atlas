@@ -1,0 +1,47 @@
+BROWSER SCROLL TEST v10.0.88
+
+Requisito reale:
+- Chrome Android: tabella WinMTR orizzontale con UN SOLO DITO;
+- lo scroll deve continuare a funzionare anche dopo diversi secondi di aggiornamenti live;
+- lo swipe verticale avviato sulla tabella deve continuare a scorrere la pagina;
+- nessun controller JavaScript deve simulare lo spostamento orizzontale.
+
+Ambiente di test controllato:
+- Chromium 144 headless;
+- viewport smartphone 412x915;
+- touch emulation abilitata, maxTouchPoints=5;
+- user agent Android / SM-S938B;
+- superficie con la stessa architettura v10.0.88: overflow-x:auto, overflow-y:hidden, touch-action:pan-x pan-y;
+- aggiornamento live forzato ogni 100 ms (molto piu' aggressivo del refresh UI normale ~1200 ms).
+
+Risultati scroll orizzontale nativo a un dito:
+- iniziale: scrollLeft 0 px;
+- primo swipe: 384 px;
+- dopo ~3 secondi e numerosi update: secondo swipe 384 -> 748 px;
+- dopo ~8 secondi e numerosi update: terzo swipe 748 -> 1000 px;
+- swipe inverso: 1000 -> 632 px.
+
+Stabilita' DOM:
+- la prima riga TR e' rimasta lo stesso nodo DOM dopo il primo swipe, dopo ~3 s e dopo ~8 s;
+- nessuna sostituzione completa tbody durante il test;
+- durante touch attivo il contatore dati ha continuato ad avanzare ma il contenuto visuale e' rimasto fermo e dirty=true;
+- dopo touchend + idle, l'ultimo stato live e' stato applicato e dirty e' tornato false.
+
+Separazione assi:
+- swipe verticale partendo dal wrapper: scrollY pagina 0 -> 147 px;
+- scrollLeft wrapper invariato a 632 px.
+
+Controlli strutturali sul sorgente reale v10.0.88:
+- nessuna chiamata preventDefault nel nuovo percorso;
+- nessun startX/dx/dy o pointer capture;
+- listener touchstart/touchend/touchcancel/scroll esclusivamente passive;
+- righe live riutilizzate e aggiornate in-place;
+- rendering righe sospeso durante touch/momentum;
+- relayout ciclico disabilitato sul percorso Chrome Android;
+- max-height inline non riscritto a ogni refresh;
+- scrollLeft preservato esclusivamente durante reconciliation post-gesture, mai per trascinare la tabella.
+
+ESITO TEST CONTROLLATO: PASS
+
+Limite dichiarato:
+- questo test riproduce in Chromium la gesture e il churn temporale che causavano il difetto, ma non sostituisce il test fisico sul Chrome Android del dispositivo reale dell'utente.

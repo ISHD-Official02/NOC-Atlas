@@ -1,0 +1,11 @@
+BUILD AUDIT v10.0.51
+
+- node --check web/app.js
+- gofmt
+- go test ./...
+- cross build Windows amd64 GUI/DEBUG
+- smoke test HTTP locale
+- verifica endpoint /connect e /api/health
+- checksum e ZIP integrity
+
+Limite: test reale smartphone LAN e screenshot finale vanno confermati su Windows fisico.

@@ -1,0 +1,19 @@
+NOC Material Pro Network Suite v4.1.8 Mobile Layout Hard Fix
+
+Base: v4.1.5 True Plug & Play LAN Auto Port Fix.
+
+Obiettivo: rendere la Web GUI LAN realmente utilizzabile da smartphone/tablet senza modificare la GUI desktop.
+
+Interventi principali:
+- media query mobile dedicate fino a 767px
+- layout tablet 768-1024px
+- sidebar desktop nascosta su mobile
+- barra navigazione mobile fissa
+- topbar compatta
+- pannelli, modali e form full width
+- Monitor/Latenze mobile in colonna
+- grafici responsive con altezza dedicata
+- NOC Wall mobile a lista/card verticali
+- Settings/Dashboard Access touch friendly
+- nessun overflow orizzontale
+- desktop invariato

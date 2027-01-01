@@ -1,0 +1,20 @@
+Patch v7.0.4 - Reliability Hardening + Script Cleanup + Monitor List Typography Polish
+
+Base: v7.0.3 stable.
+Scope: patch conservativa.
+
+Applicato:
+- hardening salvataggio JSON e screenshot PNG
+- cleanup script Windows obsoleti
+- piccolo aumento leggibilita lista monitor laterale
+
+Non modificato:
+- ICMP
+- WinMTR
+- CSV
+- LAN backend
+- sicurezza
+- screenshot WYSIWYG lato UI
+- temi
+- grafici
+- logica monitor/lista 200+

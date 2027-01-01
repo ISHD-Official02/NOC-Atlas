@@ -1,0 +1,9 @@
+NOC Atlas v1.0.0 Stable Portable Windows x64 - Premium GUI Responsive
+DATE: 2026-11-20
+VERSION: 1.0.0-stable (UNCHANGED)
+STATUS: TEST CANDIDATE (field validation pending)
+COMPILER: Go 1.27.3 linux/amd64 -> windows/amd64
+ARTIFACT: PE32+ windows x64 GUI, no console, CGO_ENABLED=0
+SOURCE: NOC_Atlas_v1.0.0_Stable_GUI_Unificata_SOURCE_2026-11-20.zip
+DIFF: frontend presentation/control ONLY; no .go or go.mod/go.sum modifications
+SHA256 NOCAtlas.exe: 9475b767339322a3ac20f47cec303dfb52cd183ffb327923da11b653a0eda861

@@ -1,0 +1,22 @@
+NOC Material Pro Network Suite v3.3.1 Helix Core Import Fix Stable
+
+Obiettivo:
+- Migliorare l'organizzazione della GUI senza cambiare grafica, motore, grafico o workflow principale.
+
+Modifiche principali:
+- Nuova voce Monitoraggio -> Destinazioni.
+- Pagina dedicata alla gestione destinazioni.
+- Separazione più chiara tra Latenze Live e gestione monitor.
+- Workflow visuale: Live Monitor, Destinazioni, Storico/Stato, Diagnostica.
+- Destination Manager più ordinato con ricerca, stato, ordinamento, selezione multipla e rimozione.
+- Pannello Latenze alleggerito: strumenti avanzati spostati nella pagina Destinazioni.
+
+Invariato:
+- GUI Helix Ops.
+- Grafico finale.
+- Light/Dark mode.
+- Sidebar adattiva.
+- Right Dock Monitor/Eventi.
+- Pannello controlli collassabile.
+- WinMTR Lite.
+- Eventi, incidenti, export e sicurezza locale.

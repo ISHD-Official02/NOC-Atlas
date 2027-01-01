@@ -1,0 +1,27 @@
+NOC Material Pro Network Suite v6.0.4
+True Current View Full Page Screenshot Fix
+
+Base:
+- v6.0.3 Windows Screenshot Stability Fix
+
+Obiettivo:
+- Correggere l'export screenshot affinché catturi la pagina corrente reale nello stato visibile al momento dello scatto.
+
+Correzioni:
+- La cattura non usa più la sola sezione attiva ricostruita con title strip artificiale.
+- La sorgente screenshot è ora l'intero document.body corrente.
+- Mantenuti tema attivo light/dark, classi layout, sidebar, topbar, right dock, pannelli, modali, dropdown e tab attiva.
+- Altezza e larghezza full-page calcolate da documento, body, viewport e contenitori visibili.
+- Rimosso il toast prima dello scatto per evitare contaminazione dell'immagine.
+- Sincronizzati stati runtime di input, textarea, select, checkbox, radio e details aperti.
+- I canvas vengono convertiti in immagini PNG nel clone per mantenere i grafici nello screenshot.
+- Limite server screenshot aumentato a 120 MiB JSON / 72 MiB PNG.
+
+Scope:
+- Patch limitata a screenshot/export PNG.
+- Nessuna modifica a ICMP, WinMTR, storico latenze, import CSV, dashboard LAN o motore monitoraggio.
+
+Test:
+- node --check web/app.js: OK
+- gofmt: OK
+- go test ./...: OK

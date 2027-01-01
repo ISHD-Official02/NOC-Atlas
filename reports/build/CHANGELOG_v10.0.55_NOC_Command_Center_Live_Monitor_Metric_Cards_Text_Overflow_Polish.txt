@@ -1,0 +1,15 @@
+NOC Material Pro Network Suite v10.0.55 - Live Monitor Metric Cards Text Overflow Polish
+
+Scope: conservative frontend/CSS micro-patch based on v10.0.54.
+
+Fixed:
+- Live Monitor metric cards no longer clip latency values such as "41,7 ms", "42,0 ms" or "N/D" on desktop layouts.
+- Preserved the classic approved Live Monitor geometry restored in v10.0.54.
+- Kept six metric cards in one row on desktop where the approved layout allows it.
+
+Unchanged:
+- ICMPv6 latency engine remains enabled and unchanged.
+- IPv4 and Auto IPv4-first behavior remain unchanged.
+- LAN access, screenshot WYSIWYG, Dashboard, Destinations, Events, Export, Settings and IPv4 WinMTR remain unchanged.
+- Status Page, NOC Wall, global search and unused topbar button remain removed.
+- Core ICMP, scheduler, Packet Loss RAW, jitter and 15m/1h/6h/24h/7d/30d history logic remain unchanged.

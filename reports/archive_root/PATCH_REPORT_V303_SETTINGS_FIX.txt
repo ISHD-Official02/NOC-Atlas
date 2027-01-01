@@ -1,0 +1,15 @@
+NOC Material Pro Network Suite v3.0.3 - Settings Fix
+
+Correzione principale:
+- Risolto il problema per cui il valore "MTR simultanei" tornava al default 2 dopo il salvataggio.
+
+Causa:
+- I profili Low CPU e Large Scale applicavano automaticamente i propri limiti, sovrascrivendo i valori manuali.
+
+Modifica:
+- Aggiunto profilo Custom.
+- Quando l’utente modifica manualmente Refresh GUI, Punti grafico, Ping simultanei, MTR simultanei o intervallo, il profilo passa automaticamente a Custom.
+- In modalità Custom i valori manuali vengono salvati senza reset automatico.
+
+Consiglio operativo:
+- Se vuoi MTR simultanei = 10, imposta il valore e salva: il profilo diventerà Custom e il valore resterà 10.

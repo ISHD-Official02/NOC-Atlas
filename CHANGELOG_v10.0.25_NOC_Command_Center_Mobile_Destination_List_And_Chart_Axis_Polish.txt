@@ -1,0 +1,60 @@
+=== v10.0.25 Windows NOC Command Center Mobile Destination List And Chart Axis Polish ===
+
+Base usata:
+- NOCMaterialPro_NetworkSuite_v10.0.24_Windows_NOC_Command_Center_Mobile_Responsive_Layout_Polish_Source.zip
+
+Motivo della patch:
+- Dopo la v10.0.24, dagli screenshot Samsung Browser/Android restavano due rifiniture: grande spazio vuoto nella Lista destinazioni mobile e label orarie troppo ravvicinate nel grafico Latenze Live mobile.
+
+Problemi mobile rilevati:
+- La Lista destinazioni su smartphone conservava ancora un comportamento full-height da desktop.
+- Le card target partivano troppo in basso dopo filtri/riepilogo.
+- L'asse X del grafico Latenze Live mostrava troppe etichette orarie su schermi stretti.
+
+File modificati:
+- web/style.css
+- web/app.js
+- web/index.html
+- web/sw.js
+- internal/core/app.go solo versione
+- README/VERSION/docs/BUILD_INFO/BUILD_AUDIT/checksum
+
+CSS responsive aggiunto/modificato:
+- Nuovo blocco v10.0.25 scoped su mobile.
+- Su smartphone la destination-list-panel passa ad altezza automatica.
+- Rimosso scroll interno inutile della lista destinazioni su mobile.
+- Ridotti min-height/max-height/padding che causavano spazio vuoto.
+- Card destinazione mobile rese più compatte e coerenti.
+
+Helper JS modificati:
+- fitDestinationsFullHeightList() ora non applica il full-height desktop quando il viewport è mobile.
+- drawMetricChart() riduce i tick/label dell'asse X su mobile e mantiene i dati invariati.
+
+Miglioramenti Lista destinazioni mobile:
+- Nessun grande spazio vuoto tra riepilogo/filtri e card target.
+- Scroll pagina naturale su smartphone.
+- Card target più vicine al riepilogo e più leggibili.
+- Pulsanti Live / Duplica / Rimuovi preservati.
+
+Miglioramenti grafico Latenze Live mobile:
+- Meno etichette orarie visibili sull'asse X.
+- Label più distanziate e meno sovrapposte.
+- Margine inferiore del grafico leggermente più controllato.
+- Dati, campioni, timestamp, export e calcoli non modificati.
+
+Cosa NON è stato toccato:
+- Backend Go operativo.
+- API esistenti e API sospensione/ripresa v10.0.23.
+- Avvia/Ferma monitoraggio.
+- Scheduler 300+.
+- Core ICMP.
+- Packet Loss RAW.
+- WinMTR engine e calcoli WinMTR.
+- Storico, eventi, import/export, CSV.
+- Sicurezza LAN/token.
+- Dashboard desktop/mobile v10.0.24.
+- Layout desktop Destinazioni/Monitor/WinMTR.
+
+Risultato finale:
+- Micro-patch UI/mobile molto limitata, pronta per verifica reale su Samsung Browser/Android.
+- Funzionamento stabile v10.0.23/v10.0.24 preservato.

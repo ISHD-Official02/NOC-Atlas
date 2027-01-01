@@ -1,0 +1,23 @@
+v10.0.47 Windows NOC Command Center Resizable Sidebar And Content Width Layout Fix
+
+Modifiche v10.0.47:
+- Aggiunta sidebar laterale regolabile manualmente tramite bordo/handle trascinabile.
+- Aggiunta persistenza della larghezza scelta in localStorage e nelle impostazioni runtime con campo sidebarWidthPx.
+- Aggiunto controllo "Larghezza sidebar" nella pagina Impostazioni.
+- Impostata larghezza predefinita più compatta, pensata per recuperare spazio utile sui notebook senza perdere il menu completo.
+- Protetto il range della sidebar: minimo 208 px, massimo 340 px.
+- Aggiunto reset rapido con doppio click sul bordo della sidebar.
+- Migliorata la resa del Live Monitor quando la sidebar completa è aperta: su larghezze notebook/desktop strette il pannello Monitor/Eventi non schiaccia più grafico e card metriche, ma passa sotto il contenuto principale.
+- Mantenute le tre modalità esistenti: completa, compatta solo icone e nascosta.
+
+Invariato:
+- Core ICMP.
+- Scheduler 200/300+ target.
+- Dashboard principale.
+- Live Monitor e grafici 15m/1h/6h/24h/7d/30d.
+- Destinazioni.
+- WinMTR Lite.
+- Eventi.
+- Screenshot completo WYSIWYG.
+- Export e report.
+- Sicurezza locale/LAN/admin/read-only.

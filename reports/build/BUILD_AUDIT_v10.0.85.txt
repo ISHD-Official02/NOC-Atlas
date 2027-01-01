@@ -1,0 +1,64 @@
+BUILD AUDIT - v10.0.85 Windows NOC Command Center Chrome Android Final One Finger Horizontal Scroll Controller Fix
+
+Base reale: v10.0.84 Windows NOC Command Center Chrome Android Strict One Finger Horizontal Axis Lock Fix.
+
+CRITERIO DI ACCETTAZIONE OBBLIGATORIO
+- Chrome Android: UN dito orizzontale sulla tabella -> scroll orizzontale.
+- UN dito verticale sulla stessa tabella -> scroll verticale della pagina.
+- Due dita NON devono essere necessarie per lo scroll orizzontale.
+
+DIFETTI ARCHITETTURALI INDIVIDUATI NELLE BASI PRECEDENTI
+1. La v10.0.84 dichiarava il fallback Chrome indipendente dal layout, ma l'inizializzazione passava ancora dal gate v10.0.82.
+2. Nelle v10.0.82-v10.0.84 convivevano piu proprietari potenziali della stessa gesture: scroll nativo, regole responsive/touch-action stratificate e fallback Pointer Events.
+3. Su Chrome Android questo rendeva possibile un percorso formalmente presente ma non effettivamente proprietario dello swipe a un dito sul dispositivo reale.
+
+CORREZIONE ARCHITETTURALE v10.0.85
+- rimossa dal percorso attivo la catena v10.0.82/v10.0.84 come proprietaria concorrente della gesture;
+- rimosso Pointer Events dal percorso critico Chrome Android;
+- introdotto un solo controller Touch Events per l'asse X;
+- un solo listener touchmove non-passive nel controller v10.0.85;
+- preventDefault() viene eseguito esclusivamente DOPO il lock orizzontale;
+- lo swipe verticale non viene cancellato e resta gestito dalla pagina/browser;
+- due o piu tocchi disinnestano immediatamente il controller personalizzato;
+- attivazione Chrome Android indipendente dal vecchio gate v10.0.82;
+- scrollport/table dimensionati in modo coerente con overflow-x:auto e senza trasformazioni concorrenti;
+- nessun pointer capture, nessun rail/slider artificiale e nessuna card view forzata;
+- ResizeObserver mantiene coerente la superficie quando cambia la larghezza della tabella.
+
+AUDIT STATICO - ESITO OK
+- assente function configureChromeAndroidPointerXScrollV1084 nel percorso corrente;
+- assente refreshAndroidNativeOneFingerHorizontalScrollV1082 nel percorso corrente;
+- assenti selettori CSS attivi android-nonsamsung-native-scroll-v1082 e chrome-android-xscroll-primary-v1084;
+- assente pointer capture nel controller v10.0.85;
+- presente un solo listener touchmove nel controller v10.0.85;
+- touchmove configurato passive:false + capture:true;
+- preventDefault condizionato a ev.cancelable e utilizzato solo dopo lock X;
+- guardia a un solo tocco presente; multi-touch causa disengage;
+- nessun touch-action:none nel nuovo controller.
+
+TEST TOUCHSCREEN CONTROLLATO CHROMIUM ANDROID / SM-S938B - ESITO OK
+Configurazione emulata: viewport smartphone Android, maxTouchPoints=5, user agent Chrome Android SM-S938B.
+- superficie: scrollWidth 4726 px, clientWidth 408 px;
+- touch-action effettivo: pan-y pinch-zoom;
+- UN dito orizzontale: scrollLeft 0 -> 200 px; pagina ferma verticalmente;
+- UN dito verticale dalla stessa superficie: scrollLeft invariato a 120 px; pagina scrollY 0 -> 447 px;
+- due dita: nessun nuovo lock X; controller disinnestato come previsto.
+
+VALIDAZIONE CODICE/BUILD - ESITO OK
+- node --check web/app.js: OK;
+- node --check web/sw.js: OK;
+- parsing JSON web/i18n/it.json, web/i18n/en.json e manifest: OK;
+- go test ./...: OK;
+- go vet ./...: OK;
+- build Windows amd64 Release GUI: OK;
+- build Windows amd64 Debug: OK;
+- NOCMaterialPro.exe: PE32+ Windows GUI x86-64;
+- NOCMaterialPro_DEBUG.exe: PE32+ Windows console x86-64;
+- versione tecnica embedded: 10.0.85-windows-chrome-android-final-one-finger-horizontal-scroll-controller-fix;
+- FileVersion/ProductVersion Windows: 10.0.85.0.
+
+AMBITO NON MODIFICATO
+Backend Go, ICMP/ICMPv6, Packet Loss RAW, jitter, scheduler, motore WinMTR, storico/grafici, LAN, sicurezza e screenshot WYSIWYG.
+
+NOTA DI VALIDAZIONE FINALE
+Il controller e la separazione X/Y sono stati verificati in Chromium Android controllato. La certificazione finale sul comportamento specifico del dispositivo fisico richiede comunque il test sul Chrome Android reale del telefono, perche il problema originario si manifestava proprio li e non puo essere riprodotto fisicamente in questo ambiente.

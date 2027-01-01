@@ -1,0 +1,32 @@
+BUILD INFO - v10.0.59 Windows NOC Command Center Android Smartphone Tablet Browser Final Responsive GUI Polish
+
+Version:
+10.0.59-windows-android-smartphone-tablet-browser-final-responsive-gui-polish
+
+Base:
+v10.0.57 Windows NOC Command Center WinMTR ICMPv6 Hop Limit Enablement
+
+Patch scope:
+Backend/network micro-patch only. Normalize IPv6 address parsing/display for ICMPV6_ECHO_REPLY in WinMTR output. No GUI/layout/core scheduler changes.
+
+Main outputs:
+- NOCMaterialPro.exe
+- NOCMaterialPro_DEBUG.exe
+- NOCMaterialPro_NetworkSuite_v10.0.59_Windows_NOC_Command_Center_WinMTR_IPv6_Address_Display_Normalization_Polish.exe
+- NOCMaterialPro_NetworkSuite_v10.0.59_Windows_NOC_Command_Center_WinMTR_IPv6_Address_Display_Normalization_Polish_DEBUG.exe
+
+Validation:
+- gofmt
+- go test ./...
+- GOOS=windows GOARCH=amd64 go test -c ./internal/network
+- node --check web/app.js
+- JSON/i18n/manifest validation
+- Windows amd64 GUI/DEBUG cross-build
+- smoke test HTTP locale
+- checksum and ZIP integrity
+
+Notes:
+- Fixes malformed IPv6 reply address display such as fe::9:0 when the target is 2620:fe::9.
+- IPv6 latency ping and WinMTR hop-limit logic remain unchanged.
+- WinMTR IPv4 remains unchanged.
+- Live Monitor GUI geometry from v10.0.56 remains unchanged.

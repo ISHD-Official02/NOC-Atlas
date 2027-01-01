@@ -1,0 +1,457 @@
+[
+  {
+    "src": "AVVIA_LAN_PRODUZIONE.cmd",
+    "dst": "AVVIA_LAN_PRODUZIONE.cmd",
+    "transform": "lan"
+  },
+  {
+    "src": "AVVIA_LOCALE.cmd",
+    "dst": "AVVIA_LOCALE.cmd",
+    "transform": "copy"
+  },
+  {
+    "src": "BUILD_INFO.txt",
+    "dst": "docs/release/BUILD_INFO.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "CHANGELOG_SIGNAL_DEFINITIVO_2026-11-28.md",
+    "dst": "docs/release/CHANGELOG_SIGNAL_DEFINITIVO_2026-11-28.md",
+    "transform": "copy"
+  },
+  {
+    "src": "CHANGELOG_v1.0.0_STABLE.txt",
+    "dst": "docs/release/CHANGELOG_v1.0.0_STABLE.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "CONFIGURA_FIREWALL_PRIVATO.cmd",
+    "dst": "tools/CONFIGURA_FIREWALL_PRIVATO.cmd",
+    "transform": "tool"
+  },
+  {
+    "src": "DIAGNOSTICA_LAN_SMARTPHONE.cmd",
+    "dst": "tools/DIAGNOSTICA_LAN_SMARTPHONE.cmd",
+    "transform": "tool"
+  },
+  {
+    "src": "LEGGIMI_EXE_ONLY.txt",
+    "dst": "docs/guide/LEGGIMI_EXE_ONLY.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "LEGGIMI_GUI_SMARTPHONE_2026-11-20.txt",
+    "dst": "docs/guide/LEGGIMI_GUI_SMARTPHONE_2026-11-20.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "LEGGIMI_LARGE_SCALE_1000_TARGETS.txt",
+    "dst": "docs/guide/LEGGIMI_LARGE_SCALE_1000_TARGETS.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "LEGGIMI_LARGE_SCALE_2000_TARGETS.txt",
+    "dst": "docs/guide/LEGGIMI_LARGE_SCALE_2000_TARGETS.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "LEGGIMI_RIMOZIONE_MULTIPLA_2000.txt",
+    "dst": "docs/guide/LEGGIMI_RIMOZIONE_MULTIPLA_2000.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "LEGGIMI_SCREENSHOT_AUTOMATICI.txt",
+    "dst": "docs/guide/LEGGIMI_SCREENSHOT_AUTOMATICI.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "LEGGIMI_SIGNAL_MASTER.txt",
+    "dst": "docs/guide/LEGGIMI_SIGNAL_MASTER.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "LICENSE",
+    "dst": "docs/licenses/LICENSE",
+    "transform": "copy"
+  },
+  {
+    "src": "NOCAtlas.exe",
+    "dst": "NOCAtlas.exe",
+    "transform": "copy"
+  },
+  {
+    "src": "README.txt",
+    "dst": "docs/guide/README.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "README_STABLE.txt",
+    "dst": "docs/guide/README_STABLE.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "RESET_DASHBOARD_ACCESS.cmd",
+    "dst": "tools/RESET_DASHBOARD_ACCESS.cmd",
+    "transform": "tool"
+  },
+  {
+    "src": "RIMUOVI_REGOLA_FIREWALL.cmd",
+    "dst": "tools/RIMUOVI_REGOLA_FIREWALL.cmd",
+    "transform": "tool"
+  },
+  {
+    "src": "TEST_LAN_CONNECTIVITY.cmd",
+    "dst": "tools/TEST_LAN_CONNECTIVITY.cmd",
+    "transform": "tool"
+  },
+  {
+    "src": "THIRD_PARTY_LICENSES.txt",
+    "dst": "docs/licenses/THIRD_PARTY_LICENSES.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "VERIFICA_PORTA_LAN.cmd",
+    "dst": "tools/VERIFICA_PORTA_LAN.cmd",
+    "transform": "tool"
+  },
+  {
+    "src": "VERIFY_SHA256.cmd",
+    "dst": "tools/VERIFY_SHA256.cmd",
+    "transform": "tool"
+  },
+  {
+    "src": "VERSION.txt",
+    "dst": "docs/release/VERSION.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/maintenance/MAINTENANCE_AUDIT_2026-09-07.txt",
+    "dst": "docs/maintenance/MAINTENANCE_AUDIT_2026-09-07.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/maintenance/MAINTENANCE_AUDIT_2026-09-08.txt",
+    "dst": "docs/maintenance/MAINTENANCE_AUDIT_2026-09-08.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/ANDROID_DOCUMENT_HORIZONTAL_SCROLL_QA_CLOSURE_2026-09-13.txt",
+    "dst": "docs/qa/ANDROID_DOCUMENT_HORIZONTAL_SCROLL_QA_CLOSURE_2026-09-13.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/ANDROID_UNIFIED_HORIZONTAL_SCROLL_QA_CLOSURE_2026-09-13.txt",
+    "dst": "docs/qa/ANDROID_UNIFIED_HORIZONTAL_SCROLL_QA_CLOSURE_2026-09-13.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/FINAL_TEST_CANDIDATE_1_QA_CLOSURE_2026-09-12.txt",
+    "dst": "docs/qa/FINAL_TEST_CANDIDATE_1_QA_CLOSURE_2026-09-12.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/FUNCTIONALITY_PRESERVATION_QA_CLOSURE_2026-09-10.txt",
+    "dst": "docs/qa/FUNCTIONALITY_PRESERVATION_QA_CLOSURE_2026-09-10.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/GRAPH_CONTINUITY_AND_PROGRAM_ONLY_SCREENSHOT_QA_CLOSURE_2026-09-14.txt",
+    "dst": "docs/qa/GRAPH_CONTINUITY_AND_PROGRAM_ONLY_SCREENSHOT_QA_CLOSURE_2026-09-14.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/REPORT_QA_GUI_SMARTPHONE_2026-11-20.md",
+    "dst": "docs/qa/REPORT_QA_GUI_SMARTPHONE_2026-11-20.md",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/SCREENSHOT_LOCAL_SAVE_AND_CSV_CLEAN_FIRST_RUN_QA_CLOSURE_2026-09-12.txt",
+    "dst": "docs/qa/SCREENSHOT_LOCAL_SAVE_AND_CSV_CLEAN_FIRST_RUN_QA_CLOSURE_2026-09-12.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_Definitivo_2026-11-28/FILE_MODIFICATI.csv",
+    "dst": "docs/qa/Signal_Definitivo_2026-11-28/FILE_MODIFICATI.csv",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_Definitivo_2026-11-28/REPORT_FASE2.md",
+    "dst": "docs/qa/Signal_Definitivo_2026-11-28/REPORT_FASE2.md",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_Definitivo_2026-11-28/browser.log",
+    "dst": "docs/qa/Signal_Definitivo_2026-11-28/browser.log",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_Definitivo_2026-11-28/build.log",
+    "dst": "docs/qa/Signal_Definitivo_2026-11-28/build.log",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_Definitivo_2026-11-28/comparison.log",
+    "dst": "docs/qa/Signal_Definitivo_2026-11-28/comparison.log",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_Definitivo_2026-11-28/definitive_live.log",
+    "dst": "docs/qa/Signal_Definitivo_2026-11-28/definitive_live.log",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_Definitivo_2026-11-28/go.log",
+    "dst": "docs/qa/Signal_Definitivo_2026-11-28/go.log",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_Definitivo_2026-11-28/go_version.txt",
+    "dst": "docs/qa/Signal_Definitivo_2026-11-28/go_version.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_Definitivo_2026-11-28/js.log",
+    "dst": "docs/qa/Signal_Definitivo_2026-11-28/js.log",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_Definitivo_2026-11-28/matrix.log",
+    "dst": "docs/qa/Signal_Definitivo_2026-11-28/matrix.log",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_Definitivo_2026-11-28/race.log",
+    "dst": "docs/qa/Signal_Definitivo_2026-11-28/race.log",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_Definitivo_2026-11-28/vet.log",
+    "dst": "docs/qa/Signal_Definitivo_2026-11-28/vet.log",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/history/REPORT_QA_DOCKFIX_2026-11-20.md",
+    "dst": "docs/qa/history/REPORT_QA_DOCKFIX_2026-11-20.md",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/history/REPORT_QA_PREMIUM_GUI_2026-11-20.md",
+    "dst": "docs/qa/history/REPORT_QA_PREMIUM_GUI_2026-11-20.md",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/history/REPORT_QA_TABLET_GUI_2026-11-20.md",
+    "dst": "docs/qa/history/REPORT_QA_TABLET_GUI_2026-11-20.md",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/history/REPORT_QA_UNIFIED_GUI_2026-11-20.md",
+    "dst": "docs/qa/history/REPORT_QA_UNIFIED_GUI_2026-11-20.md",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/release/FINAL_CLOSURE_AUDIT_2026-09-08.txt",
+    "dst": "docs/release/FINAL_CLOSURE_AUDIT_2026-09-08.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/release/INDICE_DOCUMENTI_SPOSTATI_2026-11-20.txt",
+    "dst": "docs/release/INDICE_DOCUMENTI_SPOSTATI_2026-11-20.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/release/STABLE_RELEASE_VERIFICATION.txt",
+    "dst": "docs/release/STABLE_RELEASE_VERIFICATION.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/release/history/BUILD_INFO_BASE_LARGE_SCALE_2026-11-02.txt",
+    "dst": "docs/release/history/BUILD_INFO_BASE_LARGE_SCALE_2026-11-02.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/release/history/BUILD_INFO_DOCKFIX_2026-11-20.txt",
+    "dst": "docs/release/history/BUILD_INFO_DOCKFIX_2026-11-20.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/release/history/BUILD_INFO_PREMIUM_GUI_2026-11-20.txt",
+    "dst": "docs/release/history/BUILD_INFO_PREMIUM_GUI_2026-11-20.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/release/history/LEGGIMI_GUI_DOCKFIX_2026-11-20.txt",
+    "dst": "docs/release/history/LEGGIMI_GUI_DOCKFIX_2026-11-20.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/release/history/LEGGIMI_GUI_UNIFICATA_2026-11-20.txt",
+    "dst": "docs/release/history/LEGGIMI_GUI_UNIFICATA_2026-11-20.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/release/history/LEGGIMI_PREMIUM_GUI_2026-11-20.txt",
+    "dst": "docs/release/history/LEGGIMI_PREMIUM_GUI_2026-11-20.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/release/history/LEGGIMI_TABLET_GUI_CORRECTIVE.txt",
+    "dst": "docs/release/history/LEGGIMI_TABLET_GUI_CORRECTIVE.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/security/CSRF_SESSION_CLOSURE_AUDIT_2026-09-10.txt",
+    "dst": "docs/security/CSRF_SESSION_CLOSURE_AUDIT_2026-09-10.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/security/HTTPS_ONLY_CLEAN_FIRST_RUN_QA_CLOSURE_2026-09-11.txt",
+    "dst": "docs/security/HTTPS_ONLY_CLEAN_FIRST_RUN_QA_CLOSURE_2026-09-11.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/security/HTTPS_ONLY_TRANSPORT_QA_CLOSURE_2026-09-11.txt",
+    "dst": "docs/security/HTTPS_ONLY_TRANSPORT_QA_CLOSURE_2026-09-11.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/security/NOTE_SICUREZZA_LAN_VPN.txt",
+    "dst": "docs/security/NOTE_SICUREZZA_LAN_VPN.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_HoverFix_r7_2026-11-28/REPORT_R7.md",
+    "dst": "docs/qa/Signal_HoverFix_r7_2026-11-28/REPORT_R7.md",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_HoverFix_r7_2026-11-28/real_browser.json",
+    "dst": "docs/qa/Signal_HoverFix_r7_2026-11-28/real_browser.json",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_HoverFix_r7_2026-11-28/new_real_hover.png",
+    "dst": "docs/qa/Signal_HoverFix_r7_2026-11-28/new_real_hover.png",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_HoverFix_r7_2026-11-28/new_real_live_hover.png",
+    "dst": "docs/qa/Signal_HoverFix_r7_2026-11-28/new_real_live_hover.png",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_HoverFix_r7_2026-11-28/go.log",
+    "dst": "docs/qa/Signal_HoverFix_r7_2026-11-28/go.log",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_HoverFix_r7_2026-11-28/js.log",
+    "dst": "docs/qa/Signal_HoverFix_r7_2026-11-28/js.log",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_HoverFix_r7_2026-11-28/definitive_live.log",
+    "dst": "docs/qa/Signal_HoverFix_r7_2026-11-28/definitive_live.log",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Signal_HoverFix_r7_2026-11-28/matrix.log",
+    "dst": "docs/qa/Signal_HoverFix_r7_2026-11-28/matrix.log",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/release/LEGGIMI_PORTABLE_R9.txt",
+    "dst": "LEGGIMI.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "CHANGELOG_SIGNAL_HOVERFIX_R7_2026-11-28.txt",
+    "dst": "docs/release/CHANGELOG_SIGNAL_HOVERFIX_R7_2026-11-28.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "CHANGELOG_R9_2026-11-30.md",
+    "dst": "docs/release/CHANGELOG_R9_2026-11-30.md",
+    "transform": "copy"
+  },
+  {
+    "src": "LEGGIMI_R9_SCREENSHOT_RTT.txt",
+    "dst": "docs/guide/LEGGIMI_R9_SCREENSHOT_RTT.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "CHANGELOG_MEMORYFIX_R8_2026-11-28.txt",
+    "dst": "docs/release/CHANGELOG_MEMORYFIX_R8_2026-11-28.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/release/history/BUILD_INFO_R8_2026-11-28.txt",
+    "dst": "docs/release/history/BUILD_INFO_R8_2026-11-28.txt",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase10_Report.md",
+    "dst": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase10_Report.md",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase11_Report.md",
+    "dst": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase11_Report.md",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase2_Audit_statico.md",
+    "dst": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase2_Audit_statico.md",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase3_Analisi_visiva.md",
+    "dst": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase3_Analisi_visiva.md",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase4_Report.md",
+    "dst": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase4_Report.md",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase5_Report.md",
+    "dst": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase5_Report.md",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase6_Report.md",
+    "dst": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase6_Report.md",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase7_Report.md",
+    "dst": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase7_Report.md",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase8_Report.md",
+    "dst": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase8_Report.md",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase9_Report.md",
+    "dst": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/NOC_Atlas_r8_Fase9_Report.md",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/REPORT_R9.md",
+    "dst": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/REPORT_R9.md",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/FILE_MODIFICATI_R9.csv",
+    "dst": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/FILE_MODIFICATI_R9.csv",
+    "transform": "copy"
+  },
+  {
+    "src": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/CHECKLIST_COLLAUDO.md",
+    "dst": "docs/qa/Responsive_RTT_Batch_r9_2026-11-30/CHECKLIST_COLLAUDO.md",
+    "transform": "copy"
+  }
+]

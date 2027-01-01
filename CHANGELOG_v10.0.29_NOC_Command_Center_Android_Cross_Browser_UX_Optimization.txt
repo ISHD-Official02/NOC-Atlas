@@ -1,0 +1,63 @@
+v10.0.32 Windows NOC Command Center Android Landscape Chart Clipping Fix
+
+Base usata:
+- v10.0.28 Windows NOC Command Center Android Landscape Space Optimization
+
+Motivo della patch:
+- ottimizzare esclusivamente l'esperienza Android/mobile su Samsung Browser, Chrome Android, Edge Android e Firefox Android, in portrait e landscape, senza toccare Windows desktop.
+
+Perché solo Android:
+- il desktop Windows della v10.0.28 deve rimanere invariato; le nuove regole sono scoped su android-mobile/browser class e media query mobile.
+
+Browser Android target:
+- Samsung Browser
+- Chrome Android
+- Edge Android
+- Firefox Android
+
+File funzionali modificati:
+- web/style.css
+- web/app.js
+- web/index.html solo riferimenti versione/about
+- web/sw.js cache
+- internal/core/app.go solo versione
+
+CSS Android cross-browser aggiunto/modificato:
+- classi browser Android: samsung-browser, chrome-android, edge-android, firefox-android
+- classi UX: android-cross-browser-ux-v1029, android-mobile, mobile-portrait, mobile-landscape, mobile-compact-height
+- fallback mobile per viewport/safe-area/bottom navigation/topbar/scroll/overflow/canvas
+
+Helper JS browser/mobile/orientation:
+- rilevamento Android/browser con classi body/html
+- variabili viewport --app-vh, --visual-vh, --visual-vw, --mobile-nav-height, --mobile-landscape-nav-height, --safe-bottom
+- refresh layout/canvas dopo resize/orientationchange/visualViewport senza refresh dati aggressivo
+
+Migliorie per browser:
+- Samsung Browser: mantenuta gestione toolbar, safe-area, landscape basso e visualViewport.
+- Chrome Android: fallback viewport/safe-area e classi dedicate.
+- Edge Android: fallback viewport/safe-area e classi dedicate.
+- Firefox Android: fallback scrollbar/backdrop/min-width/overflow solo mobile.
+
+Migliorie per viste Android:
+- portrait: layout coerente, bottom nav non sovrapposta, topbar compatta.
+- landscape: spazio utile maggiore, bottom nav più sottile, grafici/card più proporzionati.
+- Dashboard Android: KPI/grafici/liste mantenuti leggibili senza nuovi grafici.
+- Destinazioni Android: card e pulsanti target compatti, azioni complete ma meno pesanti.
+- Monitor Android: grafico/canvas adattivi, asse X più pulito in altezza ridotta.
+- WinMTR Android: card hop più compatte e leggibili, nessuna modifica engine/calcoli.
+
+Cosa NON è stato toccato:
+- Windows desktop layout/grafici/topbar/sidebar/Dashboard/Destinazioni/Live Monitor/WinMTR/Eventi
+- backend Go
+- API operative
+- API sospensione/ripresa target
+- Avvia/Ferma monitoraggio
+- scheduler 300+
+- core ICMP
+- Packet Loss RAW
+- WinMTR engine/calcoli
+- storico/eventi/import/export/CSV
+- sicurezza LAN/token
+
+Risultato finale:
+- candidata v10.0.30 Android-only per compatibilità UX cross-browser mobile.

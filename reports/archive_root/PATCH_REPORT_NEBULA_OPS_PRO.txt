@@ -1,0 +1,14 @@
+NOC Material Pro Network Suite
+Patch: v2.6.0 Helix Ops Stable
+
+Obiettivo:
+- Trasformare Nebula Sentinel in una GUI più tecnica, professionale e leggibile.
+
+Interventi principali:
+1. Nuova identità: Helix Ops.
+2. Palette meno scura e più adatta a monitoraggio operativo.
+3. Contrasto testi aumentato per titoli, label, valori, tabella e timeline.
+4. Riduzione ulteriore di glow, blur e trasparenze sovrapposte.
+5. Grafico centrale più tecnico: linea cyan, area più leggera, griglia più chiara.
+6. Monitor list e timeline eventi ottimizzate per lettura rapida.
+7. Package one-click aggiornato con script v2.5.

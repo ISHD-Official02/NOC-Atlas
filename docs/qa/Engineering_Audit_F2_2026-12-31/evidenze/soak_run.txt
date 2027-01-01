@@ -1,0 +1,4 @@
+/home/claude/w/f2/tools/e2e_soak.py:27: DeprecationWarning: ssl.TLSVersion.TLSv1 is deprecated
+  c.set_ciphers("ALL:@SECLEVEL=0"); c.minimum_version=c.maximum_version=v
+/home/claude/w/f2/tools/e2e_soak.py:27: DeprecationWarning: ssl.TLSVersion.TLSv1_1 is deprecated
+  c.set_ciphers("ALL:@SECLEVEL=0"); c.minimum_version=c.maximum_version=v

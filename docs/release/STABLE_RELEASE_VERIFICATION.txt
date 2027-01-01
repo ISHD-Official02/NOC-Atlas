@@ -1,0 +1,379 @@
+NOC Atlas v1.0.0 Stable - Verifica tecnica finale
+=================================================
+
+UNIFIED ANDROID CROSS-BROWSER HORIZONTAL SCROLL - 13/09/2026
+-------------------------------------------------------------
+Versione invariata: 1.0.0-stable.
+PASS: marker runtime Android v1096 e v1097 presenti.
+PASS: chiusura CSS collocata dopo tutti i layer responsive legacy.
+PASS: .main Android phone/tablet usa overflow-x:auto e overflow-y:auto.
+PASS: touch-action X+Y ripristinato lungo la catena degli antenati.
+PASS: WinMTR mantiene tabella >=1360 px e scrollport indipendente.
+PASS: nessun controller Touch/Pointer JavaScript dedicato al drag.
+PASS: cache HTML/JS/Service Worker stable-unified-xscroll-r6 coerente.
+PASS: screenshot locale/server e HTTPS-only protetti dai regression test.
+PASS: primo avvio reale con 0 CSV e inventari Monitor/WinMTR vuoti.
+PASS: gofmt, go vet, go test, shuffle count=10 e race detector.
+PASS: due rebuild Windows x64 GUI/DEBUG byte-per-byte identici.
+NOCAtlas.exe SHA-256: a9147a338560cf2b0b4b61311e850c23cc2286cef3c50dd078c592efdbb3eb73
+NOCAtlas_DEBUG.exe SHA-256: e356193ae760f97a6ffd7267319246de2685876f9d835d31636d9a909a5ec06c
+
+Limite: la conferma finale del gesto fisico a un dito deve essere eseguita sul
+Galaxy reale con Chrome/Chrome Beta, Edge, Firefox e Samsung Internet.
+
+Data audit/package: 2026-09-08
+Versione applicazione: 1.0.0-stable (INVARIATA)
+Toolchain del rebuild Final Closure: Go 1.27.1 linux/amd64; target Windows amd64, CGO disabled.
+
+CONTROLLI AUTOMATICI - PASS
+- gofmt check su tutti i file Go
+- go vet ./...
+- go test -count=1 ./...
+- go test -race -count=1 ./...
+- 10 cicli go test -shuffle=on -count=1 ./...
+- test Stop Generation Safety dedicati, count=100
+- test CSV security dedicati (core/server), count=100
+- test /connect LAN boundary (LAN privata 200 / IP pubblico 403), count=100
+- test server-owned ID / collisioni Monitor+WinMTR, count=100
+- test query-token boundary: API normali ed export/download rifiutano ?token=; header/session auth PASS, count=100
+- GitHub Actions pinning a commit SHA immutabili verificati
+- node --check web/app.js
+- node --check web/sw.js
+- node web/stable_v100_graph_test.js
+- node web/stable_v100_auth_transport_test.js
+- build Windows x64 GUI NOCAtlas.exe
+- build Windows x64 console NOCAtlas_DEBUG.exe
+- smoke test server da sorgente: health 200; API protetta 401 senza token; API normale 401 con token in query;
+  API normale 200 con X-NOC-Token; API/export con token in query 401; CREATE Monitor/WinMTR con ID client
+  restituiscono ID server-owned e non riutilizzano il valore fornito dal client.
+
+STOP GENERATION SAFETY
+- Riprodotto il caso limite pre-fix: un risultato gia in-flight poteva arrivare dopo StopLatency()
+  o dopo lo stop dell'ultimo target con la stessa schedulerGeneration.
+- StopLatency() e lo stop dell'ultimo monitor invalidano ora esplicitamente la generazione corrente.
+- Il risultato tardivo viene scartato come stale/no-sample.
+- Lo stato resta PAUSED.
+- Non viene aggiunto history post-stop.
+- Sent/Received/Lost, Packet Loss RAW, downEvents e downtime non vengono alterati.
+
+PACKET LOSS RAW / FAKE LOSS
+- Sent aumenta soltanto quando il motore ha realmente tentato un ICMP.
+- DNS ERROR, ICMP ERROR, ICMPV6 ERROR, CANCELLED, UNSUPPORTED, IPV6 NON SUPPORTATO
+  e scheduler/no-sample non possono aumentare Sent e non generano Packet Loss RAW.
+- Un vero timeout Windows IP_REQ_TIMED_OUT (11010) resta Sent senza Received e quindi loss reale.
+- WinMTR usa la stessa classificazione e gli errori locali non creano hop fittizi.
+
+DOWNTIME
+- Il downtime runtime e storico e sample-based.
+- Un timeout reale da 30 s contribuisce 30 s.
+- Pause, stop, DNS/no-send, backpressure, scheduler skip e errori locali interrompono la
+  continuita della misura senza far crescere il downtime a orologio.
+- I bucket 7d/30d sommano la durata reale dei campioni persi, non l'intero bucket.
+
+TEST 30 GIORNI / GRAFICO LONG-RANGE
+- Preservati i test sintetici su circa 30 giorni / oltre 86.000 campioni.
+- Preservate aggregazione 24h/7d/30d, medie pesate e downsampling adattivo.
+- Preservati i fix Android full-width, rotazione, footer e Y-axis gutter della v10.0.95.
+- web/stable_v100_graph_test.js: PASS.
+
+SICUREZZA / PERSISTENZA
+- Token API e sessione: crypto/rand fail-closed.
+- Password Admin: hash PBKDF2; procedura LAN first-setup protetta dalla reinterpretazione cmd.exe.
+- Errori di flush/salvataggio propagati nei percorsi critici.
+- Accesso LAN mantiene autenticazione e firewall LocalSubnet.
+
+CSV / EXPORT SECURITY
+- Target Inventory e Reliability CSV neutralizzano i campi testuali con prefissi = + - @.
+- Latency Graph CSV usa encoding/csv invece della serializzazione manuale con fmt %%q.
+- Virgole e virgolette nei campi vengono serializzate secondo il formato CSV.
+- Regression test dedicati e ripetizione count=100: PASS.
+
+CI / LAN HARDENING
+- checkout/setup-go/setup-node sono fissati a SHA immutabili delle release ufficiali.
+- AVVIA_LAN_PRODUZIONE.cmd non contiene validazioni IPv4 aggiuntive: e la variante
+  known-good del 07/09 ripristinata byte-per-byte dopo i falsi rifiuti osservati su Windows.
+- /connect resta diagnostico senza token, ma solo dopo il controllo localhost/LAN/VPN privata; IP pubblici: 403.
+- Le regole Windows Firewall sono raggruppate in 'NOC Atlas' e la rimozione e selettiva.
+
+ID OWNERSHIP / API AUTH TRANSPORT
+- CREATE Monitor e CREATE WinMTR ignorano ID forniti dal client: l'identificatore e server-owned.
+- Collisioni di ID generati vengono risolte senza overwrite; gli ID persistiti esistenti restano compatibili.
+- UPDATE richiede ID esistente e non puo creare duplicati host/target accidentali.
+- DUPLICATE Monitor/WinMTR e riutilizzo del vecchio host/target dopo UPDATE sono coperti da regression test.
+- Import Monitor assegna ID contro la mappa live e non puo sovrascrivere un monitor che conserva un vecchio ID.
+- Le API normali e gli export/download rifiutano autenticazione ?token=.
+- I download frontend usano fetch + Blob con X-NOC-Token o sessione autenticata.
+- Il bootstrap locale usa #token= e viene scambiato una sola volta con cookie noc_session HttpOnly SameSite=Lax;
+  dopo lo scambio riuscito viene rimosso dal sessionStorage.
+- Le sessioni browser server-side sono bounded a 256.
+- Regression test lifecycle ID/import, auth transport/session e query-token boundary: PASS.
+
+BUILD SNAPSHOT - SECURITY & DETERMINISM CLOSURE 08/09/2026 (HISTORICAL)
+- The hashes in this subsection identify the 08/09/2026 Security & Determinism Closure snapshot.
+- The current 10/09/2026 CSRF & Session Closure hashes are recorded in the final subsection below.
+- NOCAtlas.exe: PE32+ GUI x86-64.
+- NOCAtlas_DEBUG.exe: PE32+ console x86-64.
+- Versione runtime incorporata: 1.0.0-stable.
+- Compilatore del rebuild: Go 1.27.1 linux/amd64.
+- go.mod baseline: go 1.27.1.
+- CGO: disabled per Windows amd64.
+- Due rebuild indipendenti: byte-per-byte identici.
+- go version -m: go1.27.1 su GUI e DEBUG.
+- NOCAtlas.exe SHA-256: 74f99ba51d946b4f6747d6b8850ca2a9b5d6971115c2ee7d57aeb877b4980d1b
+- NOCAtlas_DEBUG.exe SHA-256: 54531dd7118362d9437251e2adcd5ff2bbd8997ccf02e34a3794f6ccbbd7e044
+
+LIMITI REALI DELLA VERIFICA
+- Il build Windows e cross-compiled e verificato staticamente in questo ambiente.
+- Il test fisico finale su Windows 10/11 e il soak test reale di lunga durata restano necessari
+  per convalidare le API ICMP native, WinMTR, LAN e comportamento hardware reale.
+
+2026-09-08 LAN launcher known-good rollback
+-------------------------------------------
+After real Windows testing showed that both added IPv4 validation variants could block the
+launcher, AVVIA_LAN_PRODUZIONE.cmd was restored byte-for-byte to the known-working 2026-09-07
+v1.0.0 Stable launcher. No added IPv4 validation layer remains in this CMD. The NOC Atlas
+application binaries and runtime core behavior are unchanged; version remains 1.0.0-stable.
+Known-good launcher SHA-256: 35156ab2088fb8f8bdb88b541d507cd65695ffdddc908df5f562a651ae6fa4da
+
+2026-09-08 Final Closure / Go 1.27.1 refresh
+----------------------------------------------
+- Toolchain ufficiale Go 1.27.1 verificata e usata realmente.
+- go.mod aggiornato a go 1.27.1.
+- Due non-constant format string emerse con il nuovo go vet sono state corrette con passaggio %%s esplicito.
+- Stabilizzato cleanup del test import che poteva lasciare scheduler attivo durante TempDir cleanup.
+- Lifecycle ID CREATE/UPDATE/DUPLICATE/import, rate limiting bounded e session/auth transport completati.
+- Race detector: PASS su root/core/network/server.
+- 10 cicli shuffled: PASS su root/core/network/server.
+- Gruppi Final Closure core/server count=100: PASS.
+- Smoke test Go 1.27.1: health 200, no-auth 401, header auth 200, query-token normal API 401.
+- Launcher LAN non modificato e resta known-good.
+- Per dettagli: docs\release\FINAL_CLOSURE_AUDIT_2026-09-08.txt.
+
+
+Security & Determinism Closure verification - 08/09/2026
+--------------------------------------------------------
+PASS: ambiguous duplicate-host Monitor import is deterministic and fail-safe; count=100.
+PASS: bootstrap launch transport uses #token= fragment, not ?token=.
+PASS: first bootstrap exchange 200; replay of same secret 401.
+PASS: bootstrap bearer cannot authenticate normal API/export requests (401).
+PASS: session HttpOnly authenticates normal API/export requests (200).
+PASS: Service Worker cache is explicit-static-only and rejects query/arbitrary request keys.
+PASS: local BUILD_WINDOWS_X64.cmd includes auth transport regression.
+PASS: Go 1.27.1 gofmt/vet/test/race/shuffle and closure stress tests.
+PASS: independent Windows rebuilds byte-per-byte identical.
+NOCAtlas.exe SHA-256: 74f99ba51d946b4f6747d6b8850ca2a9b5d6971115c2ee7d57aeb877b4980d1b
+NOCAtlas_DEBUG.exe SHA-256: 54531dd7118362d9437251e2adcd5ff2bbd8997ccf02e34a3794f6ccbbd7e044
+Launcher LAN corrente verificato SHA-256: 35156ab2088fb8f8bdb88b541d507cd65695ffdddc908df5f562a651ae6fa4da
+Version unchanged: 1.0.0-stable.
+
+
+CSRF & SESSION CLOSURE VERIFICATION - 10/09/2026
+------------------------------------------------
+Version unchanged: 1.0.0-stable.
+PASS: exact same-origin browser mutation accepted.
+PASS: same host/IP on different port rejected (403).
+PASS: Sec-Fetch-Site=same-site rejected on mutation (403).
+PASS: Sec-Fetch-Site=cross-site rejected on mutation (403).
+PASS: Origin:null rejected on mutation (403).
+PASS: cross-origin Referer fallback rejected (403).
+PASS: native/local request without browser metadata remains compatible.
+PASS: centralized API method policy; wrong methods return 405 + Allow.
+PASS: dashboard security/session setting change revokes all pre-existing sessions.
+PASS: current authenticated admin receives a newly generated rotated HttpOnly session.
+PASS: password change invalidates the pre-change session and new password login succeeds.
+PASS: non-security settings do not rotate/invalidate sessions.
+PASS: CSRF/session/method tests count=100.
+PASS: existing bootstrap/rate-limit/connect security group count=100.
+PASS: core Stop/CSV/ID/import closure group count=100.
+PASS: Go 1.27.1 gofmt/vet/test/race/shuffle.
+PASS: JS syntax, graph regression and auth transport regression.
+PASS: public GUI build is NON-STRIPPED; `go tool nm` exposes Go symbols; no -s/-w used.
+PASS: two independent Windows x64 builds are byte-for-byte identical.
+
+NOCAtlas.exe SHA-256: 13c7722c4febf912aa15b23eb227406a01001dea82891ecfd7b49203d8d7819d
+NOCAtlas_DEBUG.exe SHA-256: 2c6a0daa5f1877b59b962637e8f55916a777386cfa83ee4c85823e1cf2fe729b
+Launcher LAN corrente verificato SHA-256: 35156ab2088fb8f8bdb88b541d507cd65695ffdddc908df5f562a651ae6fa4da
+
+HTTP + HTTPS + Tailscale Dual Transport QA Closure - 10/09/2026 (STORICO, SUPERATO)
+----------------------------------------------------------------
+Versione verificata: 1.0.0-stable (numero versione non modificato).
+
+Verifiche finali aggiuntive:
+- HTTP e HTTPS nativo avviati simultaneamente: PASS (200 su entrambi);
+- TLS automatico self-signed + SAN localhost/loopback + reuse: PASS;
+- coppia cert/key custom incompleta: rifiutata come previsto;
+- Tailscale Serve simulation da proxy loopback con X-Forwarded-Proto=https: PASS;
+- Origin HTTPS mutativo dietro proxy trusted: PASS senza disabilitare CSRF;
+- cookie HTTPS noc_session_secure con HttpOnly/Secure/SameSite=Lax: PASS;
+- sessione HTTP noc_session separata dalla sessione HTTPS: PASS;
+- X-Forwarded-* spoofati da client LAN non-loopback: non trusted / boundary PASS;
+- local-only + client remoto forwarded: HTTP 403 PASS;
+- gofmt: PASS;
+- go vet ./...: PASS;
+- go test ./...: PASS;
+- go test -race package core/network/server: PASS;
+- internal/server ripetuto 20 cicli: PASS;
+- JavaScript syntax + graph regression + auth transport regression: PASS;
+- due rebuild Windows x64 indipendenti: byte-per-byte identici.
+
+Binari correnti:
+NOCAtlas.exe SHA-256: 6e7e305c90b71c4b02576c1ead11042ac40558d18fdfcfd34dc15b5118e61099
+NOCAtlas_DEBUG.exe SHA-256: 49c9e0c59759e8271fb3dbc02d9bc9a213a6c6884b1f564bf4874478d7268d61
+
+Vedere HTTPS_TAILSCALE_DUAL_TRANSPORT_QA_CLOSURE_2026-09-10.txt per architettura,
+trust boundary e istruzioni Tailscale Serve.
+
+HTTPS-FIRST DEFAULT TRANSPORT + SINGLE-INSTANCE QA - 10/09/2026
+---------------------------------------------------------------
+Versione: 1.0.0-stable invariata.
+- Default settings: dashboardTransportMode=https, HTTP service 55280, HTTPS 55281: PASS.
+- Solo HTTPS remoto: HTTP bind 127.0.0.1 only; HTTPS bind rete: PASS.
+- HTTP diretto loopback -> 307 temporaneo a HTTPS: PASS.
+- Proxy locale trusted con X-Forwarded-Proto=https -> backend HTTP servito: PASS.
+- HTTP + HTTPS selezionabile manualmente: PASS.
+- Solo HTTP selezionabile manualmente: PASS.
+- TLS failure in Solo HTTPS: nessun downgrade plaintext LAN, recovery localhost: PASS.
+- Tailscale Serve compatibility/CSRF/Secure cookie regression: PASS.
+- Single-instance Linux runtime: seconda istanza non avviata: PASS.
+- Windows amd64 cross-compile con Go 1.27.1: PASS.
+
+FINAL HTTPS-FIRST REBUILD VERIFICATION - 10/09/2026
+----------------------------------------------------
+Versione applicazione invariata: 1.0.0-stable.
+PASS: fresh install default = Solo HTTPS.
+PASS: existing legacy settings preserve prior HTTP/HTTPS selection during migration.
+PASS: HTTP service 55280 stays loopback-only in Solo HTTPS; HTTPS network listener uses 55281.
+PASS: HTTP + HTTPS and Solo HTTP remain manually selectable.
+PASS: Tailscale Serve proxy login, Secure cookie, same-origin CSRF mutation and authenticated API.
+PASS: Dashboard Access reports Tailscale backend port 55280 separately from native HTTPS 55281.
+PASS: TLS failure leaves localhost recovery only and never exposes plaintext LAN automatically.
+PASS: single-instance Linux runtime guard.
+PASS: firewall helper HTTPS-first retains LocalSubnet restriction and handles HTTP/backend + HTTPS ports.
+PASS: LAN connectivity/port diagnostic helpers follow transport mode and primary LAN URL.
+PASS: gofmt, go vet, go test, race detector, shuffled tests, server x20, JS regressions.
+PASS: Windows GUI and DEBUG builds deterministic; Linux amd64 QA smoke build deterministic (not packaged as a production Linux release).
+PASS: Windows GUI PE subsystem and version resources present; binary non-stripped.
+
+NOCAtlas.exe SHA-256: fd8aaa6e2319c3f0b7a17d3e152bfe4e48434d3d25d9b0ff99c3613dd44244b5
+NOCAtlas_DEBUG.exe SHA-256: 7d6590a12309d2a0cf1540b0aa6f4aef6a0954fd48561c59fb9a4d02cf35dad2
+Linux amd64 QA smoke binary (not packaged) SHA-256: e1eb614dc7e4deea17512aba39abd55e52df42cd7bfc6d3d35574837ef23839c
+
+HTTPS-ONLY DEFINITIVE TRANSPORT VERIFICATION - 11/09/2026 (STATO CORRENTE)
+============================================================================
+PASS: versione invariata 1.0.0-stable.
+PASS: singolo listener dashboard HTTPS nativo; nessun listener HTTP/loopback plaintext.
+PASS: vecchi modi HTTP-only e HTTP+HTTPS non riattivabili da UI o impostazioni legacy.
+PASS: errore TLS senza downgrade/fallback HTTP.
+PASS: LAN/VPN/Tailscale mantenuti tramite HTTPS nativo.
+PASS: screenshot/WinMTR/ICMP/storico/import-export/Android preservati.
+PASS: nessun file .csv nel sorgente release e nessun CSV destinazioni predefinito nel pacchetto.
+PASS: gofmt/vet/test/shuffle x10/race + regressioni JavaScript.
+PASS: runtime smoke HTTPS: /connect 200 su TLS, plaintext sulla porta TLS rifiutato.
+PASS: due build Windows GUI e DEBUG byte-per-byte identiche.
+NOCAtlas.exe SHA-256: 69d3ce00bbc63fc3e4459cc4b6fc934feeaee00490ff2e6b4e6f1149809a0f23
+NOCAtlas_DEBUG.exe SHA-256: 3bff9bb6dc867ac54464a527a5ba5e3bf2128d085512327433309683565bbe8e
+Vedere docs\security\HTTPS_ONLY_TRANSPORT_QA_CLOSURE_2026-09-11.txt.
+
+
+HTTPS-ONLY UI + PRIMO AVVIO PULITO - 11/09/2026 (STATO CORRENTE)
+=================================================================
+- Nel menu Protocollo dashboard rimane una sola voce: Solo HTTPS - predefinito.
+- Le voci HTTP + HTTPS e Solo HTTP legacy/compatibilita non sono presenti nella UI attiva.
+- La cache Service Worker usa un nuovo namespace, cosi il browser sostituisce la vecchia UI dopo l'aggiornamento.
+- Una installazione/cartella dati nuova parte con 0 destinazioni Monitor e 0 target WinMTR.
+- La struttura runtime data resta completa: settings.json, events.json, monitors.json, mtr_targets.json e le cartelle exports/screenshots, history, reports, logs, backup e settings vengono mantenute/ricreate.
+- monitors.json e mtr_targets.json partono come array vuoti []; non vengono rimossi i file/cartelle necessari a screenshot, export, storico e runtime.
+- Nessun CSV di destinazioni e incluso nel pacchetto e nessun CSV viene generato al primo avvio.
+- L'utente finale aggiunge/importa manualmente le proprie destinazioni.
+- Screenshot, monitoraggio, WinMTR, storico, grafici, LAN/VPN/Tailscale e autenticazione non sono stati rimossi o degradati.
+- Versione applicazione invariata: 1.0.0-stable.
+- QA: docs\security\HTTPS_ONLY_CLEAN_FIRST_RUN_QA_CLOSURE_2026-09-11.txt
+
+
+FINAL TEST CANDIDATE 1 VERIFICATION - 12/09/2026
+=================================================
+Versione applicazione invariata: v1.0.0 / 1.0.0-stable.
+Closure esclusivamente di build, documentazione e packaging.
+
+PASS: nessuna modifica ai file di produzione Go/JavaScript/HTML/CSS.
+PASS: Source GUI = EXE_ONLY GUI = due build indipendenti del sorgente corrente.
+PASS: Source DEBUG = due build DEBUG indipendenti del sorgente corrente.
+PASS: gofmt, go vet, go test, shuffle x10 e race detector.
+PASS: core closure count=100 e server/security closure count=100.
+PASS: profili/import/scheduler 300/321/500 target count=25.
+PASS: sintassi e regressioni JavaScript.
+PASS: runtime HTTPS pulito, TLS 1.2, API protette e nessun HTTP plaintext.
+PASS: 0 destinazioni Monitor, 0 target WinMTR e 0 CSV al primo avvio.
+PASS: manifesti SHA-256 rigenerati dopo il congelamento dei pacchetti.
+
+NOCAtlas.exe SHA-256:
+d5108eaa5affca96dd5fabfe880b00f3ba22dcdef05aba7a07da44426f16fe71
+
+NOCAtlas_DEBUG.exe SHA-256 (solo Source):
+70157e6075f00e1ff8c00f85a2e2e8c50aad08a860bdd949638557be10aa3744
+
+Dettagli completi: docs\qa\FINAL_TEST_CANDIDATE_1_QA_CLOSURE_2026-09-12.txt
+
+
+SCREENSHOT LOCAL SAVE + CSV-CLEAN FIRST RUN VERIFICATION - 12/09/2026
+=====================================================================
+PASS: versione invariata v1.0.0 / 1.0.0-stable.
+PASS: screenshot scritto atomicamente in data/exports/screenshots sul PC/server.
+PASS: lo stesso PNG resta disponibile come attachment autenticato per export/manuale, ma il pulsante Screenshot non lo scarica automaticamente nel browser/dispositivo.
+PASS: risposta download PNG byte-per-byte identica al file salvato.
+PASS: nomi con traversal, slash/backslash o estensione non PNG rifiutati.
+PASS: cache frontend aggiornata a https-only-data-r4.
+PASS: avvio reale da cartella portable nuova con 0 file .csv nell'intero albero runtime.
+PASS: 0 file .csv nel Source e nell'EXE_ONLY prima del packaging.
+PASS: import/export CSV preservato e mai eseguito automaticamente all'avvio.
+PASS: gofmt, vet, test, shuffle x10, race e regressioni JavaScript.
+PASS: doppie build Windows GUI/DEBUG byte-per-byte identiche.
+
+NOCAtlas.exe SHA-256:
+9ad0e7109b5f50ebb7834e6ca2172625f50952604e5ddec70517fcbd93614519
+
+NOCAtlas_DEBUG.exe SHA-256 (solo Source):
+390bd9fe57765e463e0af856eed0afd51bfda62d712cf15403560ae6faba09eb
+
+Dettagli: docs\qa\SCREENSHOT_LOCAL_SAVE_AND_CSV_CLEAN_FIRST_RUN_QA_CLOSURE_2026-09-12.txt
+
+
+ANDROID DOCUMENT HORIZONTAL SCROLL VERIFICATION - 13/09/2026
+==============================================================
+PASS: versione invariata v1.0.0 / 1.0.0-stable.
+PASS: il documento Android e l'unico scroll owner esterno X/Y.
+PASS: area centrale con overflow reale e limitato in portrait e landscape.
+PASS: attivazione indipendente dalla classificazione temporanea phone/tablet.
+PASS: tabelle e WinMTR conservano scrollport nativi indipendenti.
+PASS: bottom navigation, controlli e scroll verticale preservati.
+PASS: nessun controller gesture JavaScript, preventDefault o scrollLeft manuale.
+PASS: backend, ICMP, Packet Loss, scheduler, WinMTR, storico, screenshot,
+      autenticazione, HTTPS, LAN/VPN/Tailscale e desktop non modificati.
+PASS: node syntax, regression graph/auth/scroll, gofmt, vet, test, shuffle x10,
+      race detector, screenshot x20 e primo avvio pulito x100.
+PASS: runtime HTTPS reale 200, Monitor/WinMTR vuoti e 0 CSV.
+PASS: doppie build Windows GUI/DEBUG byte-per-byte identiche.
+
+NOCAtlas.exe SHA-256:
+f31009150272691924fd9189d235fb40689559d94e5e710febfdb4f96b20d958
+
+NOCAtlas_DEBUG.exe SHA-256 (solo Source):
+f3f42442bea24ec0c7ec0fab9e186cf4f1460e281d635572e60063fd312da87e
+
+Dettagli: docs\qa\ANDROID_DOCUMENT_HORIZONTAL_SCROLL_QA_CLOSURE_2026-09-13.txt
+
+GRAPH CONTINUITY + PROGRAM-ONLY SCREENSHOT VERIFICATION - 14/09/2026
+====================================================================
+PASS: versione applicazione invariata 1.0.0-stable.
+PASS: watchdog rileva ENGINE RUNNING con Central Paced Scheduler non attivo.
+PASS: watchdog rileva assenza prolungata di avanzamento scheduler.
+PASS: soglia adattiva non classifica falsamente un target con intervallo 1 ora.
+PASS: repair limitato ai gate runtime in-flight/next-check e replan degli stessi target.
+PASS: pulsante Screenshot non avvia piu il download automatico browser/device.
+PASS: salvataggio server resta in data/exports/screenshots con PNG validation e write atomica.
+PASS: graph/auth/Android-scroll/screenshot regressions.
+PASS: go vet, go test, shuffle x5 e race core/network/server.
+PASS: doppia build Windows GUI/DEBUG byte-per-byte identica con Go 1.27.1.
+NOCAtlas.exe SHA-256: f8b131a10496e2f05e7ca13f5a560b39fbd42a3be8df61db80c9a263cf452a12
+NOCAtlas_DEBUG.exe SHA-256: 4c899641d15ffae6e23f4169fc3245a0712626aa7496e7e2dc6f2ad22106fa9e
+Dettagli: docs\qa\GRAPH_CONTINUITY_AND_PROGRAM_ONLY_SCREENSHOT_QA_CLOSURE_2026-09-14.txt

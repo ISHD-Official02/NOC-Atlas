@@ -1,0 +1,55 @@
+    zz_repro_test.go:34: destinazioni perse dopo crash: 0; monitors.json=[]
+--- FAIL: TestR01CrashWindowKeepsMonitors (0.01s)
+    zz_repro_test.go:46: tentativo 1: storico bloccato in modo permanente: history incomplete tail: /tmp/TestR02IncompleteTailDoesNotStopHistory1538684355/001/m_1_history.jsonl
+--- FAIL: TestR02IncompleteTailDoesNotStopHistory (0.00s)
+    zz_repro_test.go:77: timeout del vecchio host 192.0.2.1 attribuito al nuovo host: sent=1 resolvedIP=192.0.2.1
+--- FAIL: TestR04UpdateMonitorRejectsOldHostSample (0.02s)
+    zz_repro_test.go:87: contatori incoerenti dopo reset: sent=0 timeout=50 dns=4 noSample=3
+--- FAIL: TestR05GraphResetCountersCoherent (0.00s)
+    zz_repro_test.go:98: WinMTR rallentato per sempre (250ms per sonda) da un monitor fermo da 24 h
+--- FAIL: TestR07ThrottleIgnoresStoppedMonitor (0.00s)
+    zz_repro_test.go:125: dopo l'eliminazione di 1 destinazione, 27/39 destinazioni saltano un intero ciclo di 30 s
+--- FAIL: TestR08DeleteDoesNotSkipCycle (0.00s)
+    zz_repro_test.go:131: etichetta troncata a metà carattere: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\xc3"
+--- FAIL: TestR09LabelKeepsUTF8 (0.00s)
+    zz_repro_test.go:139: IP_STATUS 11004 ricevuto dalla rete classificato come 'nessun campione' (ICMP STATUS): interruzione nascosta
+    zz_repro_test.go:139: IP_STATUS 11005 ricevuto dalla rete classificato come 'nessun campione' (ICMP STATUS): interruzione nascosta
+    zz_repro_test.go:139: IP_STATUS 11012 ricevuto dalla rete classificato come 'nessun campione' (ICMP STATUS): interruzione nascosta
+    zz_repro_test.go:139: IP_STATUS 11040 ricevuto dalla rete classificato come 'nessun campione' (ICMP STATUS): interruzione nascosta
+--- FAIL: TestR10RemoteICMPErrorsCountAsUnanswered (0.00s)
+    zz_repro_test.go:147: host "-t" accettato e passato come opzione a ping.exe ("-t")
+    zz_repro_test.go:147: host "-6" accettato e passato come opzione a ping.exe ("-6")
+    zz_repro_test.go:147: host "-n" accettato e passato come opzione a ping.exe ("-n")
+--- FAIL: TestR12DiagnosticHostRejectsOptions (0.00s)
+    zz_repro_test.go:156: min/avg/max=10/90/25, atteso 10/25/90
+    zz_repro_test.go:156: min/avg/max=10/90/25, atteso 10/25/90
+--- FAIL: TestR13WindowsPingOrder (0.00s)
+    zz_repro_test.go:182: limite salvato 40, effettivo 24 anche dopo il riavvio del monitoraggio
+--- FAIL: TestR18NewPingLimitAppliedOnRestart (0.01s)
+    zz_repro_test.go:192: incidente aperto da 2 h riportato con durata 0s
+--- FAIL: TestR19IncidentStart (0.00s)
+    zz_repro_test.go:201: campioni di un monitor eliminato rimessi in coda e riscritti su disco
+--- FAIL: TestR20DeletedMonitorLeavesNoQueue (0.00s)
+    zz_repro_test.go:211: destinazione irraggiungibile mai conteggiata: sent=0 unknown=1
+--- FAIL: TestR21DirectProbeUnreachable (0.00s)
+    zz_repro_test.go:226: nuovo host mai interrogato ma Packet Loss=100% (5m 100%) ereditato dal precedente
+--- FAIL: TestR23HostChangeDoesNotInheritLoss (0.00s)
+    zz_repro_test.go:239: backup non riuscito ("") ma storico eliminato ugualmente, esito OK=true
+--- FAIL: TestR25ResetAbortsWithoutBackup (0.01s)
+    zz_repro_test.go:261: dopo la retention resta l'evento 49 come più recente, atteso 79: eliminati i più nuovi
+--- FAIL: TestR06MTRRetentionKeepsNewestEvents (62.01s)
+FAIL
+FAIL	nocmaterialpro.local/suite/internal/core	62.073s
+    zz_repro_test.go:16: annullamento locale (lookup atlas-repro.invalid: operation was canceled) memorizzato come errore DNS per 30 s: "lookup atlas-repro.invalid: operation was canceled"
+--- FAIL: TestR11CancelledLookupIsNotCached (0.00s)
+FAIL
+FAIL	nocmaterialpro.local/suite/internal/network	0.004s
+    zz_repro_test.go:51: 40 password verificate prima del blocco; limite previsto 5
+--- FAIL: TestR14ParallelLoginCannotBypassLockout (4.04s)
+    zz_repro_test.go:61: PC locale escluso dalla dashboard da 12 client LAN non autenticati: HTTP 503
+--- FAIL: TestR15LoopbackNotLockedOutByLANClients (0.13s)
+    zz_repro_test.go:72: hash password sostituito con un valore arbitrario inviato dal client (mass assignment)
+--- FAIL: TestR16SettingsIgnoreClientHash (0.27s)
+FAIL
+FAIL	nocmaterialpro.local/suite/internal/server	4.454s
+FAIL

@@ -1,0 +1,29 @@
+BUILD INFO - v10.0.90 Windows NOC Command Center Android GUI Responsive Consistency And Navigation Final Fix
+
+Versione tecnica:
+10.0.90-windows-android-gui-responsive-consistency-navigation-final-fix
+
+Base:
+v10.0.89 Windows NOC Command Center Full Stability Security Performance Audit Fix
+
+Ambito:
+- audit e correzione GUI Android smartphone/tablet;
+- viewport/orientation classification stabile con tastiera, browser chrome e pinch;
+- rotazione multi-stage corretta;
+- safe-area e touch target landscape;
+- sidebar tablet hidden/compact coerente;
+- mobile nav static realmente in-flow;
+- PWA manifest allineato;
+- scroll WinMTR nativo a un dito preservato.
+- topbar smartphone/tablet senza sovrapposizioni, con containment geometrico verificato;
+- sidebar tablet expanded/compact/hidden verificata anche a 600 CSS px;
+- matrice Chromium Android finale su 14 profili: PASS.
+
+Invarianti:
+- backend Go e motori di rete invariati rispetto a v10.0.89;
+- Packet Loss RAW invariato;
+- IPv4/IPv6, scheduler, storico, API e sicurezza LAN preservati.
+
+- Topbar smartphone/tablet verificata geometricamente: nessuna sovrapposizione; sui tablet stretti i tre controlli visibili restano in una singola riga contenuta.
+- Sidebar tablet expanded/compact/hidden verificata anche a 600 CSS px; nessuna fascia vuota o compressione del main.
+- Matrice finale Chromium Android su 14 profili: PASS per overflow pagina, containment topbar, touch target, bottom navigation e sidebar.

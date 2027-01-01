@@ -1,0 +1,31 @@
+BUILD AUDIT - v10.0.47 Windows NOC Command Center Resizable Sidebar And Content Width Layout Fix
+
+Base reale:
+- v10.0.46 Windows NOC Command Center Unused Status Wall And Global Search Removal Source
+
+Scopo:
+- Rendere la sidebar laterale regolabile manualmente, così l'utente può scegliere quanto spazio dare al menu laterale.
+- Ridurre lo schiacciamento del contenuto principale quando la sidebar completa è aperta, soprattutto nella vista Live Monitor.
+- Micro-patch conservativa: nessuna modifica al motore ICMP, scheduler, storico, grafici 24h/7d/30d, WinMTR, import/export, eventi o sicurezza LAN.
+
+Modifiche verificate:
+- web/index.html: aggiunto handle #sidebarResizer dentro la sidebar e campo #setSidebarWidth in Impostazioni.
+- web/app.js: aggiunte funzioni clampSidebarWidth, currentSidebarWidth, applySidebarWidth, resetSidebarWidth e initSidebarResize.
+- web/app.js: la larghezza scelta viene salvata in localStorage con chiave nocSidebarWidthPx e inviata anche alle impostazioni come sidebarWidthPx.
+- web/app.js: il ridimensionamento ridisegna i grafici del Live Monitor dopo i cambi layout senza toccare i dati storici.
+- web/style.css: aggiunte regole v10.0.47 per sidebar completa ridimensionabile, handle trascinabile, stato sidebar-resizing e media query anti-schiacciamento per Live Monitor.
+- internal/core/models.go: aggiunto campo Settings.SidebarWidthPx.
+- internal/core/app.go: aggiornato Version a 10.0.47 e normalizzato SidebarWidthPx nel range 208-340 px.
+- versioninfo_windows_amd64.syso: FileVersion/ProductVersion aggiornati a 10.0.47.0.
+
+Validazioni eseguite:
+- node --check web/app.js: OK.
+- gofmt sui file Go modificati: OK.
+- go test ./...: OK.
+- build Windows amd64 GUI: OK.
+- build Windows amd64 DEBUG console: OK.
+- smoke test HTTP locale con binario Linux temporaneo e porta dedicata: OK.
+- verifica HTML servito: presente #sidebarResizer e assenti #view-status/#view-nocwall/#searchBox.
+- verifica endpoint rimossi v10.0.46 ancora rimossi: /api/nocwall, /api/status/groups, /api/status/page e /status restituiscono 404.
+- verifica endpoint Dashboard conservato: /api/status/summary restituisce 200.
+- verifica binari Windows: presenti stringhe v10.0.47/sidebar resize e assenti stringhe view-status, view-nocwall, searchBox e vecchi endpoint rimossi.

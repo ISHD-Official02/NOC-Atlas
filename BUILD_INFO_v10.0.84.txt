@@ -1,0 +1,29 @@
+BUILD INFO - v10.0.84 Windows NOC Command Center Chrome Android Strict One Finger Horizontal Axis Lock Fix
+
+Versione tecnica:
+10.0.84-windows-chrome-android-strict-one-finger-horizontal-axis-lock-fix
+
+Base reale usata:
+v10.0.83 Windows NOC Command Center Chrome Android Deterministic One Finger Horizontal Scroll Fix.
+
+Obiettivo obbligatorio:
+- su Chrome Android lo scroll orizzontale delle tabelle deve funzionare con UN SOLO DITO;
+- non deve essere necessario usare due dita;
+- lo swipe verticale sulla stessa superficie deve continuare a scorrere normalmente la pagina.
+
+Fix v10.0.84:
+- rilevamento Chrome Android touchscreen non più vincolato alla sola classe android-phone;
+- attivazione valida anche durante rotazione/orientamento e stati responsive intermedi;
+- Pointer Events sul wrapper in capture phase, così TH/TD e righe annidate non sottraggono il primo tocco;
+- setPointerCapture immediato sul primary touch;
+- touch-action: pan-y pinch-zoom applicato a wrapper e discendenti tabellari;
+- soglia ridotta a 4 px e axis lock X più tollerante ai normali swipe leggermente diagonali;
+- movimento X tradotto direttamente in scrollLeft, confinato al range reale;
+- swipe chiaramente verticale lasciato a Chrome/pagina;
+- nessuna richiesta di secondo dito;
+- nessun touch-action:none globale;
+- nessun controllo visibile/rail/slider;
+- target interattivi (button/link/input/select/textarea/label) esclusi dall'avvio del drag.
+
+Ambito non modificato:
+backend Go, ICMP/ICMPv6, Packet Loss RAW, jitter, scheduler, WinMTR engine, storico/grafici, LAN, sicurezza, screenshot WYSIWYG, logica desktop.

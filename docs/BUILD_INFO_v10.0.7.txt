@@ -1,0 +1,10 @@
+NOC Material Pro Network Suite v10.0.7
+Windows NOC Command Center Destination Actions Consolidation UI Fix
+
+Micro-patch frontend/UI sopra v10.0.6.
+
+Obiettivo:
+- Live Monitor più pulito, senza pannello/menu avanzato Monitoraggio/Latenze visibile.
+- Azioni avanzate consolidate nella pagina Destinazioni.
+- Nessuna modifica intenzionale a core ICMP, scheduler 300+, Packet Loss RAW, WinMTR logic, storico, eventi, import/export.
+

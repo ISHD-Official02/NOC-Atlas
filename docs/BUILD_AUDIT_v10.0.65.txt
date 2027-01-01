@@ -1,0 +1,47 @@
+BUILD INFO - v10.0.65 Windows NOC Command Center Android Final Unified Responsive Layer And Legacy Cleanup Fix
+
+Versione:
+10.0.65-windows-android-final-unified-responsive-layer-and-legacy-cleanup-fix
+
+Base di partenza:
+v10.0.64 Windows NOC Command Center Android Topbar WinMTR Landscape And Device Classifier Final Fix
+
+Scopo:
+Hotfix frontend Android conservativa per arrivare a un layer responsive finale unico, pulito e meno stratificato.
+
+Modifiche principali:
+- applyShellClasses non ricostruisce più il body in modo distruttivo per le classi responsive;
+- updateMobileViewportVars usa un solo set finale v10.0.65 per Android;
+- vecchie classi Android v10.0.27-v10.0.64 rimosse/disattivate dal runtime;
+- classi pulite per phone/tablet portrait/landscape;
+- drawer/Menu stabile su smartphone Android verticale e orizzontale;
+- tablet Android con sidebar/tablet layout e bottom navigation disattivata;
+- topbar Android stabile senza tagli;
+- WinMTR card mode stabile su smartphone Android con IPv6 lunghi;
+- nessuno scroll orizzontale generale, tabelle con scroll interno.
+
+Invariati:
+- IPv6 latenze ICMPv6;
+- WinMTR IPv6 hop-by-hop e normalizzazione IPv6;
+- IPv4/Auto IPv4-first;
+- LAN;
+- screenshot WYSIWYG;
+- Dashboard/Live Monitor desktop;
+- Destinazioni/Eventi/Export/Impostazioni desktop;
+- sidebar regolabile e topbar desktop pulita;
+- core ICMP, scheduler, Packet Loss RAW, jitter e storico/grafici 15m/1h/6h/24h/7d/30d.
+
+Verifiche:
+- node --check web/app.js
+- validazione JSON manifest/i18n
+- CSS braces balanced
+- audit statico classi Android legacy non più attivate dal JS
+- gofmt
+- go test ./...
+- build Windows amd64 GUI/DEBUG
+- smoke test HTTP locale /api/health, /connect, /api/app/info, /api/network/ipcapabilities
+- smoke test LAN mode
+- checksum e ZIP integrity
+
+Nota:
+Il rendering reale Android fisico va confermato dall'utente su Chrome Android, Samsung Internet, Edge Android e Firefox Android.

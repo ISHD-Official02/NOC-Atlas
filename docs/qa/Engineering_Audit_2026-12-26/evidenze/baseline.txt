@@ -1,0 +1,6 @@
+SOURCE originale ZIP  6e9ff76afc7fec68d6db0fa1bf0702d73ed93d7d3be70717a904a067ccad771e
+EXE_ONLY originale ZIP 3bada07fb5404a670220254e5da312e5008772bd379481eead9d5cca9615c7fa
+EXE originale 9e06b0122f6b96d411d37a3c227ed8c7fb5e9b182fae4f46605a36d58a37c619 (15.375.872 byte)
+SOURCE originale ricompilato con Go 1.27.4: identico all'EXE originale
+SOURCE originale ricompilato con Go 1.27.5: 94b9b3e183a5adad1a928964f3bf5deec3357fca9564bcf6267ea5315d58a45b (15.403.008 byte)
+Manifest SHA256SUMS dei due archivi: tutti OK

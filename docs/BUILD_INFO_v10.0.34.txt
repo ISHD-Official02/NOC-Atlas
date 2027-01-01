@@ -1,0 +1,6 @@
+NOC Material Pro Network Suite v10.0.34
+Windows NOC Command Center Android Screenshot And Mobile Visual Final Lock
+
+Build type: Windows x64 plug & play
+Scope: frontend/UI screenshot export + mobile visual final lock
+Base: v10.0.33 Windows NOC Command Center Mobile Screenshot Export Polish

@@ -1,0 +1,19 @@
+﻿Area,TestID,Requirement,Procedure,Environment,Expected,Observed,Evidence,Status,Notes
+A,W6-A1,Layout x64 di IP_OPTION_INFORMATION e ICMPV6_ECHO_REPLY,Asserzioni valutate dal compilatore per windows/amd64,Compilazione,"16 e 36 byte; stato a 28, RTT a 32",Confermato,icmp_layout_windows_test.go,PASS,"Il motore legge solo TTL (byte 0), stato e RTT: offset uguali nelle varianti a 32 e 64 bit"
+A,W6-A2,"Hop Limit effettivo per sonda, 1..N senza ripartenze",Percorsi da 3 a 12 hop; controllo di indici contigui,Simulato,"Hop contigui, uno per TTL",Contigui in tutte le prove,quattro_motori.json; TestOracleWinMTRHopStatistics,PASS,
+A,W6-A3,Hop Limit applicato dal driver,Cattura o tracert -6 di confronto,Windows nativo,TTL reale uguale a quello richiesto,Non eseguito,,BLOCKED,Nessun Windows disponibile nell'ambiente di prova; l'esecuzione sul PC dell'utente non è stata autorizzata
+B,W6-B1,"Icmp6SendEcho2 sincrona, Icmp6ParseReplies non necessaria",Lettura del codice,Statico,Uso conforme alla modalità sincrona,"Evento, APC e contesto nulli; il valore di ritorno è il numero di risposte",ping_windows.go,PASS,Con chiamata sincrona il timeout è applicato dall'API
+B,W6-B2,"Echo Reply, Time Exceeded, Unreachable distinti",Esiti sintetici,Simulato,Tre esiti diversi,Distinti,TestAudit10; TestPhase2EchoEvidence,PASS,
+C,W6-C1,Indirizzi globali,Destinazioni 2001:db8::/32,Simulato,Famiglia IPv6 mantenuta,Nessuno scambio,quattro_motori.json,PASS,
+C,W6-C2,Link-local e Scope ID,Lettura del codice,Statico,fe80::x%zona accettato,Zona non supportata,RES-F2-01,NOT TESTED,Limite già presente nella baseline; destinazioni pubbliche non coinvolte
+C,W6-C3,"NIC, VPN e Tailscale",Prova con più interfacce,Windows nativo,Interfaccia corretta,Non eseguito,,BLOCKED,Nessun Windows disponibile nell'ambiente di prova; l'esecuzione sul PC dell'utente non è stata autorizzata
+D,W6-D1,"Correlazione sessione, TTL, generazione","Reset, stop e cambio destinazione durante i cicli",Simulato,Nessun risultato di una sessione precedente,Scartati,TestStress533; race.txt,PASS,
+E,W6-E1,Hop silenziosi,Router che non risponde,Simulato,"Indice conservato, nessun indirizzo inventato",Riga presente senza indirizzo,TestOracleWinMTRHopStatistics,PASS,
+E,W6-E2,Routing variabile,"Percorso più lungo, più corto, router diversi",Simulato,"Cambio contato una volta, indirizzi separati",Corretto,TestEnginesNoFalseTargetLoss; TestPhaseTwo04,PASS,
+F,W6-F1,Perdita del target contabilizzata,"1, 10, 30 e 50% casuale su 3.000 cicli",Simulato,Perse mostrate = perse reali,"Uguali, senza cambi percorso fino al 30%",TestEnginesWinMTRRandomLossIsExact,PASS,"Difetto BUG-F2-0001 della baseline, corretto"
+F,W6-F2,Perdita intermedia non propagata,Hop che perde una sonda su cinque,Simulato,Target a 0%,0%,TestOracleWinMTRHopStatistics,PASS,
+G,W6-G1,10.000 cicli con 0/500/2.000/10.000 perdite,Ciclo reale,Simulato,0/5/20/100%,0/5/20/100%,TestEnginesWinMTR10000Cycles,PASS,
+G,W6-G2,Duplicati e risposte fuori ordine,Lettura del codice,Statico,Una risposta per sonda,L'API sincrona restituisce la prima risposta della singola richiesta; handle distinto per sonda,ping_windows.go,PASS,Comportamento del driver non osservato
+H,W6-H1,Confronto ripetuto con tracert -6,tracert -6 -d -h 30 -w 1000,Windows nativo,Stesso percorso,Non eseguito,,BLOCKED,Nessun Windows disponibile nell'ambiente di prova; l'esecuzione sul PC dell'utente non è stata autorizzata
+I,W6-I1,16 sessioni miste IPv4/IPv6,Limite approvato,Simulato,Nessuna contaminazione,Nessuna,TestOracleWinMTRHopStatistics,PASS,
+I,W6-I2,Carico simultaneo con ICMP,533 destinazioni e quattro sessioni,Simulato,"WinMTR rallenta, ICMP invariato",Confermato,quattro_motori.json,PASS,

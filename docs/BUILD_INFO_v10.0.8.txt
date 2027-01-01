@@ -1,0 +1,11 @@
+NOC Material Pro Network Suite v10.0.8
+Windows NOC Command Center Destination Actions Binding And QA Fix
+
+Micro-patch frontend/UI e binding azioni.
+- Importa TXT/CSV/DOCX in Destinazioni collegato a input file dedicato.
+- Export CSV/JSON/TXT con href token-aware aggiornati.
+- Contatore selezionati e stati enabled/disabled sincronizzati.
+- Checkbox eliminazione storico letta anche dalla pagina Destinazioni.
+- Funzioni consolidate in Destinazioni senza dipendere dal pannello Live Monitor visibile.
+
+Core ICMP, scheduler 300+, Packet Loss RAW, WinMTR logic, storico, eventi, import/export backend non modificati intenzionalmente.

@@ -1,0 +1,44 @@
+BUILD AUDIT - v10.0.95 Windows NOC Command Center Android Monitor Landscape Y Axis Gutter Final Fix
+
+BASE AUDITATA
+- v10.0.94 Windows NOC Command Center Android Monitor Cross Browser Rotation Full Width And Footer Fix.
+
+PROBLEMA CORRETTO
+1. Solo in Android landscape il titolo verticale "Tempo di risposta (ms)" condivideva una gutter troppo stretta con le etichette numeriche dell'asse Y.
+2. Con padL=50 e tick a padL-10, una label tipo "40,0" arrivava nella stessa fascia orizzontale del titolo verticale.
+3. Il problema era puramente geometrico interno al canvas e non dipendeva dal browser.
+
+FIX
+- nessuna modifica al full-width cross-browser della v10.0.94;
+- padL Android landscape: 50 -> 68 px;
+- titolo asse Y: x=11 px, centrato verticalmente nella propria colonna, font 11 px;
+- tick labels restano a padL-10, quindi separati dal titolo;
+- perdita di area plot su canvas S25 Ultra ~2,2%, senza alterare la larghezza del canvas o la scala dei dati;
+- nessuna modifica a dati, range Y, algoritmo smart scale, soglie, linee, punti, tooltip, asse X, footer o periodi storico.
+
+VALIDAZIONI PRE-BUILD
+- controllo geometrico: gap stimato titolo/tick da circa -10,7 px (sovrapposizione) a +14,8 px;
+- node --check web/app.js;
+- node --check web/sw.js;
+- manifest/i18n JSON;
+- CSS parser;
+- HTML ID/data-view/i18n;
+- gofmt;
+- go test ./...;
+- go test -race ./...;
+- go vet ./....
+
+VALIDAZIONE FINALE
+- node --check web/app.js: PASS
+- node --check web/sw.js: PASS
+- manifest/i18n JSON: PASS
+- CSS parser: 0 errori
+- HTML: 316 ID, 0 duplicati, data-view validi
+- gofmt: PASS
+- go test ./...: PASS
+- go test -race: PASS su tutti i 4 package
+- go vet ./...: PASS
+- helper full-width v10.0.94 (resizeCanvasSafe / Android landscape geometry): byte-identici alla base
+- metadati PE GUI/DEBUG: FileVersion/ProductVersion 10.0.95.0
+- geometria asse Y stimata con font equivalente: overlap ~-10,7 px -> gap positivo ~+14,8 px
+- riduzione area plot interna su canvas 817 px: 18 px (~2,2%); canvas esterno invariato al 100%

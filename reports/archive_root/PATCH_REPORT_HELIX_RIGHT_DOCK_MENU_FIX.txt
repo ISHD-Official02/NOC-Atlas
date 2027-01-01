@@ -1,0 +1,19 @@
+NOC Material Pro Network Suite v2.10 Helix Ops Right Dock Menu Stable
+
+Correzioni principali:
+- Right Dock Monitor/Eventi forzato come pannello operativo a destra in desktop.
+- Rimossa la logica che spostava il pannello sotto la pagina su larghezze intermedie.
+- Header del tab Monitor ripulito: titolo compatto e azioni allineate.
+- Menu contestuale del pulsante ⋮ ancorato al bottone e aperto verso sinistra, accanto al pannello.
+- Menu contestuale con azioni monitor: nuovo monitor, mostra tutti, ordinamento per nome/stato/latenza, compatta/nascondi pannello.
+- Pulsante + mantiene apertura del drawer strumenti monitor senza spostare il Right Dock.
+- Empty state “Nessun monitor trovato” ora usa Mostra tutti con reset filtri coerente.
+- Layout desktop: sinistra navigazione, centro monitoraggio, destra Monitor/Eventi.
+- Layout mobile: Right Dock come pannello overlay laterale a destra.
+
+Verifiche:
+- node --check web/app.js
+- gofmt
+- go test ./...
+- build Windows x64 normale
+- build Windows x64 debug

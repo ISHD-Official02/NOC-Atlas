@@ -1,0 +1,14 @@
+goos: linux
+goarch: amd64
+pkg: nocmaterialpro.local/suite/internal/core
+cpu: Intel(R) Xeon(R) Processor @ 2.10GHz
+BenchmarkAtlas/LatencySnapshots-2         	       5	  61277295 ns/op	  675585 B/op	   10784 allocs/op
+BenchmarkAtlas/StatusSummary-2            	       5	 333934914 ns/op	 3655473 B/op	   55312 allocs/op
+BenchmarkAtlas/OperationsSummary-2        	       5	 453531109 ns/op	 6130969 B/op	   83467 allocs/op
+BenchmarkAtlas/ReliabilitySummary-2       	       5	 117770793 ns/op	 2221888 B/op	   37322 allocs/op
+BenchmarkAtlas/WorstDestinations6h-2      	       5	1853991825 ns/op	676750694 B/op	  472793 allocs/op
+BenchmarkAtlas/Analytics6h-2              	       5	   4116136 ns/op	 2196737 B/op	    1134 allocs/op
+BenchmarkAtlas/ApplicationHealth-2        	       5	 188842383 ns/op	 2080049 B/op	   33511 allocs/op
+BenchmarkAtlas/DashboardRefresh-2         	       5	2684919820 ns/op	692930523 B/op	  695970 allocs/op
+PASS
+ok  	nocmaterialpro.local/suite/internal/core	36.976s

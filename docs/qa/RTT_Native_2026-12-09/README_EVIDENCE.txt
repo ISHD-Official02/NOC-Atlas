@@ -1,0 +1,1 @@
+Synthetic fixtures; Chromium headless Linux with mocked API, real HTML/CSS/Canvas. Windows tests cross-compiled but not executed. See REPORT.md. Linux go-final.log includes test and race detector; successful vet logs may be empty.

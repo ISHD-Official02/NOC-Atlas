@@ -1,0 +1,94 @@
+NOC Atlas v1.0.0 Stable
+Final Test Candidate 1 - Packaging Consistency QA Closure
+Date: 2026-09-12
+
+SCOPE
+=====
+This closure prepares the first final candidate for native user testing.
+Application code, monitoring behavior, WinMTR, screenshot/export, Android UI,
+history, security boundaries and remote access are unchanged.
+The application version remains exactly v1.0.0 / 1.0.0-stable.
+
+PACKAGING CORRECTION
+====================
+- The EXE_ONLY executable was confirmed as the reproducible build of the packaged source.
+- Stale GUI and DEBUG executables previously bundled inside Source were replaced with builds from the current source.
+- BUILD_INFO and current release hash references were aligned with the actual binaries.
+- Source and EXE_ONLY checksums were regenerated after freezing package contents.
+- No default destination list, destination CSV or pre-populated Monitor/WinMTR inventory was added.
+
+FINAL BINARY HASHES
+===================
+NOCAtlas.exe:
+d5108eaa5affca96dd5fabfe880b00f3ba22dcdef05aba7a07da44426f16fe71
+
+NOCAtlas_DEBUG.exe (Source/development package only):
+70157e6075f00e1ff8c00f85a2e2e8c50aad08a860bdd949638557be10aa3744
+
+Linux amd64 runtime smoke binary (not packaged):
+c7f027b7d402633d52a863949969b1adf77db1d5f11d5199127de48c18a55025
+
+TOOLCHAIN
+=========
+- Go toolchain: go1.27.1 linux/amd64.
+- Supplied Go archive SHA-256:
+  63d339f0da5ab53635a56f2490a7984dfe12dfcff22ad749f63edaf590168445
+- Windows target: windows/amd64, CGO_ENABLED=0.
+- GUI flags: -trimpath -ldflags="-H=windowsgui".
+- DEBUG flags: -trimpath.
+- Public GUI remains NON-STRIPPED: no -s/-w, no UPX, packer, obfuscation,
+  self-extractor or downloader.
+
+AUTOMATED QA
+============
+- ZIP integrity/path-safety checks: PASS.
+- gofmt: PASS.
+- go vet ./...: PASS.
+- go test -count=1 ./...: PASS.
+- go test -shuffle=on -count=10 ./...: PASS.
+- go test -race -count=1 ./...: PASS.
+- Core closure group count=100: PASS.
+- Server/security closure group count=100: PASS.
+- 300/321/500-target group count=25: PASS.
+- node --check web/app.js and web/sw.js: PASS.
+- graph and HTTPS-only auth transport JavaScript regressions: PASS.
+- two independent Windows GUI builds byte-for-byte identical: PASS.
+- two independent Windows DEBUG builds byte-for-byte identical: PASS.
+- rebuilt GUI equals the EXE_ONLY and Source GUI executables: PASS.
+- rebuilt DEBUG equals the Source DEBUG executable: PASS.
+- PE Windows x64 GUI/console structure and version resources: PASS.
+- ASLR/NX enabled; Authenticode signature not present in this private test candidate.
+
+CLEAN FIRST-RUN RUNTIME QA
+==========================
+- Security Safe Mode HTTPS startup: PASS.
+- /api/health over HTTPS: 200.
+- /connect over HTTPS: 200.
+- protected API without session: 401.
+- plaintext HTTP sent to the TLS port: rejected with 400.
+- TLS 1.2 accepted; TLS 1.1 rejected.
+- complete runtime data scaffold created: PASS.
+- Monitor inventory: [].
+- WinMTR inventory: [].
+- generated destination CSV files: 0.
+- automatic ECDSA local certificate and protected private-key permissions: PASS.
+
+FUNCTIONALITY PRESERVATION
+==========================
+- ICMP IPv4/IPv6 monitoring preserved.
+- WinMTR IPv4/IPv6 and per-hop metrics preserved.
+- Packet Loss RAW, sample-based downtime and Stop Generation Safety preserved.
+- Central paced scheduler and 300+ profiles preserved.
+- 24h/7d/30d history and graph rendering preserved.
+- screenshot WYSIWYG and all export/import paths preserved.
+- Admin/Read-only authentication, CSRF, sessions and rate limiting preserved.
+- Android portrait/landscape/navigation/scroll layers preserved.
+- HTTPS-only local/LAN/VPN/Tailscale access preserved.
+- single-instance behavior preserved.
+
+NATIVE TEST LIMITS
+==================
+Windows 10/11 execution, Windows ICMP APIs, Firewall/UAC, physical Android
+browsers, the real Tailscale client and a long-duration 300+ soak test require
+the user's device-side validation. This package is intentionally the first
+final test candidate for those checks, not yet the signed public GitHub release.

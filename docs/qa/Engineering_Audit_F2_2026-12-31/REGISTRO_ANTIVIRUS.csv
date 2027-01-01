@@ -1,0 +1,2 @@
+﻿ID,Artifact,SHA256,Product,Detection,Status,Notes
+-,NOCAtlas.exe,5b45aad647372e48cc39209239051e543ddcc2306fdc82590ce0f06df69847af,-,-,NOT TESTED,Nessuna rilevazione investigata: nessuna scansione eseguita. Gli ID AV-F2 partono dalla prima rilevazione reale.

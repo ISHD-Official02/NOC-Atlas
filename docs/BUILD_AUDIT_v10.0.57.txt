@@ -1,0 +1,34 @@
+BUILD INFO - v10.0.57 Windows NOC Command Center WinMTR ICMPv6 Hop Limit Enablement
+
+Version:
+10.0.57-windows-winmtr-icmpv6-hop-limit-enablement
+
+Base:
+v10.0.56 Windows NOC Command Center Live Monitor Chart Height Readability Polish
+
+Patch scope:
+Backend/network micro-patch only. Enable WinMTR IPv6 hop-by-hop using ICMPv6 Hop Limit on Windows.
+
+Main outputs:
+- NOCMaterialPro.exe
+- NOCMaterialPro_DEBUG.exe
+- NOCMaterialPro_NetworkSuite_v10.0.57_Windows_NOC_Command_Center_WinMTR_ICMPv6_Hop_Limit_Enablement.exe
+- NOCMaterialPro_NetworkSuite_v10.0.57_Windows_NOC_Command_Center_WinMTR_ICMPv6_Hop_Limit_Enablement_DEBUG.exe
+
+Validation:
+- node --check web/app.js
+- JSON/i18n/manifest validation
+- gofmt
+- go test ./...
+- Windows amd64 GUI/DEBUG cross-build
+- Windows amd64 internal/network test binary build
+- Windows amd64 internal/server test binary build
+- smoke test HTTP locale
+- smoke test LAN mode
+- checksum and ZIP integrity
+
+Notes:
+- IPv6 latency ping from v10.0.50+ remains unchanged.
+- WinMTR IPv4 remains unchanged.
+- Auto remains IPv4-first for compatibility.
+- Live Monitor GUI geometry from v10.0.56 remains unchanged.

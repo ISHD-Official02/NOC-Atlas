@@ -1,0 +1,17 @@
+NOC Material Pro Network Suite v2.11 - Helix Ops Collapsible Control Panel
+
+Obiettivo
+- Rendere richiudibile il pannello controlli Monitoraggio / Latenze quando non serve.
+
+Modifiche principali
+- Pannello controlli monitor a 3 stati: Aperto, Compatto, Chiuso.
+- Pulsante × nel pannello per chiuderlo.
+- Pulsante ⇤/⇥ per compattarlo o riespanderlo.
+- Tab laterale “☰ Monitor” per riaprirlo quando è chiuso.
+- Shortcut Ctrl+M per aprire/chiudere rapidamente il pannello.
+- Stato salvato in localStorage e voce dedicata in Impostazioni > Generale & Tema.
+- In modalità compatta mostra solo rail di icone rapide: nuovo monitor, avvia, ferma, ricerca, import.
+
+Compatibilità
+- Mantiene sidebar sinistra adattiva e Right Dock Monitor/Eventi.
+- Mantiene Light/Dark mode Helix Ops.

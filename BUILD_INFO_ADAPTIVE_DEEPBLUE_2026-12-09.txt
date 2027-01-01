@@ -1,0 +1,13 @@
+NOC Atlas v1.0.0 Stable Portable Windows x64 — Adaptive Deep Blue
+BUILD DATE: 2026-12-09
+BUILD ID: adaptive-deepblue-20261209 (release descriptor)
+VERSION: 1.0.0-stable
+STATUS: CANDIDATE — NATIVE WINDOWS FIELD VALIDATION PENDING
+BASE: approved GUI Fluid 2026-11-30
+TOOLCHAIN: Go 1.27.4 linux/amd64 -> windows/amd64; CGO_ENABLED=0
+COMMAND: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 GOTOOLCHAIN=local go build -trimpath -buildvcs=false -ldflags=-H=windowsgui -o NOCAtlas.exe .
+SHA256(NOCAtlas.exe)=2db2823e4dd13786e2d56ce08fbd3bd460623c42bd446d8833d9e3fce1b53ceb
+SHA256(NOCAtlas_DEBUG.exe)=03323a08d7904be362e52a9219b0d1e8c1d185bb0109b96e94e93e3ef6aa810a (SOURCE only)
+Second GUI build: byte-for-byte identical.
+Renderer drawPrecisionChart segment SHA256=3b50322e121d071a201513e1c40f01395108002b15cddb1857dee8aaa37978c5 (identical to base).
+Report: docs/qa/Adaptive_DeepBlue_2026-12-09/REPORT.md

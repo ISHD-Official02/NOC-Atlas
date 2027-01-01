@@ -1,0 +1,8 @@
+endpoint confrontati 98 con 200: 77 differenze incompatibili 0
+aggiunte: 6
+  + /api/operations/groups[].latencyAvailable
+  + /api/operations/groups[].lossAvailable
+  + /api/operations/summary.groups[].latencyAvailable
+  + /api/operations/summary.groups[].lossAvailable
+  + /api/status/worst-destinations[].latencyAvailable
+  + /api/status/worst-destinations[].lossAvailable

@@ -1,0 +1,13 @@
+NOC Material Pro Network Suite v6.0.5
+Windows Definitive Screenshot True Theme Exact UI Audit Fix
+
+Base: v6.0.4 Windows True Current View Full Page Screenshot Fix
+
+Patch mirata alla funzione Screenshot completo.
+La cattura ora usa la UI live corrente, mantiene il tema reale selezionato e conserva solo gli elementi realmente visibili.
+Light Ops mantiene shell/topbar/sidebar scure e workspace chiaro.
+Dark Ops mantiene palette scura coerente.
+La larghezza è bloccata alla viewport reale e l'altezza è full-page verticale.
+Menu, pannelli, drawer, right dock e modali nascosti non vengono più aperti artificialmente.
+
+Nessuna modifica a ICMP, WinMTR, LAN, CSV, storico, grafici live o sicurezza.

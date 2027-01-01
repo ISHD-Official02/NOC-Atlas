@@ -1,0 +1,34 @@
+BUILD INFO - v10.0.85 Windows NOC Command Center Chrome Android Final One Finger Horizontal Scroll Controller Fix
+
+Versione tecnica:
+10.0.85-windows-chrome-android-final-one-finger-horizontal-scroll-controller-fix
+
+Base reale usata:
+v10.0.84 Windows NOC Command Center Chrome Android Strict One Finger Horizontal Axis Lock Fix.
+
+Problema affrontato alla radice:
+- le versioni 10.0.82-10.0.84 avevano più livelli concorrenti per la stessa gesture: scroll nativo, vecchie regole responsive/touch-action e fallback Pointer Events;
+- il fallback 10.0.84 era inoltre inizializzato solo passando dal gate della 10.0.82, quindi non era realmente indipendente dal vecchio percorso;
+- questo rendeva possibile avere codice formalmente corretto ma non effettivamente proprietario della gesture sul Chrome Android reale.
+
+Soluzione v10.0.85:
+- rimosso dal percorso attivo il controller Pointer Events 10.0.84 e la dipendenza runtime dal gate 10.0.82;
+- introdotto un solo scrollport strutturale per le tabelle Android;
+- su Chrome Android un solo controller Touch Events possiede esclusivamente l'asse X;
+- touchstart/touchend/touchcancel sono passivi; touchmove è non-passive solo per poter cancellare la gesture dopo il lock X;
+- preventDefault() viene eseguito esclusivamente dopo che un gesto a UN dito è stato classificato orizzontale;
+- un gesto verticale non viene cancellato e resta al browser/pagina;
+- due o più tocchi disinnestano immediatamente il controller personalizzato;
+- pinch zoom resta disponibile;
+- nessun pointer capture, nessun secondo controller X, nessun rail/slider e nessuna card view forzata;
+- ResizeObserver mantiene la superficie coerente quando la tabella cambia larghezza;
+- debug runtime dedicato __nocAndroidOneFingerXScrollV1085.
+
+Test touchscreen controllato Chromium Android / SM-S938B:
+- un dito orizzontale: scrollLeft 0 -> 200 px;
+- un dito verticale sulla stessa superficie: scrollLeft invariato a 120 px, pagina 0 -> 447 px;
+- due dita: nessun nuovo lock X del controller, multiTouchCancels incrementato;
+- touch-action effettivo sullo scrollport: pan-y pinch-zoom.
+
+Ambito non modificato:
+backend Go, ICMP/ICMPv6, Packet Loss RAW, jitter, scheduler, WinMTR engine, storico/grafici, LAN, sicurezza e screenshot WYSIWYG.

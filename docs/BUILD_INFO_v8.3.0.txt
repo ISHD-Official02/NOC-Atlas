@@ -1,0 +1,19 @@
+NOCMaterialPro NetworkSuite v8.3.0
+Version: 8.3.0-windows-definitive-latency-chart-reference-lock
+
+Test executed:
+- node --check web/app.js: OK
+- node --check web/sw.js: OK
+- go test ./...: OK
+- go vet ./...: OK
+- go test -race ./...: OK
+- go test ./... -cover: OK
+- GOOS=windows GOARCH=amd64 go build GUI: OK
+- GOOS=windows GOARCH=amd64 go build DEBUG: OK
+- PE Windows x64 verification: OK
+
+SHA256:
+a518c9f48842c248d8f25e3fcde9ce6394c5ac5c142e8bcc98218e925f3a3351  NOCMaterialPro.exe
+08adafcac12502a60a849048ef75c75bd3ca43ada6fbb4dd44b59ab176ffb82f  NOCMaterialPro_DEBUG.exe
+a518c9f48842c248d8f25e3fcde9ce6394c5ac5c142e8bcc98218e925f3a3351  NOCMaterialPro_NetworkSuite_v8.3.0_Windows_Definitive_Latency_Chart_Reference_Lock.exe
+08adafcac12502a60a849048ef75c75bd3ca43ada6fbb4dd44b59ab176ffb82f  NOCMaterialPro_NetworkSuite_v8.3.0_Windows_Definitive_Latency_Chart_Reference_Lock_DEBUG.exe

@@ -1,0 +1,12 @@
+NOC Material Pro Network Suite v10.0.83 Windows NOC Command Center Chrome Android Deterministic One Finger Horizontal Scroll Fix
+
+- Confermato che la v10.0.82 funziona nei test Chromium Android emulati ma il problema persiste sul Chrome Android reale.
+- Chrome Android non usa più esclusivamente il percorso overflow-x nativo per il gesto orizzontale.
+- Aggiunto fallback Pointer Events limitato al solo asse X e alle sole superfici tabellari realmente scrollabili.
+- Il fallback aggiorna direttamente scrollLeft senza preventDefault().
+- touch-action: pan-y pinch-zoom sul wrapper Chrome: scroll verticale della pagina e pinch zoom restano gestiti dal browser.
+- Direzione bloccata solo dopo una soglia: i gesti chiaramente verticali vengono lasciati al browser.
+- Nessun touchstart/touchmove/touchend custom, nessun touch-action:none, nessun listener globale aggressivo.
+- Nessun controllo visibile, card view forzata, transform-pan, rail o slider.
+- Edge/Firefox Android mantengono il percorso nativo v10.0.82. Samsung Internet invariato.
+- Backend Go, ICMP/ICMPv6, Packet Loss RAW, jitter, scheduler, WinMTR engine, LAN, storico/grafici e screenshot WYSIWYG invariati.

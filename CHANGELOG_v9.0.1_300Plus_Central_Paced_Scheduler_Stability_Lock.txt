@@ -1,0 +1,64 @@
+NOC Material Pro Network Suite
+v9.0.1 Windows 300Plus Central Paced Scheduler Stability Lock
+
+Base di partenza
+- v9.0.0 Windows Definitive Stable Measurement Core And WinMTR Reference Edition.
+- Patch chirurgica sopra la base stabile v9.0.0.
+
+Obiettivo
+- Stabilizzare definitivamente il monitoraggio con 300+ destinazioni, in particolare 315 monitor attivi a 30 secondi.
+- Eliminare burst locali, falsi timeout, falsi Packet Loss RAW, drift scheduler e backpressure distruttiva.
+
+Modifiche principali
+1. Central Paced Scheduler
+- Introdotto un unico scheduler centrale per il monitor ICMP principale.
+- I target attivi vengono distribuiti uniformemente sull'intervallo globale.
+- Con 315 monitor e 30 secondi, il pacing è circa 95 ms per target.
+- Eliminato il modello operativo basato su loop separati per ogni monitor in fase di avvio/monitoraggio.
+
+2. Profilo runtime 300+ protetto
+- Oltre 250 target attivi il programma abilita automaticamente il profilo Large Scale / 300+ Targets.
+- Intervallo minimo protetto: 30 secondi.
+- MaxConcurrentPings runtime: 32.
+- UI refresh minimo: 3000 ms.
+- MaxConcurrentMTR: 1.
+- AutoTrace disattivato in modalità massiva.
+
+3. Packet Loss RAW blindato
+- Packet Loss RAW resta solo: ICMP realmente inviato e senza risposta entro timeout.
+- DNS error, scheduler skip, backpressure skip, expired before send, no sample, paused e disabled non sono conteggiati come Packet Loss RAW.
+- I timeout nel grafico devono rappresentare solo campioni ICMP realmente partiti.
+
+4. Backpressure non distruttiva
+- Se la coda è sotto pressione, il campione viene registrato come skip tecnico e non come perdita reale.
+- Gli stati DOWN/WARNING devono derivare da campioni reali, non da campioni mai inviati.
+
+5. DNS cache sicura
+- Aggiunta cache DNS interna con TTL positivo e TTL negativo.
+- I DNS error restano separati dal Packet Loss RAW.
+- Ridotto il rischio di burst DNS ripetuti su grandi liste hostname.
+
+6. Diagnostica motore
+- Aggiunto endpoint: GET /api/engine/stats
+- Esposte metriche scheduler: active_targets, scheduler_spacing_ms, samples_planned, samples_sent, samples_replied, samples_timeout, samples_dns_error, samples_expired_before_send, avg/max scheduler delay, queue depth, cycle duration, cycle overrun.
+
+7. WinMTR protetto
+- In modalità 300+ il limite WinMTR viene portato a 1.
+- WinMTR non deve disturbare il monitor principale.
+- Nessuna modifica visiva alla sezione WinMTR.
+
+Cosa NON è stato modificato
+- Nessun restyling GUI.
+- Nessuna modifica al tema Hybrid Ops.
+- Nessuna modifica visiva al grafico approvato.
+- Nessuna modifica a sidebar, topbar, card, monitor list, colori o layout.
+- Nessuna introduzione di dati demo.
+- Nessun uso di ping.exe o tracert.exe per il monitor principale.
+
+Verifiche eseguite
+- go test ./... completato correttamente.
+- Build Windows x64 generata correttamente.
+- Sorgente Go formattato con gofmt.
+
+Nota importante
+- Questa build riduce i falsi timeout locali causati da scheduling/burst. Se una destinazione continua a mostrare loss dopo questa patch, il dato è molto più probabilmente legato al target, al routing, a rate-limit ICMP o a condizioni di rete reali.

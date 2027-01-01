@@ -1,0 +1,40 @@
+=== v10.0.20 Windows NOC Command Center Dashboard KPI Text Spacing And Readability Fix ===
+
+Base di partenza:
+- v10.0.18 Windows NOC Command Center Dashboard Health Trend Removal And KPI Focus Polish.
+
+Obiettivo:
+- rifinire esclusivamente le 6 KPI superiori della Home/Dashboard.
+- rendere le card più informative senza aggiungere nuove sezioni e senza toccare il resto della Dashboard.
+
+Modifiche principali:
+- Health globale ora mostra score /100, stato, cause principali e barra proporzionale.
+- Online ora mostra valore su totale e percentuale attiva.
+- Offline ora mostra confermati/timeout e ultimo evento disponibile.
+- Warning ora separa warning reali e warning geografici quando i dati sono disponibili.
+- Latenza ora mostra avg live e dettaglio loss/jitter quando disponibile.
+- Incidenti aperti ora mostra aperti, critical/warning e ultimo evento.
+
+File modificati:
+- web/index.html: struttura KPI superiori della Dashboard e versione/cache.
+- web/app.js: rendering KPI intelligenti e helper dashboard-only.
+- web/style.css: classi scoped dashboard-kpi-intelligence-polish.
+- web/sw.js: cache/versione.
+- internal/core/app.go: stringa versione.
+- README/CHANGELOG/BUILD_INFO/VERSION/SHA256/CHECKSUMS: metadati release.
+
+Cosa NON è stato toccato:
+- Destinazioni, Lista destinazioni, Azioni destinazioni.
+- Live Monitor e grafico latenze Live Monitor.
+- Storico / Stato.
+- Diagnostica / WinMTR.
+- Engine Status.
+- Topbar/sidebar/navigazione generale.
+- Backend/API.
+- Core ICMP.
+- Scheduler reale 300+.
+- Packet Loss RAW.
+- Storico/eventi/import/export backend.
+
+Risultato:
+- Dashboard più utile nella parte superiore, mantenendo il layout compatto v10.0.18 e senza modifiche funzionali fuori dalla Home.

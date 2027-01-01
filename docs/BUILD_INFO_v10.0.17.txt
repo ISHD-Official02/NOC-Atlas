@@ -1,0 +1,36 @@
+BUILD AUDIT v10.0.17 Windows NOC Command Center Dashboard Scheduler Metric Grid Readability Fix
+
+Base: v10.0.16 Windows NOC Command Center Dashboard Scheduler Layout And Card Proportion Fix.
+Scope: Home/Dashboard only.
+
+Patch completed:
+- Scheduler & ritardi metric grid readability fix.
+- Metric row changed visually to readable 2x2 via dashboard-only CSS class.
+- Profilo/Modalità remain in a separate meta row.
+- Stato sistema card not reintroduced.
+
+Preserved without functional changes:
+- Destinazioni, Lista destinazioni, Azioni destinazioni.
+- Live Monitor.
+- Storico/Stato.
+- Diagnostica/WinMTR.
+- Engine Status.
+- topbar/sidebar/navigazione.
+- backend/API, core ICMP, scheduler reale 300+, Packet Loss RAW, WinMTR, storico/eventi/import-export backend.
+
+QA executed:
+- node --check web/app.js: OK.
+- HTML parsing: OK.
+- JSON parsing IT/EN: OK.
+- go test ./...: OK.
+- go vet ./...: OK.
+- Windows x64 production build: OK.
+- Windows x64 debug build: OK.
+- local Linux runtime API /api/health: OK.
+- local Linux runtime API /api/app/status: OK.
+- local Linux runtime API /api/operations/summary: OK.
+- CSV QA import with 350 rows: OK.
+- operations report / inventory export smoke test: OK.
+- Source and EXE_ONLY zip integrity: OK after packaging.
+
+Note: final visual rendering must still be checked on the user's real Windows browser/resolution.

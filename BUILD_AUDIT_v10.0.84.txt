@@ -1,0 +1,33 @@
+BUILD AUDIT - v10.0.84 Windows NOC Command Center Chrome Android Strict One Finger Horizontal Axis Lock Fix
+
+Base: v10.0.83.
+
+Criterio di accettazione:
+- Chrome Android reale: UN dito sulla tabella -> scroll orizzontale;
+- UN dito verticale sulla stessa tabella -> scroll pagina;
+- due dita non devono essere necessarie.
+
+Correzione v10.0.84:
+- rilevamento Chrome Android touchscreen esteso;
+- capture phase per pointerdown/pointermove/pointerup/pointercancel;
+- setPointerCapture sul primary touch;
+- touch-action coerente su wrapper e discendenti;
+- axis lock X con soglia 4 px e gestione diagonale più permissiva;
+- scrollLeft diretto e limitato;
+- target interattivi esclusi.
+
+Verifiche completate:
+- node --check web/app.js: OK;
+- node --check web/sw.js: OK;
+- JSON i18n IT/EN: OK;
+- manifest JSON: OK;
+- go test ./...: OK;
+- go vet ./...: OK;
+- cross-build Windows amd64 GUI release: OK;
+- cross-build Windows amd64 debug console: OK;
+- risorse Windows FileVersion/ProductVersion: 10.0.84.0;
+- stringa PE comment: Chrome Android Strict One Finger Horizontal Axis Lock Fix;
+- backend Go e motori di monitoraggio non modificati.
+
+Nota di validazione:
+La build viene preparata come candidata tecnica. La conferma definitiva del difetto specifico resta il test sul Chrome Android reale che manifestava il comportamento a due dita.

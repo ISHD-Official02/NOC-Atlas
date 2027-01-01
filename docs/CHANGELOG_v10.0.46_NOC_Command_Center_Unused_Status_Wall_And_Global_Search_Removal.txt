@@ -1,0 +1,24 @@
+v10.0.46 Windows NOC Command Center Unused Status Wall And Global Search Removal
+
+Modifiche v10.0.46:
+- Rimossa definitivamente dalla GUI la sezione Stato servizi / Status Page locale.
+- Rimossa definitivamente dalla GUI la sezione NOC Wall.
+- Rimossa dalla topbar la barra di ricerca globale "Cerca host, gruppo, tag, stato...".
+- Rimossi i pulsanti, le viste HTML, i render JavaScript, i binding e i refresh collegati alle sezioni eliminate.
+- Rimossi gli endpoint dedicati a /api/nocwall, /api/status/groups, /api/status/page e /status.
+- Rimossa l'opzione enableNocWall dalle impostazioni runtime.
+- Normalizzate le vecchie preferenze layout Status Wall / Status Dashboard verso Comfortable, così non possono più riattivare modalità wall obsolete.
+- Pulito il CSS specifico di NOC Wall e del searchBox globale.
+
+Invariato:
+- Core ICMP.
+- Scheduler 200/300+ target.
+- Dashboard principale.
+- Live Monitor.
+- Destinazioni.
+- Grafici 15m/1h/6h/24h/7d/30d.
+- WinMTR Lite.
+- Eventi.
+- Screenshot completo WYSIWYG.
+- Export e report.
+- Sicurezza locale/LAN/admin/read-only.

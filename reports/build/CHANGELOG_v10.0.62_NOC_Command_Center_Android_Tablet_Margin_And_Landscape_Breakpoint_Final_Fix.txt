@@ -1,0 +1,23 @@
+NOC Material Pro Network Suite v10.0.62 Windows NOC Command Center Android Tablet Margin And Landscape Breakpoint Final Fix
+
+Base: v10.0.61 Windows NOC Command Center Android Smartphone Tablet Navigation And Layout Final Restore Fix.
+
+Modifiche:
+- Aggiunto layer finale Android v10.0.62 conservativo.
+- Corretto margin-left residuo della main area su tablet Android.
+- Allineati breakpoint JS/CSS per smartphone Android landscape fino a 1060x620 px.
+- Drawer/Menu completo mantenuto su smartphone in verticale e orizzontale.
+- Tablet Android fino a 1280 px con sidebar visibile/compatta e bottom navigation disattivata.
+- Scroll orizzontale generale bloccato; tabelle/WinMTR scrollano solo internamente.
+- Touch target minimi preservati.
+
+Invariati:
+- IPv6 latenze ICMPv6.
+- WinMTR IPv6 hop-by-hop e normalizzazione indirizzi IPv6.
+- IPv4 e Auto IPv4-first.
+- LAN.
+- Screenshot WYSIWYG.
+- Dashboard e Live Monitor desktop.
+- Destinazioni, Eventi, Export, Impostazioni.
+- Sidebar regolabile e topbar pulita.
+- Core ICMP, scheduler, Packet Loss RAW, jitter e storico/grafici 15m/1h/6h/24h/7d/30d.

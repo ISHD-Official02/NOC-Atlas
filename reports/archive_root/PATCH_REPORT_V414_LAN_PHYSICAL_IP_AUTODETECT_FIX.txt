@@ -1,0 +1,12 @@
+NOC Material Pro Network Suite v4.1.4 LAN Physical IP AutoDetect Fix
+
+Correzioni:
+- Auto-detect LAN IP corretto: preferisce 192.168.x.x / 10.x.x.x su interfacce fisiche.
+- Penalizza IP virtuali WSL/Hyper-V/Docker/vEthernet/VMware/VirtualBox, spesso 172.x.
+- Aggiunto parametro --lan-ip=IP per forzare l'indirizzo mostrato in Dashboard LAN.
+- Aggiunta variabile NOC_LAN_IP.
+- Corretti START_NORMAL.cmd e START_DEBUG_CONSOLE.cmd che nella v4.1.3 puntavano ancora a eseguibili vecchi.
+- Script one-click LAN aggiornato con rilevamento IP fisico via PowerShell.
+
+Nota:
+0.0.0.0 rimane il bind tecnico corretto; da smartphone bisogna aprire l'IP fisico del PC, ad esempio http://192.168.178.40:8080/.

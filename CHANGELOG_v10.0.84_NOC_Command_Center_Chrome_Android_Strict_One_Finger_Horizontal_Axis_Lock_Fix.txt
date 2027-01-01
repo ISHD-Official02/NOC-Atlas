@@ -1,0 +1,12 @@
+NOC Material Pro Network Suite v10.0.84 Windows NOC Command Center Chrome Android Strict One Finger Horizontal Axis Lock Fix
+
+- Requisito reso esplicito: un solo dito/primary touch deve bastare per lo scroll orizzontale su Chrome Android.
+- Rimossa la dipendenza stretta dal solo stato android-phone per l'attivazione del fallback Chrome.
+- Il fallback si attiva su Chrome Android touchscreen/coarse pointer anche in rotazione e stati responsive intermedi.
+- Pointer Events spostati in capture phase per evitare che celle/righe annidate interferiscano con la gesture.
+- Pointer capture acquisito immediatamente sul primo dito.
+- touch-action: pan-y pinch-zoom applicato anche ai discendenti table/thead/tbody/tfoot/tr/th/td.
+- Axis lock X reso più sensibile: 4 px di slop e tolleranza agli swipe leggermente diagonali.
+- Lo swipe verticale resta nativo e non viene trasformato in trascinamento orizzontale.
+- Nessun secondo dito richiesto, nessun rail/slider, nessuna card view forzata.
+- Backend Go e motori di monitoraggio invariati.

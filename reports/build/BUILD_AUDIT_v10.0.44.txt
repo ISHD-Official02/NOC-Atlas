@@ -1,0 +1,17 @@
+BUILD AUDIT - v10.0.44 Windows NOC Command Center Long Range Graph Clarity And Partial History Fix
+
+Scopo:
+Micro-patch conservativa limitata alla chiarezza dei grafici storici 24h/7d/30d quando lo storico disponibile e parziale o molto denso.
+
+File modificati:
+- web/app.js: nota Storico parziale, footer piu esplicativo, asse X basato sul range reale, downsampling visivo coerente per storico parziale, densita linea sui grafici densi.
+- web/style.css: stile minimo per la riga footer "Storico parziale", preservando tema/colori generali.
+- web/index.html, web/sw.js, web/i18n/*.json: versione/cache busting/about text.
+- internal/core/app.go: stringa versione applicazione.
+- README/CHANGELOG/BUILD_INFO/script: aggiornamento versione e packaging.
+
+Non modificati:
+core ICMP, Packet Loss RAW, jitter, scheduler, WinMTR, Dashboard KPI, Destinazioni, Eventi, import/export, sospensione/ripresa, sicurezza LAN/admin/read-only, validazione PNG screenshot e layout generale.
+
+Rischio regressione:
+Basso: intervento confinato alla resa visiva del grafico storico e alla descrizione del footer.

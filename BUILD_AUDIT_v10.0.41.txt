@@ -1,0 +1,110 @@
+BUILD AUDIT - v10.0.41 Windows NOC Command Center Right Monitor List Windows 11 Layout Fix
+
+Base esclusiva:
+- v10.0.40 Windows NOC Command Center Packaging Metadata And Minor Cleanup Fix.
+
+Scope reale della patch:
+- Micro-patch UI/layout solo CSS per il pannello destro Monitor/Eventi, tab Monitor, Lista operativa.
+- Obiettivo: impedire che il nome monitor venga compresso e spezzato verticalmente su Windows 11 Pro/scaling browser.
+
+File modificati per il bug:
+- web/style.css
+  - aggiunta sezione v10.0.41 dedicata alla right dock desktop;
+  - griglia stabile: selezione, stato, info monitor, metriche, azione;
+  - min-width controllata per colonna info;
+  - titolo/sottotitolo monitor con white-space: nowrap, overflow hidden, ellissi, word-break normal, overflow-wrap normal;
+  - metriche e pulsante X mantenuti allineati e visibili.
+
+File modificati solo per versione/packaging:
+- VERSION.txt
+- README.txt
+- CHANGELOG.txt
+- CHANGELOG_v10.0.41_NOC_Command_Center_Right_Monitor_List_Windows11_Layout_Fix.txt
+- LEGGIMI_EXE_ONLY.txt
+- docs\security\NOTE_SICUREZZA_LAN_VPN.txt
+- docs/BUILD_INFO.txt
+- docs/BUILD_INFO_v10.0.41.txt
+- internal/core/app.go
+- web/app.js
+- web/sw.js
+- web/index.html
+- web/i18n/it.json
+- web/i18n/en.json
+- script CMD con titolo/versione aggiornata
+- versioninfo_windows_amd64.syso aggiornato a FileVersion/ProductVersion 10.0.41.0.
+
+Non modificato:
+- Core ICMP.
+- Packet Loss RAW.
+- Jitter.
+- Scheduler 200/300/500+.
+- WinMTR Lite e contatori per-hop.
+- Dashboard KPI.
+- Monitor/Latenze Live lato dati.
+- Destinazioni.
+- Import/export CSV.
+- Sospensione/ripresa target.
+- Storico runtime.
+- Eventi.
+- Backend/API principali.
+- Modalita LAN/admin/read-only.
+- Validazione screenshot PNG introdotta in v10.0.40.
+- Screenshot WYSIWYG frontend.
+- Mobile layout Android.
+
+Test eseguiti:
+- Integrita ZIP base v10.0.40 Source: OK.
+- Integrita ZIP base v10.0.40 EXE_ONLY: OK.
+- go version: go1.23.2 linux/amd64.
+- go mod verify: OK.
+- go mod tidy su copia temporanea: OK, go.mod invariato e go.sum assente/coerente.
+- go test ./...: OK.
+- go vet ./...: OK.
+- go test -race ./...: OK.
+- Build Windows x64 produzione: OK, NOCMaterialPro.exe PE32+ Windows GUI.
+- Build Windows x64 debug: OK, NOCMaterialPro_DEBUG.exe PE32+ console.
+- Metadati EXE: OK, Resource Directory presente; FileDescription/ProductName NOC Material Pro Network Suite; FileVersion/ProductVersion 10.0.41.0.
+- node --check web/app.js: OK.
+- node --check web/sw.js: OK.
+- node --check web/vendor/qrcode-local.js: OK.
+- Parsing HTML: OK.
+- Parsing JSON i18n/manifest: OK.
+- Controllo CSS braces: OK, 4338 aperture / 4338 chiusure.
+- Smoke backend Linux temporaneo: OK.
+- /api/health: OK, versione 10.0.41 corretta.
+- /api/app/status: OK.
+- /api/settings senza token: OK, HTTP 401.
+- Import CSV 250/350+ target: OK.
+- Import CSV unico 350 target con nomi lunghi/pipe/accenti/hostname: OK.
+- Scheduler diagnostics smoke con molti target: OK, queueLength 0.
+- Suspend all: OK.
+- Resume: OK.
+- Export CSV: OK.
+- Reset grafici via /api/latency/graphs/reset: OK.
+- Screenshot PNG valido via API: OK.
+- Screenshot PNG malformato: OK, rifiutato HTTP 400.
+- WinMTR stop endpoint: OK.
+- Shutdown endpoint: OK.
+- Test CSS/UI headless con DOM statico right dock, nomi lunghi, viewport 1536x900, 1365x768, 1536x900 deviceScaleFactor 1.25, 1280x720: OK.
+  - titolo monitor: white-space nowrap;
+  - overflow-wrap normal;
+  - writing-mode horizontal-tb;
+  - info column >= 140px;
+  - latenza/loss e pulsante X visibili.
+
+Limiti:
+- Non e stato possibile eseguire Task Manager reale Windows nel container Linux.
+- Non e stato possibile eseguire un test grafico fisico su Windows 11 Pro reale; il bug e stato corretto con guard CSS e test headless/statico. Verifica manuale consigliata su Windows 11 Pro con scaling 100%, 125% e 150%.
+- Non e stato eseguito test Android fisico, perche il mobile layout non e stato modificato.
+
+Rischio regressione:
+- Basso.
+- La modifica funzionale e limitata a CSS desktop right dock con selettori specifici body.noc-command-center-v10.right-dock:not(.mobile-ui) #view-latency.
+- Motore, backend, API, scheduler, WinMTR e calcoli non sono stati toccati.
+
+Verifica manuale consigliata:
+- Estrarre EXE_ONLY su Windows 11 Pro.
+- Avviare AVVIA_LOCALE.cmd oppure NOCMaterialPro.exe.
+- Aprire Monitor / Lista operativa nel pannello destro.
+- Provare browser zoom 100%, 110%, 125% e scaling Windows 100%, 125%, 150%.
+- Confermare che il nome monitor non venga piu spezzato lettera per lettera.

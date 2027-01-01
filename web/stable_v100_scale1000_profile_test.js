@@ -1,0 +1,16 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const html=fs.readFileSync('web/index.html','utf8');
+const js=fs.readFileSync('web/app.js','utf8');
+const sw=fs.readFileSync('web/sw.js','utf8');
+assert.match(html, /<option>Large Scale \/ 1000\+ Targets<\/option>/);
+assert.match(js, /p === 'Large Scale \/ 1000\+ Targets'[\s\S]{0,200}interval:30, refresh:4500, graph:100, maxPing:64, maxMtr:1/);
+assert.match(js, /profile\.includes\('1000\+'\) \|\| total >= 1000/);
+assert.match(js, /lightweightVirtualLimit\(\)/);
+assert.match(html, /responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213-audit-20261231/);
+assert.match(js, /responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213-audit-20261231/);
+assert.match(sw, /responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213-audit-20261231/);
+assert.match(html, /id="nocBulkOverlay"/);
+assert.match(html, /id="nocBulkClose"/);
+console.log('1000+ profile & preserved bulk-screenshot GUI: PASS');

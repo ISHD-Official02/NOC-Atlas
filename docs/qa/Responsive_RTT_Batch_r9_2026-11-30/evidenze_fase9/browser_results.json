@@ -1,0 +1,862 @@
+[
+  {
+    "name": "phone-portrait",
+    "layout": {
+      "dialogW": 374,
+      "dialogSW": 374,
+      "configW": 350,
+      "configSW": 350,
+      "configH": 187,
+      "viewW": 384,
+      "controls": [
+        [
+          17,
+          367
+        ],
+        [
+          25,
+          86.1875
+        ],
+        [
+          98.1875,
+          148
+        ],
+        [
+          160,
+          211.21875
+        ],
+        [
+          17,
+          367
+        ],
+        [
+          25,
+          94.765625
+        ],
+        [
+          106.765625,
+          184.4375
+        ],
+        [
+          17,
+          367
+        ],
+        [
+          25,
+          96.234375
+        ],
+        [
+          108.234375,
+          184.625
+        ]
+      ]
+    },
+    "count": 12,
+    "captures": [
+      {
+        "path": "/api/screenshots/save",
+        "target": "light_adaptive_area-on_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004319_b8c90b10",
+        "monitorId": "a",
+        "theme": "light",
+        "prefs": {
+          "full": false,
+          "fill": true
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 800
+        },
+        "width": 384,
+        "height": 2592,
+        "sha256": "807eb5c30394bc214e5bf576e9c681b94da18613bbb1d1720b586fa62b493d6f",
+        "canvas_sha256": "eb9e1f689a8edabebb95a197d3ee9ef075fa01495044fb54a276f2a3ec83ff1c",
+        "rtt_color_pixels": 296,
+        "canvas_rtt_color_pixels": 226
+      },
+      {
+        "path": "/api/screenshots/save",
+        "target": "light_full_area-on_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004319_b8c90b10",
+        "monitorId": "a",
+        "theme": "light",
+        "prefs": {
+          "full": true,
+          "fill": true
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 2000
+        },
+        "width": 384,
+        "height": 2592,
+        "sha256": "279b750d6295fcb662d1af3772256db0bc9bccc7561b233d070ca5037b3623a4",
+        "canvas_sha256": "2ab52f5e317e8f1342250bff58d2a8e6a6f39ddffa5e2240be7c61acc697735b",
+        "rtt_color_pixels": 278,
+        "canvas_rtt_color_pixels": 213
+      }
+    ],
+    "history_reads": [
+      [
+        "a",
+        "24h"
+      ],
+      [
+        "a",
+        "24h"
+      ],
+      [
+        "a",
+        "7d"
+      ],
+      [
+        "a",
+        "24h"
+      ],
+      [
+        "a",
+        "24h"
+      ]
+    ],
+    "summary": "Sessione 20261130_004319_b8c90b10\nPNG salvati: 2/2\nErrori: 0\nRimanenti: 0\nCartella: data/exports/Screenshot_Automatici/20261130_004319_b8c90b10\n"
+  },
+  {
+    "name": "phone-landscape",
+    "layout": {
+      "dialogW": 806,
+      "dialogSW": 806,
+      "configW": 790,
+      "configSW": 790,
+      "configH": 75,
+      "viewW": 832,
+      "controls": [
+        [
+          21,
+          279
+        ],
+        [
+          31,
+          92.1875
+        ],
+        [
+          104.1875,
+          154
+        ],
+        [
+          166,
+          217.21875
+        ],
+        [
+          287,
+          545
+        ],
+        [
+          297,
+          366.78125
+        ],
+        [
+          378.78125,
+          456.453125
+        ],
+        [
+          553,
+          811
+        ],
+        [
+          563,
+          634.25
+        ],
+        [
+          646.25,
+          722.65625
+        ]
+      ]
+    },
+    "count": 12,
+    "captures": [
+      {
+        "path": "/api/screenshots/save",
+        "target": "light_adaptive_area-on_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004322_f2626b83",
+        "monitorId": "a",
+        "theme": "light",
+        "prefs": {
+          "full": false,
+          "fill": true
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 800
+        },
+        "width": 832,
+        "height": 1419,
+        "sha256": "185df55f035de71ce6acebefd97e7b529bfc66748b4cdd001b750de865641821",
+        "canvas_sha256": "d981e63457ea6baa48c58b4ee55e37f6c86317667d821db1ef82dce607688b08",
+        "rtt_color_pixels": 356,
+        "canvas_rtt_color_pixels": 521
+      },
+      {
+        "path": "/api/screenshots/save",
+        "target": "light_full_area-on_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004322_f2626b83",
+        "monitorId": "a",
+        "theme": "light",
+        "prefs": {
+          "full": true,
+          "fill": true
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 2000
+        },
+        "width": 832,
+        "height": 1419,
+        "sha256": "4905491489e5edbf3c8a4ec86754b16435013ce773a10a72d49aa88c0347b17d",
+        "canvas_sha256": "d65a20ec689f8147f5590260c9703018f5bb75c97cf0c178253ca4890090ead1",
+        "rtt_color_pixels": 208,
+        "canvas_rtt_color_pixels": 665
+      }
+    ],
+    "history_reads": [
+      [
+        "a",
+        "24h"
+      ],
+      [
+        "a",
+        "24h"
+      ],
+      [
+        "a",
+        "7d"
+      ],
+      [
+        "a",
+        "24h"
+      ],
+      [
+        "a",
+        "24h"
+      ]
+    ],
+    "summary": "Sessione 20261130_004322_f2626b83\nPNG salvati: 2/2\nErrori: 0\nRimanenti: 0\nCartella: data/exports/Screenshot_Automatici/20261130_004322_f2626b83\n"
+  },
+  {
+    "name": "tablet-portrait",
+    "layout": {
+      "dialogW": 774,
+      "dialogSW": 774,
+      "configW": 742,
+      "configSW": 742,
+      "configH": 75,
+      "viewW": 800,
+      "controls": [
+        [
+          29,
+          271
+        ],
+        [
+          39,
+          100.1875
+        ],
+        [
+          112.1875,
+          162
+        ],
+        [
+          174,
+          225.21875
+        ],
+        [
+          279,
+          521
+        ],
+        [
+          289,
+          358.78125
+        ],
+        [
+          370.78125,
+          448.453125
+        ],
+        [
+          529,
+          771
+        ],
+        [
+          539,
+          610.25
+        ],
+        [
+          622.25,
+          698.65625
+        ]
+      ]
+    },
+    "count": 12,
+    "captures": [
+      {
+        "path": "/api/screenshots/save",
+        "target": "light_adaptive_area-on_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004325_339ad5ea",
+        "monitorId": "a",
+        "theme": "light",
+        "prefs": {
+          "full": false,
+          "fill": true
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 800
+        },
+        "width": 800,
+        "height": 1970,
+        "sha256": "94fdcdd451231ca9e8765e556bda37cea9189551fea4bc7bff24d179c6b60ca1",
+        "canvas_sha256": "88b7e7ce872332291cc6b21177e8087001675be7c454bf805a13b3e4a8ac2955",
+        "rtt_color_pixels": 8494,
+        "canvas_rtt_color_pixels": 319
+      },
+      {
+        "path": "/api/screenshots/save",
+        "target": "light_full_area-on_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004325_339ad5ea",
+        "monitorId": "a",
+        "theme": "light",
+        "prefs": {
+          "full": true,
+          "fill": true
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 2000
+        },
+        "width": 800,
+        "height": 1948,
+        "sha256": "cabf09b6ed4b92720b3e96730ed2ce6e7715d6c2579fdbee0f64f4436318a80e",
+        "canvas_sha256": "4a0f2e7538e43f2ebdd7cb35b73744cd9790fa2fa57aa83bfc587c6ab84a5ecc",
+        "rtt_color_pixels": 8590,
+        "canvas_rtt_color_pixels": 379
+      }
+    ],
+    "history_reads": [
+      [
+        "a",
+        "24h"
+      ],
+      [
+        "a",
+        "24h"
+      ],
+      [
+        "a",
+        "7d"
+      ],
+      [
+        "a",
+        "24h"
+      ],
+      [
+        "a",
+        "24h"
+      ]
+    ],
+    "summary": "Sessione 20261130_004325_339ad5ea\nPNG salvati: 2/2\nErrori: 0\nRimanenti: 0\nCartella: data/exports/Screenshot_Automatici/20261130_004325_339ad5ea\n"
+  },
+  {
+    "name": "tablet-landscape",
+    "layout": {
+      "dialogW": 898,
+      "dialogSW": 898,
+      "configW": 866,
+      "configSW": 866,
+      "configH": 75,
+      "viewW": 1280,
+      "controls": [
+        [
+          207,
+          490.328125
+        ],
+        [
+          217,
+          278.1875
+        ],
+        [
+          290.1875,
+          340
+        ],
+        [
+          352,
+          403.21875
+        ],
+        [
+          498.328125,
+          781.65625
+        ],
+        [
+          508.328125,
+          578.109375
+        ],
+        [
+          590.109375,
+          667.78125
+        ],
+        [
+          789.65625,
+          1073
+        ],
+        [
+          799.65625,
+          870.90625
+        ],
+        [
+          882.90625,
+          959.3125
+        ]
+      ]
+    },
+    "count": 12,
+    "captures": [
+      {
+        "path": "/api/screenshots/save",
+        "target": "light_adaptive_area-on_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004330_f25d30da",
+        "monitorId": "a",
+        "theme": "light",
+        "prefs": {
+          "full": false,
+          "fill": true
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 800
+        },
+        "width": 1280,
+        "height": 1573,
+        "sha256": "7a8ae9eeae7223aa7006b2cbd8200acb2988086e40e2c42b6f2590cdf7131905",
+        "canvas_sha256": "b590b40b3fc02f7ed00955ad1c262dc2a1203bb204f4e5dabb456bfffbfcd711",
+        "rtt_color_pixels": 8443,
+        "canvas_rtt_color_pixels": 695
+      },
+      {
+        "path": "/api/screenshots/save",
+        "target": "light_full_area-on_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004330_f25d30da",
+        "monitorId": "a",
+        "theme": "light",
+        "prefs": {
+          "full": true,
+          "fill": true
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 2000
+        },
+        "width": 1280,
+        "height": 1573,
+        "sha256": "d591ab43b049b6bee44573640edc539847c663c3e02b75b5bcc4acb9e8165411",
+        "canvas_sha256": "91c3c4dfc7ca1a2e33c951514f11c1cdc4b12771c95bcf1558997a004e3f4fb2",
+        "rtt_color_pixels": 8723,
+        "canvas_rtt_color_pixels": 663
+      }
+    ],
+    "history_reads": [
+      [
+        "a",
+        "24h"
+      ],
+      [
+        "a",
+        "24h"
+      ],
+      [
+        "a",
+        "7d"
+      ],
+      [
+        "a",
+        "24h"
+      ],
+      [
+        "a",
+        "24h"
+      ]
+    ],
+    "summary": "Sessione 20261130_004330_f25d30da\nPNG salvati: 2/2\nErrori: 0\nRimanenti: 0\nCartella: data/exports/Screenshot_Automatici/20261130_004330_f25d30da\n"
+  },
+  {
+    "name": "desktop",
+    "layout": {
+      "dialogW": 898,
+      "dialogSW": 898,
+      "configW": 866,
+      "configSW": 866,
+      "configH": 75,
+      "viewW": 1440,
+      "controls": [
+        [
+          405,
+          688.328125
+        ],
+        [
+          415,
+          476.1875
+        ],
+        [
+          488.1875,
+          538
+        ],
+        [
+          550,
+          601.21875
+        ],
+        [
+          696.328125,
+          979.65625
+        ],
+        [
+          706.328125,
+          776.109375
+        ],
+        [
+          788.109375,
+          865.78125
+        ],
+        [
+          987.65625,
+          1271
+        ],
+        [
+          997.65625,
+          1068.90625
+        ],
+        [
+          1080.90625,
+          1157.3125
+        ]
+      ]
+    },
+    "count": 12,
+    "captures": [
+      {
+        "path": "/api/screenshots/save",
+        "target": "hybrid_adaptive_area-on_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004333_892d0cf1",
+        "monitorId": "a",
+        "theme": "hybrid",
+        "prefs": {
+          "full": false,
+          "fill": true
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 800
+        },
+        "width": 1440,
+        "height": 1118,
+        "sha256": "38ff7718abdf079922d73e03a5a3d7dec65435ac0088fd69ae28034c3cd2068d",
+        "canvas_sha256": "1a5b1b1900a278dc2c65fd350df23e75f42d0a96b6f0e36981a053733ad79127",
+        "rtt_color_pixels": 1793,
+        "canvas_rtt_color_pixels": 532
+      },
+      {
+        "path": "/api/screenshots/save",
+        "target": "hybrid_adaptive_area-off_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004333_892d0cf1",
+        "monitorId": "a",
+        "theme": "hybrid",
+        "prefs": {
+          "full": false,
+          "fill": false
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 800
+        },
+        "width": 1440,
+        "height": 1118,
+        "sha256": "b03f9d2864fba531a8c021e152d3c25ded9e506f339a155fcac8926d7b26ea71",
+        "canvas_sha256": "675fedabb2734781bcb8c72b4955a25e63d3e48b3433490cafaa4002dc7d25ad",
+        "rtt_color_pixels": 1786,
+        "canvas_rtt_color_pixels": 532
+      },
+      {
+        "path": "/api/screenshots/save",
+        "target": "hybrid_full_area-on_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004333_892d0cf1",
+        "monitorId": "a",
+        "theme": "hybrid",
+        "prefs": {
+          "full": true,
+          "fill": true
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 2000
+        },
+        "width": 1440,
+        "height": 1118,
+        "sha256": "c233575d2357172042a3496c5efe3fba12b6c00689ffa9e0d635e359f9f1d7bd",
+        "canvas_sha256": "78db6d4e310a3f41f0f64f2b9ce1592e5908eb17afc8dd502c93212ce5c061ae",
+        "rtt_color_pixels": 1480,
+        "canvas_rtt_color_pixels": 593
+      },
+      {
+        "path": "/api/screenshots/save",
+        "target": "hybrid_full_area-off_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004333_892d0cf1",
+        "monitorId": "a",
+        "theme": "hybrid",
+        "prefs": {
+          "full": true,
+          "fill": false
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 2000
+        },
+        "width": 1440,
+        "height": 1118,
+        "sha256": "1736f6154ebf19202d7a5b528a0b3558ad51a7521e6477e219fc9fd169183d1b",
+        "canvas_sha256": "fe50e9aa14c2b1a2f93ba9ba9ab1dfd9053635c414f16d7edeb5d05bee2c24dc",
+        "rtt_color_pixels": 1341,
+        "canvas_rtt_color_pixels": 593
+      },
+      {
+        "path": "/api/screenshots/save",
+        "target": "dark_adaptive_area-on_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004333_892d0cf1",
+        "monitorId": "a",
+        "theme": "dark",
+        "prefs": {
+          "full": false,
+          "fill": true
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 800
+        },
+        "width": 1440,
+        "height": 1118,
+        "sha256": "065a3204163ea45f799d7b4a6fba7bd67d3fa662df5af7888614d0d3d3bf04bb",
+        "canvas_sha256": "1a5b1b1900a278dc2c65fd350df23e75f42d0a96b6f0e36981a053733ad79127",
+        "rtt_color_pixels": 1384,
+        "canvas_rtt_color_pixels": 532
+      },
+      {
+        "path": "/api/screenshots/save",
+        "target": "dark_adaptive_area-off_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004333_892d0cf1",
+        "monitorId": "a",
+        "theme": "dark",
+        "prefs": {
+          "full": false,
+          "fill": false
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 800
+        },
+        "width": 1440,
+        "height": 1118,
+        "sha256": "624552f81494d9eec636cff0376e5aa8300b85946f218881eca535bbc3ab7bf1",
+        "canvas_sha256": "675fedabb2734781bcb8c72b4955a25e63d3e48b3433490cafaa4002dc7d25ad",
+        "rtt_color_pixels": 1377,
+        "canvas_rtt_color_pixels": 532
+      },
+      {
+        "path": "/api/screenshots/save",
+        "target": "dark_full_area-on_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004333_892d0cf1",
+        "monitorId": "a",
+        "theme": "dark",
+        "prefs": {
+          "full": true,
+          "fill": true
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 2000
+        },
+        "width": 1440,
+        "height": 1118,
+        "sha256": "35494ed819a5a795d512b8b97efe1b2a47be29ced394ad32439a67a6438a04df",
+        "canvas_sha256": "78db6d4e310a3f41f0f64f2b9ce1592e5908eb17afc8dd502c93212ce5c061ae",
+        "rtt_color_pixels": 1071,
+        "canvas_rtt_color_pixels": 593
+      },
+      {
+        "path": "/api/screenshots/save",
+        "target": "dark_full_area-off_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004333_892d0cf1",
+        "monitorId": "a",
+        "theme": "dark",
+        "prefs": {
+          "full": true,
+          "fill": false
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 2000
+        },
+        "width": 1440,
+        "height": 1118,
+        "sha256": "c71657aeb7549a89529fc68cd0f1484d2ff8bdf385e14978a9274c6d2a9afa87",
+        "canvas_sha256": "fe50e9aa14c2b1a2f93ba9ba9ab1dfd9053635c414f16d7edeb5d05bee2c24dc",
+        "rtt_color_pixels": 932,
+        "canvas_rtt_color_pixels": 593
+      },
+      {
+        "path": "/api/screenshots/save",
+        "target": "light_adaptive_area-on_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004333_892d0cf1",
+        "monitorId": "a",
+        "theme": "light",
+        "prefs": {
+          "full": false,
+          "fill": true
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 800
+        },
+        "width": 1440,
+        "height": 1118,
+        "sha256": "e5c023aa0aec8e1a5472d4761a0ba43305c6f9b504e27ff1c86b05ead4b8dfc9",
+        "canvas_sha256": "43888a5186fa6af6a98940f031fec7fed9d902cffc5456e58e05be0606cd2599",
+        "rtt_color_pixels": 7940,
+        "canvas_rtt_color_pixels": 532
+      },
+      {
+        "path": "/api/screenshots/save",
+        "target": "light_adaptive_area-off_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004333_892d0cf1",
+        "monitorId": "a",
+        "theme": "light",
+        "prefs": {
+          "full": false,
+          "fill": false
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 800
+        },
+        "width": 1440,
+        "height": 1118,
+        "sha256": "9f649bd801c1d4d403b67d70ae4b9fc3debe893406beacd16e172bc736baf3de",
+        "canvas_sha256": "a7a9a23b49bb04d293c987ede3cfe280578c2ae62a6080ff094b6cd194c7e5db",
+        "rtt_color_pixels": 7936,
+        "canvas_rtt_color_pixels": 532
+      },
+      {
+        "path": "/api/screenshots/save",
+        "target": "light_full_area-on_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004333_892d0cf1",
+        "monitorId": "a",
+        "theme": "light",
+        "prefs": {
+          "full": true,
+          "fill": true
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 2000
+        },
+        "width": 1440,
+        "height": 1118,
+        "sha256": "f83a47b2951cffde389d20bc9bcc7f9bd8583f98d1c3f8723837c3630363c877",
+        "canvas_sha256": "4d2c10018ef3be33c4e238d9f1bdcc7463a9116751604f19e8c4477315ad9ce9",
+        "rtt_color_pixels": 7492,
+        "canvas_rtt_color_pixels": 593
+      },
+      {
+        "path": "/api/screenshots/save",
+        "target": "light_full_area-off_Melbourne | Australia",
+        "period": "7d",
+        "session": "20261130_004333_892d0cf1",
+        "monitorId": "a",
+        "theme": "light",
+        "prefs": {
+          "full": true,
+          "fill": false
+        },
+        "geometry": {
+          "id": "a",
+          "period": "7d",
+          "ymax": 2000
+        },
+        "width": 1440,
+        "height": 1118,
+        "sha256": "126ea3d699e59ae23fc2af6be45694afe5e81eea05e9874b5f262eebf98e40a0",
+        "canvas_sha256": "a0b23eb4ad2fadd9a88f075737918f3e95c7eee5882c14df6698fed26fdcb960",
+        "rtt_color_pixels": 7480,
+        "canvas_rtt_color_pixels": 593
+      }
+    ],
+    "history_reads": [
+      [
+        "a",
+        "24h"
+      ],
+      [
+        "a",
+        "24h"
+      ],
+      [
+        "a",
+        "7d"
+      ],
+      [
+        "a",
+        "24h"
+      ],
+      [
+        "a",
+        "24h"
+      ]
+    ],
+    "summary": "Sessione 20261130_004333_892d0cf1\nPNG salvati: 12/12\nErrori: 0\nRimanenti: 0\nCartella: data/exports/Screenshot_Automatici/20261130_004333_892d0cf1\n",
+    "manual": {
+      "size": 334530,
+      "sha256": "c4bdd104ccfc81b5fde399f6cc1dec38de4ed7ed1605e041b5e52ff47cf7158a",
+      "bulk_parameters": false
+    }
+  }
+]

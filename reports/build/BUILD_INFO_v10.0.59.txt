@@ -1,0 +1,30 @@
+BUILD INFO - v10.0.59 Windows NOC Command Center Android Smartphone Tablet Browser Final Responsive GUI Polish
+
+Versione tecnica:
+10.0.59-windows-android-smartphone-tablet-browser-final-responsive-gui-polish
+
+Base:
+v10.0.58 Windows NOC Command Center WinMTR IPv6 Address Display Normalization Polish
+
+Tipo patch:
+Frontend responsive / Android browser GUI polish.
+
+Obiettivo:
+Ottimizzare GUI Android smartphone/tablet in verticale e orizzontale, mantenendo invariati backend, IPv6, WinMTR, LAN, screenshot, scheduler e grafica desktop approvata.
+
+Output attesi:
+- NOCMaterialPro_NetworkSuite_v10.0.59_Windows_NOC_Command_Center_Android_Smartphone_Tablet_Browser_Final_Responsive_GUI_Polish.exe
+- NOCMaterialPro_NetworkSuite_v10.0.59_Windows_NOC_Command_Center_Android_Smartphone_Tablet_Browser_Final_Responsive_GUI_Polish_DEBUG.exe
+
+Verifiche:
+- node --check web/app.js
+- validazione JSON web/i18n/*.json e manifest
+- gofmt
+- go test ./...
+- build Windows amd64 GUI/DEBUG
+- smoke test HTTP locale
+- smoke test LAN mode
+- checksum e ZIP integrity
+
+Nota:
+La validazione finale della resa grafica Android richiede prova reale su smartphone/tablet fisico nei browser target.

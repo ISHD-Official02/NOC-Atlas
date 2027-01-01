@@ -1,0 +1,21 @@
+NOC Material Pro Network Suite v10.0.8
+Windows NOC Command Center Destination Actions Binding And QA Fix
+
+Audit sintetico:
+- Patch applicata solo a frontend/UI/binding azioni.
+- Input import dedicato alla pagina Destinazioni: OK.
+- Binding pulsante Importa TXT/CSV/DOCX: OK statico.
+- Link Export CSV/JSON/TXT con refresh token-aware: OK statico.
+- Selezione multipla e badge destinazioni sincronizzati: OK statico.
+- Checkbox storico letta da destPageDeleteHistory/deleteHistoryOnRemove: OK statico.
+- Core ICMP/scheduler/Packet Loss RAW/WinMTR logic non modificati intenzionalmente.
+
+Test:
+node --check web/app.js: OK
+HTML parser web/index.html: OK
+go test ./...: OK
+go vet ./...: OK
+Windows x64 build: OK
+ZIP integrity: OK
+
+Nota: test reale su Windows e import effettivo con file TXT/CSV/DOCX da eseguire sul PC dell'utente.

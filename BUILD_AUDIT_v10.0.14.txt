@@ -1,0 +1,35 @@
+BUILD AUDIT v10.0.14 Windows NOC Command Center Dashboard Final Visual Alignment Polish
+
+Base: v10.0.13 Windows NOC Command Center Dashboard Graph Density And Operational Polish
+Scope: frontend/UI dashboard-only visual polish.
+
+Test eseguiti:
+- node --check web/app.js: OK
+- parsing HTML web/index.html: OK
+- parsing JSON IT/EN: OK
+- go test ./...: OK
+- go vet ./...: OK
+- build Windows x64 produzione: OK
+- build Windows x64 debug: OK
+- runtime locale Linux di verifica su porta 18114: OK
+- /api/health: OK
+- /api/app/status: OK
+- import CSV QA 350 righe: OK
+- /api/operations/summary: OK
+- export operations report: OK
+- export latency CSV/JSON/TXT: OK
+- export inventory CSV: OK
+- verifica HTML presenza dashboard-final-polish / v10.0.14: OK
+- zip integrity Source ed EXE_ONLY: OK
+
+Controllo regressioni:
+- modifiche non-packaging limitate a:
+  - web/app.js
+  - web/style.css
+  - web/index.html
+  - web/sw.js
+  - internal/core/app.go
+- nessuna modifica funzionale a Destinazioni, Live Monitor, WinMTR, Engine Status, backend/API, core ICMP, scheduler, Packet Loss RAW, storico/eventi/import-export backend.
+
+Nota:
+- la verifica grafica finale completa va eseguita su Windows reale.

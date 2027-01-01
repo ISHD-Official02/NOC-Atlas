@@ -1,0 +1,39 @@
+NOC Material Pro Network Suite v10.0.59 - Android Smartphone Tablet Browser Final Responsive GUI Polish
+
+Base: v10.0.58 Windows NOC Command Center WinMTR IPv6 Address Display Normalization Polish
+
+Scopo:
+- rifinire in modo conservativo la GUI Android su smartphone e tablet;
+- ottimizzare layout e usabilità per verticale/orizzontale;
+- migliorare compatibilità browser Android: Chrome, Samsung Internet, Edge e Firefox;
+- non modificare backend, ICMP, IPv6, WinMTR, LAN, screenshot, scheduler o storico.
+
+Modifiche frontend:
+- aggiunto layer CSS finale v10.0.59 dedicato ad Android/browser;
+- gestione 100dvh/100svh e safe-area per barra indirizzi e gesture Android;
+- topbar smartphone più compatta e senza pressione laterale;
+- bottom navigation smartphone più stabile e safe-area aware;
+- touch target minimi più comodi per pulsanti, input e select;
+- input/select a 16px per evitare zoom automatico su Chrome/Samsung/Edge Android;
+- Dashboard smartphone a due colonne KPI e contenuti profondi a una colonna;
+- Live Monitor smartphone in flusso verticale: header, metriche, grafico pieno, lista monitor sotto;
+- grafico Live Monitor mobile con altezza adattiva e limiti canvas aggiornati;
+- smartphone landscape con metriche a tre colonne e grafico non tagliato;
+- tablet Android con sidebar compatta a icone;
+- tablet portrait con Live Monitor impilato e grafico più alto;
+- tablet landscape con Live Monitor affiancato quando lo spazio reale basta;
+- Destinazioni/Eventi/Report/Impostazioni più resistenti a overflow e campi lunghi;
+- WinMTR su smartphone/tablet con card e tabella scrollabile internamente.
+
+Invariati:
+- IPv6 latenze ICMPv6;
+- WinMTR IPv6 hop-by-hop e normalizzazione indirizzi;
+- WinMTR IPv4;
+- IPv4 / Auto IPv4-first;
+- LAN e script LAN;
+- screenshot WYSIWYG;
+- Dashboard desktop;
+- Live Monitor desktop v10.0.56/v10.0.58;
+- sidebar regolabile;
+- topbar desktop pulita;
+- core ICMP, scheduler, Packet Loss RAW, jitter e storico/grafici 15m/1h/6h/24h/7d/30d.

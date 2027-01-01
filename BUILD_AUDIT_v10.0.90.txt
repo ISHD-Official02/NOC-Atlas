@@ -1,0 +1,66 @@
+BUILD AUDIT - v10.0.90 Windows NOC Command Center Android GUI Responsive Consistency And Navigation Final Fix
+
+BASE AUDITATA
+- v10.0.89 Windows NOC Command Center Full Stability Security Performance Audit Fix.
+
+AMBITO
+Audit mirato e correzione della GUI Android smartphone/tablet, portrait/landscape, navigazione, safe-area, viewport, topbar, sidebar e WinMTR mobile.
+Backend Go, motori ICMP/ICMPv6, Packet Loss RAW, scheduler, storico, API e sicurezza LAN invariati rispetto alla v10.0.89.
+
+BUG REALI CORRETTI
+1. Classificazione responsive dipendente da visualViewport: apertura tastiera, variazioni della barra browser o pinch-zoom potevano far cambiare erroneamente phone/tablet o portrait/landscape senza una rotazione reale.
+2. orientationchange multi-stage: i tre refresh 60/280/680 ms condividevano lo stesso timer e si cancellavano tra loro; ora vengono eseguiti realmente come fasi separate.
+3. visualViewport resize/scroll provocava riclassificazioni e redraw completi non necessari; ora aggiorna soltanto le variabili visuali.
+4. Touch target smartphone landscape: alcuni controlli potevano scendere a circa 40 px; riportati ad almeno 44 CSS px.
+5. Safe-area bottom navigation: l'inset poteva essere applicato due volte tra offset e padding interno; normalizzato a una singola applicazione.
+6. Modalità mobile navigation “Non fissa / scorre con la pagina”: un layer Android successivo la riforzava fixed; ora è realmente in-flow.
+7. Sidebar tablet “Nascosta”: la shell manteneva una traccia/colonna collassata che poteva comprimere il main fino a circa 24 px; ora usa una sola colonna 1fr.
+8. Sidebar tablet “Compatta”: larghezza stabilizzata a 72 px senza spillover.
+9. Sidebar tablet “Completa” su viewport stretti: un vecchio max-width 31vw creava una fascia vuota tra sidebar e main; allineato il limite alla colonna reale.
+10. Topbar smartphone: il contenitore poteva risultare alto ~48 px mentre i controlli occupavano fino a ~95 px; ridisegnata come singola riga stabile.
+11. Topbar tablet stretto: .top-actions poteva arrivare a ~96 px dentro una topbar ~74 px e il selettore Tema invadeva la Dashboard; i tre controlli visibili sono ora una singola griglia contenuta.
+12. Manifest PWA: name/short_name riportavano ancora v10.0.88; aggiornati a v10.0.90.
+
+WINMTR CHROME ANDROID
+- Preservato lo scroll nativo orizzontale a un dito introdotto/stabilizzato nelle release precedenti.
+- Nessun drag controller JavaScript.
+- Nessun preventDefault della gesture.
+- Nessuna scrittura manuale scrollLeft.
+- Renderer stabile durante touch/momentum preservato.
+- Test stress con renderer reale e update 10 Hz: PASS dopo 0 s, 3 s e ~8 s, con cambio direzione; righe DOM stabili.
+
+MATRICE GUI ANDROID FINALE
+PASS su 14 profili geometrici:
+- smartphone portrait: 320x700, 360x800, 412x915 (S25 Ultra), 430x932;
+- smartphone landscape: 800x360, 915x412 (S25 Ultra);
+- mobile nav static: 412x915;
+- tablet: 600x960 expanded/compact/hidden, 768x1024 expanded, 800x1280 hidden, 960x600 compact, 1280x800 compact.
+
+Controlli della matrice:
+- nessun overflow orizzontale globale pagina;
+- main con larghezza valida;
+- topbar contiene realmente top-actions;
+- hero/Dashboard inizia sotto la topbar;
+- touch target visibili >=44 px;
+- bottom nav visibile solo su smartphone;
+- sidebar hidden occupa 0 e main usa tutta la larghezza;
+- sidebar compact = 72 px.
+
+VERIFICHE SOFTWARE
+- go test ./...: PASS
+- go test -race ./...: PASS
+- go vet ./...: PASS
+- node --check web/app.js: PASS
+- node --check web/sw.js: PASS
+- manifest.webmanifest + i18n IT/EN: PASS
+- HTML IDs/data-view/i18n static audit: PASS
+- CSS geometry matrix Chromium Android: PASS
+
+PACKAGING
+- EXE GUI e DEBUG ricompilati dalla copia finale v10.0.90.
+- FileVersion/ProductVersion attesi: 10.0.90.0.
+- SHA256SUMS.txt e CHECKSUMS.txt rigenerati dopo l'ultima modifica.
+- Source ed EXE_ONLY ricreati da zero e verificati dopo estrazione.
+
+NOTA
+La v10.0.90 corregge tutti i difetti concreti emersi nell'audit Android svolto in questa sessione. La verifica su dispositivo Android reale resta il criterio finale per dichiarare la release stable definitiva.

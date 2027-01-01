@@ -1,0 +1,15 @@
+NOC Material Pro Network Suite v7.0.1
+Windows 200Plus Monitor List Readability Performance Fix
+
+Patch mirata alla Lista Monitor / Lista Operativa per migliorare leggibilità e performance con 200+ monitor.
+
+Modifiche principali:
+- card monitor con layout a colonne stabile;
+- nome su massimo 2 righe e host/provider/IP separato;
+- metriche a destra, sempre allineate;
+- pulsante rimozione separato;
+- virtualizzazione lista sopra 120 monitor;
+- ricerca con debounce;
+- titolo monitor selezionato normalizzato.
+
+Motori ICMP, WinMTR, screenshot, CSV, LAN e sicurezza non modificati funzionalmente.

@@ -1,0 +1,13 @@
+NOC Material Pro Network Suite v4.1.3 LAN One Click Access Fix
+
+Fix principali:
+- Chiarimento GUI: 0.0.0.0 è il bind tecnico, non l'indirizzo da aprire su smartphone.
+- Dashboard Access ora mostra un riepilogo leggibile con URL locale e URL LAN effettivo.
+- Cambio Modalità accesso aggiorna automaticamente il Bind IP corretto.
+- Cambio Bind IP aggiorna automaticamente la modalità corretta.
+- Aggiunto avvio LAN strict-port: se 8080 è occupata non passa in silenzio a una porta casuale.
+- Console DEBUG più chiara: indica di usare Dashboard LAN da smartphone.
+- Script one-click LAN 8080 strict e test rapido.
+
+Nota:
+Da smartphone non aprire 0.0.0.0. Usare l'IP reale del PC, ad esempio http://192.168.178.40:8080/.

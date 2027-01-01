@@ -1,0 +1,30 @@
+v10.0.41 Windows NOC Command Center Right Monitor List Windows 11 Layout Fix
+
+Tipo release:
+- Micro-patch UI/layout chirurgica e conservativa derivata dalla v10.0.40.
+
+Bug corretto:
+- Corretto bug confermato su Windows 11 Pro nella Lista operativa del pannello destro Monitor/Eventi: il nome del monitor poteva collassare in larghezza e spezzarsi quasi lettera per lettera in verticale.
+
+Modifiche applicate:
+- Rafforzato layout CSS della right dock monitor list con colonne stabili per selezione, stato, nome, metriche e azione.
+- Impedito il wrapping aggressivo del titolo monitor: nomi lunghi gestiti con ellissi controllata.
+- Mantenuti host/gruppo/tag su riga controllata con ellissi.
+- Conservato allineamento a destra di latenza e packet loss.
+- Conservata visibilita del pulsante di rimozione.
+
+Non modificato:
+- Core ICMP.
+- Packet Loss RAW.
+- Jitter.
+- Scheduler 200/300/500+.
+- WinMTR Lite e contatori per-hop.
+- Dashboard KPI.
+- Backend/API.
+- Import/export CSV.
+- Modalita LAN/admin/read-only.
+- Validazione screenshot PNG introdotta in v10.0.40.
+- Metadati EXE introdotti in v10.0.40, aggiornati solo alla versione 10.0.41.0.
+
+Rischio regressione:
+- Basso: intervento limitato a CSS/layout della lista monitor nel pannello destro e aggiornamento versione/packaging.

@@ -1,0 +1,106 @@
+=== v10.0.13 Windows NOC Command Center Dashboard Graph Density And Operational Polish ===
+
+Problema/opportunità rilevata:
+- La v10.0.12 era già migliorata, ma la Home poteva essere ulteriormente rifinita: parte bassa ancora un po' lunga, alcune liste troppo testuali, Health per gruppo più utile come grafico compatto.
+
+Motivo per cui si parte dalla v10.0.12:
+- La v10.0.12 è la base Dashboard compatta approvata dopo la v10.0.11 giudicata troppo carica.
+- La v10.0.13 è solo polish/densità sulla Dashboard, senza riprogettare nuovamente tutto.
+
+Obiettivo della patch:
+- Rendere la Home più densa, più leggibile e più operativa.
+- Aggiungere un quarto grafico utile: Health per gruppo Top 5.
+- Ridurre lunghezza verticale e testo secondario.
+
+File modificati:
+- web/index.html
+- web/app.js
+- web/style.css
+- web/sw.js
+- internal/core/app.go
+- README.txt
+- VERSION.txt
+- CHANGELOG.txt
+- CHANGELOG_v10.0.13_NOC_Command_Center_Dashboard_Graph_Density_And_Operational_Polish.txt
+- BUILD_AUDIT_v10.0.13.txt
+- docs/BUILD_INFO_v10.0.13.txt
+- SHA256.txt / CHECKSUMS.txt
+
+Classi CSS aggiunte/modificate:
+- dashboard-graph-density
+- dashboard-graph-density-grid
+- dashboard-health-group-chart-card
+- dashboard-health-group-bars
+- dashboard-health-group-row
+- dashboard-compact-operational-grid
+- dashboard-system-status-compact
+- dashboard-system-mini-grid
+- dashboard-scheduler-delay-card
+- dashboard-top5-compact-list
+- dashboard-top5-compact-row
+- dashboard-quick-actions-dense
+
+Funzioni JS aggiunte/modificate:
+- dashboardHealthScoreClass()
+- dashboardHealthGroupRows()
+- renderDashboardHealthGroupChart()
+- renderDashboardCompactHome()
+- renderDashboardUsefulMetrics()
+- renderOperationsIntelligence()
+
+Logica grafici:
+- NOC Health Trend resta una sola linea Health Score 0-100 con buffer frontend temporaneo.
+- Stato target resta ad anello, usando online/warning/offline/non verificati.
+- Problemi principali resta a barre, usando offline/warning/non verificati/incidenti aperti.
+- Nuovo Health per gruppo Top 5 mostra i gruppi peggiori per Health Score, con barre 0-100 e badge score.
+
+Logica buffer frontend:
+- Solo memoria sessione corrente.
+- Nessuna persistenza su disco.
+- Nessuna modifica backend/API.
+
+Logica TOP 5:
+- Health per gruppo: ordinato per Health Score crescente, massimo 5.
+- Peggiori destinazioni: massimo 5.
+- Incidenti recenti: massimo 5.
+- Target non testati/in ritardo: massimo 5.
+
+Cosa è stato migliorato:
+- Home più compatta e leggibile.
+- Grafico gruppi più immediato rispetto a una lista testuale lunga.
+- Stato sistema più denso.
+- Azioni rapide meno alte.
+- Righe TOP 5 più compatte.
+
+Cosa NON è stato toccato:
+- Destinazioni, Lista destinazioni, Azioni destinazioni.
+- Live Monitor.
+- Storico / Stato.
+- Diagnostica / WinMTR.
+- Engine Status.
+- topbar/sidebar/navigazione globale.
+- backend/API.
+- core ICMP.
+- scheduler 300+.
+- Packet Loss RAW.
+- WinMTR.
+- storico/eventi/import/export backend.
+
+Risultato finale:
+- v10.0.13 Windows NOC Command Center Dashboard Graph Density And Operational Polish pronta per test reale Windows.
+
+Test eseguiti:
+- node --check web/app.js: OK
+- parsing HTML: OK
+- parsing JSON IT/EN: OK
+- go test ./...: OK
+- go vet ./...: OK
+- build Windows x64 produzione/debug: OK
+- runtime locale /api/health: OK
+- runtime locale /api/app/status: OK
+- import CSV QA 350 righe: OK
+- /api/operations/summary: OK
+- export operations report: OK
+- export latency CSV/JSON/TXT: OK
+- export inventory CSV: OK
+- integrità ZIP finali Source e WIN_x64_EXE_ONLY: OK

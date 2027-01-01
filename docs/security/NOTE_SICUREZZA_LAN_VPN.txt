@@ -1,0 +1,32 @@
+NOTE SICUREZZA LAN/VPN - NOC Atlas v1.0.0 Stable
+
+La dashboard LAN va usata in rete privata o tramite VPN personale.
+
+NOC Atlas v1.0.0 lo script AVVIA_LAN_PRODUZIONE.cmd configura Windows Firewall con:
+- Profile Any
+- RemoteAddress LocalSubnet
+- Programma NOCAtlas.exe
+- Porta preferita configurata
+
+Questo serve a evitare il blocco quando Windows classifica la rete come Pubblica, mantenendo comunque l'accesso limitato alla subnet locale. Per accesso remoto reale usare solo VPN privata, Tailscale, WireGuard o ZeroTier.
+
+HTTPS / TAILSCALE SERVE - 10/09/2026 (STORICO, SUPERATO)
+--------------------------------------------------------
+HTTPS nativo non sostituisce HTTP: i due listener possono essere usati contemporaneamente.
+Il certificato automatico di NOC Atlas e locale/self-signed e puo richiedere trust manuale sul browser.
+Per Tailscale, la configurazione raccomandata e Tailscale Serve verso 127.0.0.1 sulla porta HTTP NOC;
+le intestazioni X-Forwarded-Proto/Host/For vengono considerate attendibili da NOC Atlas solo se il peer
+TCP immediato e loopback. Un client LAN/remoto non puo quindi usare questi header per fingersi HTTPS/local.
+La modalita Solo questo PC continua a vietare client remoti anche dietro reverse proxy locale.
+Per servizio privato al tailnet non configurare Tailscale Funnel.
+
+AGGIORNAMENTO HTTPS-FIRST 10/09/2026
+Il default e ora Solo HTTPS. HTTP non viene esposto in LAN/VPN per impostazione predefinita.
+Il backend 127.0.0.1:55280 resta locale per Tailscale Serve/recovery. L'utente puo riabilitare manualmente
+HTTP + HTTPS oppure Solo HTTP da Dashboard Access. Nessun Funnel viene configurato automaticamente.
+
+AGGIORNAMENTO DEFINITIVO HTTPS-ONLY 11/09/2026
+HTTP e stato rimosso dal runtime: nessun listener plaintext, neppure su 127.0.0.1.
+Non esiste piu la selezione Solo HTTP o HTTP + HTTPS e non esiste fallback HTTP in caso di errore TLS.
+LAN/VPN/Tailscale usano direttamente il listener HTTPS nativo. Le note precedenti sul backend HTTP
+loopback/Tailscale Serve sono storiche e superate.

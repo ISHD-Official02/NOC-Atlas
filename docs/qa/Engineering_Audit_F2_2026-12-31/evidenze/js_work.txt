@@ -1,0 +1,13 @@
+PASS J01 percentuali minime: ottenuto ["0,0%","0,1%","0,05%","0,01%","0,001%","0,0004%","99,96%","99,999%","100,0%","12,3%"]
+PASS J02 RTT e jitter 0 ms dopo aggiornamento: ottenuto [null,null,null]
+PASS J03 Loss senza sonde inviate: ottenuto "N/D"
+PASS J04 intervallo 90 s: ottenuto ["45s","1m","1m 30s","5m"]
+PASS J05 colonne Timeout e DNS: ottenuto ["3","2"]
+PASS J06 filtro Senza gruppo: ottenuto 1
+PASS J07 PNG WinMTR senza target confermato: ottenuto ["N/D","N/D"]
+PASS J08 sessione WinMTR senza risposte non disegnata a 0 ms: ottenuto [9]
+PASS J09 tendenza calcolata davvero su 15 minuti: ottenuto 30
+PASS J10 eventi di monitor omonimi separati: ottenuto false
+PASS J11 vista WinMTR predefinita selezionata: ottenuto ["comfort","comfort","comfort","compact","expanded"]
+PASS J12 durata storico conservata: ottenuto [30,60,7]
+audit 2026-12-31: PASS

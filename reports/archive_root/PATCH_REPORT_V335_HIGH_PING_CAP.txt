@@ -1,0 +1,11 @@
+NOC Material Pro Network Suite v3.3.5 - High Ping Cap Stable
+
+Modifica mirata:
+- Rimosso il limite precedente a 256 ping simultanei.
+- Nuovo limite massimo consentito in Custom: 1024 ping simultanei.
+- Tutto il resto rimane invariato dalla v3.3.4 Import 300+ Stable.
+
+Note operative:
+- 256 resta un valore sicuro per la maggior parte delle configurazioni.
+- 512 può essere utile con 300+ destinazioni e intervalli da 30s.
+- 1024 è disponibile per test estremi, ma può aumentare CPU, uso rete, coda ICMP e falsi timeout su Windows/firewall.

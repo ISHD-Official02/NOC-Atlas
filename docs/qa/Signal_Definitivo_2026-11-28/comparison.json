@@ -1,0 +1,40 @@
+[
+  {
+    "n": 121,
+    "max": 367,
+    "scale": 20,
+    "peakMarkers": [
+      164,
+      258,
+      175,
+      367,
+      23
+    ],
+    "rows": 121,
+    "graphWidth": 597,
+    "theme": "dark",
+    "expectedMax": 367,
+    "expectedN": 121,
+    "errors": [],
+    "ok": true
+  },
+  {
+    "n": 121,
+    "max": 367,
+    "scale": 20,
+    "peakMarkers": [
+      164,
+      258,
+      175,
+      367,
+      23
+    ],
+    "rows": 121,
+    "graphWidth": 597,
+    "theme": "light",
+    "expectedMax": 367,
+    "expectedN": 121,
+    "errors": [],
+    "ok": true
+  }
+]

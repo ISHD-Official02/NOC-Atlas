@@ -1,0 +1,12 @@
+NOC Material Pro Network Suite v10.0.7
+Windows NOC Command Center Destination Actions Consolidation UI Fix
+
+Patch solo frontend/UI:
+- rimosso dal Live Monitor il pannello avanzato Monitoraggio/Latenze visibile;
+- mantenuto il Live Monitor focalizzato su grafico, metriche, lista operativa Monitor/Eventi e link Apri Destinazioni;
+- consolidata la gestione avanzata nella pagina Destinazioni;
+- aggiunto form Nuova destinazione direttamente in Destinazioni;
+- aggiunte sezioni Import, Selezione, Rimozione, Reset e Storico/eliminazione definitiva;
+- preservate le funzioni esistenti senza modifiche intenzionali al backend.
+
+Core ICMP, scheduler 300+, Packet Loss RAW, WinMTR logic, storico, eventi, import/export non modificati intenzionalmente.

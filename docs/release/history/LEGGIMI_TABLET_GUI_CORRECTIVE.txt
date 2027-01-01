@@ -1,0 +1,5 @@
+NOC Atlas v1.0.0 Stable Portable Windows x64
+TEST CANDIDATE del 20/11/2026.
+Ottimizzazione GUI Android tablet; core ICMP/WinMTR e APIs invariati.
+Leggi REPORT_QA_TABLET_GUI_2026-11-20.md prima dell’uso.
+Esegui in cartella separata; non sovrascrivere dati o vecchia build.

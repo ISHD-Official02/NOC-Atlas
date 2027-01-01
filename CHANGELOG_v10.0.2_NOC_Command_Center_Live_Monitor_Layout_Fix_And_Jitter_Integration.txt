@@ -1,0 +1,32 @@
+NOCMaterialPro NetworkSuite v10.0.2
+Windows NOC Command Center Live Monitor Layout Fix And Jitter Integration
+
+Tipo release: micro-patch frontend/UI sopra v10.0.1.
+
+Obiettivo:
+- correggere definitivamente il layout del Live Monitor;
+- rimuovere il banner superiore ridondante;
+- integrare Jitter come metrica visibile nel blocco operativo;
+- spostare Screenshot completo in una posizione più coerente nella top bar;
+- preservare motore ICMP, scheduler 300+, Packet Loss RAW, WinMTR logic, storico, eventi, import ed export.
+
+Correzioni principali:
+- Spostato “Screenshot completo” più verso sinistra nella top bar, subito dopo la ricerca globale.
+- Rimosso completamente il pannello/banner superiore duplicato del Live Monitor.
+- Lasciato un solo blocco informativo principale nel Live Monitor, usando il pannello operativo/grafico.
+- Aggiunto Jitter nel sottotitolo operativo del Live Monitor.
+- Mantenuta e rifinita la card Jitter nella griglia metriche.
+- Allargato il pannello destro Monitor/Eventi per migliorare leggibilità di nomi lunghi, IP, latenza, loss e controlli.
+- Aggiunto polish generale su layout, padding, wrapping, card e controlli Live Monitor.
+- Confermato che Light Ops non compare come tema selezionabile.
+- Verifica visiva non regressiva della sezione WinMTR: nessuna modifica logica.
+
+Note tecniche:
+- Nessuna modifica intenzionale alla logica di misura.
+- Nessuna modifica intenzionale allo scheduler.
+- Nessuna modifica intenzionale alla semantica Packet Loss RAW.
+- Nessuna modifica intenzionale alla logica WinMTR.
+
+Pacchetti attesi:
+- Source.zip
+- WIN_x64_EXE_ONLY.zip

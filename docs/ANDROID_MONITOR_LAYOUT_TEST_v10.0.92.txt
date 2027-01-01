@@ -1,0 +1,9 @@
+ANDROID MONITOR LANDSCAPE LAYOUT TEST - v10.0.92
+
+Obiettivo: verificare che il grafico Monitor Android landscape usi la larghezza reale del pannello anche durante stati transitori di classificazione browser.
+
+Test senza classi android-phone/android-phone-landscape:
+- 915x412: shell 757 px, canvas 735 px (97,1%), footer 72 px completamente contenuto, document scrollWidth=clientWidth: PASS
+- 800x360: shell 642 px, canvas 620 px (96,6%), footer 72 px completamente contenuto, document scrollWidth=clientWidth: PASS
+
+Il fix usa android-client-v1092 + android-landscape-v1092 e ResizeObserver sulla chart shell. Portrait non viene modificato dal layer finale v10.0.92.

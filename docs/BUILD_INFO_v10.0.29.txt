@@ -1,0 +1,8 @@
+NOC Material Pro Network Suite v10.0.30
+Windows NOC Command Center Android Cross Browser UX Optimization
+
+Base: v10.0.28 Windows NOC Command Center Android Landscape Space Optimization.
+Tipo patch: UI/CSS/frontend Android cross-browser.
+Target browser: Samsung Browser Android, Chrome Android, Edge Android, Firefox Android.
+Scope: portrait, landscape, orientationchange, resize, visualViewport, safe-area, bottom nav, topbar, canvas/grafici, scroll/overflow, Dashboard, Destinazioni, Monitor/Latenze Live, WinMTR.
+Backend/API/motore: invariati funzionalmente.

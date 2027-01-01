@@ -1,0 +1,23 @@
+NOC Material Pro Network Suite v4.1.11 Mobile Clean UI Polish
+
+Base: v4.1.8 Mobile Layout Hard Fix.
+
+Scopo:
+- ripristinare la base smartphone/LAN che risultava raggiungibile prima della regressione v4.1.9;
+- non modificare backend LAN, bind, porta automatica, /connect, login, sessioni o script plug & play;
+- applicare solo fix frontend/mobile conservativi.
+
+Modifiche:
+- versione frontend/backend aggiornata a 4.1.11-mobile-clean-ui-polish;
+- cache bust CSS/JS aggiornato;
+- CSS mobile safe layer aggiunto in fondo a web/style.css;
+- rail laterali e right dock nascosti su viewport smartphone;
+- vista Monitor forzata full width su mobile;
+- latency-side trasformata in sezione full width sotto il grafico, non colonna stretta;
+- toolbar mobile Avvia/Ferma/Reset aggiunta sopra il grafico;
+- grafico mobile più largo e leggibile;
+- blocco overflow orizzontale e testo verticale;
+- desktop invariato.
+
+Nota:
+Questa patch evita di usare la v4.1.9 come base perché l'utente ha segnalato regressione di accesso smartphone.

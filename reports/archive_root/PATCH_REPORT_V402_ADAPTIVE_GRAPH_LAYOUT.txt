@@ -1,0 +1,21 @@
+NOC Material Pro Network Suite v4.0.2 Helix Core Adaptive Graph Layout Stable
+
+Obiettivo:
+Migliorare la leggibilità del grafico live quando la sidebar sinistra viene compattata o nascosta.
+
+Modifiche:
+- CSS adattivo per sidebar compact/hidden.
+- Incremento moderato di larghezza/altezza canvas nelle modalità focus.
+- Riduzione padding laterale grafico quando lo spazio aumenta.
+- Ricalcolo automatico del grafico dopo cambio sidebar, right dock o pannello controlli.
+- Nessun nuovo blocco sotto al grafico.
+
+Funzioni invariate:
+- import massivo 300+/500+
+- ping simultanei fino a 1024
+- reset grafici v4.0.1
+- Destination Manager
+- WinMTR Lite
+- Light/Dark mode
+- sicurezza locale
+- EXE-only

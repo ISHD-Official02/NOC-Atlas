@@ -1,0 +1,1284 @@
+--- a/internal/server/signal_live_clock_test.go
++++ b/internal/server/signal_live_clock_test.go
+@@ -5,6 +5,8 @@
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"net/url"
++	"os"
++	"path/filepath"
+ 	"testing"
+ 	"time"
+ 
+@@ -12,9 +14,20 @@
+ )
+ 
+ func TestSignalLiveAnalyticsServerClock(t *testing.T) {
+-	state := core.NewAppState(t.TempDir())
+-	m, err := state.AddMonitor(core.MonitorConfig{Name: "clock fixture", Host: "192.0.2.1", IntervalMs: 30000})
++	dir := t.TempDir()
++	state := core.NewAppState(dir)
++	// Load a persisted fixture without starting the scheduler. AddMonitor starts
++	// ICMP immediately; an asynchronous sample made the empty-history assertion
++	// timing-dependent (particularly on non-Windows, where ICMP is a stub).
++	m := core.MonitorConfig{ID: "m_clock_fixture", Name: "clock fixture", Host: "192.0.2.1", IntervalMs: 30000}
++	fixture, err := json.Marshal([]core.MonitorConfig{m})
+ 	if err != nil {
++		t.Fatal(err)
++	}
++	if err := os.WriteFile(filepath.Join(dir, "monitors.json"), fixture, 0600); err != nil {
++		t.Fatal(err)
++	}
++	if err := state.Load(); err != nil {
+ 		t.Fatal(err)
+ 	}
+ 	s := New(state, nil, "test", nil)
+--- a/web/app.js
++++ b/web/app.js
+@@ -1256,6 +1256,7 @@
+   });
+ }
+ function currentUiTheme(){
++  if(typeof bulkScreenshotVariant!=='undefined' && bulkScreenshotVariant) return bulkScreenshotVariant.theme;
+   return normalizeUiTheme($('#themeMode')?.value || $('#setThemeMode')?.value || settings.uiTheme || localStorage.getItem('nocUiTheme') || 'hybrid');
+ }
+ const SHELL_BASE_CLASSES = [
+@@ -2613,17 +2614,17 @@
+   const scheduled=Number(targetInventoryCache?.scheduledTargets ?? (monitors||[]).filter(m=>m.enabled!==false && m.running).length);
+   const visible=items.length;
+   const hidden=Math.max(0,total-visible);
+-  const rendered=Math.min(visible, 40);
++  const rendered=visible; // renderDestinationsPage creates one row per filtered item
+   const filters=destinationActiveFilters();
+   const last=targetInventoryCache||{};
+   const csvName=last.lastCsvFilename||last.lastImportAudit?.filename||'';
+-  const csvRows=last.lastCsvRows||last.lastImportAudit?.rowsRead||0;
+-  const csvImported=last.lastCsvImported||last.lastImportAudit?.imported||0;
+-  const csvUpdated=last.lastCsvUpdated||last.lastImportAudit?.updated||0;
+-  const csvDup=last.lastCsvDuplicates||last.lastImportAudit?.duplicates||0;
+-  const csvSkip=last.lastCsvSkipped||last.lastImportAudit?.skipped||0;
++  const csvRows=last.lastCsvRows??last.lastImportAudit?.rowsRead??0;
++  const csvImported=last.lastCsvImported??last.lastImportAudit?.imported??0;
++  const csvUpdated=last.lastCsvUpdated??last.lastImportAudit?.updated??0;
++  const csvDup=last.lastCsvDuplicates??last.lastImportAudit?.duplicates??0;
++  const csvSkip=last.lastCsvSkipped??last.lastImportAudit?.skipped??0;
+   const filterHTML=filters.length ? `<div class="destination-active-filters"><b>Filtri attivi:</b>${filters.map(([k,v])=>`<span>${esc(k)}: ${esc(v)}</span>`).join('')}<button class="btn mini ghost" onclick="resetDestinationPageFilters()">Mostra tutto</button></div>` : `<div class="destination-active-filters"><span>Nessun filtro attivo</span></div>`;
+-  const csvHTML=csvName ? `<div class="destination-csv-audit"><span>Ultimo CSV: <b title="${esc(csvName)}">${esc(csvName)}</b></span><span>Righe: ${csvRows||'-'}</span><span>Importati/aggiornati: ${csvImported||'-'}</span><span>Aggiornati: ${csvUpdated||0}</span><span>Duplicati: ${csvDup||0}</span><span>Scartati: ${csvSkip||0}</span></div>` : `<div class="destination-csv-audit"><span>Ultimo CSV: non disponibile in questa sessione</span></div>`;
++  const csvHTML=csvName ? `<div class="destination-csv-audit"><span>Ultimo CSV: <b title="${esc(csvName)}">${esc(csvName)}</b></span><span>Righe: ${csvRows}</span><span>Importati/aggiornati: ${csvImported}</span><span>Aggiornati: ${csvUpdated||0}</span><span>Duplicati: ${csvDup||0}</span><span>Scartati: ${csvSkip||0}</span></div>` : `<div class="destination-csv-audit"><span>Ultimo CSV: non disponibile in questa sessione</span></div>`;
+   return `<div class="destination-inventory-summary">
+     <div class="inventory-kpis">
+       <span><b>${visible}</b> visibili su <b>${total}</b> totali</span>
+@@ -2667,7 +2668,7 @@
+   const latency = isProblemStatus(m.state) ? 'N/D' : ms(m.lastLatencyMs);
+   const label = monitorVisualParts(m);
+   return `<article class="destination-page-row ${m.id===selectedMonitor?'active':''}" onclick="selectMonitor('${esc(m.id)}')" title="${esc(label.full)}">
+-    <label class="dest-check" title="Seleziona destinazione"><input type="checkbox" class="destination-select" value="${esc(m.id)}" ${checked} onclick="event.stopPropagation();toggleDestinationSelection('${esc(m.id)}', this.checked)"></label>
++    <label class="dest-check" title="Seleziona destinazione" onclick="event.stopPropagation()"><input type="checkbox" aria-label="Seleziona ${esc(label.full)}" class="destination-select" value="${esc(m.id)}" ${checked} onclick="event.stopPropagation();toggleDestinationSelection('${esc(m.id)}', this.checked)"></label>
+     <span class="status-dot ${statusClass(m.state)}"></span>
+     <div class="destination-page-main"><strong title="${esc(label.full)}">${esc(label.title)}</strong><small title="${esc(label.subtitle)}">${esc(label.subtitle)}</small></div>
+     <div class="destination-page-metrics"><b>${latency}</b><small>loss ${pct(m.lossPercent||0)} · jitter ${ms(m.jitterMs||0)}</small></div>
+@@ -3502,7 +3503,7 @@
+   lastChartPoints = points;
+   updateLatencyChartFooter(cleanedRows, visible, period, rendererMode);
+   const animKey = `${selectedMonitor || 'none'}:${period}:latency:${rendererMode}:${points.length}:${points.at(-1)?.x||''}`;
+-  drawPrecisionChart(canvas, cleanedRows, period, win||{});
++  drawPrecisionChart(canvas, cleanedRows, period, win||{}, snap||{});
+   attachChartTooltip();
+   refreshChartHover();
+   drawTimelineChart($('#statusTimelineChart'), smartDownsampleLatency(cleanedRows||[], Math.min(120, periodPointLimit(period)), period), `${selectedMonitor || 'none'}:${period}:status:${rows?.length||0}:${(rows||[]).at(-1)?.start||''}`);
+@@ -4628,11 +4629,95 @@
+   },ms));
+ }
+ 
++/* Phase 7 — per-target RTT reference, chart only. No raw samples retained. */
++const signalRttPrefix='nocSignalRttBaselineV1:';
++const signalRttMaxEntries=4096;
++const signalRttSession=new Map();
++function signalRttMode(){try{return localStorage.getItem('nocSignalRttMode')==='fixed'?'fixed':'adaptive';}catch(_e){return 'adaptive';}}
++function signalRttPositive(v,fallback=150){const n=Number(v);return Number.isFinite(n)&&n>0?n:fallback;}
++function signalRttAbsolute(snap={},globalValue=150){
++  const global=signalRttPositive(globalValue),target=signalRttPositive(snap?.highLatencyMs,150);
++  // Respect an explicitly non-default limit, including a stricter per-target limit.
++  const custom=global!==150||target!==150;
++  const warn=global!==150&&target!==150?Math.min(global,target):target!==150?target:global;
++  return {warn,crit:Math.max(warn*1.8,250),custom,mode:'fixed'};
++}
++function signalRttKey(id,snap){return id&&snap?.id===id?signalRttPrefix+encodeURIComponent(id)+':'+encodeURIComponent(String(snap.host||''))+':'+encodeURIComponent(String(snap.mode||'auto')):'';}
++function signalRttQuantile(values,q){const a=values.slice().sort((x,y)=>x-y),i=(a.length-1)*q,j=Math.floor(i);return a[j]+(a[Math.min(j+1,a.length-1)]-a[j])*(i-j);}
++function signalRttLearn(rows,intervalSec){
++  // Learn from the first contiguous block only, not a moving average or the latest plateau.
++  // Require 20 replies, 12 clean intervals, 5 minutes, and >=90% clean rows.
++  // One isolated failure may be ignored; never skip a failed run to learn a later plateau.
++  const expected=Math.max(1000,signalRttPositive(intervalSec,30)*1000),values=[];let first=NaN,lastEnd=NaN,previousDuration=0,replies=0,seen=0,bad=0,previousBad=false;
++  for(const r of rows.slice(0,512)){
++    const at=masterTime(r.firstSampleAt||r.bucketStart||r.start),end=masterTime(r.lastSampleAt||r.bucketEnd||r.end||r.start),duration=Math.max(0,end-at);
++    if(!Number.isFinite(at)||!Number.isFinite(end)||end<at)return null;
++    if(Number.isFinite(lastEnd)&&(end<=lastEnd||at-lastEnd>Math.max(expected*3,previousDuration*2,duration*2)))return null;
++    if(!Number.isFinite(first))first=at;
++    lastEnd=end;previousDuration=duration;seen++;
++    const received=Number(r.received),sent=Number(r.sent),loss=Number(r.lossPercent||0);
++    const failures=['bucketDownCount','bucketTimeoutCount','timeoutCount','timeoutAfterSend','bucketDnsErrorCount','dnsErrorCount','missingCount','bucketGapCount','noSampleCount','schedulerSkipCount','backpressureSkipCount','backpressureSkip','expiredBeforeSend'];
++    const clean=rowHasValidLatency(r)&&!r.liveCurrentOverlay&&!isProblemStatus(r.status)&&Number.isFinite(received)&&received>0&&Number.isFinite(sent)&&sent===received&&Number.isFinite(loss)&&loss===0&&!failures.some(k=>Number(r[k]||0)>0);
++    if(!clean){if(previousBad||++bad>2)return null;previousBad=true;continue;}
++    previousBad=false;replies+=received;values.push(latencyRowValue(r));
++    if(values.length>=12&&replies>=20&&end-first>=300000){
++      const median=signalRttQuantile(values,.5),mad=signalRttQuantile(values.map(v=>Math.abs(v-median)),.5),spread=signalRttQuantile(values,.9)-signalRttQuantile(values,.1);
++      if(bad/seen>.10||!Number.isFinite(median)||median<=0||spread>Math.max(12,median*.12))return null;
++      return {median,mad,from:first,to:end,rows:values.length,replies};
++    }
++  }
++  return null;
++}
++function signalRttValidRef(r){return !!r&&Number.isFinite(r.median)&&r.median>0&&Number.isFinite(r.mad)&&r.mad>=0&&Number.isFinite(r.from)&&Number.isFinite(r.to)&&r.to-r.from>=300000&&Number.isInteger(r.rows)&&r.rows>=12&&Number.isFinite(r.replies)&&r.replies>=20;}
++function signalRttRead(key){
++  if(!key)return null;
++  try{const raw=localStorage.getItem(key);if(raw){const r=JSON.parse(raw);if(signalRttValidRef(r))return r;}}catch(_e){}
++  return signalRttSession.get(key)||null;
++}
++function signalRttStore(key,ref){
++  if(!key||!signalRttValidRef(ref))return false;
++  // Frozen baseline: never overwrite automatically, even after a sustained change.
++  if(signalRttRead(key))return false;
++  try{
++    let n=0;for(let i=0;i<localStorage.length;i++)if(String(localStorage.key(i)).startsWith(signalRttPrefix))n++;
++    if(n>=signalRttMaxEntries)return false;
++    localStorage.setItem(key,JSON.stringify(ref));return true;
++  }catch(_e){if(signalRttSession.size>=signalRttMaxEntries)return false;signalRttSession.set(key,ref);return true;}
++}
++function signalRttThresholds(rows,id,snap,globalValue,intervalSec,mode=signalRttMode()){
++  const fixed=signalRttAbsolute(snap,globalValue);
++  if(mode==='fixed'||fixed.custom)return fixed;
++  const key=signalRttKey(id,snap);
++  if(!key)return {...fixed,mode:'pending'};
++  let ref=signalRttRead(key);
++  if(!ref){const learned=signalRttLearn(rows.filter(r=>!r.liveCurrentOverlay),intervalSec);if(learned){signalRttStore(key,learned);ref=signalRttRead(key);}}
++  if(!ref)return {...fixed,mode:'pending'};
++  const {median,mad}=ref;
++  // Robust absolute + relative margins; ceil so label and actual boundary agree.
++  const warn=Math.ceil(median+Math.max(12,median*.12,4*mad));
++  const crit=Math.max(warn+1,Math.ceil(median+Math.max(35,median*.30,8*mad)));
++  return {mode:'adaptive',warn,crit,baseline:median,ref};
++}
++function signalRttResetSelected(){
++  const snap=(monitors||[]).find(m=>m.id===selectedMonitor)||lastHistorySnapshot;
++  const key=signalRttKey(selectedMonitor,snap);if(!key){toast('Seleziona prima una destinazione.');return;}
++  if(!confirm('Ricalibrare la baseline RTT della destinazione selezionata? Non viene cancellato alcuno storico.'))return;
++  try{localStorage.removeItem(key);}catch(_e){}signalRttSession.delete(key);signalPollSignature=null;
++  toast('Baseline RTT rimossa. Verrà ricalcolata alla prossima visualizzazione del grafico.');
++  if(currentView==='latency')drawHistoryCharts(lastHistoryRows,lastHistorySnapshot,lastHistoryWindow);
++}
++function signalRttLabel(r){
++  const en=settings.language==='en';
++  if(r.mode==='adaptive')return (en?'RTT baseline: ':'Baseline RTT: ')+ms(r.baseline);
++  if(r.mode==='pending')return en?'RTT baseline: learning · fixed limits':'Baseline RTT: apprendimento · soglie fisse';
++  return en?'Fixed RTT limits':'Soglie RTT fisse';
++}
++
+ /* Atlas Signal Master unico — live adapter; no generated data. */
+ function masterTime(v){if(v===null||v===undefined||v==='')return NaN;const n=typeof v==='number'?v:Date.parse(v);return Number.isFinite(n)&&n>0?n:NaN;}
+ function masterPeakTime(r){const t=masterTime(r?.maxLatencyAt);if(Number.isFinite(t))return t;const a=masterTime(r?.start),b=masterTime(r?.end);return !r?.bucketSummary&&a===b?a:undefined;}
+ function masterEventTime(r,key){const t=masterTime(r?.[key]);if(Number.isFinite(t))return t;const a=masterTime(r?.start),b=masterTime(r?.end);const count=key==='firstTimeoutAt'?Number(r?.timeoutCount||r?.timeoutAfterSend||0):Number(r?.dnsErrorCount||0);return count&&!r?.bucketSummary&&a===b?a:NaN;}
+-function precisionPreferences(){return {full:localStorage.getItem('nocPrecisionFull')==='1'||chartYAxisMode()==='thresholds',fill:localStorage.getItem('nocMasterFill')!=='0'};}
++function precisionPreferences(){if(typeof bulkScreenshotVariant!=='undefined' && bulkScreenshotVariant)return {full:bulkScreenshotVariant.full,fill:bulkScreenshotVariant.fill};return {full:localStorage.getItem('nocPrecisionFull')==='1'||chartYAxisMode()==='thresholds',fill:localStorage.getItem('nocMasterFill')!=='0'};}
+ function masterInterval(r){return [masterTime(r.bucketStart||r.start),masterTime(r.bucketEnd||r.end)];}
+ 
+ function precisionRows(rows,limit){
+@@ -4653,9 +4738,9 @@
+ function signalHistorySignature(id,period,rows,snap,win){
+   // Compare the actual rendered payload, including corrections to older buckets.
+   // A changing serverTime or unrelated dashboard fields must not redraw the chart.
+-  return JSON.stringify([id,period,rows,currentSnapshotHistoryRow(snap||{},win||{}),win?.maxLatencyExactMs??win?.maxLatencyMs??null]);
+-}
+-function drawPrecisionChart(canvas,rows,period,win={}){
++  return JSON.stringify([id,period,rows,currentSnapshotHistoryRow(snap||{},win||{}),win?.maxLatencyExactMs??win?.maxLatencyMs??null,signalRttMode(),settings.highLatencyMs,snap?.highLatencyMs,snap?.host,snap?.mode]);
++}
++function drawPrecisionChart(canvas,rows,period,win={},snap={}){
+   if(!canvas)return;
+   const opts=precisionPreferences(),p=chartPalette(),dark=document.body.classList.contains('theme-dark')||document.body.classList.contains('theme-hybrid')||!document.body.classList.contains('theme-light');
+   const pal=dark?{text:'#e6edf7',muted:'#aebbd0',line:'#38bdf8',grid:'rgba(119,155,190,.16)',axis:'#50647a',inset:'#101b28',warn:'#f6b54b',crit:'#ff6b6b',dns:'#a78bfa',green:'#35d07f',band:'rgba(56,189,248,.18)'}:{text:'#172b40',muted:'#455d73',line:'#0075ad',grid:'rgba(65,97,128,.15)',axis:'#8197ac',inset:'#f1f6fa',warn:'#986000',crit:'#bd2639',dns:'#6945b3',green:'#137a48',band:'rgba(0,117,173,.17)'};
+@@ -4666,7 +4751,7 @@
+   const {sorted,visible}=signalPrepared;
+   const custom=parsePrecisionRange(period),first=sorted[0],last=sorted.at(-1);let start=first?(masterTime(first.firstSampleAt)||rowTimeMs(first)):Date.now()-periodDurationMs(period),end=last?(masterTime(last.lastSampleAt)||Math.max(rowTimeMs(last),Date.parse(last.end)||0)):Date.now();if(custom){start=custom[0];end=custom[1]}if(end<=start)end=start+Math.max(30000,selectedMonitorIntervalSec()*1000);
+   const dataEnd=end;
+-  const valid=r=>rowHasValidLatency(r),vals=visible.filter(valid),means=vals.map(latencyRowValue).sort((a,b)=>a-b),max=Math.max(Number(win.maxLatencyExactMs||win.maxLatencyMs||0),...vals.map(latencyRowMax),0),warn=Number(settings.highLatencyMs||150),crit=Math.max(warn*1.8,250);
++  const valid=r=>rowHasValidLatency(r),vals=visible.filter(valid),means=vals.map(latencyRowValue).sort((a,b)=>a-b),max=Math.max(Number(win.maxLatencyExactMs||win.maxLatencyMs||0),...vals.map(latencyRowMax),0),rtt=signalRttThresholds(sorted,selectedMonitor,snap,settings.highLatencyMs,selectedMonitorIntervalSec()),{warn,crit}=rtt;
+   const nice=n=>{const z=Math.max(n,.1),q=10**Math.floor(Math.log10(z));return ([1,2,4,5,8,10].find(k=>k>=z/q)||10)*q};
+   const zoom=Math.max(10,nice((means[Math.floor((means.length-1)*.95)]||5)*2)),full=nice(Math.max(max,crit,5)*1.05),ymax=opts.full?full:zoom;
+   const small=w<480,L=small?37:49,R=small?12:18,T=29,D=49,PW=Math.max(1,w-L-R),PH=Math.max(1,h-T-D),bt=T+PH;
+@@ -4676,12 +4761,12 @@
+   const tri=(ctx,x,y,col)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-3.5,y+6);ctx.lineTo(x+3.5,y+6);ctx.closePath();ctx.fillStyle=col;ctx.fill()};
+   const startOf=r=>Date.parse(r.bucketStart||r.start)||timeOf(r),endOf=r=>Date.parse(r.bucketEnd||r.end)||timeOf(r),gap=r=>Number(r.missingCount||r.bucketGapCount||r.noSampleCount||r.schedulerSkipCount||r.backpressureSkipCount||r.expiredBeforeSend||0)>0,timeout=r=>Number(r.bucketTimeoutCount||r.timeoutCount||r.timeoutAfterSend||0),dns=r=>Number(r.bucketDnsErrorCount||r.dnsErrorCount||0);
+   const stamp=t=>new Date(t).toLocaleString(settings.language==='en'?'en-US':'it-IT',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'});
+-  lastChartGeometry={padL:L,padR:R,plotW:PW,domain:{min:start,max:end},period,monitorId:selectedMonitor,top:T,bottom:bt,ymax,dataEnd,aggregated:visible.some(r=>r.bucketSummary||masterTime(r.end)>masterTime(r.start)||Number(r.received)>1),peakMarkers:[]};lastChartPoints=visible.map(r=>({x:r.start,y:valid(r)?latencyRowValue(r):null,row:r}));
++  lastChartGeometry={padL:L,padR:R,plotW:PW,domain:{min:start,max:end},period,monitorId:selectedMonitor,top:T,bottom:bt,ymax,dataEnd,rttThresholds:rtt,aggregated:visible.some(r=>r.bucketSummary||masterTime(r.end)>masterTime(r.start)||Number(r.received)>1),peakMarkers:[]};lastChartPoints=visible.map(r=>({x:r.start,y:valid(r)?latencyRowValue(r):null,row:r}));
+   c.fillStyle=pal.inset;c.fillRect(L,T,PW,PH);
+   const axisBase=10**Math.floor(Math.log10(ymax/5)),axisStep=[1,2,5,10].find(v=>v*axisBase>=ymax/5)*axisBase,axisTicks=Array.from({length:Math.floor(ymax/axisStep)+1},(_,i)=>i*axisStep);if(axisTicks.at(-1)<ymax)axisTicks.push(ymax);for(const k of axisTicks){line(c,L,y(k),w-R,y(k),pal.grid);text(c,Number(k.toFixed(2)).toLocaleString('it-IT'),L-8,y(k),pal.muted,small?10:11,'right')}
+   const desired=(end-start)/Math.max(2,Math.floor(PW/95)),ticks=[1,2,5,10,15,30,60,120,180,360,720,1440,2880,4320,7200,10080].map(m=>m*60000),tick=ticks.find(z=>z>=desired)||ticks.at(-1);let prevX=-999;for(let t=Math.ceil(start/tick)*tick;t<=end;t+=tick){const xx=x(t);if(xx<L+20||xx>w-R-20||xx-prevX<66)continue;prevX=xx;line(c,xx,T,xx,bt,pal.grid);let d=new Date(t);if(tick>=86400000){text(c,`${d.getDate()}/${d.getMonth()+1}`,xx,bt+25,pal.muted,11,'center')}else{text(c,d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}),xx,bt+23,pal.muted,10,'center');text(c,`${d.getDate()}/${d.getMonth()+1}`,xx,bt+35,pal.muted,10,'center')}}
+   line(c,L,T,L,bt,pal.axis);line(c,L,bt,w-R,bt,pal.axis);text(c,'ms',L-7,T-15,pal.muted,10,'right');
+-  if(opts.full){for(const [z,col] of [[warn,pal.warn],[crit,pal.crit]]){line(c,L,y(z),w-R,y(z),col,1,[5,5]);text(c,`${z} ms`,w-R-4,y(z)-8,col,10,'right')}}else text(c,small?`Soglie ↑ ${warn} / ${crit} ms`:`Warning ${warn} ms ↑ · Critical ${crit} ms ↑`,L+3,T-15,pal.warn,small?10:11);
++  if(opts.full){for(const [z,col] of [[warn,pal.warn],[crit,pal.crit]]){line(c,L,y(z),w-R,y(z),col,1,[5,5]);text(c,`${Number(z.toFixed(2))} ms`,w-R-4,Math.max(T+8,y(z)-8),col,10,'right')}}else {const label=z=>`${Number(z.toFixed(2))}${z>ymax?'↑':''}`;text(c,small?`Soglie ${label(warn)} / ${label(crit)} ms`:`Warning ${label(warn)} ms · Critical ${label(crit)} ms`,L+3,T-15,pal.warn,small?10:11); }
+   c.save();c.beginPath();c.rect(L,T,PW,PH);c.clip();
+   const expected=Math.max(selectedMonitorIntervalSec()*1000,1000);let prev=null,run=[],runs=[],missing=[];
+   const peakColor=z=>z>=crit?pal.crit:z>=warn?pal.warn:pal.line;
+@@ -4701,8 +4786,10 @@
+   for(const r of vals){const hi=latencyRowMax(r),at=masterPeakTime(r),xx=x(Number.isFinite(at)?at:timeOf(r));if(hi>ymax)tri(c,xx,T+1,peakColor(hi));else if(hi>=warn){c.fillStyle=peakColor(hi);c.beginPath();c.arc(xx,y(hi),2.6,0,Math.PI*2);c.fill();}if((hi>ymax||hi>=warn)&&xx>=L&&xx<=w-R)lastChartGeometry.peakMarkers.push({x:xx,y:hi>ymax?T+4:y(hi),value:hi,at,row:r});}c.restore();
+   const drawn=new Set();for(const r of sorted){for(const [key,n,dy,col] of [['firstTimeoutAt',timeoutCount(r),2,pal.crit],['firstDnsAt',dnsCount(r),8,pal.dns]]){if(!n)continue;const at=masterEventTime(r,key),xx=Math.round(x(Number.isFinite(at)?at:timeOf(r))),k=key+xx;if(xx<L||xx>w-R||drawn.has(k))continue;drawn.add(k);line(c,xx,bt+dy,xx,bt+dy+5,col,1.5);}if(gap(r))line(c,x(startOf(r)),bt+14,Math.max(x(startOf(r))+1,x(Math.min(end,endOf(r)))),bt+14,pal.muted,2);}
+   for(const [a,b] of missing)line(c,x(a),bt+14,Math.max(x(a)+1,x(Math.min(end,b))),bt+14,pal.muted,2);
+-  const latest=sorted.findLast(valid);if(latest){const exact=masterTime(latest.lastValidAt),lastAt=masterTime(last.lastSampleAt||last.start),known=Number.isFinite(exact),raw=masterTime(latest.start)===masterTime(latest.end)&&!latest.bucketSummary,value=known?Number(latest.lastValidLatencyExactMs??latencyRowValue(latest)):latencyRowValue(latest),current=known?exact===lastAt:raw&&latest===last;const xx=x(known?exact:timeOf(latest)),yy=yc(value);if(xx>=L&&xx<=w-R){c.beginPath();c.arc(xx,yy,3.7,0,Math.PI*2);c.fillStyle=current?pal.green:pal.muted;c.fill();text(c,ms(value)+(current?'':known||raw?' · ultimo valido':' · media ultimo intervallo'),Math.min(w-R-7,xx-8),Math.max(T+12,yy-12),pal.text,11,'right',700);}}else text(c,'Nessun RTT valido nel periodo',L+PW/2,T+PH/2,pal.muted,small?11:14,'center',650);
++  const latest=sorted.findLast(valid);if(latest){const exact=masterTime(latest.lastValidAt),lastAt=masterTime(last.lastSampleAt||last.start),known=Number.isFinite(exact),raw=masterTime(latest.start)===masterTime(latest.end)&&!latest.bucketSummary,value=known?Number(latest.lastValidLatencyExactMs??latencyRowValue(latest)):latencyRowValue(latest),current=known?exact===lastAt:raw&&latest===last;const xx=x(known?exact:timeOf(latest)),yy=yc(value);if(xx>=L&&xx<=w-R){c.beginPath();c.arc(xx,yy,3.7,0,Math.PI*2);c.fillStyle=current?(value>=warn?peakColor(value):pal.green):pal.muted;c.fill();text(c,ms(value)+(current?'':known||raw?' · ultimo valido':' · media ultimo intervallo'),Math.min(w-R-7,xx-8),Math.max(T+12,yy-12),pal.text,11,'right',700);}}else text(c,'Nessun RTT valido nel periodo',L+PW/2,T+PH/2,pal.muted,small?11:14,'center',650);
+   const count=visible.filter(r=>valid(r)&&latencyRowMax(r)>ymax).length;signalText('precisionMode',opts.full?'Scala lineare completa':`Scala adattiva · 0–${zoom} ms`);
++  signalText('precisionThresholds',signalRttLabel(rtt));
++  const rttMeta=$('#precisionThresholds');if(rttMeta)rttMeta.title=`Warning ${Number(warn.toFixed(2))} ms · Critical ${Number(crit.toFixed(2))} ms${rtt.ref?' · '+new Date(rtt.ref.from).toLocaleString()+' → '+new Date(rtt.ref.to).toLocaleString():''}`;
+   signalText('precisionPeaks',vals.length?(count?`↑ ${count} intervalli fuori scala · max ${ms(max)}`:`Max ${ms(max)}`):'Nessun RTT valido');
+   signalText('precisionScale',opts.full?'Scala adattiva':'Scala completa');$('#precisionScale').setAttribute('aria-pressed',String(opts.full));
+   signalText('masterFill',opts.fill?'Area: ON':'Area: OFF');$('#masterFill').setAttribute('aria-pressed',String(opts.fill));
+@@ -5045,7 +5132,9 @@
+   // visual viewport. Chrome/Firefox Android can shrink visualViewport when the
+   // keyboard opens, browser chrome moves or the page is pinch-zoomed; using it
+   // for device/orientation classes made the GUI jump between portrait/landscape.
+-  const innerW = Math.round(window.innerWidth || doc.clientWidth || visualW || 0);
++  // Android overflow can enlarge innerWidth and feed the wrong shell breakpoint.
++  // clientWidth is the layout viewport, not the overflowing content or pinch zoom.
++  const innerW = Math.round((isAndroidLikeClient() && doc.clientWidth) || window.innerWidth || doc.clientWidth || visualW || 0);
+   const innerH = Math.round(window.innerHeight || doc.clientHeight || visualH || 0);
+   const w = innerW || visualW;
+   const h = innerH || visualH;
+@@ -5193,12 +5282,11 @@
+     // v10.0.92 stable Android identity: independent of responsive phone/tablet state.
+     setRootClass('android-client-v1092', android);
+     setRootClass('android-native-horizontal-scroll-v1096', androidFinal);
+-    setRootClass('android-main-workspace-xscroll-v1097', androidFinal);
+-    // v1.0.0 stable v1098: the Android document is the single owner of the
+-    // central workspace pan. Key this to Android itself rather than the
+-    // responsive phone/tablet classifier so Chrome, Edge and Firefox desktop-
+-    // site or transient rotation metrics cannot silently disable the fix.
+-    setRootClass('android-document-xscroll-v1098', android);
++    // One vertical document scroll owner. Keep horizontal pan local to data tables.
++    // Explicitly clear old markers on resize/rotation and after page restoration.
++    setRootClass('android-main-workspace-xscroll-v1097', false);
++    setRootClass('android-document-xscroll-v1098', false);
++    setRootClass('android-document-scroll-r9', androidFinal);
+     setRootClass('android-landscape-v1092', android && !!m.landscape);
+     setRootClass('mobile-ui', mobile);
+     setRootClass('tablet-ui', tablet);
+@@ -6367,13 +6455,41 @@
+ const bulkScreenshotSelection = new Set();
+ const bulkScreenshotPeriods = new Set(['7d']);
+ let bulkScreenshotResults = [];
++// Export-only overrides: never persist theme, axis or area preferences.
++let bulkScreenshotVariant = null;
++const bulkScreenshotChoices = Object.freeze({theme:['hybrid','dark','light'],scale:['adaptive','full'],area:['on','off']});
++function bulkScreenshotVariants(){
++  const values=key=>bulkScreenshotChoices[key].filter(value=>$(`#nocBulkOverlay input[data-bulk-${key}="${value}"]`)?.checked);
++  return values('theme').flatMap(theme=>values('scale').flatMap(scale=>values('area').map(area=>({theme,full:scale==='full',fill:area==='on',key:`${theme}_${scale}_area-${area}`}))));
++}
++function bulkScreenshotDefaultVariants(){
++  const prefs=precisionPreferences(), selected={theme:screenshotResolvedTheme(),scale:prefs.full?'full':'adaptive',area:prefs.fill?'on':'off'};
++  for(const key of Object.keys(bulkScreenshotChoices))for(const value of bulkScreenshotChoices[key]){
++    const el=$(`#nocBulkOverlay input[data-bulk-${key}="${value}"]`);if(el)el.checked=selected[key]===value;
++  }
++}
++function bulkScreenshotApplyVariant(variant){
++  const previous=bulkScreenshotVariant?.theme;
++  bulkScreenshotVariant=variant;
++  if(previous!==variant.theme){
++    for(const id of ['#themeMode','#setThemeMode']){const el=$(id);if(el)el.value=variant.theme;}
++    applyShellClasses();
++  }
++  lastChartGeometry=null;
++  drawHistoryCharts(lastHistoryRows,lastHistorySnapshot,lastHistoryWindow);
++}
++function bulkScreenshotFileTarget(m,id,variant){
++  // The existing server sanitizes and truncates Target to 80 chars. Prefix
++  // the fixed allowlisted configuration so it survives even long target names.
++  return `${variant.key}_${m.name||m.host||id}`;
++}
+ 
+ function bulkScreenshotDialog(){ return document.querySelector('#nocBulkOverlay'); }
+ function bulkScreenshotVisible(){
+   const q = String($('#nocBulkSearch')?.value || '').trim().toLowerCase();
+   return monitors.filter(m=>`${m.name||''} ${m.host||''} ${m.group||''}`.toLowerCase().includes(q));
+ }
+-function bulkScreenshotTotal(){ return bulkScreenshotSelection.size * bulkScreenshotPeriods.size; }
++function bulkScreenshotTotal(){ return bulkScreenshotSelection.size * bulkScreenshotPeriods.size * bulkScreenshotVariants().length; }
+ function bulkScreenshotRender(){
+   const list=$('#nocBulkList'); if(!list) return;
+   const visible=bulkScreenshotVisible();
+@@ -6391,21 +6507,24 @@
+   bulkScreenshotCounts();
+ }
+ function bulkScreenshotCounts(){
+-  const count=$('#nocBulkCount');if(count)count.textContent=`${bulkScreenshotSelection.size} destinazioni × ${bulkScreenshotPeriods.size} periodi = ${bulkScreenshotTotal()} PNG`;
++  const count=$('#nocBulkCount');if(count)count.textContent=`${bulkScreenshotSelection.size} destinazioni × ${bulkScreenshotPeriods.size} periodi × ${bulkScreenshotVariants().length} configurazioni = ${bulkScreenshotTotal()} PNG`;
+   const start=$('#nocBulkStart');if(start)start.disabled=bulkScreenshotBusy||bulkScreenshotTotal()===0;
+ }
+ function openBulkScreenshotDialog(){
++  if(fullScreenshotBusy)return;
+   if(!bulkScreenshotBusy){
++    bulkScreenshotDefaultVariants();
+     bulkScreenshotSelection.clear();
+     if(selectedMonitor && monitors.some(m=>m.id===selectedMonitor)) bulkScreenshotSelection.add(selectedMonitor);
+   }
+   const el=bulkScreenshotDialog();if(!el)return;
+   el.hidden=false;el.setAttribute('aria-hidden','false');
+   bulkScreenshotRender();
++  $('#nocBulkClose')?.focus();
+ }
+ function closeBulkScreenshotDialog(){
+   if(bulkScreenshotBusy) return;
+-  const el=bulkScreenshotDialog();if(el){el.hidden=true;el.setAttribute('aria-hidden','true');}
++  const el=bulkScreenshotDialog();if(el){el.hidden=true;el.setAttribute('aria-hidden','true');$('#bulkScreenshotBtn')?.focus();}
+ }
+ function bulkScreenshotStatus(done,failed,total,detail=''){
+   const prog=$('#nocBulkProgress');if(prog){prog.max=Math.max(1,total);prog.value=done+failed;}
+@@ -6426,30 +6545,38 @@
+   return stamp+'_'+Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
+ }
+ async function runBulkScreenshotJob(){
+-  if(bulkScreenshotBusy || bulkScreenshotTotal()===0) return;
++  if(fullScreenshotBusy || bulkScreenshotBusy || bulkScreenshotTotal()===0) return;
+   const ids=Array.from(bulkScreenshotSelection);
+   const periods=Array.from(bulkScreenshotPeriods).map(p=>p==='custom'?precisionCustomToken($('#nocBulkFrom').value,$('#nocBulkTo').value):p);if(periods.some(p=>!p)){toast('Intervallo personalizzato non valido');return;}
+-  const total=ids.length*periods.length;
++  const variants=bulkScreenshotVariants();
++  const total=ids.length*periods.length*variants.length;
+   const session=bulkScreenshotSessionID();
+-  const initial={view:currentView, monitor:selectedMonitor, period:activeHistoryPeriod};
+-  if(document.body.classList.contains('master-chart-focus'))$('#masterFocus').click();
++  const initial={view:currentView,monitor:selectedMonitor,period:activeHistoryPeriod,focus:document.body.classList.contains('master-chart-focus'),themes:['#themeMode','#setThemeMode'].map(id=>[id,$(id)?.value]),scroll:[...new Set([document.scrollingElement,document.documentElement,document.body,mainWorkspace(),$(`#view-${currentView}`)].filter(Boolean))].map(el=>[el,el.scrollLeft,el.scrollTop])};
+   bulkScreenshotBusy=true;bulkScreenshotStop=false;bulkScreenshotResults=[];
+   const start=$('#nocBulkStart'),stop=$('#nocBulkStop'),close=$('#nocBulkClose');
+   if(start)start.disabled=true;if(stop)stop.disabled=false;if(close)close.disabled=true;
+   $$('#nocBulkOverlay input,#nocBulkOverlay button[data-noc-bulk-select]').forEach(x=>x.disabled=true);
+-  let done=0,failed=0;
++  stop?.focus();
++  let done=0,failed=0,globalError='';
++  const fail=(id,m,period,variant,e)=>{
++    failed++;bulkScreenshotResults.push({id,name:m?.name,period,variant:variant.key,ok:false,error:String(e?.message||e)});
++  };
+   bulkScreenshotStatus(0,0,total,`Sessione ${session}`);
+   try{
+-    // Inizializzazione del monitor prima dei cicli: nessun target fittizio.
++    if(initial.focus)$('#masterFocus').click();
+     await bulkScreenshotAwaitIdle();
+     switchView('latency');
+     for(const id of ids){
+       for(const period of periods){
+         if(bulkScreenshotStop) break;
+-        const m=monitors.find(x=>x.id===id);
+-        if(!m){failed++;bulkScreenshotResults.push({id,period,ok:false,error:'Destinazione rimossa'});bulkScreenshotStatus(done,failed,total);continue;}
++        let m=monitors.find(x=>x.id===id);
++        let historyError=null;
+         try{
++          if(!m)throw new Error('Destinazione rimossa');
+           await bulkScreenshotAwaitIdle();
++          // Clear the previous monitor before any scheduled redraw: a stale
++          // series must never train the adaptive RTT reference of another ID.
++          signalInvalidateChart();
+           selectedMonitor=id;activeHistoryPeriod=period;
+           const selector=$('#historyPeriod');if(selector)setPrecisionPeriod(period);
+           lastHistoryFetchKey='';lastDetailRenderKey='';
+@@ -6458,51 +6585,75 @@
+           if(lastHistoryFetchKey!==`${id}:${period}` || selectedMonitor!==id || activeHistoryPeriod!==period || lastHistorySnapshot?.id!==id){
+             throw new Error('Grafico non aggiornato per la destinazione/periodo richiesti');
+           }
+-          screenshotCaptureModeV813='full';
+-          const data=await renderNodeToPngDataURL();
+-          if(bulkScreenshotStop) break;
+-          const resp=await post('/api/screenshots/save',{
+-            section:'NOC_Monitor_Live', target:m.name||m.host||id,
+-            timestamp:new Date().toISOString(), imageData:data,
+-            bulkSession:session, bulkPeriod:period, monitorId:id
+-          });
+-          if(!resp?.ok) throw new Error('Il salvataggio non è stato confermato');
+-          done++;
+-          bulkScreenshotResults.push({id,name:m.name,period,ok:true,path:resp.relative_path,size:resp.size});
+-        }catch(e){
+-          failed++;bulkScreenshotResults.push({id,name:m.name,period,ok:false,error:String(e?.message||e)});
+-          console.warn('Screenshot automatico non riuscito',id,period,e);
++        }catch(e){historyError=e;}
++        // One history fetch per destination/period; all configurations use
++        // that same response. PNG capture and save are strictly sequential.
++        for(const variant of variants){
++          if(bulkScreenshotStop)break;
++          try{
++            if(historyError)throw historyError;
++            if(!monitors.some(x=>x.id===id))throw new Error('Destinazione rimossa');
++            bulkScreenshotApplyVariant(variant);
++            screenshotCaptureModeV813='full';
++            const data=await renderNodeToPngDataURL();
++            if(bulkScreenshotStop)break;
++            if(selectedMonitor!==id||activeHistoryPeriod!==period||lastHistorySnapshot?.id!==id||lastChartGeometry?.monitorId!==id||lastChartGeometry?.period!==period||screenshotResolvedTheme()!==variant.theme){throw new Error('Configurazione grafica non confermata');}
++            const resp=await post('/api/screenshots/save',{
++              section:'NOC_Monitor_Live', target:bulkScreenshotFileTarget(m,id,variant),
++              timestamp:new Date().toISOString(), imageData:data,
++              bulkSession:session, bulkPeriod:period, monitorId:id
++            });
++            if(!resp?.ok) throw new Error('Il salvataggio non è stato confermato');
++            done++;
++            bulkScreenshotResults.push({id,name:m.name,period,variant:variant.key,ok:true,path:resp.relative_path,size:resp.size});
++          }catch(e){
++            fail(id,m,period,variant,e);
++            console.warn('Screenshot automatico non riuscito',id,period,variant.key,e);
++            if(screenshotCaptureActiveV813)try{cleanupScreenshotModeV813();}catch(_e){}
++          }
++          bulkScreenshotStatus(done,failed,total,`${m?.name||m?.host||id} · ${period} · ${variant.key}`);
++          if(!bulkScreenshotStop)await new Promise(r=>setTimeout(r,80));
+         }
+-        bulkScreenshotStatus(done,failed,total,`${m.name||m.host} · ${period}`);
+-        // Lascia spazio al monitoraggio e alla UI, senza avviare più render simultanei.
+-        await new Promise(r=>setTimeout(r,80));
+       }
+       if(bulkScreenshotStop) break;
+     }
+   }catch(e){
+-    bulkScreenshotResults.push({ok:false,error:String(e?.message||e),global:true});
++    globalError=String(e?.message||e);
++    bulkScreenshotResults.push({ok:false,error:globalError,global:true});
+     console.warn('Errore generale screenshot automatici',e);
+   }finally{
++    try{cleanupScreenshotModeV813();}catch(e){console.warn('cleanup screenshot automatici',e);}
++    bulkScreenshotVariant=null;
+     try{
+-      cleanupScreenshotModeV813();
++      for(const [id,value] of initial.themes){const el=$(id);if(el&&value!==undefined)el.value=value;}
++      // Restore navigation and preferences even if an old request hangs.
++      // Invalidate that request before clearing its chart data.
++      precisionHistoryRequest++;
++      signalInvalidateChart();
++      selectedMonitor=initial.monitor;activeHistoryPeriod=initial.period;
++      lastHistoryFetchKey='';lastDetailRenderKey='';
++      const selector=$('#historyPeriod');if(selector)setPrecisionPeriod(initial.period);
++      applyShellClasses();
++      switchView(initial.view);
+       await bulkScreenshotAwaitIdle(8000);
+-      selectedMonitor=initial.monitor;activeHistoryPeriod=initial.period;
+-      const selector=$('#historyPeriod');if(selector)setPrecisionPeriod(initial.period);
+-    }catch(e){console.warn('ripristino screenshot automatici',e);}
+-    bulkScreenshotBusy=false;
+-    if(stop)stop.disabled=true;
+-    if(close)close.disabled=false;
+-    $$('#nocBulkOverlay input,#nocBulkOverlay button[data-noc-bulk-select]').forEach(x=>x.disabled=false);
+-    try{
+-      switchView(initial.view);
+-      if(initial.monitor && initial.view==='latency') await renderHistoricalMonitor(initial.monitor,true);
+-    }catch(e){console.warn('ripristino vista dopo screenshot automatici',e);}
+-    bulkScreenshotRender();
+-    bulkScreenshotStatus(done,failed,total,bulkScreenshotStop?'Interrotto su richiesta':'Procedura conclusa');
+-    const summary=$('#nocBulkSummary');
+-    if(summary){
+-      const errors=bulkScreenshotResults.filter(r=>!r.ok);
+-      summary.textContent=`Sessione ${session}\nPNG salvati: ${done}/${total}\nErrori: ${failed}\nRimanenti: ${Math.max(0,total-done-failed)}\nCartella: data/exports/Screenshot_Automatici/${session}\n${errors.slice(0,25).map(r=>`${r.name||r.id||'Generale'} [${r.period||'-'}]: ${r.error}`).join('\n')}`;
++      if(initial.monitor&&initial.view==='latency')await renderHistoricalMonitor(initial.monitor,true,true);
++      if(initial.focus&&initial.view==='latency'&&!document.body.classList.contains('master-chart-focus'))$('#masterFocus').click();
++      for(const [el,x,y] of initial.scroll){el.scrollLeft=x;el.scrollTop=y;}
++    }catch(e){globalError=globalError||String(e?.message||e);console.warn('ripristino screenshot automatici',e);}
++    finally{
++      bulkScreenshotBusy=false;
++      if(stop)stop.disabled=true;
++      if(close)close.disabled=false;
++      $$('#nocBulkOverlay input,#nocBulkOverlay button[data-noc-bulk-select]').forEach(x=>x.disabled=false);
++      bulkScreenshotRender();
++      const outcome=bulkScreenshotStop?'Interrotto su richiesta':globalError?'Procedura terminata con errore':failed?'Procedura conclusa con errori':'Procedura conclusa';
++      bulkScreenshotStatus(done,failed,total,outcome);
++      const summary=$('#nocBulkSummary');
++      if(summary){
++        const errors=bulkScreenshotResults.filter(r=>!r.ok);
++        summary.textContent=`Sessione ${session}\nPNG salvati: ${done}/${total}\nErrori: ${failed}\nRimanenti: ${Math.max(0,total-done-failed)}\nCartella: data/exports/Screenshot_Automatici/${session}\n${globalError?'Errore generale: '+globalError+'\n':''}${errors.slice(0,25).map(r=>`${r.name||r.id||'Generale'} [${r.period||'-'} · ${r.variant||'-'}]: ${r.error}`).join('\n')}`;
++      }
++      close?.focus();
+     }
+   }
+ }
+@@ -6515,6 +6666,17 @@
+   $('#nocBulkSelectVisible').onclick=()=>{bulkScreenshotVisible().forEach(m=>bulkScreenshotSelection.add(m.id));bulkScreenshotRender();};
+   $('#nocBulkSelectAll').onclick=()=>{monitors.forEach(m=>bulkScreenshotSelection.add(m.id));bulkScreenshotRender();};
+   $('#nocBulkSelectNone').onclick=()=>{bulkScreenshotSelection.clear();bulkScreenshotRender();};
++  $$('#nocBulkOverlay input[data-bulk-theme],#nocBulkOverlay input[data-bulk-scale],#nocBulkOverlay input[data-bulk-area]').forEach(ch=>ch.onchange=bulkScreenshotCounts);
++  // Keep keyboard focus inside the modal without locking document scrolling.
++  document.addEventListener('keydown',ev=>{
++    if(el.hidden)return;
++    if((ev.ctrlKey||ev.metaKey)&&['b','e','m'].includes(String(ev.key).toLowerCase())){ev.preventDefault();ev.stopPropagation();return;}
++    if(ev.key!=='Tab')return;
++    const focusable=[...el.querySelectorAll('button:not(:disabled),input:not(:disabled)')].filter(x=>x.getClientRects().length);
++    if(!focusable.length)return;
++    const first=focusable[0],last=focusable.at(-1),active=document.activeElement;
++    if(!el.contains(active)||(ev.shiftKey&&active===first)||(!ev.shiftKey&&active===last)){ev.preventDefault();(ev.shiftKey?last:first).focus();}
++  },true);
+   $$('#nocBulkOverlay input[data-bulk-period]').forEach(ch=>ch.onchange=()=>{
+     if(ch.checked)bulkScreenshotPeriods.add(ch.dataset.bulkPeriod);
+     else bulkScreenshotPeriods.delete(ch.dataset.bulkPeriod);
+@@ -6524,6 +6686,8 @@
+ 
+ function wire(){
+   wireBulkScreenshot(); wirePrecision(); attachChartTooltip();
++  const rttMode=$('#setSignalRttMode');if(rttMode){rttMode.value=signalRttMode();rttMode.onchange=()=>{try{localStorage.setItem('nocSignalRttMode',rttMode.value);}catch(_e){rttMode.value=signalRttMode();toast('Preferenza RTT non salvabile in questo browser.');return;}signalPollSignature=null;if(currentView==='latency')drawHistoryCharts(lastHistoryRows,lastHistorySnapshot,lastHistoryWindow);};}
++  const rttReset=$('#resetSignalRttBaseline');if(rttReset)rttReset.onclick=signalRttResetSelected;
+   auditNavigationIntegrity();
+   syncDestinationExportLinks();
+   document.addEventListener('click',(ev)=>{
+@@ -6628,5 +6792,5 @@
+ window.addEventListener('orientationchange', ()=>{ scheduleLatencyGraphRedraw('orientation'); scheduleAndroidMonitorLandscapeResyncV1094('orientation'); scheduleChromeAndroidV1045NativeWinMTRV1088('orientation'); });
+ if(window.visualViewport){ window.visualViewport.addEventListener('resize', ()=>{ if(isAndroidMonitorLandscapeV1094()) scheduleAndroidMonitorLandscapeResyncV1094('visual-viewport'); }, {passive:true}); }
+ if('serviceWorker' in navigator && (window.isSecureContext || location.hostname==='localhost' || location.hostname==='127.0.0.1')){
+-  window.addEventListener('load', ()=>navigator.serviceWorker.register('/sw.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r7-hoverfix',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>null)).catch(err=>console.info('PWA opzionale non attiva',err)));
+-}
++  window.addEventListener('load', ()=>navigator.serviceWorker.register('/sw.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r9-destinations-rtt-bulkconfig',{updateViaCache:'none'}).then(reg=>reg.update().catch(()=>null)).catch(err=>console.info('PWA opzionale non attiva',err)));
++}
+--- a/web/index.html
++++ b/web/index.html
+@@ -9,7 +9,7 @@
+   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+   <link rel="manifest" href="/manifest.webmanifest">
+   <script>try{if(/Android|SamsungBrowser/i.test(navigator.userAgent||''))document.documentElement.classList.add('android-device-v1094');}catch(_e){}</script>
+-  <link rel="stylesheet" href="/style.css?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r7-hoverfix">
++  <link rel="stylesheet" href="/style.css?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r9-destinations-rtt-bulkconfig">
+ </head>
+ <body class="sentinel-command noc-command-center-v10 comfort helix-ops functional-clean ux-pro adaptive-sidebar right-dock sidebar-expanded rightdock-expanded theme-hybrid mobile-responsive-layout-polish-v1024 mobile-destination-list-chart-axis-polish-v1025">
+   <div class="sentinel-backdrop" aria-hidden="true"><span></span><span></span><span></span></div>
+@@ -319,7 +319,7 @@
+ 
+               <div class="chart-shell pro-latency-chart">
+                 <div class="precision-top"><div id="chartLegend" class="chart-legend"></div><div class="precision-buttons"><button type="button" class="btn mini ghost" id="precisionScale" aria-pressed="false">Scala completa</button><button type="button" class="btn mini ghost" id="masterFill" aria-pressed="true">Area: ON</button><button type="button" class="btn mini ghost" id="masterFocus" aria-pressed="false">Focus</button></div></div>
+-                <div class="precision-meta"><span id="precisionMode"></span><span id="precisionPeaks"></span></div>
++                <div class="precision-meta"><span id="precisionMode"></span><span id="precisionThresholds"></span><span id="precisionPeaks"></span></div>
+                 <canvas id="detailMetricChart" height="300" tabindex="0" aria-label="Latenza RTT, fascia minima e massima"></canvas>
+                 <div id="chartReferenceFooter" class="latency-chart-reference-footer"><span id="chartLastSampleFooter">Ultimo campione: -</span></div>
+                 <div id="signalHoverLine" class="signal-hover-line" hidden aria-hidden="true"></div><div id="signalHoverPoint" class="signal-hover-point" hidden aria-hidden="true"></div><div id="chartTooltip" class="chart-tooltip"></div>
+@@ -642,6 +642,8 @@
+           </section>
+           <section class="panel"><div class="panel-head"><h2>Alert & Soglie</h2></div>
+             <label>High latency ms<input id="setHighLatency" type="number"></label>
++            <label><span>Soglie RTT del grafico (solo questo browser)</span><select id="setSignalRttMode"><option value="adaptive">Adattive per destinazione</option><option value="fixed">Fisse / assolute</option></select><small>La baseline rimane fissa dopo l'apprendimento; soglie personalizzate non predefinite, alert e misure RAW restano invariati.</small></label>
++            <button type="button" class="btn ghost" id="resetSignalRttBaseline">Ricalibra baseline RTT del monitor selezionato</button>
+             <label>Loss threshold %<input id="setLoss" type="number"></label>
+             <label>Alert after failures<input id="setAfterFailures" type="number"></label>
+             <label>Alert cooldown sec<input id="setCooldown" type="number"></label>
+@@ -672,8 +674,14 @@
+   <!-- Acquisizioni massive: finestra separata dalla pagina di monitoraggio. -->
+   <section id="nocBulkOverlay" class="noc-bulk-overlay" role="dialog" aria-modal="true" aria-label="Screenshot automatici" aria-hidden="true" hidden>
+     <div class="noc-bulk-dialog panel">
+-      <div class="noc-bulk-head"><div><h2>Screenshot automatici</h2><p class="muted">Seleziona le destinazioni e gli intervalli. I PNG sono salvati sul PC di NOC Atlas.</p></div><button class="btn ghost" id="nocBulkClose" type="button">Chiudi</button></div>
++      <div class="noc-bulk-head"><div><h2>Screenshot automatici</h2><p class="muted">Seleziona destinazioni, intervalli e configurazioni del grafico. I PNG sono salvati sul PC di NOC Atlas.</p></div><button class="btn ghost" id="nocBulkClose" type="button">Chiudi</button></div>
+       <div class="noc-bulk-periods"><strong>Intervalli</strong><label><input type="checkbox" data-bulk-period="1h"> 1 ora</label><label><input type="checkbox" data-bulk-period="3h"> 3 ore</label><label><input type="checkbox" data-bulk-period="6h"> 6 ore</label><label><input type="checkbox" data-bulk-period="12h"> 12 ore</label><label><input type="checkbox" data-bulk-period="24h"> 24 ore</label><label><input type="checkbox" data-bulk-period="7d" checked> Ultimi 7 giorni</label><label><input type="checkbox" data-bulk-period="30d"> Ultimi 30 giorni</label><label><input type="checkbox" data-bulk-period="custom"> Personalizzato</label><label>Da <input id="nocBulkFrom" type="datetime-local"></label><label>A <input id="nocBulkTo" type="datetime-local"></label></div>
++      <div class="noc-bulk-config" aria-label="Configurazioni grafiche">
++        <fieldset><legend>Tema</legend><label><input type="checkbox" data-bulk-theme="hybrid" checked> Hybrid</label><label><input type="checkbox" data-bulk-theme="dark"> Dark</label><label><input type="checkbox" data-bulk-theme="light"> Light</label></fieldset>
++        <fieldset><legend>Scala RTT</legend><label><input type="checkbox" data-bulk-scale="adaptive" checked> Adattiva</label><label><input type="checkbox" data-bulk-scale="full"> Completa</label></fieldset>
++        <fieldset><legend>Riempimento</legend><label><input type="checkbox" data-bulk-area="on" checked> Area ON</label><label><input type="checkbox" data-bulk-area="off"> Area OFF</label></fieldset>
++        <small class="muted">Preselezione: aspetto attuale. Ogni combinazione produce un PNG separato; le preferenze originali restano invariate.</small>
++      </div>
+       <div class="noc-bulk-toolbar"><input id="nocBulkSearch" type="search" placeholder="Cerca nome, IP o gruppo" aria-label="Cerca destinazioni"><button class="btn mini ghost" type="button" data-noc-bulk-select id="nocBulkSelectVisible">Seleziona filtrate</button><button class="btn mini ghost" type="button" data-noc-bulk-select id="nocBulkSelectAll">Tutte</button><button class="btn mini ghost" type="button" data-noc-bulk-select id="nocBulkSelectNone">Nessuna</button></div>
+       <p id="nocBulkVisible" class="muted"></p>
+       <div id="nocBulkList" class="noc-bulk-list" role="group" aria-label="Seleziona destinazioni"></div>
+@@ -681,7 +689,7 @@
+     </div>
+   </section>
+ <script src="/vendor/qrcode-local.js?v=1"></script>
+-  <script src="/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r7-hoverfix"></script>
++  <script src="/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r9-destinations-rtt-bulkconfig"></script>
+ 
+ 
+ </body>
+--- /dev/null
++++ b/web/stable_v100_adaptive_rtt_test.js
+@@ -0,0 +1,42 @@
++'use strict';
++// Tests execute the actual production reference functions and renderer in a VM.
++const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
++const src=fs.readFileSync(__dirname+'/app.js','utf8');
++const part=(start,end)=>src.slice(src.indexOf(start),src.indexOf(end,src.indexOf(start)));
++const storage=new Map(),localStorage={get length(){return storage.size},key(i){return [...storage.keys()][i]},getItem(k){return storage.get(k)??null},setItem(k,v){storage.set(k,String(v))},removeItem(k){storage.delete(k)}};
++const dom=new Map();const $=k=>{if(!dom.has(k))dom.set(k,{textContent:'',setAttribute(){}});return dom.get(k)};
++const events=[];let path=[];const ctx={setTransform(){},clearRect(){events.length=0},fillRect(){},beginPath(){path=[]},setLineDash(){},moveTo(x,y){path.push(['m',x,y])},lineTo(x,y){path.push(['l',x,y])},stroke(){events.push(['stroke',this.strokeStyle,path.slice()])},fill(){events.push(['fill',this.fillStyle,path.slice()])},arc(x,y,r){path.push(['arc',x,y,r])},closePath(){},save(){},restore(){},clip(){},rect(){},fillText(s){events.push(['text',this.fillStyle,s])},createLinearGradient(){return {addColorStop(){}}}};
++const canvas={getBoundingClientRect:()=>({width:800,height:360}),getContext:()=>ctx};
++const globals={localStorage,$,canvas,devicePixelRatio:1,settings:{highLatencyMs:150,language:'it'},document:{body:{classList:{contains:x=>x==='theme-dark'}}},selectedMonitor:'',selectedMonitorIntervalSec:()=>30,chartPalette:()=>({}),chartYAxisMode:()=> 'auto',cleanCanvasState(){},ms:v=>String(v)+' ms',periodDurationMs:()=>900000,lastChartGeometry:null,lastChartPoints:null,console};
++const v=vm.createContext(globals);
++const funcs=part('function firstFiniteNumber(', 'function summarizeLatencyRows(')+part('function rowTimestampRaw(','function pointTimeMs(')+part('function makeBucketSummaryRow(','function summarizeLongRangeLatency(')+part('function normalizeLatencyHistoryRows(','function effectiveHistoryPointLimit(')+part('/* Phase 7 —','function wirePrecision(');
++vm.runInContext(funcs+'\nthis.T={signalRttThresholds,signalRttLearn,signalRttKey,signalRttRead,signalRttStore,drawPrecisionChart};',v);
++const T=v.T,base=Date.parse('2026-11-29T00:00:00Z');
++const rows=(vals,step=30,start=base)=>vals.map((z,i)=>({start:new Date(start+i*step*1000).toISOString(),end:new Date(start+i*step*1000).toISOString(),avgLatencyExactMs:z,minLatencyExactMs:z,maxLatencyExactMs:z,status:z>=150?'HIGH LATENCY':'UP',sent:1,received:1,lossPercent:0}));
++const snap=(id,extra={})=>({id,host:id+'.example',mode:'auto',highLatencyMs:150,...extra});
++const stable=(n,z)=>Array.from({length:n},(_,i)=>z+(i%5-2));
++let count=0;function test(name,fn){fn();count++;console.log('PASS '+name)};
++const threshold=(r,id,opts={})=>T.signalRttThresholds(r,id,snap(id,opts.snap),opts.global??150,opts.interval??30,opts.mode??'adaptive');
++const cls=(z,t)=>z>=t.crit?'critical':z>=t.warn?'warning':'normal';
++let mel,den;
++test('Anchorage stable 239 ms, 256 peak stays normal',()=>{let t=threshold(rows(stable(30,239)),'anch');assert.equal(t.mode,'adaptive');assert.equal(cls(256,t),'normal');assert.equal(t.baseline,239)});
++test('Melbourne stable 306 ms, 325 peak stays normal',()=>{mel=threshold(rows(stable(30,306)),'mel');assert.equal(mel.mode,'adaptive');assert.equal(cls(325,mel),'normal');assert.equal(mel.warn,343);assert.equal(mel.crit,398)});
++test('Denver elevated sustained period remains critical',()=>{den=threshold(rows([...stable(30,227),...Array(90).fill(324)]),'den');assert.equal(den.baseline,227);assert.equal(cls(324,den),'critical');assert.equal(cls(262,den),'warning')});
++test('sustained degradation and period changes never move frozen reference',()=>{const r=threshold(rows(Array(120).fill(324),30,base+86400000),'den');assert.deepEqual(r,den)});
++test('stored reference is recovered in a fresh VM with empty history',()=>{const fresh=vm.createContext({...globals});vm.runInContext(funcs+'\nthis.read=signalRttThresholds;',fresh);const r=fresh.read([], 'mel',snap('mel'),150,30,'adaptive');assert.equal(r.baseline,306);assert.ok(storage.has(T.signalRttKey('mel',snap('mel'))))});
++test('short baseline low RTT detects both warning and critical',()=>{const t=threshold(rows(stable(30,10)),'near');assert.equal(cls(23,t),'warning');assert.equal(cls(45,t),'critical')});
++test('fixed mode preserves 150 / 270',()=>{let t=threshold(rows(stable(30,306)),'fixed',{mode:'fixed'});assert.equal(t.warn,150);assert.equal(t.crit,270);assert.equal(cls(306,t),'critical')});
++test('non-default global and target limits stay absolute',()=>{let t=threshold(rows(stable(30,306)),'limit',{global:200,snap:{highLatencyMs:180}});assert.equal(t.mode,'fixed');assert.equal(t.warn,180);assert.equal(t.crit,324);assert.equal(threshold(rows(stable(30,306)),'limit2',{snap:{highLatencyMs:100}}).warn,100)});
++test('insufficient data, absent monitor identity and unstable learning fall back',()=>{assert.equal(threshold(rows(stable(5,306)),'short').mode,'pending');assert.equal(threshold(rows(Array.from({length:30},(_,i)=>i%2?300:50)),'unstable').mode,'pending');assert.equal(T.signalRttThresholds(rows(stable(30,300)),'wrong',snap('other'),150,30).mode,'pending')});
++test('two consecutive timeouts cannot train on subsequent plateau',()=>{let r=rows(stable(60,300));for(let i=2;i<4;i++)Object.assign(r[i],{received:0,lossPercent:100,timeoutCount:1,status:'TIMEOUT'});assert.equal(threshold(r,'outage').mode,'pending')});
++test('one isolated timeout permitted, skipped sample remains unchanged',()=>{let r=rows(stable(30,300));Object.assign(r[3],{received:0,lossPercent:100,timeoutCount:1,status:'TIMEOUT'});const old=JSON.stringify(r);assert.equal(threshold(r,'isolated').mode,'adaptive');assert.equal(JSON.stringify(r),old)});
++test('gap and scheduler/backpressure failure prevent invalid reference',()=>{let r=rows(stable(30,300));for(let i=2;i<4;i++)r[i].backpressureSkip=1;assert.equal(threshold(r,'skip').mode,'pending');r=rows(stable(30,300));r.splice(2,10);assert.equal(threshold(r,'gap').mode,'pending')});
++test('host/mode change isolates calibration and no cross-target mixing',()=>{assert.notEqual(T.signalRttKey('mel',snap('mel')),T.signalRttKey('mel',snap('mel',{mode:'ipv6'})));assert.equal(threshold(rows(stable(30,40)),'mel',{snap:{host:'changed.example'}}).baseline,40);assert.equal(threshold(rows(stable(30,305)),'mel').baseline,306)});
++test('server bucket means train; bucket max stays distinct',()=>{let r=rows(stable(24,240),900);r=r.map(x=>({...x,end:new Date(Date.parse(x.start)+899000).toISOString(),sent:30,received:30,maxLatencyExactMs:330,minLatencyExactMs:235}));let t=threshold(r,'bucket');assert.equal(t.mode,'adaptive');assert.equal(cls(330,t),'critical');assert.equal(r[0].maxLatencyExactMs,330)});
++test('real renderer: stable distant destination has no warning peaks, labels correct',()=>{v.selectedMonitor='mel';localStorage.setItem('nocPrecisionFull','1');const r=rows([...stable(30,306),325]);const old=JSON.stringify(r);T.drawPrecisionChart(canvas,r,'1h',{maxLatencyExactMs:325},snap('mel'));assert.equal(v.lastChartGeometry.peakMarkers.length,0);assert.equal(v.lastChartGeometry.rttThresholds.warn,343);assert.ok(events.some(e=>e[0]==='text'&&e[2]==='343 ms'));assert.equal(JSON.stringify(r),old)});
++test('real renderer: warning and critical max markers, RAW loss/DNS and latest critical marker',()=>{v.selectedMonitor='den';let r=rows([...stable(30,227),262,324,324,324]);Object.assign(r[31],{received:0,status:'TIMEOUT',timeoutCount:1,lossPercent:100});Object.assign(r[32],{sent:0,received:0,status:'DNS ERROR',dnsErrorCount:1});T.drawPrecisionChart(canvas,r,'1h',{maxLatencyExactMs:324},snap('den'));assert.ok(v.lastChartGeometry.peakMarkers.some(x=>x.value===262));assert.ok(v.lastChartGeometry.peakMarkers.some(x=>x.value===324));assert.ok(events.some(e=>e[0]==='fill'&&e[1]==='#f6b54b'));assert.ok(events.some(e=>e[0]==='fill'&&e[1]==='#ff6b6b'));assert.ok(events.some(e=>e[0]==='stroke'&&e[1]==='#a78bfa'));assert.ok(events.some(e=>e[0]==='stroke'&&e[1]==='#ff6b6b'));assert.ok(events.some(e=>e[0]==='fill'&&e[1]==='#ff6b6b'&&e[2].some(p=>p[0]==='arc'&&p[3]===3.7)))});
++test('downsampling preserves max 510, timestamps and marker classification',()=>{v.selectedMonitor='den';let r=rows(stable(1000,227));r[420].maxLatencyExactMs=510;r[420].maxLatencyAt=r[420].start;localStorage.setItem('nocPrecisionFull','0');T.drawPrecisionChart(canvas,r,'24h',{maxLatencyExactMs:510},snap('den'));assert.ok(v.lastChartGeometry.peakMarkers.some(x=>x.value===510&&x.at===Date.parse(r[420].start)));assert.ok(v.lastChartPoints.length<r.length);assert.equal(r[420].maxLatencyExactMs,510)});
++test('reset/relearn is explicit and only selected key changes',()=>{localStorage.removeItem(T.signalRttKey('den',snap('den')));assert.equal(threshold(rows(stable(30,180)),'den').baseline,180);assert.equal(threshold(rows(stable(30,305)),'mel').baseline,306)});
++test('storage denied uses bounded session fallback',()=>{const old=localStorage.setItem;localStorage.setItem=()=>{throw Error('quota')};assert.equal(threshold(rows(stable(30,199)),'session').mode,'adaptive');assert.equal(threshold(rows(stable(30,300)),'session').baseline,199);localStorage.setItem=old});
++test('cache revision consistent in HTML, JS, service worker',()=>{const html=fs.readFileSync(__dirname+'/index.html','utf8'),sw=fs.readFileSync(__dirname+'/sw.js','utf8');const rev=html.match(/style\.css\?v=([^"']+)/)[1];assert.ok(rev.endsWith('-rtt-bulkconfig'));assert.ok(html.includes('app.js?v='+rev));assert.ok(src.includes('sw.js?v='+rev));assert.ok(sw.includes('noc-atlas-'+rev))});
++console.log(`Adaptive RTT tests: ${count}/${count} PASS`);
+--- a/web/stable_v100_android_xscroll_test.js
++++ b/web/stable_v100_android_xscroll_test.js
+@@ -1,59 +1,49 @@
+ 'use strict';
+ const fs=require('fs');
+ const path=require('path');
+-
+-function assert(ok,msg){ if(!ok) throw new Error(msg); }
+-
+-const css=fs.readFileSync(path.join(__dirname,'style.css'),'utf8');
+-const js=fs.readFileSync(path.join(__dirname,'app.js'),'utf8');
+-const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+-const sw=fs.readFileSync(path.join(__dirname,'sw.js'),'utf8');
+-
+-assert(js.includes("setRootClass('android-native-horizontal-scroll-v1096', androidFinal)"),'Android native table X-scroll runtime marker missing');
+-assert(js.includes("setRootClass('android-main-workspace-xscroll-v1097', androidFinal)"),'Android main workspace X-scroll runtime marker missing');
+-assert(js.includes("setRootClass('android-document-xscroll-v1098', android)"),'Android document X-scroll runtime marker missing or classifier-dependent');
+-assert(css.includes('Android Cross-Browser Native Horizontal Scroll Closure'),'native table X-scroll closure block missing');
+-assert(css.includes('Android Main Workspace Horizontal Scroll Closure'),'main workspace X-scroll closure block missing');
+-assert(css.includes('Android Document Horizontal Scroll Closure v1098'),'document X-scroll closure block missing');
+-assert(css.includes('body.noc-command-center-v10.android-native-horizontal-scroll-v1096 #view-mtr .mtr-workspace'),'WinMTR ancestor touch ownership reset missing');
+-assert(css.includes('touch-action:pan-x pan-y pinch-zoom!important;'),'native X+Y touch policy missing');
+-assert(css.includes('min-width:1360px!important;'),'WinMTR real horizontal width delta missing');
+-
+-const tableClosure=css.indexOf('Android Cross-Browser Native Horizontal Scroll Closure');
+-const workspaceClosure=css.indexOf('Android Main Workspace Horizontal Scroll Closure');
+-const documentClosure=css.indexOf('Android Document Horizontal Scroll Closure v1098');
+-assert(tableClosure>0 && workspaceClosure>tableClosure && documentClosure>workspaceClosure,'final Android scroll closure order is invalid');
+-assert(workspaceClosure>css.lastIndexOf('android-responsive-final-v1065',workspaceClosure),'scroll closure must follow legacy responsive layers');
+-
+-const workspace=css.slice(workspaceClosure);
+-assert(workspace.includes('android-main-workspace-xscroll-v1097.android-phone.mobile-app-shell .main'),'phone main workspace selector missing');
+-assert(workspace.includes('android-main-workspace-xscroll-v1097.android-tablet.tablet-app-shell .main'),'tablet main workspace selector missing');
+-assert(workspace.includes('overflow-x:auto!important;'),'main workspace must own horizontal overflow');
+-assert(workspace.includes('overflow-y:auto!important;'),'main workspace must retain vertical scrolling');
+-assert(workspace.includes('.view.active{'),'active view overflow handoff missing');
+-assert(workspace.includes('max-width:none!important;'),'active view must not clip a genuine width delta');
+-assert(workspace.includes('html.android-main-workspace-xscroll-v1097'),'document X lock selector missing');
+-assert(workspace.includes('overflow-x:hidden!important;'),'document/root X overflow must remain clipped');
+-
+-const documentScroll=css.slice(documentClosure);
+-assert(documentScroll.includes('html.android-document-xscroll-v1098{'),'Android document scroll owner selector missing');
+-assert(documentScroll.includes('overflow-x:auto!important;'),'document must own horizontal overflow');
+-assert(documentScroll.includes('overflow-x:visible!important;'),'body/shell/main must hand overflow to the document');
+-assert(documentScroll.includes('width:max(100vw,760px)!important;'),'portrait central canvas width delta missing');
+-assert(documentScroll.includes('width:max(100vw,1180px)!important;'),'landscape central canvas width delta missing');
+-assert(documentScroll.includes('touch-action:pan-x pan-y pinch-zoom!important;'),'document native two-axis touch policy missing');
+-
+-assert(!js.includes('noc-xscroll-pointer-controller-v1097'),'custom Pointer drag controller must not exist');
+-assert(!js.includes('noc-xscroll-touch-controller-v1097'),'custom Touch drag controller must not exist');
+-assert(!js.includes('noc-xscroll-pointer-controller-v1098'),'v1098 custom Pointer drag controller must not exist');
+-assert(!js.includes('noc-xscroll-touch-controller-v1098'),'v1098 custom Touch drag controller must not exist');
+-assert(html.includes('/style.css?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r7-hoverfix'),'fresh CSS cache-buster missing');
+-assert(html.includes('/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r7-hoverfix'),'fresh JS cache-buster missing');
+-assert(js.includes("register('/sw.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r7-hoverfix'"),'service-worker registration cache-buster missing');
+-assert(sw.includes("noc-atlas-1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r7-hoverfix"),'fresh service-worker cache namespace missing');
+-
+-/* The merge must preserve the immediately preceding release corrections. */
+-assert(!js.includes('downloadSavedScreenshotLocally(resp)'),'browser duplicate screenshot download regression');
+-assert(js.includes("post('/api/screenshots/save'"),'server-side screenshot save regression');
+-
+-console.log('NOC Atlas v1.0.0 unified Android native horizontal scroll regression checks: PASS');
++const vm=require('vm');
++const assert=require('node:assert/strict');
++const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8');
++const css=read('style.css'), js=read('app.js'), html=read('index.html'), sw=read('sw.js');
++assert(js.includes("setRootClass('android-native-horizontal-scroll-v1096', androidFinal)"));
++assert(js.includes("setRootClass('android-main-workspace-xscroll-v1097', false)"));
++assert(js.includes("setRootClass('android-document-xscroll-v1098', false)"));
++assert(js.includes("setRootClass('android-document-scroll-r9', androidFinal)"));
++assert(!css.includes('width:max(100vw,760px)'));assert(!css.includes('width:max(100vw,1180px)'));
++const final=css.slice(css.indexOf('/* Phase 4: native Android document scroll.'));
++assert.match(final,/html\.android-document-scroll-r9:not\(\.noc-screenshot-html\)\s*\{[^}]*overflow-x:hidden!important;overflow-y:auto!important/);
++assert.match(final,/\.view\.active\s*\{[^}]*height:auto!important;[^}]*overflow:visible!important/);
++assert.match(final,/\.tablet-app-shell:not\(\.noc-screenshot-body\) \.main\s*\{[^}]*width:auto!important/);
++assert.match(final,/:is\(\.table-wrap,\.mtr-hop-wrap,[^)]*\)\s*\{[^}]*overflow-x:auto!important;touch-action:pan-x pan-y pinch-zoom!important/);
++assert(css.includes('min-width:1360px!important;'),'MTR local table scroll delta lost');
++assert(css.includes('body.noc-command-center-v10.android-native-horizontal-scroll-v1096 #view-mtr .mtr-workspace'));
++for(const marker of ['noc-xscroll-pointer-controller-v1097','noc-xscroll-touch-controller-v1097','noc-xscroll-pointer-controller-v1098','noc-xscroll-touch-controller-v1098']) assert(!js.includes(marker));
++const revision='1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r9-destinations';
++for(const token of ['/style.css?v=','/app.js?v='])assert(html.includes(token+revision));
++assert(js.includes('/sw.js?v='+revision));assert(sw.includes('noc-atlas-'+revision));
++assert(!js.includes('downloadSavedScreenshotLocally(resp)'));assert(js.includes("post('/api/screenshots/save'"));
++// Execute the actual viewport/classification code with a simulated layout viewport,
++// including Android overflow, orientation changes, Samsung UA, tablet and desktop.
++const extract=(name,next)=>js.slice(js.indexOf('function '+name+'('),js.indexOf('function '+next+'('));
++const funcs=extract('mobileViewportMetrics','updateVisualViewportVarsOnly')+extract('isAndroidLikeClient','isMobileCompactHeight')+extract('isMobileCompactHeight','ensureViewportMeta')+extract('updateMobileViewportVars','applyMobileAppShellState');
++for(const c of [
++ {name:'Chrome portrait overflow',w:384,h:832,iw:760,android:true,mobile:true,coarse:true,landscape:false,phone:true},
++ {name:'Chrome landscape overflow',w:832,h:384,iw:1180,android:true,mobile:true,coarse:true,landscape:true,phone:true},
++ {name:'Samsung portrait',w:384,h:832,iw:760,android:true,mobile:true,coarse:true,landscape:false,phone:true,samsung:true},
++ {name:'tablet portrait',w:800,h:1280,iw:1180,android:true,mobile:false,coarse:true,landscape:false,tablet:true},
++ {name:'tablet landscape',w:1280,h:800,iw:1280,android:true,mobile:false,coarse:true,landscape:true,tablet:true},
++ {name:'desktop',w:1440,h:900,iw:1440,android:false,mobile:false,coarse:false,landscape:true}
++]){
++ const classes=new Map(),vars=new Map();
++ const ua=c.android?'Android '+(c.mobile?'Mobile ':'')+(c.samsung?'SamsungBrowser/29.0 ':'')+'Chrome/145.0':'Desktop Chrome/145.0';
++ const ctx=vm.createContext({navigator:{userAgent:ua},window:{innerWidth:c.iw,innerHeight:c.h,visualViewport:{width:c.w/2,height:c.h/2},screen:{width:c.w,height:c.h,orientation:{type:c.landscape?'landscape-primary':'portrait-primary'}},matchMedia:q=>({matches:q==='(pointer: coarse)'?c.coarse:q.includes('max-width: 767px')?c.w<=767:q.includes('min-width: 768px')?c.w>=768&&c.w<=1280:false})},document:{documentElement:{clientWidth:c.w,clientHeight:c.h,style:{setProperty:(k,v)=>vars.set(k,v)}}},setRootClass:(k,v)=>classes.set(k,!!v),clearAndroidLegacyResponsiveClasses:()=>{},clearAndroidFinalResponsiveClassesV1065:()=>{}});
++ vm.runInContext(funcs+'\nupdateMobileViewportVars();',ctx);
++ assert.equal(vars.get('--noc-vw'),c.w+'px',c.name+' layout width');
++ assert.equal(classes.get('android-document-scroll-r9'),!!(c.phone||c.tablet),c.name+' document owner');
++ assert.equal(classes.get('android-phone'),!!c.phone,c.name+' phone');
++ assert.equal(classes.get('android-tablet'),!!c.tablet,c.name+' tablet');
++ assert.equal(classes.get('android-document-xscroll-v1098'),false,c.name+' old document owner');
++ assert.equal(classes.get('android-main-workspace-xscroll-v1097'),false,c.name+' old main owner');
++ console.log('PASS viewport/classification:',c.name);
++}
++console.log('PASS native Android document scroll policy; browser interaction still requires real browser QA');
+--- a/web/stable_v100_auth_transport_test.js
++++ b/web/stable_v100_auth_transport_test.js
+@@ -25,16 +25,16 @@
+ 
+ assert(html.includes('id="setDashboardProtocol"'), 'HTTPS-only protocol control missing');
+ assert(html.includes('<option value="https" selected>Solo HTTPS · predefinito</option>'), 'single HTTPS protocol option missing');
+-assert(html.includes('/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r7-hoverfix'), 'app.js cache-buster missing');
+-assert(html.includes('/style.css?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r7-hoverfix'), 'style.css cache-buster missing');
++assert(html.includes('/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r9-destinations'), 'app.js cache-buster missing');
++assert(html.includes('/style.css?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r9-destinations'), 'style.css cache-buster missing');
+ assert(core.includes('ensureBaselineDataFiles()'), 'first-run runtime data scaffold missing');
+ const retiredDualLabel = 'HTTP' + ' + HTTPS';
+ assert(!html.includes(retiredDualLabel), 'dual transport label must not appear in the active dashboard UI');
+ const retiredHTTPOnlyLabel = 'Solo ' + 'HTTP · legacy/compatibilità';
+ assert(!html.includes(retiredHTTPOnlyLabel), 'HTTP-only legacy label must not appear in the active dashboard UI');
+ const sw = fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8');
+-assert(sw.includes("noc-atlas-1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r7-hoverfix"), 'frontend cache namespace must be refreshed');
+-assert(src.includes("/sw.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r7-hoverfix"), 'service worker registration cache-buster missing');
++assert(sw.includes("noc-atlas-1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r9-destinations"), 'frontend cache namespace must be refreshed');
++assert(src.includes("/sw.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r9-destinations"), 'service worker registration cache-buster missing');
+ assert(!src.includes("downloadSavedScreenshotLocally(resp)"), 'browser duplicate screenshot download must stay disabled');
+ assert(src.includes("post('/api/screenshots/save'"), 'program-folder screenshot persistence missing');
+ console.log('NOC Atlas v1.0.0 HTTPS-only auth transport regression checks: PASS');
+--- a/web/stable_v100_batch_delete_test.js
++++ b/web/stable_v100_batch_delete_test.js
+@@ -5,7 +5,7 @@
+ const js = fs.readFileSync('web/app.js', 'utf8');
+ const html = fs.readFileSync('web/index.html', 'utf8');
+ const sw = fs.readFileSync('web/sw.js', 'utf8');
+-const key = 'responsive-premium-phone-final-20261128-signal-master-r7-hoverfix';
++const key = 'responsive-premium-phone-final-20261128-signal-master-r9-destinations';
+ for (const s of [js, html, sw]) assert.ok(s.includes(key), 'front-end cache is not synchronized');
+ const first = js.indexOf('async function deleteDestinationIds(');
+ const next = js.indexOf('async function deleteSelectedDestinations()', first);
+--- a/web/stable_v100_bulk_android_layout_test.js
++++ b/web/stable_v100_bulk_android_layout_test.js
+@@ -8,9 +8,9 @@
+ assert.match(css, /#nocBulkOverlay #nocBulkClose\s*\{[\s\S]*?white-space:nowrap!important/);
+ assert.match(css, /#nocBulkOverlay #nocBulkSearch\s*\{[\s\S]*?grid-column:1 \/ -1/);
+ assert.match(css, /-webkit-overflow-scrolling:touch/);
+-assert.match(html, /1\.0\.0-stable-responsive-premium-phone-final-20261128-signal-master-r7-hoverfix/);
+-assert.match(app, /1\.0\.0-stable-responsive-premium-phone-final-20261128-signal-master-r7-hoverfix/);
+-assert.match(sw, /1\.0\.0-stable-responsive-premium-phone-final-20261128-signal-master-r7-hoverfix/);
++assert.match(html, /1\.0\.0-stable-responsive-premium-phone-final-20261128-signal-master-r9-destinations/);
++assert.match(app, /1\.0\.0-stable-responsive-premium-phone-final-20261128-signal-master-r9-destinations/);
++assert.match(sw, /1\.0\.0-stable-responsive-premium-phone-final-20261128-signal-master-r9-destinations/);
+ assert.equal((html.match(/id="nocBulkClose"/g)||[]).length,1);
+ console.log('NOC Atlas Android modal regression checks: PASS');
+ 
+--- /dev/null
++++ b/web/stable_v100_bulk_config_test.js
+@@ -0,0 +1,37 @@
++'use strict';
++// Exercise the real job and preference override logic. API/PNG/browser layout are mocked.
++const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
++const src=fs.readFileSync(__dirname+'/app.js','utf8');
++const part=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
++function fixture(opts={}){
++ const inputs=new Map(),nodes=new Map(),storage=new Map([['nocPrecisionFull','1'],['nocMasterFill','0'],['nocUiTheme','auto']]);
++ for(const [key,values] of Object.entries({theme:['hybrid','dark','light'],scale:['adaptive','full'],area:['on','off']}))for(const val of values)inputs.set(`#nocBulkOverlay input[data-bulk-${key}="${val}"]`,{checked:true,disabled:false});
++ const node=(key)=>{if(!nodes.has(key))nodes.set(key,{value:'',disabled:false,focus(){},scrollLeft:0,scrollTop:0});return nodes.get(key)};
++ const $=key=>inputs.get(key)||node(key);$('#themeMode').value='auto';$('#setThemeMode').value='auto';$('#historyPeriod').value='24h';
++ const initial={...storage},saved=[],fetches=[],draws=[],warnings=[];let theme='light',depth=0,maxDepth=0,render=0,focus=false;
++ const sandbox={console:{warn(...x){warnings.push(x)}},$,$$:()=>[...inputs.values()],document:{body:{classList:{contains:()=>focus},scrollTop:17,scrollLeft:0},documentElement:{},scrollingElement:{},querySelector:$},localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,String(v))},settings:{uiTheme:'auto'},normalizeUiTheme:x=>x,chartYAxisMode:()=> 'thresholds',screenshotResolvedTheme:()=>theme,mainWorkspace:()=>node('workspace'),currentView:'latency',selectedMonitor:'initial',activeHistoryPeriod:'24h',monitors:[{id:'a',name:'A'.repeat(160)},{id:'b',name:'B'},{id:'initial',name:'Initial'}],fullScreenshotBusy:false,screenshotCaptureActiveV813:false,historyFetchInFlight:false,precisionHistoryRequest:0,lastHistoryRows:[],lastHistorySnapshot:null,lastHistoryWindow:null,lastHistoryFetchKey:'',lastDetailRenderKey:'',lastChartGeometry:null,Date,Uint8Array,crypto:require('node:crypto').webcrypto,setTimeout:f=>f(),toast:x=>warnings.push(x),precisionCustomToken:(a,b)=>opts.badCustom?null:'custom-1760000000-1760003600',setPrecisionPeriod:p=>{$('#historyPeriod').value=p;},signalInvalidateChart(){sandbox.lastHistoryRows=[];sandbox.lastHistorySnapshot=null;sandbox.lastChartGeometry=null;},renderLatencySelectedHero(){},switchView(v){sandbox.currentView=v;},applyShellClasses(){theme=sandbox.T.theme();if(theme==='auto')theme='light';},drawHistoryCharts(){draws.push({id:sandbox.selectedMonitor,period:sandbox.activeHistoryPeriod,prefs:sandbox.T.prefs(),theme});sandbox.lastChartGeometry={monitorId:sandbox.selectedMonitor,period:sandbox.activeHistoryPeriod};},cleanupScreenshotModeV813(){},bulkScreenshotBusy:false,
++ async renderHistoricalMonitor(id,force,bulk){fetches.push([id,sandbox.activeHistoryPeriod,bulk]);if(opts.badHistory===id)return; sandbox.lastHistoryFetchKey=`${id}:${sandbox.activeHistoryPeriod}`;sandbox.lastHistorySnapshot={id};sandbox.lastHistoryRows=[{id}];sandbox.drawHistoryCharts();},
++ async renderNodeToPngDataURL(){depth++;maxDepth=Math.max(maxDepth,depth);render++;try{await Promise.resolve();if(opts.stopAt===render)sandbox.T.stop();if(opts.failRender===render)throw Error('PNG failed');if(opts.wrongGeometry===render)sandbox.lastChartGeometry={monitorId:'wrong',period:'wrong'};return 'data:image/png;base64,fixture';}finally{depth--;}},
++ async post(path,req){assert.equal(path,'/api/screenshots/save');assert.equal(depth,0);if(opts.failSave===saved.length+1&&!sandbox.failedSave){sandbox.failedSave=true;throw Error('save failed');}saved.push({...req});return {ok:true,relative_path:req.target+'.png',size:1};},
++ };
++ // Only the render list function is substituted (no DOM construction in VM).
++ const code=part('function currentUiTheme(){','const SHELL_BASE_CLASSES')+part('function precisionPreferences(){','\nfunction ') + part('let bulkScreenshotBusy = false;','function wireBulkScreenshot(){');
++ vm.createContext(sandbox);vm.runInContext(code+`\nbulkScreenshotRender=()=>bulkScreenshotCounts();this.T={variants:bulkScreenshotVariants,defaults:bulkScreenshotDefaultVariants,total:bulkScreenshotTotal,run:runBulkScreenshotJob,select:(ids,periods)=>{bulkScreenshotSelection.clear();ids.forEach(x=>bulkScreenshotSelection.add(x));bulkScreenshotPeriods.clear();periods.forEach(x=>bulkScreenshotPeriods.add(x));},stop:()=>{bulkScreenshotStop=true},idleFail:()=>{bulkScreenshotAwaitIdle=async()=>{throw Error('history timeout')}} ,busy:()=>bulkScreenshotBusy,results:()=>bulkScreenshotResults,variant:()=>bulkScreenshotVariant,prefs:precisionPreferences,theme:currentUiTheme,counts:bulkScreenshotCounts};`,sandbox);
++ return {T:sandbox.T,$,sandbox,saved,fetches,draws,storage,maxDepth:()=>maxDepth,warnings};
++}
++(async()=>{
++ let count=0;async function test(name,f){await f();count++;console.log('PASS '+name)};
++ await test('12 unique combinations, exact Cartesian product and zero selection',()=>{const f=fixture();f.T.select(['a','b'],['7d','30d']);assert.equal(f.T.variants().length,12);assert.equal(new Set(f.T.variants().map(v=>v.key)).size,12);assert.equal(f.T.total(),48);f.$('#nocBulkOverlay input[data-bulk-scale="adaptive"]').checked=false;assert.equal(f.T.total(),24);f.$('#nocBulkOverlay input[data-bulk-scale="full"]').checked=false;f.T.counts();assert.equal(f.T.total(),0);assert.equal(f.$('#nocBulkStart').disabled,true)});
++ await test('default resolves Auto theme, current scale and area to exactly one variant',()=>{const f=fixture();f.T.defaults();assert.equal(f.T.variants().length,1);assert.equal(f.T.variants()[0].key,'light_full_area-off')});
++ await test('48 PNG requests, four history reads + restore, unique configuration prefix, strict serial capture',async()=>{const f=fixture();f.T.select(['a','b'],['7d','30d']);await f.T.run();assert.equal(f.saved.length,48);assert.equal(f.fetches.length,5);assert.equal(f.maxDepth(),1);assert.equal(new Set(f.saved.map(r=>`${r.monitorId}:${r.bulkPeriod}:${r.target.slice(0,30)}`)).size,48);assert.ok(f.saved.filter(r=>r.monitorId==='a').every(r=>/^(hybrid|dark|light)_(adaptive|full)_area-(on|off)_/.test(r.target.slice(0,80))));assert.equal(f.T.variant(),null);assert.equal(f.T.busy(),false);assert.equal(f.sandbox.selectedMonitor,'initial');assert.equal(f.sandbox.activeHistoryPeriod,'24h');assert.equal(f.$('#themeMode').value,'auto');assert.equal(f.$('#setThemeMode').value,'auto');assert.equal(f.storage.get('nocPrecisionFull'),'1');assert.equal(f.storage.get('nocMasterFill'),'0');assert.equal(f.storage.get('nocUiTheme'),'auto');assert.equal(f.sandbox.settings.uiTheme,'auto');assert.equal(f.sandbox.document.body.scrollTop,17);assert.match(f.$('#nocBulkSummary').textContent,/PNG salvati: 48\/48/);assert.equal(f.$('#nocBulkStop').disabled,true);assert.equal(f.$('#nocBulkClose').disabled,false)});
++ await test('render failure does not abort later configurations',async()=>{const f=fixture({failRender:2});f.T.select(['a'],['7d']);await f.T.run();assert.equal(f.saved.length,11);assert.equal(f.T.results().filter(x=>!x.ok).length,1);assert.match(f.$('#nocBulkSummary').textContent,/Errori: 1/);assert.equal(f.T.variant(),null)});
++ await test('save failure does not abort later configurations',async()=>{const f=fixture({failSave:3});f.T.select(['a'],['7d']);await f.T.run();assert.equal(f.saved.length,11);assert.match(f.$('#nocBulkSummary').textContent,/Errori: 1/)});
++ await test('stop preserves first two saved files, remaining not misreported',async()=>{const f=fixture({stopAt:3});f.T.select(['a','b'],['7d']);await f.T.run();assert.equal(f.saved.length,2);assert.match(f.$('#nocBulkSummary').textContent,/Rimanenti: 22/);assert.match(f.$('#nocBulkStatus').textContent,/Interrotto/);assert.equal(f.T.variant(),null);assert.equal(f.T.busy(),false)});
++ await test('wrong monitor/period geometry is never saved',async()=>{const f=fixture({wrongGeometry:2});f.T.select(['a'],['7d']);await f.T.run();assert.equal(f.saved.length,11);assert.ok(f.T.results().some(r=>!r.ok&&r.error.includes('Configurazione')))});
++ await test('missing or stale history counts each failed configuration; next destination proceeds',async()=>{const f=fixture({badHistory:'a'});f.T.select(['a','b','missing'],['7d']);await f.T.run();assert.equal(f.saved.length,12);assert.equal(f.T.results().filter(x=>!x.ok).length,24);assert.match(f.$('#nocBulkSummary').textContent,/Rimanenti: 0/)});
++ await test('invalid custom dates cause no capture',async()=>{const f=fixture({badCustom:true});f.T.select(['a'],['custom']);await f.T.run();assert.equal(f.saved.length,0);assert.equal(f.fetches.length,0);assert.equal(f.T.busy(),false)});
++ await test('valid custom period sent unchanged for every configuration',async()=>{const f=fixture();f.T.select(['a'],['custom']);await f.T.run();assert.equal(f.saved.length,12);assert.ok(f.saved.every(r=>r.bulkPeriod==='custom-1760000000-1760003600'))});
++ await test('single capture in progress prevents bulk job',async()=>{const f=fixture();f.T.select(['a'],['7d']);f.sandbox.fullScreenshotBusy=true;await f.T.run();assert.equal(f.saved.length,0);assert.equal(f.fetches.length,0)});
++ await test('global history timeout restores view and preferences, never reports completion',async()=>{const f=fixture();f.T.select(['a'],['7d']);f.T.idleFail();await f.T.run();assert.equal(f.saved.length,0);assert.equal(f.T.variant(),null);assert.equal(f.T.busy(),false);assert.equal(f.sandbox.selectedMonitor,'initial');assert.equal(f.sandbox.activeHistoryPeriod,'24h');assert.match(f.$('#nocBulkStatus').textContent,/terminata con errore/);assert.match(f.$('#nocBulkSummary').textContent,/Rimanenti: 12/)});
++ console.log(`Bulk configuration tests: ${count}/${count} PASS`);
++})().catch(e=>{console.error(e);process.exitCode=1});
+--- a/web/stable_v100_bulk_screenshot_test.js
++++ b/web/stable_v100_bulk_screenshot_test.js
+@@ -9,7 +9,7 @@
+ assert.ok(!chart.includes('id="bulkScreenshotBtn"'),'bulk button must not compress monitor name');
+ assert.equal((html.match(/id="bulkScreenshotBtn"/g)||[]).length,1,'exactly one bulk screenshot control');
+ assert.match(css, /android-responsive-final-v1065\.android-phone\.mobile-app-shell #bulkScreenshotBtn/);
+-assert.match(html,/1\.0\.0-stable-responsive-premium-phone-final-20261128-signal-master-r7-hoverfix/);
++assert.match(html,/1\.0\.0-stable-responsive-premium-phone-final-20261128-signal-master-r9-destinations/);
+ for(const id of ['nocBulkOverlay','nocBulkSearch','nocBulkList','nocBulkStart','nocBulkStop','nocBulkProgress','nocBulkSummary']) assert.ok(html.includes('id="'+id+'"'), id);
+ assert.match(html,/data-bulk-period="7d"/);assert.match(html,/data-bulk-period="30d"/);
+ assert.ok(html.indexOf('id="nocBulkOverlay"') < html.indexOf('src="/app.js'), 'bulk dialog must exist before app.js wire()');
+--- a/web/stable_v100_phone_compact_qa_test.js
++++ b/web/stable_v100_phone_compact_qa_test.js
+@@ -22,7 +22,7 @@
+ assert(!patch.includes('#view-mtr'),'phone patch must not alter WinMTR styling');
+ assert(!patch.includes('tablet-app-shell'),'phone patch must not target the tablet shell');
+ assert(!patch.includes('rightdock-expanded'),'phone patch must not target desktop dock');
+-const token='responsive-premium-phone-final-20261128-signal-master-r7-hoverfix';
++const token='responsive-premium-phone-final-20261128-signal-master-r9-destinations';
+ assert(html.includes('/style.css?v=1.0.0-stable-'+token),'CSS fresh asset version missing');
+ assert(html.includes('/app.js?v=1.0.0-stable-'+token),'JS fresh asset version missing');
+ assert(app.includes('/sw.js?v=1.0.0-stable-'+token),'service worker registration version missing');
+--- a/web/stable_v100_premium_dock_fix_test.js
++++ b/web/stable_v100_premium_dock_fix_test.js
+@@ -8,7 +8,7 @@
+ const js=fs.readFileSync(path.join(__dirname,'app.js'),'utf8');
+ const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+ const sw=fs.readFileSync(path.join(__dirname,'sw.js'),'utf8');
+-const revision='responsive-premium-phone-final-20261128-signal-master-r7-hoverfix';
++const revision='responsive-premium-phone-final-20261128-signal-master-r9-destinations';
+ for (const file of [css,js,html,sw].slice(1)) assert.ok(file.includes(revision),'frontend cache revision mismatch');
+ assert.match(css,/body\.noc-responsive-live-shell #rightDock \.sentinel-monitor-card\s*\{[\s\S]*?grid-template-areas:"state info metric action"!important;/);
+ assert.match(css,/grid-template-columns:12px minmax\(0,1fr\) minmax\(72px,96px\) 24px!important/);
+--- a/web/stable_v100_scale1000_profile_test.js
++++ b/web/stable_v100_scale1000_profile_test.js
+@@ -8,9 +8,9 @@
+ assert.match(js, /p === 'Large Scale \/ 1000\+ Targets'[\s\S]{0,200}interval:30, refresh:4500, graph:100, maxPing:64, maxMtr:1/);
+ assert.match(js, /profile\.includes\('1000\+'\) \|\| total >= 1000/);
+ assert.match(js, /lightweightVirtualLimit\(\)/);
+-assert.match(html, /responsive-premium-phone-final-20261128-signal-master-r7-hoverfix/);
+-assert.match(js, /responsive-premium-phone-final-20261128-signal-master-r7-hoverfix/);
+-assert.match(sw, /responsive-premium-phone-final-20261128-signal-master-r7-hoverfix/);
++assert.match(html, /responsive-premium-phone-final-20261128-signal-master-r9-destinations/);
++assert.match(js, /responsive-premium-phone-final-20261128-signal-master-r9-destinations/);
++assert.match(sw, /responsive-premium-phone-final-20261128-signal-master-r9-destinations/);
+ assert.match(html, /id="nocBulkOverlay"/);
+ assert.match(html, /id="nocBulkClose"/);
+ console.log('1000+ profile & preserved bulk-screenshot GUI: PASS');
+--- a/web/stable_v100_scale2000_profile_test.js
++++ b/web/stable_v100_scale2000_profile_test.js
+@@ -10,9 +10,9 @@
+ assert.match(js, /return mobile \? 40 : 90/);
+ assert.match(js, /return 22000;/);
+ assert.match(js, /Large Scale 1000\+ · 30s · scheduler distribuito · 64 ping concorrenti/);
+-assert.match(html, /responsive-premium-phone-final-20261128-signal-master-r7-hoverfix/);
+-assert.match(js, /responsive-premium-phone-final-20261128-signal-master-r7-hoverfix/);
+-assert.match(sw, /responsive-premium-phone-final-20261128-signal-master-r7-hoverfix/);
++assert.match(html, /responsive-premium-phone-final-20261128-signal-master-r9-destinations/);
++assert.match(js, /responsive-premium-phone-final-20261128-signal-master-r9-destinations/);
++assert.match(sw, /responsive-premium-phone-final-20261128-signal-master-r9-destinations/);
+ assert.match(html, /id="nocBulkOverlay"/);
+ assert.match(html, /id="fullScreenshotBtn"[\s\S]*id="bulkScreenshotBtn"/);
+ console.log('2000+ profile and legacy feature checks: PASS');
+--- a/web/stable_v100_unified_tablet_qa_test.js
++++ b/web/stable_v100_unified_tablet_qa_test.js
+@@ -7,7 +7,7 @@
+ const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+ const css = fs.readFileSync(path.join(__dirname, 'style.css'), 'utf8');
+ const sw = fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8');
+-const cache = 'responsive-premium-phone-final-20261128-signal-master-r7-hoverfix';
++const cache = 'responsive-premium-phone-final-20261128-signal-master-r9-destinations';
+ for(const source of [js,html,sw]) assert.ok(source.includes(cache),'Cache mismatch');
+ assert.match(html,/id="sentinelMonitorFooter"/);
+ assert.match(html,/id="nocOpenEventsBtn"/);
+--- a/web/style.css
++++ b/web/style.css
+@@ -13235,160 +13235,9 @@
+ }
+ 
+ 
+-/* ========================================================================
+-   v1.0.0 Stable - Android Main Workspace Horizontal Scroll Closure
+-   Scope: frontend workspace overflow ownership only.
+-
+-   The native table-scroll closure fixes touch-action ownership for explicit
+-   table scrollports. The final Android responsive layer also forces
+-   .main { overflow-x:hidden !important; }, so Chromium/Edge/Firefox otherwise
+-   have no horizontal scroll container when non-table workspace content extends
+-   past the usable viewport. Samsung Internet is more permissive and can mask
+-   this contradiction.
+-
+-   Keep document/root X overflow clipped so the browser page itself never
+-   drifts. Make .main the single two-axis application workspace scrollport.
+-   Explicit table wrappers remain independent native X scrollports. No JS drag
+-   controller, preventDefault(), pointer capture, or manual scrollLeft writes.
+-   ======================================================================== */
+-body.noc-command-center-v10.android-main-workspace-xscroll-v1097.android-phone.mobile-app-shell .main,
+-body.noc-command-center-v10.android-main-workspace-xscroll-v1097.android-tablet.tablet-app-shell .main{
+-  overflow-x:auto!important;
+-  overflow-y:auto!important;
+-  touch-action:pan-x pan-y pinch-zoom!important;
+-  overscroll-behavior-x:contain!important;
+-  -webkit-overflow-scrolling:touch!important;
+-  scroll-behavior:auto!important;
+-  contain:none!important;
+-}
+-
+-/* Do not clip overflow at the active-view boundary: if a responsive section
+-   genuinely extends wider than the workspace, .main must own that delta. */
+-body.noc-command-center-v10.android-main-workspace-xscroll-v1097 .view.active{
+-  overflow:visible!important;
+-  min-width:100%!important;
+-  max-width:none!important;
+-  touch-action:auto!important;
+-}
+-
+-/* Remove historical descendant pan-y restrictions from the workspace.
+-   Explicit nested scrollports receive their stronger policy below. */
+-body.noc-command-center-v10.android-main-workspace-xscroll-v1097 .main *{
+-  touch-action:auto!important;
+-}
+-body.noc-command-center-v10.android-main-workspace-xscroll-v1097 .main button,
+-body.noc-command-center-v10.android-main-workspace-xscroll-v1097 .main .btn,
+-body.noc-command-center-v10.android-main-workspace-xscroll-v1097 .main .iconbtn,
+-body.noc-command-center-v10.android-main-workspace-xscroll-v1097 .main a,
+-body.noc-command-center-v10.android-main-workspace-xscroll-v1097 .main input,
+-body.noc-command-center-v10.android-main-workspace-xscroll-v1097 .main select,
+-body.noc-command-center-v10.android-main-workspace-xscroll-v1097 .main textarea{
+-  touch-action:manipulation!important;
+-}
+-
+-/* Preserve the stable document shell. Horizontal motion belongs to .main or
+-   an explicit nested data scrollport, never to html/body. */
+-html.android-main-workspace-xscroll-v1097,
+-body.noc-command-center-v10.android-main-workspace-xscroll-v1097{
+-  overflow-x:hidden!important;
+-  overscroll-behavior-x:none!important;
+-}
+-
+-/* Nested data scrollports keep first ownership when the gesture starts inside
+-   them; the outer workspace remains available everywhere else. */
+-body.noc-command-center-v10.android-main-workspace-xscroll-v1097 .table-wrap,
+-body.noc-command-center-v10.android-main-workspace-xscroll-v1097 .mtr-hop-wrap,
+-body.noc-command-center-v10.android-main-workspace-xscroll-v1097 .destinations-table-wrap,
+-body.noc-command-center-v10.android-main-workspace-xscroll-v1097 .events-table-wrap,
+-body.noc-command-center-v10.android-main-workspace-xscroll-v1097 .technical-table{
+-  touch-action:pan-x pan-y pinch-zoom!important;
+-  overscroll-behavior-x:contain!important;
+-}
+-
+-
+-/* ========================================================================
+-   v1.0.0 Stable - Android Document Horizontal Scroll Closure v1098
+-   Scope: Android central workspace overflow ownership only.
+-
+-   v1097 made .main a potential X scrollport, but the surrounding html/body,
+-   shell and responsive width clamps still prevented a real overflow width on
+-   Chromium and Firefox. Samsung Internet's more permissive document scrolling
+-   masked that contradiction. v1098 uses the standards document scroller as the
+-   single outer X/Y owner and gives the Android central canvas a controlled,
+-   finite width delta in both orientations. The bottom navigation stays fixed;
+-   explicit table/WinMTR wrappers remain independent native scrollports.
+-
+-   No JavaScript drag controller, preventDefault(), pointer capture or manual
+-   scrollLeft writes are used. Windows/desktop and backend behavior are outside
+-   this Android-only selector.
+-   ======================================================================== */
+-html.android-document-xscroll-v1098{
+-  overflow-x:auto!important;
+-  overflow-y:auto!important;
+-  max-width:none!important;
+-  touch-action:pan-x pan-y pinch-zoom!important;
+-  overscroll-behavior-x:auto!important;
+-  scroll-behavior:auto!important;
+-}
+-html.android-document-xscroll-v1098 body.noc-command-center-v10{
+-  box-sizing:border-box!important;
+-  width:auto!important;
+-  min-width:100%!important;
+-  max-width:none!important;
+-  overflow-x:visible!important;
+-  overflow-y:visible!important;
+-  touch-action:auto!important;
+-  overscroll-behavior-x:auto!important;
+-}
+-html.android-document-xscroll-v1098 body.noc-command-center-v10 .shell{
+-  width:auto!important;
+-  min-width:100%!important;
+-  max-width:none!important;
+-  overflow-x:visible!important;
+-  touch-action:auto!important;
+-}
+-
+-/* A genuine finite width delta is required: overflow-x:auto without a wider
+-   scrollable canvas cannot move. 760px preserves a usable portrait workspace;
+-   1180px gives landscape phones a clear but bounded lateral range. */
+-html.android-document-xscroll-v1098 body.noc-command-center-v10 .main{
+-  box-sizing:border-box!important;
+-  width:max(100vw,760px)!important;
+-  min-width:max(100vw,760px)!important;
+-  max-width:none!important;
+-  overflow-x:visible!important;
+-  overflow-y:visible!important;
+-  touch-action:auto!important;
+-  contain:none!important;
+-}
+-@media (orientation:landscape){
+-  html.android-document-xscroll-v1098 body.noc-command-center-v10 .main{
+-    width:max(100vw,1180px)!important;
+-    min-width:max(100vw,1180px)!important;
+-  }
+-}
+-html.android-document-xscroll-v1098 body.noc-command-center-v10 .view.active{
+-  box-sizing:border-box!important;
+-  width:100%!important;
+-  min-width:100%!important;
+-  max-width:none!important;
+-  overflow:visible!important;
+-  touch-action:auto!important;
+-}
+-
+-/* Nested data surfaces retain first ownership when the gesture starts inside
+-   them; the document owns the rest of the central workspace. */
+-html.android-document-xscroll-v1098 body.noc-command-center-v10 .table-wrap,
+-html.android-document-xscroll-v1098 body.noc-command-center-v10 .mtr-hop-wrap,
+-html.android-document-xscroll-v1098 body.noc-command-center-v10 .destinations-table-wrap,
+-html.android-document-xscroll-v1098 body.noc-command-center-v10 .events-table-wrap,
+-html.android-document-xscroll-v1098 body.noc-command-center-v10 .technical-table{
+-  max-width:100%!important;
+-  overflow-x:auto!important;
+-  touch-action:pan-x pan-y pinch-zoom!important;
+-  overscroll-behavior-x:contain!important;
+-  -webkit-overflow-scrolling:touch!important;
+-}
++/* Android document scroll r9 replaces the conflicting v1097/v1098 owners.
++   No synthetic workspace width; real table scrollports above remain active.
++   The final live-only rules are at the end of this stylesheet. */
+ 
+ /* Screenshot massivi: dialog isolato, layout desktop/Android. */
+ .noc-bulk-overlay[hidden]{display:none!important}
+@@ -14289,3 +14138,212 @@
+ body.theme-dark #chartTooltip,body.theme-hybrid #chartTooltip{background:#101827!important;color:#e6edf7!important;border:1px solid #38bdf8!important;}
+ body.theme-light #chartTooltip{background:#f7faff!important;color:#172b40!important;border:1px solid #0075ad!important;}
+ @media (max-height:500px){#chartTooltip{font-size:11px!important;line-height:1.20!important;}}
++
++
++/* Phase 4: native Android document scroll. No gesture emulation.
++   Live page only; the screenshot clone has its own sizing/overflow contract.
++   Keep the tablet sidebar grid and ordinary phone navigation unchanged. */
++html.android-document-scroll-r9:not(.noc-screenshot-html){
++  width:100%!important;min-width:0!important;max-width:100%!important;
++  height:auto!important;min-height:100%!important;max-height:none!important;
++  overflow-x:hidden!important;overflow-y:auto!important;
++  touch-action:auto!important;overscroll-behavior:auto!important;
++  scroll-behavior:auto!important;
++}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body){
++  width:100%!important;min-width:0!important;max-width:100%!important;
++  height:auto!important;max-height:none!important;
++  overflow:visible!important;touch-action:auto!important;overscroll-behavior:auto!important;
++}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body) .shell,
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body) .main,
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body) .view.active{
++  box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
++  height:auto!important;max-height:none!important;
++  overflow:visible!important;touch-action:auto!important;contain:none!important;
++}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body) .shell,
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body) .view.active,
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065.mobile-app-shell:not(.noc-screenshot-body) .main{
++  width:100%!important;
++}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065.tablet-app-shell:not(.noc-screenshot-body) .main{
++  width:auto!important;min-width:0!important;margin-inline:0!important;
++}
++/* Table X scrolling remains native; do not constrain ancestor touch action to pan-y. */
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body) :is(.table-wrap,.mtr-hop-wrap,.destinations-table-wrap,.events-table-wrap,.technical-table){
++  box-sizing:border-box!important;max-width:100%!important;min-width:0!important;
++  overflow-x:auto!important;touch-action:pan-x pan-y pinch-zoom!important;
++  overscroll-behavior-x:contain!important;scroll-behavior:auto!important;
++}
++
++
++/* Phase 5: responsive presentation, live Android only. The existing DOM,
++   virtual lists, dock actions and chart renderer remain the same. */
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065.android-phone.mobile-app-shell:not(.noc-screenshot-body):not(.screenshot-mode){
++  --r9-nav-size:max(56px,var(--mobile-nav-height,62px));
++  --r9-nav-reserve:calc(var(--r9-nav-size) + max(8px,env(safe-area-inset-bottom,0px)) + 12px);
++  padding-bottom:0!important;
++}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065.android-phone.mobile-app-shell:not(.noc-screenshot-body):not(.screenshot-mode) .main{
++  padding-bottom:var(--r9-nav-reserve)!important;
++}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065.android-phone.mobile-app-shell.mobile-nav-static:not(.noc-screenshot-body):not(.screenshot-mode) .main{
++  padding-bottom:12px!important;
++}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065.android-phone.mobile-app-shell.android-bottom-settings-v1066:not(.mobile-nav-static):not(.noc-screenshot-body):not(.screenshot-mode) #mobileBottomNav{
++  box-sizing:border-box!important;height:var(--r9-nav-size)!important;min-height:var(--r9-nav-size)!important;
++  padding:4px!important;gap:4px!important;align-items:stretch!important;
++  bottom:max(8px,env(safe-area-inset-bottom,0px))!important;
++}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065.android-phone.mobile-app-shell.android-bottom-settings-v1066:not(.noc-screenshot-body):not(.screenshot-mode) #mobileBottomNav .mobile-nav-btn{
++  box-sizing:border-box!important;min-height:44px!important;height:auto!important;min-width:0!important;
++  padding:3px 1px!important;gap:1px!important;
++}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065.android-phone.mobile-app-shell.android-bottom-settings-v1066:not(.noc-screenshot-body):not(.screenshot-mode) #mobileBottomNav .mobile-nav-btn:not(.active){
++  background:transparent!important;color:var(--muted)!important;border-color:transparent!important;box-shadow:none!important;
++}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065.android-phone.mobile-app-shell.mobile-nav-autohide.mobile-nav-hidden-scroll:not(.noc-screenshot-body):not(.screenshot-mode) #mobileBottomNav{
++  transform:translateY(calc(100% + max(12px,env(safe-area-inset-bottom,0px))))!important;
++  opacity:0!important;pointer-events:none!important;
++}
++/* Consolidated destination controls already live in the Destinations page.
++   Keep their old compatibility host in the DOM, but not in the live grid flow. */
++html.android-document-scroll-r9 body.noc-responsive-live-shell.destination-actions-consolidated:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout > :is(.latency-side,.control-panel-reopen){
++  position:absolute!important;inset:auto!important;left:0!important;top:0!important;
++  width:1px!important;min-width:0!important;max-width:1px!important;
++  height:1px!important;min-height:0!important;max-height:1px!important;
++  padding:0!important;margin:0!important;border:0!important;overflow:hidden!important;
++  clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;opacity:0!important;visibility:hidden!important;
++  pointer-events:none!important;transform:none!important;
++}
++html.android-document-scroll-r9 body.noc-responsive-live-shell.destination-actions-consolidated:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout{
++  position:relative!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;
++  grid-auto-rows:auto!important;gap:0!important;min-height:0!important;height:auto!important;
++  align-content:start!important;align-items:start!important;
++}
++html.android-document-scroll-r9 body.noc-responsive-live-shell:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout > .latency-detail-pane{
++  grid-column:1!important;grid-row:1!important;min-height:0!important;height:auto!important;max-height:none!important;
++}
++/* On a phone the two dock shortcuts keep the same hit area and share a row. */
++html.android-document-scroll-r9 body.noc-responsive-live-shell.mobile-app-shell:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveQuickbar{
++  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;padding:4px 0 8px!important;
++}
++html.android-document-scroll-r9 body.noc-responsive-live-shell.mobile-app-shell:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveQuickbar button{
++  min-width:0!important;width:100%!important;min-height:44px!important;padding:7px 5px!important;
++}
++html.android-document-scroll-r9 body.noc-responsive-live-shell.mobile-app-shell:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout .latency-pro-head{
++  gap:8px!important;min-height:0!important;height:auto!important;
++}
++html.android-document-scroll-r9 body.noc-responsive-live-shell.mobile-app-shell:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout .latency-pro-head > div:first-child{
++  min-width:0!important;max-width:100%!important;
++}
++/* Only phone normal mode; keep the validated tablet and Focus canvas sizes. */
++html.android-document-scroll-r9 body.noc-responsive-live-shell.mobile-app-shell:not(.master-chart-focus):not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout .chart-shell.pro-latency-chart #detailMetricChart{
++  height:clamp(300px,47dvh,430px)!important;min-height:300px!important;max-height:430px!important;
++}
++@media (orientation:landscape) and (max-height:540px){
++  html.android-document-scroll-r9 body.noc-responsive-live-shell.mobile-app-shell:not(.master-chart-focus):not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout .chart-shell.pro-latency-chart #detailMetricChart{
++    height:clamp(240px,72dvh,345px)!important;min-height:240px!important;max-height:345px!important;
++  }
++  html.android-document-scroll-r9 body.noc-responsive-live-shell.mobile-app-shell:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveQuickbar{
++    grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:360px!important;padding:2px 0 6px!important;
++  }
++}
++
++/* Compact phone action rows; retain existing visibility of each action and
++   hidden advanced controls. In short landscape give the period a real track. */
++html.android-document-scroll-r9 body.noc-responsive-live-shell.mobile-app-shell:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout .mobile-latency-action-grid,
++html.android-document-scroll-r9 body.noc-responsive-live-shell.mobile-app-shell:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout .latency-period-controls{
++  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
++  gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;margin-inline:0!important;
++}
++html.android-document-scroll-r9 body.noc-responsive-live-shell.mobile-app-shell:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout .latency-period-controls > label:has(> #historyPeriod){
++  grid-column:1 / -1!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;padding:3px!important;
++}
++html.android-document-scroll-r9 body.noc-responsive-live-shell.mobile-app-shell:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout #historyPeriod{
++  display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:44px!important;
++}
++html.android-document-scroll-r9 body.noc-responsive-live-shell.mobile-app-shell:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout :is(.mobile-latency-action-grid,.latency-period-controls) > button{
++  grid-column:auto!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:44px!important;
++  padding:6px 4px!important;white-space:normal!important;overflow-wrap:normal!important;line-height:1.15!important;text-align:center!important;
++}
++@media (orientation:landscape) and (min-width:550px){
++  html.android-document-scroll-r9 body.noc-responsive-live-shell.mobile-app-shell:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout .latency-period-controls{
++    display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;
++  }
++  html.android-document-scroll-r9 body.noc-responsive-live-shell.mobile-app-shell:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout .latency-period-controls > label:has(> #historyPeriod){
++    flex:1 1 152px!important;width:auto!important;min-width:132px!important;max-width:none!important;
++  }
++  html.android-document-scroll-r9 body.noc-responsive-live-shell.mobile-app-shell:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout .latency-period-controls > button{
++    flex:1 1 84px!important;width:auto!important;min-width:80px!important;
++  }
++}
++/* The original tooltip stays non-intercepting; make it narrower on phones.
++   No information, pointer logic or positioning function is changed. */
++html.android-document-scroll-r9 body.noc-responsive-live-shell.mobile-app-shell:not(.noc-screenshot-body):not(.screenshot-mode) #chartTooltip{
++  min-width:0!important;max-width:min(300px,calc(100vw - 12px))!important;
++  font-size:12px!important;line-height:1.3!important;
++}
++@media (max-height:540px){
++  html.android-document-scroll-r9 body.noc-responsive-live-shell.mobile-app-shell:not(.noc-screenshot-body):not(.screenshot-mode) #chartTooltip{
++    font-size:11px!important;line-height:1.2!important;padding:7px 9px!important;
++  }
++}
++
++/* Phase 6 — Android live destination management and ICMP metric containment.
++   No global clipping, no screenshot/desktop or WinMTR overrides. */
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations .destination-manager-layout{align-items:start!important;grid-auto-rows:auto!important;min-height:0!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations :is(.destination-list-panel,.destination-command-panel,.destination-command-stack,.destination-action-section,.destination-page-filters){box-sizing:border-box!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;align-self:start!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations .destination-list-panel{display:block!important;overflow:visible!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations :is(.destination-page-filters,.destination-command-grid,.destination-command-grid.compact){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations :is(.destination-page-filters input,.destination-page-filters select,.destination-command-stack input,.destination-command-stack select,.destination-command-stack .btn,.destination-list-panel .toolbar-inline){box-sizing:border-box!important;min-width:0!important;max-width:100%!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destManagerSearch{grid-column:1/-1!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations .destination-list-panel .panel-head{flex-wrap:wrap!important;gap:6px!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations .destination-list-panel .toolbar-inline{flex-wrap:wrap!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;align-content:start!important;align-items:start!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;min-width:0!important;max-width:100%!important;gap:7px!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList .destination-inventory-summary{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;align-content:start!important;align-items:start!important;min-width:0!important;max-width:100%!important;min-height:0!important;height:auto!important;max-height:none!important;gap:6px!important;padding:8px!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList :is(.inventory-kpis,.destination-csv-audit,.destination-active-filters,.destination-inventory-actions){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:auto!important;align-content:start!important;align-items:start!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;gap:5px!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList .destination-csv-audit > span:first-child{grid-column:1/-1!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList .destination-csv-audit b{display:block!important;max-width:100%!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList :is(.inventory-kpis span,.destination-csv-audit span,.destination-csv-audit b,.destination-active-filters span,.destination-active-filters b){box-sizing:border-box!important;min-width:0!important;max-width:100%!important;min-height:0!important;height:auto!important;white-space:normal!important;overflow-wrap:anywhere!important;overflow:visible!important;text-overflow:clip!important;line-height:1.3!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList .destination-inventory-actions > :first-child{grid-column:1/-1!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList .destination-inventory-actions > :is(button,a){box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:44px!important;height:auto!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList .destination-page-row{box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;grid-template-columns:44px 10px minmax(0,1fr)!important;grid-auto-rows:auto!important;align-items:start!important;gap:6px!important;padding:8px!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList .destination-page-row > .dest-check{grid-column:1!important;grid-row:1!important;display:grid!important;place-items:center!important;width:44px!important;min-width:44px!important;height:44px!important;margin:0!important;cursor:pointer;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList .destination-page-row > .dest-check input[type=checkbox]{appearance:auto!important;accent-color:var(--accent,#38bdf8);width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;margin:0!important;cursor:pointer;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList .destination-page-row > .status-dot{grid-column:2!important;grid-row:1!important;margin-top:8px!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList .destination-page-main{grid-column:3!important;grid-row:1!important;min-width:0!important;max-width:100%!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList .destination-page-metrics{grid-column:3!important;grid-row:2!important;min-width:0!important;max-width:100%!important;width:auto!important;text-align:left!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList :is(.destination-page-main strong,.destination-page-main small,.destination-page-metrics b,.destination-page-metrics small){display:block!important;min-width:0!important;max-width:100%!important;max-height:none!important;white-space:normal!important;overflow-wrap:anywhere!important;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;line-height:1.25!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList .destination-page-actions{grid-column:1/-1!important;grid-row:3!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;width:100%!important;min-width:0!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList .destination-page-actions .btn{box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:44px!important;height:auto!important;padding:6px 3px!important;font-size:11px!important;white-space:normal!important;overflow-wrap:anywhere!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations .destination-manager-footer{min-width:0!important;max-width:100%!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations .destination-footer-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;min-width:0!important;max-width:100%!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations .destination-footer-kpis :is(span,small,b){min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout .latency-metric-cards.analytics-cards.clean-six-cards.sentinel-reference-metrics{grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr))!important;gap:8px!important;min-width:0!important;max-width:100%!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout .latency-metric-cards.analytics-cards.clean-six-cards.sentinel-reference-metrics .card.stat{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;min-height:78px!important;height:auto!important;max-height:none!important;padding:9px!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout .latency-metric-cards.analytics-cards.clean-six-cards.sentinel-reference-metrics .card.stat strong{display:block!important;min-width:0!important;max-width:100%!important;width:auto!important;white-space:normal!important;overflow-wrap:anywhere!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15!important;font-size:clamp(16px,2.4vw,24px)!important;letter-spacing:-.035em!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-latency #nocLiveLayout .latency-metric-cards.analytics-cards.clean-six-cards.sentinel-reference-metrics .card.stat :is(span,em){min-width:0!important;max-width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;}
++@media (min-width:650px){
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList :is(.inventory-kpis,.destination-inventory-actions){grid-template-columns:repeat(3,minmax(0,1fr))!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList .destination-inventory-actions > :first-child{grid-column:auto!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList .destination-page-row{grid-template-columns:44px 10px minmax(0,1fr) minmax(110px,.42fr)!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList .destination-page-metrics{grid-column:4!important;grid-row:1!important;text-align:right!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList .destination-page-actions{grid-row:2!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations #destinationsManagerList .destination-csv-audit{grid-template-columns:repeat(3,minmax(0,1fr))!important;}
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations .destination-footer-kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important;}
++}
++
++/* Phone only: keep the command panel above the list, not beside it. */
++html.android-document-scroll-r9 body.noc-command-center-v10.android-responsive-final-v1065.android-phone.mobile-app-shell:not(.noc-screenshot-body):not(.screenshot-mode) #view-destinations .destination-manager-layout{grid-template-columns:minmax(0,1fr)!important;align-items:start!important;}
++
++/* Phase 8 — bulk configuration, scoped exclusively to the export dialog. */
++#nocBulkOverlay .noc-bulk-config{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0;}
++#nocBulkOverlay .noc-bulk-config fieldset{margin:0;min-width:0;padding:7px 9px;border:1px solid var(--line,#36506b);border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;}
++#nocBulkOverlay .noc-bulk-config legend{padding:0 4px;font-size:12px;font-weight:600;}
++#nocBulkOverlay .noc-bulk-config label{display:flex;align-items:center;gap:5px;font-size:12px;min-width:0;cursor:pointer;}
++#nocBulkOverlay .noc-bulk-config input[type=checkbox]{flex:0 0 18px!important;width:18px!important;min-width:18px!important;height:18px!important;min-height:18px!important;margin:0!important;accent-color:var(--accent,#0284c7);}
++#nocBulkOverlay .noc-bulk-config>small{grid-column:1/-1;overflow-wrap:anywhere;}
++#nocBulkOverlay #nocBulkCount{overflow-wrap:anywhere;min-width:0;}
++@media(max-width:600px){#nocBulkOverlay .noc-bulk-config{grid-template-columns:minmax(0,1fr);gap:5px;}#nocBulkOverlay .noc-bulk-config fieldset{padding:5px 7px;}}
+--- a/web/sw.js
++++ b/web/sw.js
+@@ -1,5 +1,5 @@
+ 'use strict';
+-const CACHE='noc-atlas-1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r7-hoverfix';
++const CACHE='noc-atlas-1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r9-destinations-rtt-bulkconfig';
+ const STATIC=['/','/index.html','/style.css','/app.js','/manifest.webmanifest','/vendor/qrcode-local.js','/icons/noc-192.svg','/icons/noc-512.svg'];
+ const STATIC_PATHS=new Set(STATIC);
+ self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(STATIC)).catch(()=>null));self.skipWaiting();});

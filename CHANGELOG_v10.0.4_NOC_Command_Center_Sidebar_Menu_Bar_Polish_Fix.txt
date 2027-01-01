@@ -1,0 +1,21 @@
+NOCMaterialPro NetworkSuite v10.0.4
+Windows NOC Command Center Sidebar Menu Bar Polish Fix
+
+Scope:
+- Micro-patch frontend/UI dedicata alla sidebar laterale, alla navigazione e all'allineamento shell/topbar.
+- Core ICMP, scheduler 300+, Packet Loss RAW, WinMTR logic, storico, eventi, import/export non modificati intenzionalmente.
+
+Correzioni principali:
+- Sidebar desktop con larghezza stabile in modalità completa.
+- Modalità compatta rifinita: icone centrate, niente testo tagliato, niente tooltip sovrapposti.
+- Modalità nascosta senza bordo residuo e senza salto brutto del layout.
+- Logo centrato e proporzionato in modalità compatta.
+- Navigazione più stabile con overflow verticale pulito.
+- Topbar e contenuto principale riallineati rispetto alla sidebar.
+- Stato sidebar salvato in localStorage come nelle versioni precedenti.
+- Ctrl+B ora cicla correttamente completa / compatta / nascosta.
+- Responsive tablet/mobile preservato.
+
+Note operative:
+- Patch solo layout/frontend.
+- Se la sidebar risulta compatta o nascosta al primo avvio, è perché viene rispettata la preferenza locale salvata in localStorage.

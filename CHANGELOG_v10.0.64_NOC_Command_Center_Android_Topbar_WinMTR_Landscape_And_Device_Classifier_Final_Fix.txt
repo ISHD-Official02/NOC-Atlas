@@ -1,0 +1,24 @@
+NOC Material Pro Network Suite v10.0.64 Windows NOC Command Center Android Topbar WinMTR Landscape And Device Classifier Final Fix
+
+Base: v10.0.63 Android Responsive State Persistence And CSS Layer Cleanup Fix
+
+Patch conservativa solo frontend Android:
+- Corretta topbar Android mobile: niente più nowrap + overflow hidden che poteva tagliare pulsanti e select.
+- Aggiunto layout topbar con wrap controllato e controlli sempre raggiungibili.
+- Forzata modalità WinMTR card su smartphone Android landscape anche sopra 767 px.
+- Rafforzata distinzione smartphone landscape / tablet Android.
+- Aggiunte classi finali v10.0.64 dedicate: android-responsive-final-v1064, android-phone-landscape-v1064, android-tablet-nav-v1064, winmtr-mobile-card-v1064.
+- Tablet Android mantenuto con sidebar/tablet layout e bottom navigation disattivata.
+- Ridotta altezza grafico Live Monitor solo su telefoni landscape bassi.
+
+Invariati:
+- IPv6 latenze ICMPv6;
+- WinMTR IPv6 hop-by-hop e normalizzazione IPv6;
+- IPv4/Auto IPv4-first;
+- LAN;
+- screenshot WYSIWYG;
+- Dashboard/Live Monitor desktop;
+- Destinazioni/Eventi/Export/Impostazioni desktop;
+- sidebar regolabile;
+- topbar desktop pulita;
+- core ICMP, scheduler, Packet Loss RAW, jitter e storico/grafici 15m/1h/6h/24h/7d/30d.

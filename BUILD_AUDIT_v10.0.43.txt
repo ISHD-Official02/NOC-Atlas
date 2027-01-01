@@ -1,0 +1,43 @@
+BUILD AUDIT - v10.0.44 Windows NOC Command Center Long Range Graph Clarity And Partial History Fix
+
+Base: v10.0.42 Windows NOC Command Center Graph History Range And Long Run Frontend State Recovery Fix.
+
+Modifiche reali applicate:
+- web/app.js: unione conservativa del campione Current/live allo storico visualizzato quando il bucket storico e' piu vecchio del latest snapshot.
+- web/app.js: marker verde finale, label finale e tooltip hover basati sul timestamp reale piu vicino, non sull'indice array.
+- web/app.js: footer grafico con range richiesto, disponibilita reale, range dati, range visualizzato, punti originali/renderizzati, stato downsampling e ultimo campione.
+- web/app.js: asse X con data/giorno quando il range attraversa piu giorni o quando 7d/30d lo richiedono.
+- web/style.css: footer mobile del grafico su piu righe, senza ellissi/troncamento delle informazioni importanti.
+- internal/core/app.go: bucket storico dinamico per 7d/30d se lo storico disponibile e' inferiore a circa 36 ore; evita la riduzione prematura 5m/15m vista negli screenshot.
+- Versione, README, CHANGELOG, service worker/cache busting, script e metadati EXE aggiornati a v10.0.43 / 10.0.43.0.
+
+Screenshot reali analizzati:
+- Target 104.238.166.89 Germania DE, mobile portrait e screenshot sezione: 15m/1h/6h/24h/7d/30d.
+- Target FW 89.96.194.110 Linate Apt/Milano IT, desktop: 15m/1h/6h/24h/7d/30d.
+- Evidenze: Current e marker verde potevano divergere perche' Current arrivava dallo snapshot live mentre lo storico 6h/24h/7d/30d era aggregato al minuto/5m/15m; 7d/30d riducevano troppo i punti anche con storico disponibile <24h; footer mobile troncava informazioni fondamentali.
+
+Test eseguiti:
+- go mod verify: OK.
+- go test ./...: OK.
+- go vet ./...: OK.
+- go test -race su root/internal/core/internal/server/internal/network: OK.
+- Build Windows x64 GUI: OK.
+- Build Windows x64 debug: OK.
+- node --check web/app.js, web/sw.js, web/vendor/qrcode-local.js: OK.
+- Parsing HTML web/index.html: OK.
+- Parsing JSON web/i18n/*.json e manifest: OK.
+- Parsing CSS: 4341 aperture / 4341 chiusure: OK.
+- Smoke backend Linux: /api/health OK, /api/app/status OK, /api/targets/inventory OK, import CSV OK, monitors OK.
+- Screenshot API: PNG valido accettato, payload malformato rifiutato HTTP 400.
+- EXE metadata strings: FileVersion 10.0.43.0 e ProductVersion 10.0.43.0 presenti.
+
+Test non eseguiti:
+- Windows 11 Pro reale 17/24h: non eseguibile nel container; da verificare sul PC dell'utente.
+- Android reale Chrome/Samsung/Edge/Firefox: non eseguibile nel container; da verificare su smartphone.
+- Screenshot reale da browser Android: non eseguibile nel container.
+
+Parti non toccate:
+- core ICMP, Packet Loss RAW, jitter, scheduler/pacing, WinMTR, import/export CSV logico, sicurezza LAN/admin/read-only, validazione PNG backend, tema/colori/layout generale.
+
+Rischio regressione: basso/medio-basso.
+Motivo: patch limitata a grafico storico/API storico aggregato e CSS footer; nessuna modifica al motore di misura.

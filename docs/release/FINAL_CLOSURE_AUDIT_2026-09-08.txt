@@ -1,0 +1,122 @@
+NOC Atlas v1.0.0 Stable - FINAL CLOSURE / GO 1.27.1 TOOLCHAIN AUDIT
+===================================================================
+Date: 2026-09-08
+Application version: 1.0.0-stable (UNCHANGED)
+Target: Windows x64 / amd64
+
+TOOLCHAIN
+---------
+- Official archive: go1.27.1.linux-amd64.tar.gz
+- Archive SHA-256 verified: 63d339f0da5ab53635a56f2490a7984dfe12dfcff22ad749f63edaf590168445
+- Effective build compiler: go version go1.27.1 linux/amd64
+- go.mod baseline updated from go 1.23.2 to go 1.27.1.
+- CGO disabled for Windows x64 builds.
+
+GO 1.27.1 MIGRATION FINDINGS
+----------------------------
+The newer toolchain exposed two non-constant format-string uses in internal/core/app.go that
+Go 1.23.2 did not reject during the existing vet flow. They were corrected conservatively by
+passing the dynamic message as a %%s argument. This also prevents literal percent signs in log
+messages from being misinterpreted by fmt.Sprintf.
+
+A shuffled Go 1.27.1 test run also exposed a test-cleanup race in
+TestImportAuditCountsDuplicateAndPreservesFullName: the import test could leave the latency
+scheduler active while testing.TempDir cleanup started. The test now registers StopLatency as
+cleanup. The production launcher/runtime behavior was not changed by this test-only correction.
+
+FINAL CLOSURE DATA-INTEGRITY HARDENING
+--------------------------------------
+- Monitor CREATE IDs are server-owned.
+- WinMTR CREATE IDs are server-owned.
+- Generated-ID collisions allocate a safe alternative without overwriting live data.
+- UPDATE requires an existing server ID and does not allow accidental duplicate host/target state.
+- Duplicate Monitor and Duplicate WinMTR workflows are regression-tested.
+- A host/target previously changed by UPDATE can be added again without stale deterministic-ID collision.
+- Monitor CSV import allocates IDs against the live monitor map and cannot overwrite an entity that
+  retained the old deterministic ID after a host edit.
+- Persisted non-empty legacy IDs remain compatible across restart.
+
+AUTH / SESSION / EXPORT HARDENING
+---------------------------------
+- Normal API requests do not authenticate from ?token= query parameters.
+- Export/report endpoints also reject query-token authentication.
+- Authenticated downloads use fetch + Blob with the authenticated HttpOnly session; no bearer or query credential is placed in export URLs.
+- The local launch bootstrap URL carries the secret only in the URL fragment `#token=`. Fragments are not sent in HTTP request targets.
+- The bootstrap secret is one-time: the first valid POST /api/auth/bootstrap issues an HttpOnly SameSite=Lax session; replay returns 401.
+- The bootstrap secret never authenticates normal API/export requests as X-NOC-Token.
+- Legacy ?token= values are discarded by the frontend and rejected by the backend.
+- The Service Worker caches only an explicit static allowlist and refuses requests with query parameters or arbitrary paths.
+- Server session cardinality is bounded to 256 concurrent browser sessions.
+
+RATE LIMIT / LAN BOUNDARY
+-------------------------
+- Rate limiting can no longer be bypassed merely by generating arbitrary unique API paths.
+- Write-class limiting is stricter than read-class limiting.
+- Rate-bucket cardinality is bounded.
+- /connect remains token-free only for localhost/private-LAN/private-VPN clients; public client -> 403.
+- AVVIA_LAN_PRODUZIONE.cmd was NOT modified during Final Closure and remains byte-for-byte the
+  known-good real-Windows-tested launcher.
+- Known-good launcher SHA-256: f62a0289921c7f260c7a94336899326fc03c9f1ea7e64258cd3c832118edd7f3
+
+GO 1.27.1 VALIDATION RESULTS
+----------------------------
+PASS: gofmt check
+PASS: go vet ./...
+PASS: go test -count=1 ./...
+PASS: race detector on root, internal/core, internal/network, internal/server
+PASS: 10 shuffled cycles on root, internal/core, internal/network, internal/server
+PASS: Final Closure core regression group, count=100
+PASS: Final Closure server regression group, count=100
+PASS: TestImportAuditCountsDuplicateAndPreservesFullName, count=100 after cleanup correction
+PASS: node --check web/app.js
+PASS: node --check web/sw.js
+PASS: web/stable_v100_graph_test.js
+PASS: web/stable_v100_auth_transport_test.js
+PASS: Go 1.27.1 local HTTP smoke test: /api/health 200; normal API bearer-token 401; query-token 401; first bootstrap 200; bootstrap replay 401; session-cookie API 200.
+
+REPRODUCIBLE WINDOWS BUILD
+--------------------------
+Two independent Windows amd64 rebuilds produced byte-for-byte identical files.
+
+NOCAtlas.exe SHA-256:
+74f99ba51d946b4f6747d6b8850ca2a9b5d6971115c2ee7d57aeb877b4980d1b
+
+NOCAtlas_DEBUG.exe SHA-256:
+54531dd7118362d9437251e2adcd5ff2bbd8997ccf02e34a3794f6ccbbd7e044
+
+Both binaries report Go 1.27.1 through go version -m.
+Application runtime version remains 1.0.0-stable.
+
+KNOWN EXTERNAL ACCEPTANCE BOUNDARIES
+------------------------------------
+- Final native Windows 10/11 ICMP/ICMPv6/WinMTR/firewall/sleep-wake/long-soak validation must be
+  performed on the actual Windows release package.
+- Authenticode requires the maintainer's real code-signing certificate and cannot be fabricated.
+- Defender/SmartScreen/VirusTotal reputation must be evaluated on the final signed/published hash.
+
+No application version bump was made by this Final Closure/toolchain refresh.
+
+
+SECURITY & DETERMINISM CLOSURE ACCEPTANCE
+-----------------------------------------
+The application version remains 1.0.0-stable. The final audit found and closed two residual issues:
+
+1. CSV import with multiple explicitly duplicated monitors on the same Host previously selected an
+   arbitrary map entry. The import now behaves deterministically: zero matches -> CREATE, one match
+   -> UPDATE, two or more matches -> SKIP with an explicit ambiguity error. No existing duplicate is
+   modified in the ambiguous case. Regression/stress count=100: PASS.
+
+2. The process bootstrap secret is no longer a reusable API bearer and no longer travels in the HTTP
+   query. main.go opens `/#token=<secret>`; app.js removes the fragment immediately and exchanges it
+   once for an HttpOnly session. Reusing the same bootstrap secret returns HTTP 401. Normal API and
+   export endpoints reject both the bootstrap bearer and ?token= query authentication. The Service
+   Worker caches only exact static allowlist entries and rejects query/arbitrary cache keys.
+
+Additional closure:
+- BUILD_WINDOWS_X64.cmd now runs stable_v100_auth_transport_test.js locally.
+- Go 1.27.1 gofmt/vet/tests/race/shuffle and targeted count=100 tests: PASS.
+- Real local smoke: health=200, bearer API=401, query API=401, bootstrap=200, replay=401, session API=200.
+- Two independent Windows x64 builds are byte-for-byte identical.
+- NOCAtlas.exe SHA-256: 74f99ba51d946b4f6747d6b8850ca2a9b5d6971115c2ee7d57aeb877b4980d1b
+- NOCAtlas_DEBUG.exe SHA-256: 54531dd7118362d9437251e2adcd5ff2bbd8997ccf02e34a3794f6ccbbd7e044
+- AVVIA_LAN_PRODUZIONE.cmd remains byte-for-byte known-good: f62a0289921c7f260c7a94336899326fc03c9f1ea7e64258cd3c832118edd7f3

@@ -1,0 +1,10 @@
+NOC Material Pro Network Suite v10.0.60 Windows NOC Command Center Android Section Access And Navigation Restore Fix
+
+Base: v10.0.59 con hotfix correttiva sopra v10.0.58.
+
+Correzioni:
+- Rimossa la logica Android v10.0.59 troppo aggressiva che nascondeva superfici e comandi utili.
+- Il quinto pulsante mobile diventa Menu e apre la sidebar completa come drawer.
+- Tutte le sezioni tornano raggiungibili da Android smartphone.
+- Tablet Android: sidebar mantenuta visibile/compatta, senza bottom nav forzata.
+- Preservati IPv6 latenze, WinMTR IPv6, LAN, screenshot WYSIWYG, grafica desktop, scheduler e storico.

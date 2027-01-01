@@ -1,0 +1,8 @@
+NOC Atlas v1.0.0 Stable Portable Windows x64 — GUI Smartphone/Tablet
+TEST CANDIDATE del 20/11/2026. Versione 1.0.0-stable invariata.
+Base: candidata Tablet GUI del 20/11/2026, sorgente e binari Windows Go 1.27.3.
+Miglioramenti: Live Monitor, grafico più alto tablet, schede Monitor/Eventi,
+barra screenshot, layout e cache frontend. Motori ICMP e WinMTR invariati.
+Consultare REPORT_QA_UNIFIED_GUI_2026-11-20.md e SHA256SUMS.txt.
+Non sovrascrivere la cartella operativa. Eseguire una copia separata e
+salvare i dati prima del collaudo. Windows e tablet fisici non collaudati qui.

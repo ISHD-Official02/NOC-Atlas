@@ -1,0 +1,36 @@
+NOC Material Pro Network Suite v5.0.9 Windows Safe Rollback + WinMTR Scoped Fix
+
+Base sicura:
+- v5.0.7 Windows WinMTR Helix Core Dark Readability + Route Intelligence UI Polish
+
+Motivo della patch:
+- ritirare la v5.0.8 come base operativa a causa di regressioni segnalate su alcune sezioni
+- ripartire dalla v5.0.7 funzionante
+- applicare solo una micro-patch isolata alla sezione WinMTR Lite Multi Target
+
+Intervento eseguito:
+- nessuna modifica globale a layout, routing, sidebar o viste non WinMTR
+- nessuna modifica al backend ICMP reale
+- nessuna modifica a Monitor, grafico latenze principale, Dashboard Access, /connect, NOC Wall, Events, Reports o Settings
+- patch CSS scoped sotto #view-mtr per evitare impatti su altre sezioni
+- fix anti-troncamento sulle card metriche WinMTR
+- valori principali delle card WinMTR non usano piu ellissi forzata
+- card WinMTR con wrapping controllato e responsive
+- tabella WinMTR piu alta e con piu hop visibili di default tramite regole CSS locali
+- header tabella WinMTR sticky mantenuto
+- colonne WinMTR calibrate solo nel contesto #view-mtr
+- pannello Dettaglio Hop e footer WinMTR resi piu compatti solo nel contesto WinMTR
+
+Regole di sicurezza rispettate:
+- la v5.0.9 deriva dalla v5.0.7, non dalla v5.0.8
+- nessuna logica condivisa di routing o navigazione e stata modificata
+- le modifiche visuali sono limitate a web/style.css con selettori #view-mtr
+- sono stati aggiornati solo versioning, documentazione, script di avvio e binari della nuova release
+
+Test effettuati:
+- node --check web/app.js
+- go test ./...
+- build Windows x64 GUI
+- build Windows x64 DEBUG console
+- verifica presenza script .cmd
+- generazione SHA256

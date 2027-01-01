@@ -1,0 +1,19 @@
+Patch report v4.0 Helix Core Rebuild Stable
+
+Base: NOCMaterialPro_NetworkSuite_v3.3.7_Helix_Core_Live_Layout_Clean_Stable
+
+Interventi:
+1. Sidebar: rimosse voci separate Incidenti e Timeline eventi; creata voce unica Eventi.
+2. Eventi: pagina unica con eventi tecnici e incidenti filtrabili.
+3. Latenze Live: rimossa sezione Dettagli avanzati/storico/export dalla vista live.
+4. Grafico: marker DOWN/DNS non più disegnati come linee verticali invasive; event strip aggregata.
+5. Right Dock: vista rapida compatta, menu popover fixed.
+6. Nomi destinazione: display pulito e import name più conservativo.
+7. Jitter: mantenuto in card e destinazioni.
+8. Packaging: EXE-only.
+
+Verifiche previste:
+- node --check web/app.js
+- go test ./...
+- build Windows x64 normale e debug
+- SHA256 rigenerato

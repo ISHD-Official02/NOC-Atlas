@@ -1,0 +1,15 @@
+NOC Material Pro Network Suite v5.0.0 Definitive Clean Core Edition
+
+Base: v4.1.12 Mobile Viewport App Shell Fix.
+
+Patch mirata al grafico storico/latenza. Nessuna modifica a LAN plug & play, script, /connect, login/sessioni/API, backend o ICMP reale.
+
+Correzioni principali:
+- normalizzazione e deduplica campioni prima del render;
+- esclusione valori NaN/Infinity/0 non validi dal grafico;
+- timeout e buchi dati non collegati come 0 ms;
+- linea latenza più sottile;
+- fill grafico ridotto;
+- single-sample non riempie più tutto il grafico;
+- legenda e tooltip mantenuti puliti;
+- reset/resize/cambio periodo più robusti.

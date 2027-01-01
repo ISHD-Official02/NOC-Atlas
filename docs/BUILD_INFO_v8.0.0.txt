@@ -1,0 +1,33 @@
+NOC Material Pro Network Suite v8.0.0
+Build date: 2026-07-10 19:08:37 UTC
+Base: v7.0.6 Windows Safe Rollback Core Measurement WinMTR Audit Fix
+Target: Windows x64 portable (windows/amd64)
+Go: go version go1.23.2 linux/amd64
+Node: v22.16.0
+Backend version: 8.0.0-windows-production-24x7-lan-mobile-memory-stable-edition
+
+Final verification commands:
+- gofmt on all Go source files
+- node --check web/app.js
+- node --check web/vendor/qrcode-local.js
+- node --check web/sw.js
+- go test ./...
+- go test -race ./...
+- go vet ./...
+- GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -H=windowsgui" -o NOCMaterialPro.exe .
+- GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -o NOCMaterialPro_DEBUG.exe .
+
+Results:
+- Frontend JavaScript syntax: OK
+- Go unit/integration tests: OK
+- Go race detector: OK
+- Go vet: OK
+- Local API smoke: /api/health HTTP 200; /api/app/status HTTP 200; /api/app/health-detailed HTTP 200 with local Admin token
+- Windows GUI build: OK, PE32+ x86-64 GUI
+- Windows DEBUG build: OK, PE32+ x86-64 console
+- Static responsive validation: 360x800, 390x844, 768x1024, 1920x1080, no horizontal overflow in tested renders
+- Desktop reference comparison: layout substantially unchanged; differences primarily version text
+
+Status:
+Build verificata e pronta per la validazione reale long-run.
+Il collaudo reale 24-48 ore su Windows con 180-200+ monitor e dispositivi LAN non è stato eseguito in questo ambiente e resta obbligatorio prima di definirla certificata 24/7.

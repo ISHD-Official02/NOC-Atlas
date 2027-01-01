@@ -1,0 +1,35 @@
+NOC Atlas v1.0.0 Stable Portable — Large Scale / 2000+ Targets
+Candidata 02/11/2026, compilatore Go 1.27.3. Versione applicativa INVARIATA.
+
+UTILIZZO
+- Impostazioni > Performance GUI / 100+ monitor > Profilo performance > Large Scale / 2000+ Targets.
+- Profilo selezionato automaticamente con >=2000 monitor contemporaneamente attivi.
+- Intervallo 30 secondi, 128 worker ping massimo, un WinMTR concorrente.
+- Central Paced Scheduler: 2000 target in 30 s => spaziatura nominale 15 ms.
+- I limiti sono obiettivi di pianificazione, NON garantiscono 2000 campioni reali ogni 30 s.
+- Monitorare SchedulerDiagnostics: queueLength, skippedBackpressure, cycleOverrun,
+  schedulerDelayMs e campioni realmente inviati/ricevuti.
+- Il cambio di capacita' dei worker si applica soltanto quando i ping in corso/in coda
+  sono terminati: dopo grandi importazioni con monitoraggio attivo, arrestare regolarmente
+  e riavviare tutti i monitor per applicare il nuovo limite se ancora non attivo.
+- Nessun CSV preinstallato. Primo avvio con elenco destinazioni vuoto.
+
+RISCHI E CAPACITA'
+- 2000 monitor a 30 s generano fino a 5.760.000 tentativi programmati al giorno,
+  percio' monitorare spazio disco, dimensione storico, RAM e CPU.
+- DNS, timeout, ICMP filtrato, connessioni lente e altri carichi possono ridurre
+  il throughput effettivo; evitare di attivare WinMTR su molti target contemporaneamente.
+- Il limite di RAM dei campioni residenti non elimina il normale storico su disco;
+  verificare comunque la continuita' di 24h/7d/30d nel collaudo.
+
+PROCEDURA DI TEST (TARGET AUTORIZZATI)
+1. Conservare la precedente build 1000+ del 01/11/2026 e la directory dati come backup.
+2. Estrarre EXE_ONLY in directory separata; non avviare simultaneamente due istanze sullo stesso PC.
+3. Provare 10, 50, 100, 300, 500, 1000, 1500, 1750, 2000 target autorizzati.
+4. Verificare WinMTR IPv4 e, quando disponibile, IPv6; HTTPS, LAN, Tailscale/MagicDNS,
+   screenshot singoli/multipli, Chrome Android e Samsung Internet.
+5. Misurare per almeno 72 h i ritardi, i campioni saltati, la crescita disco/RAM,
+   lo storico e l'arresto regolare; promuovere solo dopo esito positivo.
+
+NON INCLUSO: Windows Native Service, software esterno, installer, target di prova,
+CSV predefiniti, modifica del numero di versione.

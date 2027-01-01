@@ -1,0 +1,10 @@
+NOC Material Pro Network Suite v10.0.92 Windows NOC Command Center Android Monitor Landscape Full Width Plot And Footer Final Fix
+
+- Base: v10.0.91.
+- Fix mirato esclusivamente ad Android phone landscape, schermata Monitor.
+- Il renderer non riusa più una larghezza canvas obsoleta dopo la rotazione.
+- La larghezza viene misurata dal content box reale di .pro-latency-chart e applicata esplicitamente al canvas/backing store.
+- Aggiunto ResizeObserver dedicato: un assestamento tardivo della viewport/browser chrome forza il redraw alla larghezza finale effettiva.
+- Rimossi i vincoli di overflow/max-height residui sulla catena del pannello Monitor landscape che potevano tagliare la seconda riga del footer.
+- Footer landscape mantenuto a 3 colonne, con altezza automatica e contenuto completamente visibile.
+- Portrait, tablet e desktop invariati. Backend Go, ICMPv4/ICMPv6, Packet Loss RAW, scheduler e WinMTR invariati.

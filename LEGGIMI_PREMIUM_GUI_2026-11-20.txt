@@ -1,0 +1,25 @@
+NOC Atlas v1.0.0 Stable - Premium GUI Responsive (TEST CANDIDATE)
+Data candidata: 20/11/2026 | Go 1.27.3 | Windows x64 Portable EXE_ONLY
+
+MIGLIORAMENTI:
+- Live Monitor smartphone/tablet: grafico a larghezza disponibile e altezza adattiva.
+- I pulsanti Destinazioni / Eventi richiamano il pannello originale su richiesta.
+- Selezione destinazione chiude il pannello, dopo la rotazione il layout si riadatta.
+- Desktop preservato: pannello laterale rimane quello originale.
+- Nessun nuovo motore o nuova dipendenza: ICMP, WinMTR, scheduler, API non modificati.
+- Aggiornamento versione cache service worker e asset frontend.
+
+IMPORTANTE:
+1. Questa build e' ancora TEST CANDIDATE: test automatici e browser Chromium passati,
+   ma il comportamento finale richiede collaudo su tablet/smartphone e Windows reali.
+2. Non sovrascrivere la cartella che funziona; esegui prima un backup della cartella data
+   e della configurazione, poi estrai lo ZIP in una cartella separata.
+3. Rispetta la singola istanza: non avviare contemporaneamente le due build.
+4. In Android, ricarica la pagina dopo aver aggiornato l'EXE e verifica che Chrome
+   non serva la precedente versione dalla cache/service worker.
+5. Effettua prima il controllo del grafico Live Monitor con destinazione selezionata,
+   quindi apertura/chiusura Destinazioni/Eventi, rotazione e WinMTR.
+
+SHA256 NOCAtlas.exe: 9475b767339322a3ac20f47cec303dfb52cd183ffb327923da11b653a0eda861
+Versione software: 1.0.0-stable (invariata)
+QA: REPORT_QA_PREMIUM_GUI_2026-11-20.md

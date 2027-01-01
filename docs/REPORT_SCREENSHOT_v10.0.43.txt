@@ -1,0 +1,16 @@
+REPORT SCREENSHOT - v10.0.43
+
+Analisi sintetica dei 30 screenshot richiesti dal prompt allegato.
+
+Gruppo A - 104.238.166.89 | Germania | DE
+- Mobile portrait: 15 min, 1 ora, 6 ore, 24 ore, 7 giorni, 30 giorni.
+- Desktop/screenshot sezione: 15 min, 1 ora, 6 ore, 24 ore, 7 giorni, 30 giorni.
+- Problemi visti: footer mobile troncato, 7d/30d con storico disponibile inferiore al range richiesto, Current diverso dal pallino verde finale in alcune viste, 30d troppo povero di punti, asse X poco chiaro quando attraversa la mezzanotte.
+- Fix applicato: current overlay, footer multilinea, asse X con data, downsampling/bucket basato anche su disponibilita reale.
+
+Gruppo B - FW | 89.96.194.110 | Linate Apt/Milano | IT
+- Desktop: 15 min, 1 ora, 6 ore, 24 ore, 7 giorni, 30 giorni.
+- Problemi visti: 24h con punti corretti ma 7d/30d troppo aggregati se lo storico reale e' breve; 30d visualizza pochissimi punti rispetto a 24h quando i dati disponibili sono praticamente gli stessi; ultimo check piu recente del bucket storico visualizzato.
+- Fix applicato: bucket dinamico 7d/30d sotto 36h di disponibilita e append conservativo del latest snapshot al grafico.
+
+Conclusione: gli screenshot non indicano perdita certa dei dati backend, ma una combinazione di aggregazione per periodo lungo, ultimo bucket storico piu vecchio del Current e footer mobile troncato. La patch v10.0.43 interviene solo su questi punti.

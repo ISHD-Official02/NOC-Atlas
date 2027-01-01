@@ -1,0 +1,16 @@
+v10.0.42 Windows NOC Command Center Graph History Range And Long Run Frontend State Recovery Fix
+
+Base di partenza:
+- v10.0.41 Windows NOC Command Center Right Monitor List Windows 11 Layout Fix.
+
+Modifiche v10.0.42:
+- Corretto downsampling del grafico latenze: non usa piu' il taglio finale cieco degli ultimi punti quando deve rappresentare range lunghi.
+- Il grafico preserva primo e ultimo punto del range e distribuisce i campioni lungo tutto il periodo disponibile.
+- L'asse X del grafico usa timestamp reali dei campioni, non solo l'indice progressivo.
+- Footer grafico piu' chiaro: range dati, range visualizzato, punti originali/renderizzati e ultimo campione.
+- Migliorato recupero frontend dopo uso prolungato: API non critiche non mandano l'intera UI in OFFLINE se health/status e latenza rispondono.
+- Migliorata gestione Destinazioni quando inventory e lista monitor non sono ancora riallineati dopo un refresh lungo.
+- Aggiunto redraw grafico su resize/orientationchange/ritorno da tab inattiva.
+
+Non modificato:
+- Core ICMP, Packet Loss RAW, jitter, scheduler, WinMTR, import/export, sicurezza LAN/admin/read-only, metadati EXE, validazione PNG backend, fix Lista operativa v10.0.41, tema e colori.

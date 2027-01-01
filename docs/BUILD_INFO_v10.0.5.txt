@@ -1,0 +1,4 @@
+NOC Material Pro Network Suite v10.0.5
+Windows NOC Command Center Topbar Search And Screenshot Restore Fix
+Build date: 2026-07-30
+Scope: frontend/UI topbar polish.

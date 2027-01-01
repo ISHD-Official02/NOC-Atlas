@@ -1,0 +1,14 @@
+NOC Material Pro Network Suite v5.0.0 Definitive Clean Core Edition
+
+Base: v4.1.11 Mobile Clean UI Polish.
+LAN/backend/scripts/login/API/connect untouched.
+
+Changes:
+- Corrected mobile viewport to width=device-width, initial-scale=1, viewport-fit=cover.
+- Added mobile-app-shell/tablet-app-shell classes.
+- Removed desktop sidebar/left overlay/right dock/floating Monitor trigger from smartphone layout.
+- Forced Monitor mobile layout full width.
+- Forced metric cards to 2 columns on phones.
+- Enlarged mobile graph and prevented duplicate/overflow legend.
+- Preserved bottom navigation and LAN plug & play.
+- Updated cache-busting query strings and version labels.

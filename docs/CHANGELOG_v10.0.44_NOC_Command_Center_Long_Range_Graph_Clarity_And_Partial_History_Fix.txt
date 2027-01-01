@@ -1,0 +1,21 @@
+v10.0.44 Windows NOC Command Center Long Range Graph Clarity And Partial History Fix
+
+Modifiche v10.0.44:
+- micro-patch solo UI/grafico storico per i range 24h, 7d e 30d;
+- aggiunta nota visibile ma discreta "Storico parziale" quando il range richiesto supera lo storico realmente disponibile;
+- footer grafico reso piu esplicativo e multilinea: richiesto, disponibili, visualizzati, range dati reale, punti originali/visualizzati, stato downsampling, ultimo campione/current;
+- asse X ora segue il range realmente visualizzato quando 7d/30d hanno solo storico parziale, evitando l'impressione di un grafico incompleto;
+- downsampling visivo reso piu coerente quando 24h/7d/30d mostrano lo stesso arco temporale disponibile;
+- conservata la corrispondenza Current = ultimo marker verde = ultimo campione reale.
+
+Non modificati:
+- core ICMP;
+- Packet Loss RAW;
+- jitter;
+- scheduler;
+- WinMTR;
+- Dashboard KPI;
+- Destinazioni/Eventi/import/export;
+- sicurezza LAN/admin/read-only;
+- screenshot WYSIWYG, salvo compatibilita del footer grafico;
+- metadati EXE e validazione PNG screenshot.

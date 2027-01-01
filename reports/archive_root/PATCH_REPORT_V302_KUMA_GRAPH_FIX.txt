@@ -1,0 +1,24 @@
+NOC Material Pro Network Suite v3.0.3 Helix Core Settings Fix Stable
+
+Obiettivo della patch
+- Migliorare la leggibilita del grafico latenze prendendo ispirazione dal layout pulito tipo Uptime Kuma.
+- Ridurre elementi visivi poco chiari e marker confusi.
+- Rendere piu immediata la lettura di stabilita, picchi, warning e down/timeout.
+
+Modifiche principali
+- Nuovo rendering Canvas del grafico latenze in stile area-chart.
+- Linea principale piu leggibile con riempimento morbido sotto la curva.
+- Auto-range Y piu intelligente: il grafico privilegia il range reale dei dati e non viene schiacciato da soglie lontane.
+- Marker eventi riorganizzati: linee verticali e label compatte al posto dei pallini rossi in basso.
+- Tooltip mantenuto e reso piu coerente con il nuovo grafico.
+- Legenda semplificata: Tempo di risposta, Warning, Critical/Down, DNS/Timeout.
+- Status timeline compatta nascosta nella variante Kuma Graph per evitare duplicazioni visive.
+- Colori grafico aggiornati a verde/clean monitoring, con supporto Light/Dark mode.
+
+Componenti mantenuti
+- GUI Helix Ops.
+- Light/Dark mode.
+- Sidebar adattiva.
+- Right Dock Monitor/Eventi.
+- Pannello controlli collassabile.
+- WinMTR, export, incidenti, sicurezza locale e token.

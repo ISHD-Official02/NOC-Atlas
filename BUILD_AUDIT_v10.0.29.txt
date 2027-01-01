@@ -1,0 +1,40 @@
+BUILD AUDIT v10.0.30 - Android Cross Browser UX Optimization
+
+Base: v10.0.28 Windows NOC Command Center Android Landscape Space Optimization.
+Scope: UI/CSS/frontend Android-only cross-browser.
+
+File funzionali modificati:
+- web/style.css
+- web/app.js
+- web/index.html
+- web/sw.js
+- internal/core/app.go solo versione
+
+Non modificati funzionalmente:
+- Windows desktop layout/grafici/topbar/sidebar/Dashboard/Destinazioni/Live Monitor/WinMTR/Eventi
+- backend Go
+- API operative
+- API sospensione/ripresa target
+- Avvia/Ferma monitoraggio
+- scheduler 300+
+- core ICMP
+- Packet Loss RAW
+- WinMTR engine/calcoli
+- storico/eventi/import/export/CSV
+- sicurezza LAN/token
+
+QA eseguito in sessione:
+- node --check web/app.js
+- parsing HTML
+- parsing JSON web
+- controllo CSS braces/commenti
+- go test ./...
+- go vet ./...
+- build Windows x64 produzione/debug
+- runtime locale /api/health /api/app/status
+- /api/targets/suspension/state suspend-all resume
+- import/export smoke
+- zip integrity
+
+Nota:
+La verifica grafica finale va fatta su browser Android reali: Samsung Browser, Chrome Android, Edge Android e Firefox Android, portrait e landscape.

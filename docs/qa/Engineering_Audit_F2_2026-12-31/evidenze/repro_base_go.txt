@@ -1,0 +1,46 @@
+    zz_f2_test.go:29: intervallo 1000 ms: previste 15, inviate 11, conteggiate come saltate 5
+    zz_f2_test.go:29: intervallo 1500 ms: previste 10, inviate 10, conteggiate come saltate 5
+    zz_f2_test.go:29: intervallo 3000 ms: previste 5, inviate 5, conteggiate come saltate 10
+--- FAIL: TestF2R01NotDueIsNotASkippedProbe (15.21s)
+    zz_f2_test.go:49: {Sent:4 Received:3 LossPercent:25 MinMs:0 AvgMs:0 MaxMs:0 Hops:0 Conclusion:Ping esterno segnala perdita: possibile conferma rete}
+--- FAIL: TestF2R02ExternalPingUnreachableIsNotAReply (0.00s)
+    zz_f2_test.go:60: md: # NOC Atlas WinMTR Report
+        
+        **Target:** x  
+        **IP:**   
+        **Durata:**   
+        **Cicli:** 0  
+        **Final hop loss:** 0.0%  
+        **End-to-End:**   
+        **ICMP filtered intermedi:** 0  
+        **Confidence:**   
+        **Hop peggiore:** 0
+        
+        
+        
+        | Hop | Hostname | IP | Loss % | Sent | Recv | Best | Avg | Worst | Last | Jitter | Status | Interpretazione |
+        |---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|
+        | 1 |  | 10.0.0.1 | 0.0 | 100000 | 99999 | 0.0 | 0.0 | 0.0 | 0.0 | N/D |  |  |
+    zz_f2_test.go:60: txt: NOC Atlas WinMTR Lite Report
+        Target: x  IP:   Duration:   Cycles: 0  WorstHop: 0  FinalHopLoss: 0.0%  EndToEnd:   Confidence: 
+        
+        Hop | Hostname | IP | Loss% | Sent | Recv | Best | Avg | Worst | Last | Jitter | Status | Interpretation
+          1 |  | 10.0.0.1 | 0.0 | 100000 | 99999 | 0.0 | 0.0 | 0.0 | 0.0 | N/D |  | 
+--- FAIL: TestF2R03ReportsKeepSmallLoss (0.00s)
+    zz_f2_test.go:74: [{"hop":2,"hostname":"","ip":"10.0.0.2","lossPercent":0,"sent":10,"received":10,"bestMs":5,"avgMs":30,"worstMs":55,"lastMs":55,"jitterMs":0,"bestMsExact":5,"avgMsExact":30,"worstMsExact":55,"lastMsExact":55,"jitterAvailable":false,"status":"OK","lastError":"","routeChanges":9}]
+--- FAIL: TestF2R04HopKeepsResponderIdentity (0.00s)
+--- PASS: TestF2R05LongExternalPingHasTime (0.00s)
+FAIL
+FAIL	nocmaterialpro.local/suite/internal/core	15.213s
+FAIL
+signal: terminated
+FAIL	nocmaterialpro.local/suite/internal/core	210.686s
+FAIL
+    zz_f2_mtr_test.go:59: singolo 203.0.113.9: cicli 3000, al target inviate 3328 perse 328 (9.86%); mostrato 3000/3000 loss 0.00%, cambi percorso 538
+    zz_f2_mtr_test.go:59: singolo 2001:db8::9: cicli 3000, al target inviate 3328 perse 328 (9.86%); mostrato 3000/3000 loss 0.00%, cambi percorso 538
+    zz_f2_mtr_test.go:59: multi 203.0.113.9: cicli 3000, al target inviate 3328 perse 328 (9.86%); mostrato 3000/3000 loss 0.00%, cambi percorso 538
+    zz_f2_mtr_test.go:59: multi 2001:db8::9: cicli 3000, al target inviate 3328 perse 328 (9.86%); mostrato 3000/3000 loss 0.00%, cambi percorso 538
+--- FAIL: TestF2R06WinMTRRandomTargetLoss (0.28s)
+FAIL
+FAIL	nocmaterialpro.local/suite/internal/core	0.288s
+FAIL

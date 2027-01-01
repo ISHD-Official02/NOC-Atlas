@@ -1,0 +1,30 @@
+NOC Atlas v1.0.0 Stable Portable - Profilo Large Scale / 1000+ Targets
+Build candidate 01/11/2026 - Go 1.27.3 - NESSUN cambio di versione
+
+FUNZIONALITA'
+- Impostazioni > Performance GUI / 100+ monitor > Profilo performance > Large Scale / 1000+ Targets.
+- Profilo operativo suggerito/attivato automaticamente con 1.000 o piu' monitor contemporaneamente attivi.
+- Monitoraggio ICMP IPv4/IPv6: intervallo globale consigliato/minimo profilo 30 secondi.
+- Scheduler centrale distribuisce i target lungo il ciclo; nessuna scansione della rete o target predefinito.
+- Concorrenza massima del profilo: 64 ping; massimo WinMTR contemporaneo: 1.
+- Refresh GUI minimo 4500 ms; grafici fino a 100 punti per la vista; limite contenuto alla memoria residente, con storico persistente a parte.
+- Screenshot manuali e massivi, storico 24h/7d/30d, HTTPS, LAN/Tailscale e GUI Android conservati.
+
+IMPORTANTE SULLA SCALABILITA'
+- 1.000 target ogni 30 s richiedono mediamente 33,3 misurazioni/s. 64 worker danno margine con timeout tipici di 1000 ms, ma NON garantiscono il successo nei casi di DNS lento, timeout prolungati o sistemi sovraccarichi.
+- I contatori di diagnostica (schedulerCycleOverrun, skippedBackpressure, queueLength, maxSchedulerDelay e misurazioni inviate) devono essere controllati durante le prove.
+- Se importi 1.000 target mentre l'engine e' in esecuzione, e' consigliato arrestare REGOLARMENTE tutti i monitor e riavviarli: il cambio di capacita' dei worker avviene solo quando non esistono ping in corso o in coda, per non corrompere i semafori di concorrenza.
+- Non attivare WinMTR su centinaia di target senza verificare separatamente risorse e tempi. Concorrenza massima WinMTR=1, nessuna modifica al ritardo di avvio ICMP -> WinMTR di 120 secondi ove previsto.
+- La configurazione iniziale mantiene una lista di target VUOTA: nessun CSV preinstallato.
+
+COLLAUDO RACCOMANDATO
+1. Conserverai l'originale Go 1.27.3 01/11/2026 come rollback, con i dati originali separati.
+2. Prova prima 50, 100, 300, 500, 750 e 1.000 target AUTORIZZATI, preferibilmente in laboratorio e senza lanciare traffico a indirizzi di terzi.
+3. Confronta data / grafici, raw loss, scheduler, CPU/RAM, file di storico e web responsive su Windows 10 Pro x64 e Android (Chrome e Samsung Internet).
+4. Interrompi il test se aumentano stabilmente backlog, campioni persi per backpressure, CPU/RAM, lock o ritardi.
+5. Verifica gli esiti per molte ore e almeno 72 ore prima di promuovere questa TEST CANDIDATE a riferimento operativo.
+
+LIMITI DELLA BUILD
+- Go tests e simulazioni senza ping reali non certificano la cadenza o l'uptime su 1000 IP reali.
+- Test Windows/Android/Tailscale/IPv6 reali e burn-in restano da eseguire sul tuo hardware.
+- Windows Native Service e' escluso. Versione applicativa invariata v1.0.0 Stable.

@@ -1,0 +1,81 @@
+CHANGELOG
+v10.0.38 Windows NOC Command Center WinMTR Table And Chrome Android Scroll Fix
+
+Base usata:
+- NOCMaterialPro_NetworkSuite_v10.0.34_Windows_NOC_Command_Center_Android_Screenshot_And_Mobile_Visual_Final_Lock_Source.zip
+
+Motivo della patch:
+- Chiudere gli ultimi problemi emersi dagli screenshot smartphone della v10.0.34.
+- Semplificare la funzione screenshot lasciando un solo comportamento visibile: Screenshot completo con un click.
+- Correggere la pill/dropdown "NOC Command Center" tagliata su Android in Samsung Browser e Chrome Android/Chrome Beta.
+
+Patch limitata a:
+- frontend/UI screenshot;
+- CSS header/dropdown Android;
+- micro visual QA mobile;
+- versione/cache/documentazione.
+
+Funzioni screenshot rimosse/semplificate:
+- Rimossa l'apertura del menu screenshot con opzioni multiple.
+- Il pulsante "Screenshot completo" ora esegue direttamente la cattura con un click.
+- Le vecchie funzioni helper restano solo dove utili internamente, ma non sono più esposte come menu all'utente.
+- Il menu screenshot viene chiuso/rimosso in modo difensivo per evitare overlay catturati nello screenshot.
+
+Nuovo comportamento Screenshot completo:
+- click singolo sul pulsante = cattura completa/pulita della vista corrente;
+- preserva width lock v10.0.34;
+- preserva crop contenuto reale v10.0.34;
+- preserva privacy Impostazioni v10.0.34;
+- non cattura menu screenshot;
+- non lascia classi temporanee attive dopo la cattura;
+- mantiene filename automatico per sezione.
+
+CSS header/dropdown Android:
+- Aggiunto scope Android-only `android-header-fit-fix-v1035`.
+- La select/pill `#themeMode` con voce "NOC Command Center" viene contenuta nel viewport Android.
+- Impostati width/max-width sicuri, centratura, min-width 0 e overflow controllato.
+- Aggiunti override portrait e landscape Android per Samsung Browser, Chrome Android/Chrome Beta, Edge Android e Firefox Android.
+- Nessuna regola desktop generica nuova.
+
+Correzione pill "NOC Command Center" tagliata:
+- evitato clipping laterale;
+- evitato overflow orizzontale;
+- corretta larghezza su portrait;
+- corretta larghezza su landscape;
+- nessuna modifica permanente al layout Windows desktop.
+
+Screenshot export polish finale:
+- Screenshot completo usa la migliore logica v10.0.34 come default unico;
+- classi temporanee v10.0.35 aggiunte per export, width lock, crop, clean e privacy;
+- bottom navigation nascosta nella cattura pulita;
+- header/topbar/dropdown non catturati come elementi invasivi;
+- grafico Latenze Live preservato senza clipping.
+
+Verifiche per sezione:
+- Dashboard: screenshot a click singolo, width coerente, nessun menu visibile.
+- Monitor / Latenze Live: grafico non tagliato, canvas preservato, nessuna modifica dati.
+- Destinazioni: cattura vista corrente con width lock, nessuna modifica lista/API.
+- WinMTR: cattura leggibile senza modificare engine/calcoli hop.
+- Eventi: cattura pulita senza modificare logica eventi.
+- Impostazioni: privacy screenshot preservata, percorsi/QR/path sensibili mascherati solo in cattura.
+
+Cosa NON è stato toccato:
+- backend Go;
+- API operative;
+- API sospensione/ripresa target;
+- Avvia/Ferma monitoraggio;
+- scheduler 300+;
+- core ICMP;
+- Packet Loss RAW;
+- WinMTR engine/calcoli;
+- storico;
+- eventi;
+- import/export dati;
+- CSV;
+- sicurezza LAN/token;
+- layout Windows desktop;
+- layout Android normale già approvato;
+- tema e palette.
+
+Risultato finale:
+- v10.0.35 è una micro-patch frontend/UI per chiudere screenshot e header fit Android senza cambiare il funzionamento del programma.

@@ -1,0 +1,8 @@
+NOC Material Pro Network Suite v10.0.81 Windows NOC Command Center Android Clean One Finger Horizontal Scroll Fix
+
+- Ripartenza da base pulita v10.0.68 per evitare i workaround sovrapposti v10.0.69-v10.0.80.
+- Mantenute le funzionalità Android approvate: bottom navigation, rimozione ☰ smartphone, sezioni secondarie in Impostazioni.
+- Samsung Browser lasciato fuori dalla patch perché già funzionante.
+- Chrome/Edge/Firefox Android: tabelle reali con superficie overflow-x:auto e fallback touch per-wrapper.
+- Rimossi come comportamento attivo: card view obbligatoria, transform-pan, rail/pulsanti visibili, wrapper artificiali e listener globali aggressivi.
+- Backend, ICMP/ICMPv6, WinMTR engine, LAN, storico/grafici e screenshot WYSIWYG invariati.

@@ -1,0 +1,26 @@
+BUILD INFO - v10.0.56 Windows NOC Command Center Live Monitor Chart Height Readability Polish
+
+Version:
+10.0.56-windows-live-monitor-chart-height-readability-polish
+
+Base:
+v10.0.55 Windows NOC Command Center Live Monitor Metric Cards Text Overflow Polish
+
+Patch scope:
+Frontend/CSS + chart canvas resize limit only. Live Monitor chart height readability polish.
+
+Main outputs:
+- NOCMaterialPro.exe
+- NOCMaterialPro_DEBUG.exe
+- NOCMaterialPro_NetworkSuite_v10.0.56_Windows_NOC_Command_Center_Live_Monitor_Chart_Height_Readability_Polish.exe
+- NOCMaterialPro_NetworkSuite_v10.0.56_Windows_NOC_Command_Center_Live_Monitor_Chart_Height_Readability_Polish_DEBUG.exe
+
+Validation:
+- node --check web/app.js
+- JSON/i18n/manifest validation
+- gofmt
+- go test ./...
+- Windows amd64 GUI/DEBUG cross-build
+- smoke test HTTP locale
+- smoke test LAN mode
+- checksum and ZIP integrity

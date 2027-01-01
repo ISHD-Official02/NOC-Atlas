@@ -1,0 +1,4 @@
+﻿Family,Edition,Build,Updates,Arch,EnvironmentType,HardwareNIC,IPv4_IPv6,Browsers,EXE,SHA256,Tests,Status,Limitations
+Windows 10,,,,x64,,,,,NOCAtlas.exe,5b45aad647372e48cc39209239051e543ddcc2306fdc82590ce0f06df69847af,,NOT TESTED,Nessun Windows disponibile nell'ambiente di prova; l'esecuzione sul PC dell'utente non è stata autorizzata
+Windows 11,,,,x64,,,,,NOCAtlas.exe,5b45aad647372e48cc39209239051e543ddcc2306fdc82590ce0f06df69847af,,NOT TESTED,Nessun Windows disponibile nell'ambiente di prova; l'esecuzione sul PC dell'utente non è stata autorizzata
+Windows Server,,,,x64,,,,,NOCAtlas.exe,5b45aad647372e48cc39209239051e543ddcc2306fdc82590ce0f06df69847af,,NOT TESTED,Nessun Windows disponibile nell'ambiente di prova; l'esecuzione sul PC dell'utente non è stata autorizzata

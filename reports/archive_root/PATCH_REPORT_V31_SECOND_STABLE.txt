@@ -1,0 +1,22 @@
+NOC Material Pro Network Suite v3.1 Helix Core Second Stable
+
+Obiettivo:
+- Creare una seconda release stabile partendo dalla v3.0.5 come riferimento invariato.
+- Mantenere interfaccia, workflow, grafico finale, pannelli, impostazioni e sicurezza locale senza variazioni operative.
+- Preparare una base pulita di release per ulteriori refactor interni senza perdere funzionalità.
+
+Mantenuto invariato:
+- GUI Helix Ops.
+- Light/Dark mode.
+- Sidebar adattiva.
+- Right Dock Monitor/Eventi.
+- Pannello controlli monitor collassabile.
+- Grafico finale con colore blu/cyan, formato italiano e valori più precisi.
+- Fix impostazioni Custom/MTR simultanei.
+- Latenze, WinMTR, incidenti, esportazioni, sicurezza locale e avvio one-click.
+
+Modifiche di release:
+- Versione aggiornata a 3.1.0-helix-core-second-stable.
+- Launcher rinominati e verificati.
+- SHA256 rigenerati.
+- Pacchetto Windows x64 ricostruito.

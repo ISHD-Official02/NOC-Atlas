@@ -1,0 +1,15 @@
+NOC Material Pro Network Suite v8.0.0
+
+Estrai l’intero pacchetto in una cartella semplice, per esempio:
+C:\NOCMaterialPro_v8\
+
+Avvio locale, solo sul PC:
+AVVIA_LOCALE.cmd
+
+Avvio LAN Production per PC, smartphone e tablet:
+AVVIA_LAN_PRODUZIONE.cmd
+
+Diagnostica temporanea:
+AVVIA_DEBUG.cmd
+
+Non usare NOCMaterialPro_DEBUG.exe per il monitoraggio continuativo LAN: dalla v8.0.0 l’accesso LAN è supportato direttamente da NOCMaterialPro.exe.

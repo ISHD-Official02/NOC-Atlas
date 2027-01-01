@@ -1,0 +1,21 @@
+v10.0.44 Windows NOC Command Center Long Range Graph Clarity And Partial History Fix
+
+Modifiche v10.0.43:
+- Frontend grafico: il campione Current/live viene unito allo storico visualizzato quando e' piu recente dell'ultimo bucket aggregato.
+- Marker verde finale e tooltip finale ora rappresentano il campione piu recente disponibile.
+- Footer grafico: aggiunti range richiesto, disponibilita reale, range dati, range visualizzato, punti e stato downsampling.
+- Mobile: footer grafico su piu righe, non piu troncato con ellissi.
+- Asse X: label con data/giorno quando il range e' lungo o attraversa mezzanotte.
+- Backend storico: bucket dinamico per 7d/30d quando i dati disponibili sono inferiori a circa 36 ore, evitando riduzione 5m/15m prematura.
+
+Non modificati:
+- core ICMP;
+- Packet Loss RAW;
+- jitter;
+- scheduler;
+- WinMTR;
+- import/export;
+- sicurezza LAN/admin/read-only;
+- validazione PNG backend;
+- metadati EXE, aggiornati solo a 10.0.43.0;
+- tema/colori/layout generale.

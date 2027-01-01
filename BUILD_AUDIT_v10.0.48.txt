@@ -1,0 +1,33 @@
+BUILD AUDIT - v10.0.48 Windows NOC Command Center Unused Right Dock Topbar Button Removal
+
+Base:
+- v10.0.47 Windows NOC Command Center Resizable Sidebar And Content Width Layout Fix
+
+Obiettivo:
+- Pulizia topbar: rimuovere il pulsante quadrato `rightDockTopBtn` non usato dall'utente.
+- Non rimuovere il pannello destro Monitor/Eventi.
+- Non modificare backend, ICMP, scheduler, storico, WinMTR o sicurezza.
+
+File modificati principali:
+- web/index.html: rimosso il pulsante topbar `rightDockTopBtn`; aggiornato testo Impostazioni; aggiornati titolo, cache-busting e About.
+- web/app.js: rimossa l'associazione click al pulsante topbar eliminato; mantenuti `rightDockModeBtn`, `cycleRightDockMode` e shortcut Ctrl+E.
+- web/i18n/it.json e web/i18n/en.json: aggiornate stringhe About.
+- web/sw.js: aggiornata cache v10.0.48.
+- internal/core/app.go: aggiornata Version runtime.
+- documentazione/package metadata: aggiornati BUILD_INFO, CHANGELOG e audit v10.0.48.
+
+Verifiche eseguite:
+- node --check web/app.js
+- gofmt sui file Go
+- go test ./...
+- GOOS=windows GOARCH=amd64 go build GUI
+- GOOS=windows GOARCH=amd64 go build DEBUG console
+- controllo assenza `id="rightDockTopBtn"` in web/index.html
+- controllo assenza binding JS `#rightDockTopBtn`
+- controllo presenza controllo interno `rightDockModeBtn`
+- controllo presenza shortcut Ctrl+E
+- rigenerazione SHA256SUMS.txt e CHECKSUMS.txt
+- verifica integrità ZIP sorgente ed EXE_ONLY
+
+Risultato:
+- Patch OK, topbar più pulita, pannello destro ancora funzionante dai comandi interni.

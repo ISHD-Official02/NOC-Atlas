@@ -1,0 +1,14 @@
+NOC Atlas v1.0.0 Stable Portable Windows x64 — GUI Fluid
+Data: 30/11/2026. Candidata basata esclusivamente sulla r10 approvata.
+
+1. Chiudere NOC Atlas r10 e conservare una copia completa della cartella data.
+2. Estrarre il nuovo ZIP in una NUOVA cartella, senza sovrascrivere r10.
+3. Verificare SHA256 tramite tools\VERIFY_SHA256.cmd prima di copiare i dati.
+4. Copiare data dalla r10 a programma arrestato (cartella data del nuovo ZIP vuota).
+5. Avviare AVVIA_LOCALE.cmd oppure AVVIA_LAN_PRODUZIONE.cmd. Una sola istanza.
+6. Chiudere le schede della vecchia GUI, riaprire e ricaricare per acquisire i nuovi asset.
+7. Confrontare tablet verticale/orizzontale, smartphone e desktop con r10, in particolare scrolling, dock, selezione, Live, screenshot, RAM/CPU e WinMTR. Solo dopo esito positivo adottare la candidata.
+8. Per rollback: arrestare la candidata e riavviare r10 originale. Non sovrascrivere dati originali.
+
+Versione ufficiale invariata. Grafico Atlas Signal Master, CSS/font, cadenza Live e backend Go invariati. Rendering liste nascosto evitato, riuso righe invariate. Nessuna modifica alla struttura EXE_ONLY. Browser fisici/Windows e burn-in non collaudati in questo ambiente.
+Report: docs/qa/GUI_Fluid_2026-11-30/REPORT_GUI_FLUID.md

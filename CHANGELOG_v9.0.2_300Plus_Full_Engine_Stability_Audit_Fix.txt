@@ -1,0 +1,50 @@
+NOC Material Pro Network Suite
+v9.0.3 Windows Stability Hardening And Package Cleanup
+
+Base di partenza:
+- v9.0.1 Windows 300Plus Central Paced Scheduler Stability Lock.
+
+Obiettivo:
+- Patch unica di consolidamento reale per 300+ destinazioni, in particolare 315 target a 30 secondi.
+- Nessun restyling, nessun cambio layout, nessun cambio grafico, nessun cambio tema.
+
+Correzioni principali:
+- Import CSV 300+ reso atomico dal punto di vista dello scheduler.
+- Il pacer viene sospeso durante l'import e riavviato una sola volta a import completato.
+- Warm-up iniziale: i target partono in WAIT / waiting first sample, senza falsi DOWN prima del primo campione reale.
+- Scheduler generation e replan pulito su start/stop/import/add/remove/pause/resume.
+- Protezione anti-goroutine/timer legacy: i vecchi cicli vengono cancellati prima del nuovo pacer.
+- In-flight guard per target: uno stesso target non può avere due ping contemporanei.
+- Backpressure non distruttiva: skip, expired before send, no sample e already in-flight restano separati dal Packet Loss RAW.
+- Logging file asincrono e non bloccante: gli eventi in memoria restano immediati, la scrittura disco non blocca il lock principale.
+- DNS cache migliorata con cleanup e deduplicazione singleflight per richieste uguali.
+- /api/engine/stats esteso con scheduler generation, spacing atteso/effettivo, cycle target count, warmup/import state, DNS/log queue depth e in-flight count.
+- Profilo Large Scale / 300+ allineato anche lato frontend: 30s, UI refresh 3000 ms, MaxConcurrentPings 32, MaxConcurrentMTR 1.
+- Service worker/cache aggiornati a v9.0.2.
+- Script e riferimenti principali aggiornati a v9.0.2.
+
+Semantica Packet Loss RAW confermata:
+- Packet Loss RAW = solo ICMP realmente inviato e senza risposta entro timeout.
+- DNS_ERROR, DNS_PENDING, SKIPPED_SCHEDULER, SKIPPED_BACKPRESSURE, EXPIRED_BEFORE_SEND, PAUSED, DISABLED, NO_SAMPLE, WAITING_FIRST_SAMPLE, TARGET_ALREADY_IN_FLIGHT e WARMUP_PENDING non incrementano Packet Loss RAW.
+
+WinMTR:
+- Protetto dal carico 300+.
+- MaxConcurrentMTR forzato a 1 in profilo 300+.
+- Layout, Sent/Recv per hop, PL per hop, jitter, last/avg/min/max e route change invariati.
+
+Test eseguiti:
+- go test ./...
+- go vet ./...
+- go test -race ./...
+- Test import atomico 315 target / 30s: schedulerSpacingMs circa 95 ms.
+- Test in-flight guard: nessun incremento dei contatori RAW.
+- Cross-build Windows x64 release e debug.
+
+Limiti noti:
+- L'ambiente di build non può eseguire nativamente l'EXE Windows; il test runtime reale ICMP va completato su Windows 10/11.
+- Alcuni documenti storici in docs/reports mantengono riferimenti v8/v9 precedenti come cronologia.
+
+Istruzioni di avvio:
+- Avvio locale: AVVIA_LOCALE.cmd
+- Avvio LAN: AVVIA_LAN_PRODUZIONE.cmd
+- EXE diretto: NOCMaterialPro_NetworkSuite_v9.0.3_Windows_Stability_Hardening_And_Package_Cleanup.exe

@@ -1,0 +1,22 @@
+BUILD INFO - v10.0.81 Windows NOC Command Center Android Clean One Finger Horizontal Scroll Fix
+
+Versione tecnica:
+10.0.81-windows-android-clean-one-finger-horizontal-scroll-fix
+
+Base di partenza:
+v10.0.65 Windows NOC Command Center Android Final Unified Responsive Layer And Legacy Cleanup Fix
+
+Scopo:
+Micro-patch frontend Android per rendere definitiva la navigazione smartphone: la bottom navigation espone direttamente Impostazioni e il menu completo delle sezioni viene aperto dal pulsante topbar ☰.
+
+Modifiche principali:
+- sostituito il quinto pulsante mobile "Menu" con "Impostazioni";
+- bottom navigation smartphone: Dashboard / Monitor / WinMTR / Eventi / Impostazioni;
+- pulsante ☰ della topbar su smartphone Android ora apre/chiude il drawer laterale completo;
+- drawer laterale conserva tutte le sezioni: Panoramica, Live Monitor, Destinazioni, Diagnostica/WinMTR, Diagnostica app, Eventi, Strumenti & Export, Impostazioni;
+- chiusura automatica del drawer alla selezione di una sezione;
+- tablet Android invariato con sidebar/tablet layout e bottom navigation disattivata;
+- aggiunto layer CSS finale android-bottom-settings-v1066 per stabilizzare bottom nav, touch target e stato attivo Impostazioni.
+
+Invariati:
+IPv6 latenze ICMPv6, WinMTR IPv6 hop-by-hop, normalizzazione IPv6, IPv4/Auto IPv4-first, LAN, screenshot WYSIWYG, Dashboard/Live Monitor desktop, Destinazioni/Eventi/Export/Impostazioni desktop, sidebar regolabile, topbar desktop pulita, core ICMP, scheduler, Packet Loss RAW, jitter e storico/grafici 15m/1h/6h/24h/7d/30d.

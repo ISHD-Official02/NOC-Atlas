@@ -1,0 +1,25 @@
+v10.0.39 Windows NOC Command Center Stability And Security Final Audit Fix
+
+Base esclusiva:
+- v10.0.38 Windows NOC Command Center WinMTR Table And Chrome Android Scroll Fix.
+
+Modifiche conservative:
+- Aggiunto controllo finale di sicurezza prima del listener: se LAN/remoto viene richiesto da CLI senza Password Admin configurata, il bind viene forzato in fallback sicuro su 127.0.0.1 e access mode local.
+- Aggiornati riferimenti versione nei batch principali e negli script di supporto a v10.0.39.
+- Migliorato quoting del parametro --lan-ip nel batch AVVIA_LAN_PRODUZIONE.cmd.
+- Consolidate le funzioni screenshot duplicate in web/app.js: resta una sola implementazione finale di renderNodeToPngDataURL e captureFullSectionScreenshot.
+- Collegato il relayout helper WinMTR v10.0.38 al ciclo applyMTRTableLayout, così viene richiamato su cambio vista, refresh/render WinMTR, resize/orientationchange e toggle layout tramite i percorsi già esistenti.
+- Rimosso residuo runtime/test internal/core/history/monitors/m0_history.jsonl dal Source.
+- Aggiornati VERSION, README, BUILD_AUDIT, BUILD_INFO, CHANGELOG e cache busting frontend/service worker.
+- Checksum finali da rigenerare dopo build/package.
+
+Non modificato:
+- GUI Windows desktop approvata.
+- GUI smartphone Android e layout portrait/landscape approvati.
+- Chrome Android scroll fix.
+- Backend measurement core.
+- Scheduler 300+.
+- Packet Loss RAW.
+- WinMTR engine/calcoli/Sent/Recv/PL%/jitter/last/avg/min/max/reverse DNS.
+- Avvia/Ferma monitoraggio, sospensione/ripresa target.
+- Storico, eventi, import/export CSV/JSON/TXT/report e struttura dati.

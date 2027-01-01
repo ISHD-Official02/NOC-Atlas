@@ -1,0 +1,262 @@
+[
+  {
+    "x": 653.5,
+    "y": 644.734375,
+    "before": 3,
+    "axisBefore": 1795892084000,
+    "drawCount": 0,
+    "calls": 5,
+    "hover_before": "Bucket: 18:54:14 \u2192 18:54:14\nCampioni: 1 (1 validi)\nMedia bucket: 4,25 ms\nMin/Max bucket: 4,25 ms / 4,25 ms\nUltimo valido bucket: 4,25 ms\nPacket Loss RAW: 0,0%\nOra campione: 28/11/2026, 18:54:14\nSchedulato: 28/11/2026, 18:54:13\nInvio: 28/11/2026, 18:54:13\nRisposta: 28/11/2026, 18:54:14\nCompletato: 28/11/2026, 18:54:14\nLatenza: 4,25 ms\nStato: Operativo\nSentICMP/RecvICMP: 1 / 1\nConfidence: HIGH\nScheduler delay: 1 ms",
+    "visible_before": true,
+    "bbox": [
+      667.5,
+      656.734375,
+      947.5,
+      971.984375
+    ],
+    "transition": "0s",
+    "hoverDraws": 0,
+    "axisDuring": 1795892084000,
+    "rowsDuring": 3,
+    "drawsDuring": 0,
+    "visibleDuring": true,
+    "cursorVisible": true,
+    "after": 4,
+    "hover_after": "Bucket: 18:54:14 \u2192 18:54:14\nCampioni: 1 (1 validi)\nMedia bucket: 4,25 ms\nMin/Max bucket: 4,25 ms / 4,25 ms\nUltimo valido bucket: 4,25 ms\nPacket Loss RAW: 0,0%\nOra campione: 28/11/2026, 18:54:14\nSchedulato: 28/11/2026, 18:54:13\nInvio: 28/11/2026, 18:54:13\nRisposta: 28/11/2026, 18:54:14\nCompletato: 28/11/2026, 18:54:14\nLatenza: 4,25 ms\nStato: Operativo\nSentICMP/RecvICMP: 1 / 1\nConfidence: HIGH\nScheduler delay: 1 ms",
+    "visible_after": true,
+    "last": 6.25,
+    "graphEnd": 1795892114000,
+    "expectedEnd": 1795892114000,
+    "drawsAfter": 1,
+    "auto": {
+      "rows": 5,
+      "visible": true,
+      "draws": 2
+    },
+    "theme": "dark",
+    "period": "1h",
+    "viewport": [
+      1486,
+      1024
+    ],
+    "errors": [],
+    "ok": true,
+    "keyboard": {
+      "before": {
+        "kind": "keyboard",
+        "visible": true
+      },
+      "escape": true
+    },
+    "left": true,
+    "pixelsUnchanged": true
+  },
+  {
+    "x": 207.49840553783932,
+    "y": 277.328125,
+    "before": 3,
+    "axisBefore": 1795892118999,
+    "drawCount": 0,
+    "calls": 4,
+    "hover_before": "Bucket: 18:54:19 \u2192 18:54:48\nCampioni: 4 (3 validi)\nMedia bucket: 4,25 ms\nMin/Max bucket: 3,25 ms / 5,25 ms\nUltimo valido bucket: 4,75 ms\nPacket Loss RAW: 25,0%\nTimestamp max: 28/11/2026, 18:54:19\nOra ultimo valido: 28/11/2026, 18:54:48\nEventi bucket: timeout 1\nSentICMP/RecvICMP: 4 / 3",
+    "visible_before": true,
+    "bbox": [
+      6,
+      289.328125,
+      286,
+      493.859375
+    ],
+    "transition": "0s",
+    "hoverDraws": 0,
+    "axisDuring": 1795892118999,
+    "rowsDuring": 3,
+    "drawsDuring": 0,
+    "visibleDuring": true,
+    "cursorVisible": true,
+    "after": 4,
+    "hover_after": "Bucket: 18:54:19 \u2192 18:54:48\nCampioni: 4 (3 validi)\nMedia bucket: 4,25 ms\nMin/Max bucket: 3,25 ms / 5,25 ms\nUltimo valido bucket: 4,75 ms\nPacket Loss RAW: 25,0%\nTimestamp max: 28/11/2026, 18:54:19\nOra ultimo valido: 28/11/2026, 18:54:48\nEventi bucket: timeout 1\nSentICMP/RecvICMP: 4 / 3",
+    "visible_after": true,
+    "last": 6.25,
+    "graphEnd": 1795892148999,
+    "expectedEnd": 1795892148999,
+    "drawsAfter": 1,
+    "auto": {
+      "rows": 5,
+      "visible": true,
+      "draws": 2
+    },
+    "theme": "light",
+    "period": "7d",
+    "viewport": [
+      390,
+      844
+    ],
+    "errors": [],
+    "ok": true,
+    "keyboard": {
+      "before": {
+        "kind": "keyboard",
+        "visible": true
+      },
+      "escape": true
+    },
+    "left": true,
+    "pixelsUnchanged": true
+  },
+  {
+    "x": 437.4963832931477,
+    "y": 105.234375,
+    "before": 3,
+    "axisBefore": 1795892122999,
+    "drawCount": 0,
+    "calls": 4,
+    "hover_before": "Bucket: 18:54:23 \u2192 18:54:52\nCampioni: 4 (3 validi)\nMedia bucket: 4,25 ms\nMin/Max bucket: 3,25 ms / 5,25 ms\nUltimo valido bucket: 4,75 ms\nPacket Loss RAW: 25,0%\nTimestamp max: 28/11/2026, 18:54:23\nOra ultimo valido: 28/11/2026, 18:54:52\nEventi bucket: timeout 1\nSentICMP/RecvICMP: 4 / 3",
+    "visible_before": true,
+    "bbox": [
+      451.484375,
+      117.234375,
+      731.484375,
+      265.109375
+    ],
+    "transition": "0s",
+    "hoverDraws": 0,
+    "axisDuring": 1795892122999,
+    "rowsDuring": 3,
+    "drawsDuring": 0,
+    "visibleDuring": true,
+    "cursorVisible": true,
+    "after": 4,
+    "hover_after": "Bucket: 18:54:23 \u2192 18:54:52\nCampioni: 4 (3 validi)\nMedia bucket: 4,25 ms\nMin/Max bucket: 3,25 ms / 5,25 ms\nUltimo valido bucket: 4,75 ms\nPacket Loss RAW: 25,0%\nTimestamp max: 28/11/2026, 18:54:23\nOra ultimo valido: 28/11/2026, 18:54:52\nEventi bucket: timeout 1\nSentICMP/RecvICMP: 4 / 3",
+    "visible_after": true,
+    "last": 6.25,
+    "graphEnd": 1795892152999,
+    "expectedEnd": 1795892152999,
+    "drawsAfter": 1,
+    "auto": {
+      "rows": 5,
+      "visible": true,
+      "draws": 2
+    },
+    "theme": "dark",
+    "period": "30d",
+    "viewport": [
+      844,
+      390
+    ],
+    "errors": [],
+    "ok": true,
+    "keyboard": {
+      "before": {
+        "kind": "keyboard",
+        "visible": true
+      },
+      "escape": true
+    },
+    "left": true,
+    "pixelsUnchanged": true
+  },
+  {
+    "x": 432.49651662796254,
+    "y": 560.78125,
+    "before": 3,
+    "axisBefore": 1795892126999,
+    "drawCount": 0,
+    "calls": 4,
+    "hover_before": "Bucket: 18:54:27 \u2192 18:54:56\nCampioni: 4 (3 validi)\nMedia bucket: 4,25 ms\nMin/Max bucket: 3,25 ms / 5,25 ms\nUltimo valido bucket: 4,75 ms\nPacket Loss RAW: 25,0%\nTimestamp max: 28/11/2026, 18:54:27\nOra ultimo valido: 28/11/2026, 18:54:56\nEventi bucket: timeout 1\nSentICMP/RecvICMP: 4 / 3",
+    "visible_before": true,
+    "bbox": [
+      446.484375,
+      572.78125,
+      726.484375,
+      777.3125
+    ],
+    "transition": "0s",
+    "hoverDraws": 0,
+    "axisDuring": 1795892126999,
+    "rowsDuring": 3,
+    "drawsDuring": 0,
+    "visibleDuring": true,
+    "cursorVisible": true,
+    "after": 4,
+    "hover_after": "Bucket: 18:54:27 \u2192 18:54:56\nCampioni: 4 (3 validi)\nMedia bucket: 4,25 ms\nMin/Max bucket: 3,25 ms / 5,25 ms\nUltimo valido bucket: 4,75 ms\nPacket Loss RAW: 25,0%\nTimestamp max: 28/11/2026, 18:54:27\nOra ultimo valido: 28/11/2026, 18:54:56\nEventi bucket: timeout 1\nSentICMP/RecvICMP: 4 / 3",
+    "visible_after": true,
+    "last": 6.25,
+    "graphEnd": 1795892156999,
+    "expectedEnd": 1795892156999,
+    "drawsAfter": 1,
+    "auto": {
+      "rows": 5,
+      "visible": true,
+      "draws": 2
+    },
+    "theme": "light",
+    "period": "7d",
+    "viewport": [
+      834,
+      1194
+    ],
+    "errors": [],
+    "ok": true,
+    "keyboard": {
+      "before": {
+        "kind": "keyboard",
+        "visible": true
+      },
+      "escape": true
+    },
+    "left": true,
+    "pixelsUnchanged": true
+  },
+  {
+    "x": 730.4958277314192,
+    "y": 516.125,
+    "before": 3,
+    "axisBefore": 1795892130999,
+    "drawCount": 0,
+    "calls": 4,
+    "hover_before": "Bucket: 18:54:31 \u2192 18:55:00\nCampioni: 4 (3 validi)\nMedia bucket: 4,25 ms\nMin/Max bucket: 3,25 ms / 5,25 ms\nUltimo valido bucket: 4,75 ms\nPacket Loss RAW: 25,0%\nTimestamp max: 28/11/2026, 18:54:31\nOra ultimo valido: 28/11/2026, 18:55:00\nEventi bucket: timeout 1\nSentICMP/RecvICMP: 4 / 3",
+    "visible_before": true,
+    "bbox": [
+      744.484375,
+      528.125,
+      1024.484375,
+      732.65625
+    ],
+    "transition": "0s",
+    "hoverDraws": 0,
+    "axisDuring": 1795892130999,
+    "rowsDuring": 3,
+    "drawsDuring": 0,
+    "visibleDuring": true,
+    "cursorVisible": true,
+    "after": 4,
+    "hover_after": "Bucket: 18:54:31 \u2192 18:55:00\nCampioni: 4 (3 validi)\nMedia bucket: 4,25 ms\nMin/Max bucket: 3,25 ms / 5,25 ms\nUltimo valido bucket: 4,75 ms\nPacket Loss RAW: 25,0%\nTimestamp max: 28/11/2026, 18:54:31\nOra ultimo valido: 28/11/2026, 18:55:00\nEventi bucket: timeout 1\nSentICMP/RecvICMP: 4 / 3",
+    "visible_after": true,
+    "last": 6.25,
+    "graphEnd": 1795892160999,
+    "expectedEnd": 1795892160999,
+    "drawsAfter": 1,
+    "auto": {
+      "rows": 5,
+      "visible": true,
+      "draws": 2
+    },
+    "theme": "dark",
+    "period": "24h",
+    "viewport": [
+      1194,
+      834
+    ],
+    "errors": [],
+    "ok": true,
+    "keyboard": {
+      "before": {
+        "kind": "keyboard",
+        "visible": true
+      },
+      "escape": true
+    },
+    "left": true,
+    "pixelsUnchanged": true
+  }
+]

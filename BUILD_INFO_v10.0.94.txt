@@ -1,0 +1,15 @@
+BUILD INFO - v10.0.94 Windows NOC Command Center Android Monitor Cross Browser Rotation Full Width And Footer Fix
+
+Versione tecnica:
+10.0.94-windows-android-monitor-cross-browser-rotation-full-width-and-footer-fix
+
+Base:
+v10.0.93 Windows NOC Command Center Android Monitor Landscape Deterministic Full Width Canvas And Footer Fix
+
+Ambito:
+- correzione esclusivamente Monitor Android landscape;
+- rimozione del pixel-lock CSS inline persistente del canvas;
+- CSS responsabile della larghezza visuale al 100%;
+- JavaScript responsabile solo del backing store;
+- footer storico landscape 3x2 non tagliato;
+- portrait, desktop, bottom navigation, backend e motori rete invariati.

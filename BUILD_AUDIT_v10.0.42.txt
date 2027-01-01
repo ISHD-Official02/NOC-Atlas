@@ -1,0 +1,16 @@
+BUILD AUDIT - v10.0.42 Windows NOC Command Center Graph History Range And Long Run Frontend State Recovery Fix
+
+Base: v10.0.41 Windows NOC Command Center Right Monitor List Windows 11 Layout Fix.
+
+Modifiche applicate:
+- web/app.js: downsampling temporale del grafico latenze senza taglio cieco della parte iniziale dello storico.
+- web/app.js: posizionamento punti asse X tramite timestamp reale.
+- web/app.js: footer grafico con range dati, range visualizzato e conteggio punti originali/renderizzati.
+- web/app.js: API soft per endpoint non critici e recupero frontend dopo timeout temporanei.
+- web/app.js: messaggio Destinazioni quando inventory e lista monitor non sono allineati.
+- web/app.js: redraw grafico su resize, orientationchange e ritorno da tab inattiva.
+
+Non modificato:
+- core ICMP, Packet Loss RAW, jitter, scheduler, WinMTR, sicurezza LAN/admin/read-only, validazione screenshot PNG backend, metadati EXE, fix right monitor list v10.0.41.
+
+Test eseguiti: vedere report finale in chat.

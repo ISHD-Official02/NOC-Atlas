@@ -1,0 +1,143 @@
+Product: NOC Atlas
+Version: 1.0.0 Stable
+Runtime version: 1.0.0-stable
+Target release: Windows x64 / amd64
+Release date: 2026-09-13
+Release type: Stable Unified Android Cross-Browser Horizontal Scroll Final Test Candidate
+Application version number: UNCHANGED (1.0.0-stable)
+
+BUILD
+=====
+Executable GUI: NOCAtlas.exe
+Executable debug console: NOCAtlas_DEBUG.exe (source/development package only)
+Backend: Go
+Frontend: embedded HTML/CSS/JavaScript
+Go toolchain: go1.27.1 linux/amd64
+Go archive supplied: go1.27.1.linux-amd64.tar.gz
+Go archive SHA-256: 63d339f0da5ab53635a56f2490a7984dfe12dfcff22ad749f63edaf590168445
+CGO: disabled for Windows build
+GUI flags: -buildvcs=false -trimpath -ldflags="-H=windowsgui"
+DEBUG flags: -buildvcs=false -trimpath
+AV-friendly policy: NON-STRIPPED (no -s/-w), no UPX/packer, no obfuscation, no self-extractor/downloader
+NOCAtlas.exe SHA-256: a9147a338560cf2b0b4b61311e850c23cc2286cef3c50dd078c592efdbb3eb73
+NOCAtlas_DEBUG.exe SHA-256: e356193ae760f97a6ffd7267319246de2685876f9d835d31636d9a909a5ec06c
+
+PACKAGING CONSISTENCY CLOSURE
+=============================
+- No Go production source was changed for this closure.
+- Frontend changes are limited to the Android v1096/v1097 native-scroll layer,
+  cache identifiers and their regression test.
+- NOCAtlas.exe in Source and EXE_ONLY is byte-for-byte identical to two independent builds from the packaged source.
+- NOCAtlas_DEBUG.exe in Source is byte-for-byte identical to two independent debug builds from the packaged source.
+- The previous stale Source binaries and obsolete current-hash references were replaced.
+- SHA256SUMS.txt is regenerated only after the final package contents are frozen.
+- Application version remains exactly v1.0.0 / 1.0.0-stable.
+
+UNIFIED ANDROID HORIZONTAL SCROLL CLOSURE
+=========================================
+- The Screenshot Local Save + CSV-Clean First Run branch remains the exact base.
+- Restored runtime markers android-native-horizontal-scroll-v1096 and
+  android-main-workspace-xscroll-v1097 that were omitted by the later branch.
+- Android phone/tablet .main is the native two-axis application scrollport.
+- Active views no longer clip a genuine horizontal width delta.
+- Table wrappers, including WinMTR, remain independent native X scrollports.
+- Legacy ancestor touch-action:pan-y restrictions no longer remove pan-x.
+- html/body remain X-locked, so the browser document itself does not drift.
+- No JavaScript drag engine, preventDefault(), pointer capture, axis lock or
+  manual scrollLeft gesture controller was added.
+- Cache namespace advanced to stable-unified-xscroll-r6.
+
+SCREENSHOT LOCAL SAVE + CLEAN FIRST RUN CLOSURE
+===============================================
+- Screenshot capture still writes a durable PNG to data/exports/screenshots on the PC running NOC Atlas.
+- After the server-side write succeeds, the same PNG is downloaded by the browser/device that requested it.
+- The download endpoint is authenticated, PNG-only, attachment-only and rejects path traversal.
+- This fixes the previous LAN/mobile ambiguity: server archive and requesting-device local copy are both produced.
+- The frontend/service-worker cache namespace is refreshed to https-only-data-r4 without changing the application version.
+- A real clean startup produced 0 CSV files across the complete portable runtime tree.
+- Source and EXE_ONLY deliverables contain 0 files with .csv extension.
+
+HTTPS-ONLY TRANSPORT STATE
+==========================
+- NOC Atlas starts exactly one native HTTPS dashboard listener.
+- Default native HTTPS port: 55281.
+- Plaintext HTTP listener: REMOVED, including 127.0.0.1 loopback.
+- Legacy DashboardPort is normalized to 0 and is not used as an HTTP service port.
+- Legacy HTTP / HTTP+HTTPS transport settings cannot reactivate plaintext HTTP.
+- Dashboard UI exposes a single protocol entry only: "Solo HTTPS - predefinito".
+- HTTP and dual-transport choices are absent from the active UI and cannot be restored by legacy settings.
+- No HTTP fallback exists if TLS initialization or the HTTPS bind fails: startup fails explicitly.
+- --port remains only as a compatibility alias for the single HTTPS listener; --https-port is the explicit HTTPS option.
+- LAN/VPN/Tailscale remote access remains available through the native HTTPS listener, subject to the existing access/authentication policy.
+- Tailscale can use the Tailscale IP or MagicDNS name with the configured native HTTPS port; no local HTTP reverse-proxy backend is required.
+- TLS minimum remains TLS 1.2.
+
+DESTINATIONS / CSV PACKAGING
+============================
+- No default destinations CSV is included.
+- No pre-populated destination list is included.
+- A clean first run starts with 0 latency destinations and 0 WinMTR targets.
+- First startup creates/preserves the runtime data scaffold; monitor/WinMTR inventories are empty arrays and no CSV is generated.
+- The old docs/import_examples destination samples were removed from this release source/package.
+- Destinations remain fully creatable/importable manually by the user through the existing application functionality.
+
+FUNCTIONALITY PRESERVATION
+==========================
+- Application version remains v1.0.0 / 1.0.0-stable.
+- ICMP monitor engine preserved.
+- WinMTR engine preserved.
+- 24h/7d/30d history and graph engine preserved.
+- Screenshot capture/export implementation preserved; transport work did not rewrite the screenshot pipeline.
+- Import/export functionality preserved; only bundled default destination example data was removed.
+- Admin/Read-only authentication, bootstrap/session behavior and CSRF boundary preserved.
+- Android responsive/rotation/one-finger-scroll layers preserved.
+- Single-instance behavior preserved.
+- LAN/VPN/Tailscale access remains available over HTTPS.
+
+WINDOWS HELPER STATE
+====================
+- AVVIA_LAN_PRODUZIONE.cmd uses the configured HTTPS port only.
+- CONFIGURA_FIREWALL_PRIVATO.cmd creates the current HTTPS rule and removes stale historical NOC Atlas rules.
+- TEST_LAN_CONNECTIVITY.cmd tests HTTPS only.
+- VERIFICA_PORTA_LAN.cmd checks the HTTPS listener only.
+- DIAGNOSTICA_LAN_SMARTPHONE.cmd uses HTTPS URLs.
+AVVIA_LAN_PRODUZIONE.cmd SHA-256: 853022dd48bba7b748677426d8d3d2f27e313bd0b21ece958eb9b738238a013c
+CONFIGURA_FIREWALL_PRIVATO.cmd SHA-256: fd2691098b933c2c0a33c0addffdac847c032413d97465bc4f48d8b1cd648b36
+TEST_LAN_CONNECTIVITY.cmd SHA-256: af0b177d4a0dd78408196c3a0ca21ef22f10639ac8f969dad48f5071a8b7b836
+VERIFICA_PORTA_LAN.cmd SHA-256: 1b8ca2ad190f480d70fdd8f206d28b33bf1c1485acb9069b8b9ec7c0d6e3bedf
+DIAGNOSTICA_LAN_SMARTPHONE.cmd SHA-256: ddea157417e5ce235bdff76b231790fb3278fb7116f0d29159627b528ba62b39
+
+QA EXECUTED
+===========
+- gofmt: PASS
+- go vet ./...: PASS
+- go test ./...: PASS
+- go test -shuffle=on -count=10 ./...: PASS
+- go test -race ./internal/core ./internal/network ./internal/server: PASS
+- node --check web/app.js: PASS
+- node --check web/sw.js: PASS
+- web/stable_v100_graph_test.js: PASS
+- web/stable_v100_auth_transport_test.js: PASS
+- web/stable_v100_android_xscroll_test.js: PASS
+- fresh-install regression: complete runtime data scaffold, 0 latency destinations, 0 WinMTR targets, 0 generated CSV: PASS
+- served Dashboard Access UI: one HTTPS-only protocol option, no legacy HTTP choices: PASS
+- Service Worker cache namespace refresh for this closure: PASS
+- Runtime Linux smoke in security-safe-mode: PASS
+  * one listening TCP socket for the NOC Atlas process
+  * native HTTPS /connect response: HTTP status 200 over TLS
+  * plaintext HTTP request to the TLS port: rejected with status 400 "Client sent an HTTP request to an HTTPS server"
+  * startup log reports "Transport mode: HTTPS only"
+- Windows amd64 cross-build with Go 1.27.1: PASS
+- two independent Windows GUI builds: byte-for-byte identical: PASS
+- two independent Windows DEBUG builds: byte-for-byte identical: PASS
+- PE target inspection: Windows 10.00 x86-64, GUI/console subsystems as expected: PASS
+- go version -m: go1.27.1, GOOS=windows, GOARCH=amd64, CGO_ENABLED=0: PASS
+- retired transport string scan in both Windows binaries: no "HTTP + HTTPS", "Solo HTTP", old 127.0.0.1:55280 backend or old Tailscale HTTP-backend command found: PASS
+- source/package precheck: no .csv files in release source: PASS
+- real clean Linux runtime startup: 0 generated CSV; empty Monitor and WinMTR inventories: PASS
+- embedded scroll/cache/screenshot markers in NOCAtlas.exe: PASS
+- UPX signature scan: PASS (no UPX/packer)
+
+LIMITS OF THIS BUILD ENVIRONMENT
+================================
+The Windows PE binaries were cross-compiled and structurally verified with the supplied Go 1.27.1 Linux toolchain. Native Windows execution, Windows Firewall/UAC behavior, Windows ICMP APIs and the real Tailscale client require final device-side validation on Windows 10/11. No claim is made that those platform-specific checks were executed in this Linux build environment.

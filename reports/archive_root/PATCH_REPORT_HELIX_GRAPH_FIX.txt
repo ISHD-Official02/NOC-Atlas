@@ -1,0 +1,9 @@
+NOC Material Pro Network Suite v2.11.2 - Helix Ops Graph Fix Stable
+
+Fix principali:
+- Corretto errore runtime nel grafico barra stato periodo: variabile palette chart non inizializzata.
+- Migliorato redraw del grafico latenze con chiave animazione basata anche su ultimo punto.
+- Migliorata gestione asse X con un solo punto e label non tagliate.
+- Aggiunta baseline asse X/Y per grafico più stabile e leggibile.
+- Migliorati marker DNS/timeout/down nel grafico principale.
+- Mantenute sidebar adattiva, right dock e pannello controlli collassabile.

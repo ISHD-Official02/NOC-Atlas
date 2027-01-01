@@ -1,0 +1,179 @@
+{
+ "variant": "base",
+ "n": 200,
+ "startup_s": 0.93,
+ "views": {
+  "dashboard": {
+   "server_cpu_pct": 2.4,
+   "browser_task_pct": 1.2,
+   "script_pct": 0.1,
+   "heap_mb": 4.0,
+   "nodes": 7835,
+   "longtasks": 0,
+   "longtask_max_ms": 0,
+   "rss_mb": 199
+  },
+  "latency": {
+   "server_cpu_pct": 1.6,
+   "browser_task_pct": 1.2,
+   "script_pct": 0.1,
+   "heap_mb": 7.6,
+   "nodes": 9534,
+   "longtasks": 0,
+   "longtask_max_ms": 0,
+   "rss_mb": 199
+  },
+  "mtr": {
+   "server_cpu_pct": 0.8,
+   "browser_task_pct": 1.9,
+   "script_pct": 0.1,
+   "heap_mb": 8.8,
+   "nodes": 12801,
+   "longtasks": 0,
+   "longtask_max_ms": 0,
+   "rss_mb": 199
+  },
+  "destinations": {
+   "server_cpu_pct": 1.2,
+   "browser_task_pct": 2.9,
+   "script_pct": 0.1,
+   "heap_mb": 5.3,
+   "nodes": 13505,
+   "longtasks": 0,
+   "longtask_max_ms": 0,
+   "rss_mb": 199
+  },
+  "events": {
+   "server_cpu_pct": 2.0,
+   "browser_task_pct": 1.3,
+   "script_pct": 0.1,
+   "heap_mb": 8.5,
+   "nodes": 13905,
+   "longtasks": 0,
+   "longtask_max_ms": 0,
+   "rss_mb": 199
+  }
+ },
+ "dup_ids": [],
+ "rss_peak_mb": 199,
+ "sent_min_max": [
+  1,
+  2
+ ],
+ "loss_bad": [],
+ "snapkeys": [
+  "timeoutMs",
+  "lossThreshold",
+  "lossPercent",
+  "loss5Min",
+  "loss1Hour",
+  "loss6Hour",
+  "loss24Hour",
+  "loss5MinAvailable",
+  "loss1HourAvailable",
+  "loss6HourAvailable",
+  "loss24HourAvailable",
+  "timeoutConsecutive",
+  "lossAvailable",
+  "packetLossClassification",
+  "packetLossConclusion"
+ ],
+ "api_ms_p50_max": {
+  "/api/latency/view-state": [
+   5,
+   6,
+   4
+  ],
+  "/api/health": [
+   3,
+   13,
+   15
+  ],
+  "/api/app/status": [
+   10,
+   26,
+   17
+  ],
+  "/api/mtr/targets": [
+   20,
+   71,
+   17
+  ],
+  "/api/latency/monitors/light": [
+   37,
+   78,
+   3
+  ],
+  "/api/status/summary": [
+   38,
+   82,
+   10
+  ],
+  "/api/targets/inventory": [
+   39,
+   96,
+   12
+  ],
+  "/api/incidents": [
+   28,
+   97,
+   10
+  ],
+  "/api/reliability/summary": [
+   44,
+   96,
+   10
+  ],
+  "/api/operations/summary": [
+   36,
+   96,
+   10
+  ],
+  "/api/status/recent-incidents": [
+   28,
+   97,
+   10
+  ],
+  "/api/latency/events": [
+   30,
+   98,
+   10
+  ],
+  "/api/status/worst-destinations": [
+   63,
+   141,
+   10
+  ],
+  "/api/latency/monitor/analytics": [
+   8,
+   14,
+   3
+  ],
+  "/api/latency/history/status": [
+   7,
+   10,
+   3
+  ],
+  "/api/latency/changes": [
+   22,
+   52,
+   14
+  ],
+  "/api/mtr/report": [
+   3,
+   6,
+   4
+  ],
+  "/api/targets/suspension/state": [
+   15,
+   36,
+   4
+  ]
+ },
+ "errors": [
+  "error: Failed to load resource: the server responded with a status of 404 () @https://127.0.0.1:20200/favicon.ico"
+ ],
+ "error_count": 1,
+ "shutdown_s": 0.06,
+ "exit": 0
+}

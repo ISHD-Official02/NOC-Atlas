@@ -1,0 +1,23 @@
+NOC Material Pro Network Suite v10.0.0 - Build/Audit Note
+Generated: 2026-07-29T17:50:41
+
+Scope:
+- True frontend restyling layer in NOC Command Center style.
+- Stable v9.0.3 measurement core preserved.
+- Version/cache/service worker/README/changelog updated to v10.0.0.
+
+Checks executed in this environment:
+- go test ./...: OK
+- node --check web/app.js: OK
+- HTML parser smoke check on web/index.html: OK
+- Windows x64 cross-build normal EXE: OK
+- Windows x64 cross-build DEBUG EXE: OK
+- ZIP integrity test: OK after packaging
+
+Important limitation:
+- Windows GUI runtime start/long 300+ target live test cannot be executed inside this Linux sandbox.
+- Final validation should be performed on Windows 10/11 with the real 300+ CSV and the usual multi-hour monitoring test.
+
+Packaging policy:
+- EXE_ONLY package is clean and does not automatically run admin/firewall/reset helpers.
+- LAN production script starts the app in LAN mode and asks the user to authorize Windows Firewall manually if needed.

@@ -1,0 +1,30 @@
+BUILD INFO - v10.0.55 Windows NOC Command Center Live Monitor Metric Cards Text Overflow Polish
+
+Versione tecnica:
+10.0.55-windows-live-monitor-metric-cards-text-overflow-polish
+
+Base:
+v10.0.53 Windows NOC Command Center Live Monitor Previous GUI Balance Restore Fix
+
+Scopo:
+Micro-patch CSS/frontend conservativa per riportare il Live Monitor alla geometria desktop della GUI precedente approvata dall'utente, senza toccare motore ICMP, IPv6, LAN, screenshot, WinMTR, storico o scheduler.
+
+File principali:
+- NOCMaterialPro.exe
+- NOCMaterialPro_DEBUG.exe
+- NOCMaterialPro_NetworkSuite_v10.0.55_Windows_NOC_Command_Center_Live_Monitor_Metric_Cards_Text_Overflow_Polish.exe
+- NOCMaterialPro_NetworkSuite_v10.0.55_Windows_NOC_Command_Center_Live_Monitor_Metric_Cards_Text_Overflow_Polish_DEBUG.exe
+
+Verifiche:
+- node --check web/app.js
+- validazione JSON i18n/manifest
+- gofmt
+- go test ./...
+- build Windows amd64 GUI
+- build Windows amd64 DEBUG console
+- smoke test HTTP locale /api/health, /connect e /api/app/info
+- controllo assenza ritorno Status Page, NOC Wall, ricerca globale superiore e rightDockTopBtn
+- ZIP integrity
+
+Limite:
+La verifica visiva finale del Live Monitor va confermata sul PC Windows reale con il tuo profilo localStorage/sidebar/pannello.

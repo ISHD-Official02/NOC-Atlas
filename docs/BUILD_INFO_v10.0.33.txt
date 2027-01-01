@@ -1,0 +1,4 @@
+NOC Material Pro Network Suite v10.0.33
+Windows NOC Command Center Mobile Screenshot Export Polish
+
+Patch frontend screenshot/export su base v10.0.32.

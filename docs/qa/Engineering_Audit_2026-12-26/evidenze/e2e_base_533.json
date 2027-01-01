@@ -1,0 +1,177 @@
+{
+ "variant": "base",
+ "n": 533,
+ "startup_s": 6.96,
+ "views": {
+  "dashboard": {
+   "server_cpu_pct": 141.5,
+   "browser_task_pct": 1.5,
+   "script_pct": 0.2,
+   "heap_mb": 5.5,
+   "nodes": 7756,
+   "longtasks": 0,
+   "longtask_max_ms": 0,
+   "rss_mb": 478
+  },
+  "latency": {
+   "server_cpu_pct": 156.7,
+   "browser_task_pct": 2.7,
+   "script_pct": 0.1,
+   "heap_mb": 4.9,
+   "nodes": 5703,
+   "longtasks": 0,
+   "longtask_max_ms": 0,
+   "rss_mb": 475
+  },
+  "mtr": {
+   "server_cpu_pct": 158.7,
+   "browser_task_pct": 2.6,
+   "script_pct": 0.2,
+   "heap_mb": 5.2,
+   "nodes": 6331,
+   "longtasks": 0,
+   "longtask_max_ms": 0,
+   "rss_mb": 486
+  },
+  "destinations": {
+   "server_cpu_pct": 164.5,
+   "browser_task_pct": 4.8,
+   "script_pct": 0.2,
+   "heap_mb": 5.7,
+   "nodes": 23007,
+   "longtasks": 0,
+   "longtask_max_ms": 0,
+   "rss_mb": 535
+  },
+  "events": {
+   "server_cpu_pct": 167.3,
+   "browser_task_pct": 2.4,
+   "script_pct": 0.1,
+   "heap_mb": 6.4,
+   "nodes": 23241,
+   "longtasks": 0,
+   "longtask_max_ms": 0,
+   "rss_mb": 551
+  }
+ },
+ "dup_ids": [],
+ "rss_peak_mb": 581,
+ "sent_min_max": [
+  0,
+  1
+ ],
+ "loss_bad": [],
+ "snapkeys": [
+  "timeoutMs",
+  "lossThreshold",
+  "lossPercent",
+  "loss5Min",
+  "loss1Hour",
+  "loss6Hour",
+  "loss24Hour",
+  "loss5MinAvailable",
+  "loss1HourAvailable",
+  "loss6HourAvailable",
+  "loss24HourAvailable",
+  "timeoutConsecutive",
+  "lossAvailable",
+  "packetLossClassification",
+  "packetLossConclusion"
+ ],
+ "api_ms_p50_max": {
+  "/api/latency/view-state": [
+   476,
+   1629,
+   3
+  ],
+  "/api/health": [
+   962,
+   2063,
+   23
+  ],
+  "/api/app/status": [
+   1624,
+   2851,
+   7
+  ],
+  "/api/latency/events": [
+   1645,
+   2358,
+   6
+  ],
+  "/api/mtr/targets": [
+   2334,
+   3134,
+   9
+  ],
+  "/api/latency/monitors/light": [
+   1306,
+   2447,
+   2
+  ],
+  "/api/incidents": [
+   1534,
+   3141,
+   6
+  ],
+  "/api/status/recent-incidents": [
+   738,
+   844,
+   3
+  ],
+  "/api/targets/inventory": [
+   1601,
+   3893,
+   6
+  ],
+  "/api/reliability/summary": [
+   1535,
+   3781,
+   5
+  ],
+  "/api/status/summary": [
+   2336,
+   3097,
+   5
+  ],
+  "/api/operations/summary": [
+   1829,
+   4091,
+   5
+  ],
+  "/api/latency/history/status": [
+   1178,
+   2341,
+   2
+  ],
+  "/api/latency/monitor/analytics": [
+   1008,
+   1995,
+   2
+  ],
+  "/api/latency/changes": [
+   858,
+   2020,
+   5
+  ]
+ },
+ "errors": [
+  "error: Failed to load resource: the server responded with a status of 404 () @https://127.0.0.1:20533/favicon.ico",
+  "warning: API soft failure /api/incidents AbortError: signal is aborted without reason\n    at https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-d @https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213",
+  "warning: API soft failure /api/latency/events AbortError: signal is aborted without reason\n    at https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statist @https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213",
+  "warning: API soft failure /api/mtr/targets?history=0 AbortError: signal is aborted without reason\n    at https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10- @https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213",
+  "warning: API soft failure /api/mtr/targets?history=1 AbortError: signal is aborted without reason\n    at https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10- @https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213",
+  "warning: API soft failure /api/operations/summary AbortError: signal is aborted without reason\n    at https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-sta @https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213",
+  "warning: API soft failure /api/reliability/summary AbortError: signal is aborted without reason\n    at https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-st @https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213",
+  "warning: API soft failure /api/status/recent-incidents?limit=5 AbortError: signal is aborted without reason\n    at https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-m @https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213",
+  "warning: API soft failure /api/status/summary AbortError: signal is aborted without reason\n    at https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statist @https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213",
+  "warning: API soft failure /api/status/worst-destinations?period=6h&limit=5 AbortError: signal is aborted without reason\n    at https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261 @https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213",
+  "warning: API soft failure /api/targets/inventory AbortError: signal is aborted without reason\n    at https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-stat @https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213",
+  "warning: API soft failure /api/targets/suspension/state AbortError: signal is aborted without reason\n    at https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r @https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213",
+  "warning: AbortError: signal is aborted without reason\n    at https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-2026 @https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213",
+  "warning: Target suspension state non disponibile AbortError: signal is aborted without reason\n    at https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-stat @https://127.0.0.1:20533/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213"
+ ],
+ "error_count": 84,
+ "shutdown_s": 9.6,
+ "exit": 0
+}

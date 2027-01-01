@@ -1,0 +1,21 @@
+{
+ "sonde": 10657,
+ "min/max per destinazione": [
+  28,
+  29
+ ],
+ "incoerenti": 0,
+ "archivio ritenzione": [
+  40,
+  true
+ ],
+ "record scaduti rimasti in m000": 0,
+ "record di m000 in archivio": 500,
+ "dopo kill -9: destinazioni": 380,
+ "dopo kill -9: storico m000": {
+  "prima": 2913,
+  "ora": 2914,
+  "righe_illeggibili": 0
+ },
+ "uscita": 0
+}

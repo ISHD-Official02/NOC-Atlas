@@ -1,0 +1,23 @@
+NOCMaterialPro NetworkSuite v9.0.0
+Version: 9.0.0-windows-definitive-stable-measurement-core-and-winmtr-reference-edition
+Base: v8.3.0 Windows Definitive Latency Chart Reference Lock
+Generated: 2026-07-16T17:13:40Z
+
+Test executed:
+- node --check web/app.js: OK
+- node --check web/sw.js: OK
+- gofmt: OK
+- go test ./...: OK
+- go vet ./...: OK
+- go test -race ./...: OK
+- go test ./... -cover: OK
+- GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build GUI: OK
+- GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build DEBUG: OK
+- PE Windows x64 verification: OK
+- ZIP integrity: OK after packaging
+
+SHA256:
+df48ec3208387505744d5bf6b4fedcfe8131c64c8185a479a63b2f877c16251d  NOCMaterialPro.exe
+5c1fff24f127139662d56f76ff42dce29fd2851b47d88bfa00e33666c5cf61de  NOCMaterialPro_DEBUG.exe
+df48ec3208387505744d5bf6b4fedcfe8131c64c8185a479a63b2f877c16251d  NOCMaterialPro_NetworkSuite_v9.0.0_Windows_Definitive_Stable_Measurement_Core_And_WinMTR_Reference_Edition.exe
+5c1fff24f127139662d56f76ff42dce29fd2851b47d88bfa00e33666c5cf61de  NOCMaterialPro_NetworkSuite_v9.0.0_Windows_Definitive_Stable_Measurement_Core_And_WinMTR_Reference_Edition_DEBUG.exe

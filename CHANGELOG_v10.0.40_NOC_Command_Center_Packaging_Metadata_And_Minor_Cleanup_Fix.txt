@@ -1,0 +1,26 @@
+v10.0.40 Windows NOC Command Center Packaging Metadata And Minor Cleanup Fix
+
+Base esclusiva:
+- v10.0.39 Windows NOC Command Center Stability And Security Final Audit Fix.
+
+Modifiche conservative:
+- Aggiunta risorsa Windows VERSIONINFO agli EXE generati, con File Description, Product Name, Company Name, File Version, Product Version, Internal Name e Original Filename coerenti con NOC Material Pro Network Suite.
+- Corretto riferimento visibile residuo nella sidebar da v10.0.38 a v10.0.40.
+- Aggiornati riferimenti versione correnti in VERSION, README, CHANGELOG, BUILD_INFO, batch principali, cache busting frontend e service worker.
+- Aggiunta validazione PNG backend piu robusta tramite decode leggero della configurazione immagine prima del salvataggio screenshot.
+- Aggiunta protezione packaging: i pacchetti finali escludono residui runtime/test come data/, logs/, exports/screenshots/ e internal/core/history/monitors/*.jsonl.
+- Rigenerati checksum finali e script VERIFY_SHA256.cmd coerente con la v10.0.40.
+
+Non modificato:
+- GUI Windows desktop approvata.
+- GUI smartphone Android e layout portrait/landscape approvati.
+- Chrome Android scroll fix.
+- Backend measurement core.
+- Scheduler 300+/500+.
+- Packet Loss RAW.
+- Jitter.
+- WinMTR engine/calcoli/Sent/Recv/PL%/jitter/last/avg/min/max/reverse DNS.
+- Avvia/Ferma monitoraggio, sospensione/ripresa target.
+- Storico runtime, eventi, import/export CSV/JSON/TXT/report e struttura dati.
+- Screenshot WYSIWYG frontend.
+- Modalita LAN/admin/read-only e fallback sicuro su 127.0.0.1.

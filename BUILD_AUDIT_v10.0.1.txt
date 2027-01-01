@@ -1,0 +1,13 @@
+NOC Material Pro Network Suite v10.0.2 - Build/Audit Note
+
+Patch scope: frontend/UI polish only.
+
+Applied checks:
+- Light Ops UI option removed.
+- Live Monitor duplicate header text removed.
+- Right Monitor/Eventi dock widened and polished.
+- WinMTR table and toolbar CSS polish added.
+- Version/cache/service worker updated to v10.0.2.
+
+Core note:
+- ICMP engine, scheduler 300+, Packet Loss RAW semantics, WinMTR logic, history, events, imports and exports were not intentionally changed.

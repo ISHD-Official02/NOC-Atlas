@@ -1,0 +1,15 @@
+ANDROID MONITOR LANDSCAPE TEST - v10.0.92
+
+Scenario principale: canvas con geometria stale portrait (344 px) dentro chart shell landscape finale.
+Content box shell misurato: 819 px.
+Output resizeCanvasSafe v10.0.92: cssWidth=819 px, backing=1105 px @ DPR clamp 1.35, width/inline-size=819px !important.
+PASS.
+
+Controlli statici:
+- ResizeObserver sulla .pro-latency-chart presente;
+- redraw solo se la larghezza cambia >=3 px;
+- doppio requestAnimationFrame dopo debounce 72 ms;
+- classi android-client-v1092/android-landscape-v1092 indipendenti dalla classificazione phone/tablet;
+- ultimo CSS layer: panel/shell overflow visible e max-height none;
+- footer landscape: 3 colonne, altezza auto, overflow visible;
+- portrait non incluso nel nuovo layer landscape.

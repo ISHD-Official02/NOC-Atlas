@@ -1,0 +1,24 @@
+BROWSER SCROLL TEST - v10.0.87
+
+Audit comparativo:
+- v10.0.45 portrait: la tabella WinMTR e' nascosta e vengono mostrate le card.
+- v10.0.45 landscape: wrapper reale display:block, overflow-x:auto, touch-action:pan-x pan-y; swipe nativo a un dito positivo nel test Chromium controllato.
+- v10.0.86: emulava il contratto con nuove classi, ma il runtime v10.0.65 continuava a trattare le classi v1038 come legacy.
+- v10.0.87: ripristina le classi runtime originali v1038 e impedisce al cleanup legacy di cancellarle.
+
+Test CSS completo v10.0.87 portrait Chrome Android emulato SM-S938B:
+- wrapper display:block
+- cards display:none
+- overflow-x:auto
+- touch-action:pan-x pan-y
+- scrollWidth 2624 px / clientWidth 342 px
+- swipe orizzontale a un dito: scrollLeft 0 -> 448 px
+- nessun controller Touch/Pointer JavaScript della tabella
+
+Test CSS completo v10.0.87 landscape:
+- wrapper display:block
+- overflow-x:auto
+- touch-action:pan-x pan-y
+- tabella > viewport e scroll nativo disponibile.
+
+Nota: l'emulazione Chromium non sostituisce il test fisico sul dispositivo reale. Questa release, a differenza delle v10.0.83-v10.0.86, riattiva pero' il percorso runtime storico effettivo della v10.0.45 invece di costruirne uno parallelo.

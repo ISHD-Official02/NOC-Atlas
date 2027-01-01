@@ -1,0 +1,11 @@
+NOC Material Pro Network Suite v10.0.88
+Chrome Android Stable One Finger Live Table Scroll Fix
+
+- Corretto il caso in cui lo scroll WinMTR a un dito poteva funzionare inizialmente e perdere affidabilità dopo i refresh live.
+- Sostituita la ricostruzione completa delle righe WinMTR con aggiornamento DOM stabile/keyed sul percorso Chrome Android mobile.
+- Sospese le mutazioni della tabella durante touch e momentum scroll tramite listener passive.
+- Eliminato il relayout ciclico del wrapper WinMTR sul percorso Chrome Android mobile.
+- Eliminata la modifica ciclica di max-height inline sullo stesso percorso.
+- Preservato lo scroll nativo del browser: nessun drag controller, preventDefault, pointer capture o scrollLeft manuale durante la gesture.
+- Mantenuta la tabella reale anche su smartphone.
+- Backend, ICMP/ICMPv6, WinMTR engine, scheduler, storico, LAN, sicurezza e screenshot invariati.

@@ -1,0 +1,386 @@
+[
+  {
+    "ms": [
+      1,
+      1.2000000001862645,
+      0.900000000372529,
+      1,
+      1.2000000001862645
+    ],
+    "added": 20,
+    "removed": 20,
+    "counts": [
+      0,
+      0
+    ],
+    "stable": null,
+    "name": "tablet-portrait",
+    "rev": "r10",
+    "view": "latency",
+    "median": 1,
+    "task_ms": 12.135,
+    "script_ms": 0.17699999999999996,
+    "layout_ms": 0.0,
+    "heap_bytes": 11583124
+  },
+  {
+    "ms": [
+      172.29999999981374,
+      72.5,
+      165.5,
+      152.5,
+      41.200000000186265
+    ],
+    "added": 355,
+    "removed": 355,
+    "counts": [
+      0,
+      590
+    ],
+    "stable": false,
+    "name": "tablet-portrait",
+    "rev": "r10",
+    "view": "destinations",
+    "median": 152.5,
+    "task_ms": 951.1589999999999,
+    "script_ms": 4.7299999999999995,
+    "layout_ms": 253.37599999999998,
+    "heap_bytes": 8607240
+  },
+  {
+    "ms": [
+      1,
+      1,
+      1.300000000745058,
+      0.8000000007450581,
+      1
+    ],
+    "added": 20,
+    "removed": 20,
+    "counts": [
+      0,
+      0
+    ],
+    "stable": null,
+    "name": "tablet-portrait",
+    "rev": "fluid",
+    "view": "latency",
+    "median": 1,
+    "task_ms": 8.974,
+    "script_ms": 0.1839999999999999,
+    "layout_ms": 0.0,
+    "heap_bytes": 11566108
+  },
+  {
+    "ms": [
+      37.30000000074506,
+      31.800000000745058,
+      30.600000000558794,
+      45,
+      39
+    ],
+    "added": 355,
+    "removed": 355,
+    "counts": [
+      0,
+      590
+    ],
+    "stable": false,
+    "name": "tablet-portrait",
+    "rev": "fluid",
+    "view": "destinations",
+    "median": 37.30000000074506,
+    "task_ms": 317.76899999999995,
+    "script_ms": 2.8200000000000003,
+    "layout_ms": 70.107,
+    "heap_bytes": 11763464
+  },
+  {
+    "ms": [
+      0.900000000372529,
+      1.099999999627471,
+      0.900000000372529,
+      0.900000000372529,
+      1
+    ],
+    "added": 20,
+    "removed": 20,
+    "counts": [
+      0,
+      0
+    ],
+    "stable": null,
+    "name": "tablet-landscape",
+    "rev": "r10",
+    "view": "latency",
+    "median": 0.900000000372529,
+    "task_ms": 9.155,
+    "script_ms": 0.21099999999999994,
+    "layout_ms": 0,
+    "heap_bytes": 11581188
+  },
+  {
+    "ms": [
+      31.700000000186265,
+      113.20000000018626,
+      56,
+      37.39999999944121,
+      30.5
+    ],
+    "added": 355,
+    "removed": 355,
+    "counts": [
+      0,
+      590
+    ],
+    "stable": false,
+    "name": "tablet-landscape",
+    "rev": "r10",
+    "view": "destinations",
+    "median": 37.39999999944121,
+    "task_ms": 412.09799999999996,
+    "script_ms": 2.591,
+    "layout_ms": 74.15200000000002,
+    "heap_bytes": 11809012
+  },
+  {
+    "ms": [
+      1,
+      1,
+      1.400000000372529,
+      1,
+      0.8999999994412065
+    ],
+    "added": 20,
+    "removed": 20,
+    "counts": [
+      0,
+      0
+    ],
+    "stable": null,
+    "name": "tablet-landscape",
+    "rev": "fluid",
+    "view": "latency",
+    "median": 1,
+    "task_ms": 9.047999999999998,
+    "script_ms": 0.18199999999999988,
+    "layout_ms": 0.0,
+    "heap_bytes": 11608548
+  },
+  {
+    "ms": [
+      52.799999999813735,
+      32.10000000055879,
+      32.80000000074506,
+      28.800000000745058,
+      27.299999999813735
+    ],
+    "added": 355,
+    "removed": 355,
+    "counts": [
+      0,
+      590
+    ],
+    "stable": false,
+    "name": "tablet-landscape",
+    "rev": "fluid",
+    "view": "destinations",
+    "median": 32.10000000055879,
+    "task_ms": 323.479,
+    "script_ms": 2.5860000000000003,
+    "layout_ms": 52.759000000000015,
+    "heap_bytes": 8583044
+  },
+  {
+    "ms": [
+      19.5,
+      26.799999999813735,
+      29.5,
+      27.700000000186265,
+      23.40000000037253
+    ],
+    "added": 35,
+    "removed": 35,
+    "counts": [
+      22,
+      0
+    ],
+    "stable": null,
+    "name": "desktop",
+    "rev": "r10",
+    "view": "latency",
+    "median": 26.799999999813735,
+    "task_ms": 162.206,
+    "script_ms": 0.2739999999999999,
+    "layout_ms": 59.958000000000006,
+    "heap_bytes": 7293396
+  },
+  {
+    "ms": [
+      43.90000000037253,
+      69.79999999981374,
+      64.79999999981374,
+      39.40000000037253,
+      35.299999999813735
+    ],
+    "added": 370,
+    "removed": 370,
+    "counts": [
+      22,
+      590
+    ],
+    "stable": false,
+    "name": "desktop",
+    "rev": "r10",
+    "view": "destinations",
+    "median": 43.90000000037253,
+    "task_ms": 438.49899999999997,
+    "script_ms": 3.456,
+    "layout_ms": 81.67500000000003,
+    "heap_bytes": 6097916
+  },
+  {
+    "ms": [
+      2,
+      2,
+      1.7999999998137355,
+      2.099999999627471,
+      2.2000000001862645
+    ],
+    "added": 15,
+    "removed": 15,
+    "counts": [
+      22,
+      0
+    ],
+    "stable": null,
+    "name": "desktop",
+    "rev": "fluid",
+    "view": "latency",
+    "median": 2,
+    "task_ms": 14.991000000000001,
+    "script_ms": 0.19100000000000003,
+    "layout_ms": 0.0,
+    "heap_bytes": 7791416
+  },
+  {
+    "ms": [
+      43.90000000037253,
+      38.799999999813735,
+      44.700000000186265,
+      31.5,
+      29.5
+    ],
+    "added": 350,
+    "removed": 350,
+    "counts": [
+      22,
+      590
+    ],
+    "stable": false,
+    "name": "desktop",
+    "rev": "fluid",
+    "view": "destinations",
+    "median": 38.799999999813735,
+    "task_ms": 365.179,
+    "script_ms": 3.251,
+    "layout_ms": 71.132,
+    "heap_bytes": 5935020
+  },
+  {
+    "ms": [
+      1,
+      0.7999999998137355,
+      0.8999999994412065,
+      1.1000000005587935,
+      0.900000000372529
+    ],
+    "added": 20,
+    "removed": 20,
+    "counts": [
+      0,
+      0
+    ],
+    "stable": null,
+    "name": "phone",
+    "rev": "r10",
+    "view": "latency",
+    "median": 0.900000000372529,
+    "task_ms": 8.743999999999998,
+    "script_ms": 0.20200000000000004,
+    "layout_ms": 0.0,
+    "heap_bytes": 11562664
+  },
+  {
+    "ms": [
+      47.80000000074506,
+      41,
+      30.5,
+      29.799999999813735,
+      35.69999999925494
+    ],
+    "added": 355,
+    "removed": 355,
+    "counts": [
+      0,
+      590
+    ],
+    "stable": false,
+    "name": "phone",
+    "rev": "r10",
+    "view": "destinations",
+    "median": 35.69999999925494,
+    "task_ms": 260.219,
+    "script_ms": 2.224,
+    "layout_ms": 54.68699999999998,
+    "heap_bytes": 11808236
+  },
+  {
+    "ms": [
+      1.2999999998137355,
+      1.2000000001862645,
+      1.300000000745058,
+      1,
+      0.900000000372529
+    ],
+    "added": 20,
+    "removed": 20,
+    "counts": [
+      0,
+      0
+    ],
+    "stable": null,
+    "name": "phone",
+    "rev": "fluid",
+    "view": "latency",
+    "median": 1.2000000001862645,
+    "task_ms": 10.046,
+    "script_ms": 0.33,
+    "layout_ms": 0,
+    "heap_bytes": 11604340
+  },
+  {
+    "ms": [
+      56.200000000186265,
+      47.10000000055879,
+      36.40000000037253,
+      30.299999999813735,
+      31
+    ],
+    "added": 355,
+    "removed": 355,
+    "counts": [
+      0,
+      590
+    ],
+    "stable": false,
+    "name": "phone",
+    "rev": "fluid",
+    "view": "destinations",
+    "median": 36.40000000037253,
+    "task_ms": 276.534,
+    "script_ms": 2.1630000000000003,
+    "layout_ms": 52.702,
+    "heap_bytes": 11826396
+  }
+]

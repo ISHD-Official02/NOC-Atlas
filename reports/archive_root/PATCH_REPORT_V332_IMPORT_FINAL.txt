@@ -1,0 +1,29 @@
+NOC Material Pro Network Suite v3.3.2 Helix Core Import Final Stable
+
+Correzione definitiva import destinazioni:
+- supporto CSV con virgola
+- supporto TXT/CSV con punto e virgola
+- supporto TXT tabulato
+- supporto righe copiate da documenti Word con separatore pipe |
+- supporto host-only, una destinazione per riga
+- rilevamento host/IP da qualsiasi colonna della riga
+- supporto righe tipo Provider | Paese | Città | Host/IP
+- supporto righe tipo Provider | Host/IP | Città | Paese
+- pulizia host da URL, porte, parentesi IPv6 e campi misti come "217.74.8.251 AT"
+- header e righe sezione ignorati correttamente
+- import idempotente/upsert: se una destinazione esiste già, viene aggiornata invece di creare confusione o risultare solo come scartata
+- IntervalloSec=30 interpretato sempre come 30 secondi / 30000 ms
+- test locale eseguito sul file 216 destinazioni: importati/caricati 216, scartati 0, errori 0
+- test locale su estrazione testuale del documento Word originale: importati/caricati 216, scartati 0, errori 0
+
+Tutto il resto rimane invariato rispetto alla v3.3.1:
+- GUI Helix Ops
+- grafico finale
+- Light/Dark mode
+- sidebar adattiva
+- right dock
+- pannello controlli collassabile
+- Destination Manager
+- WinMTR Lite
+- sicurezza locale 127.0.0.1 + token
+- pacchetto EXE-only

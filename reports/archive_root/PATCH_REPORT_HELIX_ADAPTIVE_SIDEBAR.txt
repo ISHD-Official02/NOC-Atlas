@@ -1,0 +1,40 @@
+NOC Material Pro Network Suite v2.9 Helix Ops Right Dock Stable
+
+Obiettivo patch:
+- rendere la sidebar più flessibile quando non serve tutto lo spazio laterale;
+- mantenere la GUI Helix Ops ordinata, ma con più spazio operativo per grafici, WinMTR e tabelle;
+- evitare animazioni pesanti o movimenti fastidiosi.
+
+Implementato:
+1. Sidebar a 3 stati
+   - Expanded: sidebar completa con logo, testo, sezioni, sottotitoli e widget bassi.
+   - Compact: sidebar stretta con sole icone e tooltip hover.
+   - Hidden: sidebar nascosta completamente, richiamabile dalla topbar.
+
+2. Persistenza locale
+   - Lo stato della sidebar viene salvato in localStorage.
+   - Al riavvio la GUI riparte con la stessa modalità scelta dall'utente.
+
+3. Sezioni richiudibili
+   - Operatività
+   - Monitoraggio
+   - Diagnostica
+   - Eventi & Alert
+   - Gestione
+   Ogni gruppo può essere aperto/chiuso singolarmente.
+
+4. Shortcut tastiera
+   - Ctrl+B mostra/nasconde rapidamente la sidebar.
+
+5. Impostazioni GUI
+   - Aggiunta voce Sidebar in Impostazioni > Generale & Tema.
+   - Opzioni: Completa, Compatta solo icone, Nascosta.
+
+6. Ottimizzazione visiva
+   - Nessun effetto pesante aggiunto.
+   - Tooltip leggeri in modalità compatta.
+   - Widget Backend/System Time nascosti automaticamente in compact/hidden.
+
+Versione:
+- Frontend: 2.9.0-helix-ops-right-dock-stable
+- Build: Windows x64 OneClick + Debug console

@@ -1,0 +1,20 @@
+NOCMaterialPro NetworkSuite v10.0.5
+Windows NOC Command Center Topbar Search And Screenshot Restore Fix
+
+Micro-patch frontend/UI basata sulla v10.0.4.
+
+Correzioni:
+- top bar rifinita con layout stabile;
+- barra ricerca globale non piu tagliata/troncata;
+- pulsante Screenshot completo ripristinato, visibile e cliccabile;
+- layout top bar verificato con sidebar estesa, compatta e nascosta;
+- rimossi overflow hidden che nascondevano azioni critiche;
+- controlli secondari ridotti/ordinati per evitare pressione orizzontale;
+- cache-busting e service worker aggiornati.
+
+Vincoli rispettati:
+- nessuna modifica intenzionale al motore ICMP;
+- nessuna modifica intenzionale allo scheduler 300+;
+- Packet Loss RAW non modificato;
+- logica WinMTR non modificata;
+- storico, eventi, import/export e gestione target non modificati intenzionalmente.

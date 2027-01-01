@@ -1,0 +1,9 @@
+NOC Atlas v1.0.0 Stable Portable — changelog r7
+
+[2026-11-28 — r7 HoverFix / Portable layout]
+- Riproduzione r6: gli eventi del tooltip non erano registrati sul Canvas del renderer Atlas Signal; il vecchio renderer chiamava attachChartTooltip(), quello nuovo no.
+- Registrazione idempotente nel wiring iniziale e nel percorso di disegno Atlas Signal, senza chiamate manuali; gestione mouse/penna e fallback mouse per browser senza PointerEvent; chiusura quando si cambia sezione.
+- Aggiornamento identificativo cache/Service Worker r7 affinché il browser carichi il nuovo JavaScript.
+- EXE_ONLY: documentazione in docs/guide, docs/release e docs/licenses; strumenti in tools; root con eseguibile, due launcher, guida rapida e manifest. Adeguati soltanto i percorsi dei CMD spostati, preservate le funzioni.
+- Versione 1.0.0-stable, toolchain Go 1.27.4, HTTPS-only, renderer, CSS, backend, motori e statistiche invariati.
+- Nuova compilazione Windows x64 GUI; collaudo Windows nativo ancora necessario.

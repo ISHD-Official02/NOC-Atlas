@@ -1,0 +1,11 @@
+NOC Atlas v1.0.0 Stable Portable — r8
+
+[2026-11-28 — r8 MemoryFix]
+- Correzione del limite reale len/cap dello storico residente dopo variazioni del numero di destinazioni; allocazione progressiva invece di riservare subito il massimo. Conservati limite configurato e campioni più recenti.
+- Correzione del superamento del limite della coda di persistenza in caso di retry fallito: stesso criterio preesistente per overflow, contatore esatto; nessuno scarto in scritture sane.
+- Stato dello storico: conteggio e min/max timestamp in un passaggio senza copie o ordinamenti dell'intera cronologia.
+- Query storico: indice compatto per timestamp con confronto integrale di HistoryPoint e molteplicità preservata; eliminata copia del buffer RAW invertito.
+- Lettura JSONL: buffer riutilizzati, nessuna allocazione di slice per ogni gruppo di righe; eliminati scan di span inutili, interrotti solo quando la soglia del bucket adattivo è già determinata.
+- Nessun cambiamento a ICMP/WinMTR, frequenze, formule, ritenzione su disco, API/schema, frontend, CSS, tooltip, Live, HTTPS, launcher, CMD o disposizione EXE_ONLY. Go 1.27.4 e versione 1.0.0-stable invariati.
+- Test sintetico 590 destinazioni/1.062.000 inserimenti: 531.000 punti residenti in entrambe le versioni, heap dopo GC 346,08 -> 231,25 MiB. Non è un burn-in Windows. 24/24 risposte JSON bucket identiche; 2.560 record persistiti senza scarti.
+- Go test, vet Linux/Windows, race con esclusione del solo stress sintetico non concorrente, JS e test browser integrato PASS. Windows x64 ricompilato due volte identico. Collaudo operativo Windows 24/48/72h ancora necessario.

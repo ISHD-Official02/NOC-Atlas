@@ -1,0 +1,7 @@
+import markdown,subprocess,re
+s=open('/home/claude/w/f2/work/docs/qa/Engineering_Audit_F2_2026-12-31/REPORT.md').read(); b=markdown.markdown(s,extensions=['tables'])
+open('/tmp/r.html','w').write('''<!doctype html><html lang="it"><meta charset="utf-8"><title>NOC Atlas — Rapporto ingegneristico, Fase 2</title><style>
+@page{size:A4;margin:16mm 14mm 16mm}body{font:10.5pt/1.45 "Liberation Sans",Arial,sans-serif;color:#1b2430}h1{font-size:19pt;margin:0 0 4mm;line-height:1.2}h2{font-size:13.5pt;margin:8mm 0 2.5mm;color:#0b4a75;break-after:avoid}p{margin:0 0 2.5mm}
+table{border-collapse:collapse;width:100%;margin:2mm 0 4mm;font-size:8.8pt;line-height:1.35}th,td{border-bottom:.3pt solid #c5ced8;padding:1.4mm 1.8mm;text-align:left;vertical-align:top;overflow-wrap:break-word}th{background:#eef3f7;color:#24425a}tr{break-inside:avoid}td:first-child{white-space:normal}
+code{font:8.6pt "Liberation Mono",monospace;background:#f2f5f8;padding:0 .6mm;overflow-wrap:anywhere}blockquote{margin:0 0 5mm;padding:3mm 4mm;background:#fff6e0;border-left:1.2mm solid #d99a1c}blockquote p:last-child{margin:0}ul{margin:0 0 3mm;padding-left:5mm}li{margin-bottom:1mm}</style>'''+re.sub(r'<td>((?:BUG|RES|SEC)-F2-\d+|QG-\d\d|E2E-\d\d)</td>',r'<td style="white-space:nowrap">\1</td>',b))
+subprocess.run(["/usr/bin/google-chrome","--headless","--no-sandbox","--disable-gpu","--no-pdf-header-footer","--print-to-pdf=/home/claude/w/f2/rel/NOC_Atlas_Fase2_Rapporto_Ingegneristico.pdf","file:///tmp/r.html"],check=True,capture_output=True)

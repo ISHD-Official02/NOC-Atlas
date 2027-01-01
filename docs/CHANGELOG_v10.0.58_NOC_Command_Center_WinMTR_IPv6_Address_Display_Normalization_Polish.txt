@@ -1,0 +1,17 @@
+NOC Material Pro Network Suite v10.0.59 - WinMTR IPv6 Address Display Normalization Polish
+
+Base:
+v10.0.57 Windows NOC Command Center WinMTR ICMPv6 Hop Limit Enablement
+
+Sintesi:
+Micro-patch conservativa per rifinire la visualizzazione degli indirizzi IPv6 nella tabella WinMTR. La v10.0.57 ha confermato WinMTR IPv6 funzionante, ma alcuni indirizzi di risposta IPv6 potevano apparire deformati, per esempio il final hop di 2620:fe::9 mostrato come fe::9:0.
+
+Correzioni:
+- sostituito il parsing dell'indirizzo ICMPv6 reply basato su sockaddr_in6 con struttura dedicata IPV6_ADDRESS_EX;
+- preservato il layout packed Windows usando campi flowinfo separati in uint16;
+- aggiunta conversione IPv6 esplicita da parole network-order a net.IP;
+- aggiunti test Windows-only sulla conversione di 2620:fe::9;
+- mantenuto invariato il motore Hop Limit IPv6 della v10.0.57.
+
+Invariati:
+IPv6 latenze, WinMTR IPv6, WinMTR IPv4, IPv4/Auto IPv4-first, Dashboard, Live Monitor GUI v10.0.56, LAN, screenshot WYSIWYG, Destinazioni, Eventi, Export, Impostazioni, sidebar regolabile, topbar pulita, core scheduler, Packet Loss RAW, jitter e storico/grafici 15m/1h/6h/24h/7d/30d.

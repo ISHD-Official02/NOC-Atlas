@@ -1,0 +1,24 @@
+BUILD INFO - v10.0.61 Windows NOC Command Center Android Smartphone Tablet Navigation And Layout Final Restore Fix
+
+Versione interna:
+10.0.61-windows-android-smartphone-tablet-navigation-and-layout-final-restore-fix
+
+Build target:
+- Windows amd64 GUI
+- Windows amd64 DEBUG console
+
+Scopo:
+- Hotfix frontend Android navigation/layout.
+- Correzione smartphone Android portrait/landscape e tablet Android fino a 1280 px.
+- Nessuna modifica a backend, ICMP, WinMTR, LAN, screenshot, scheduler o storico.
+
+Verifiche previste:
+- node --check web/app.js
+- JSON i18n/manifest
+- CSS braces balanced
+- gofmt
+- go test ./...
+- build Windows amd64 GUI/DEBUG
+- smoke test HTTP locale
+- smoke test LAN mode
+- checksum e ZIP integrity

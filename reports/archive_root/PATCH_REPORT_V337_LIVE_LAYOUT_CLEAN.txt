@@ -1,0 +1,31 @@
+NOC Material Pro Network Suite v3.3.7 - Helix Core Live Layout Clean Stable
+
+Obiettivo:
+- Pulizia finale della pagina Latenze Live senza cambiare motore, grafica base o funzioni principali.
+
+Modifiche applicate:
+1. Right Dock Monitor
+   - La lista Monitor mostra tutte le destinazioni filtrate, non solo le prime 12.
+   - Conteggio aggiornato in modo coerente: N di N monitor.
+   - Nomi e host leggibili su più righe, con riduzione del troncamento aggressivo.
+
+2. Grafico live
+   - Altezza aumentata per rendere il grafico il vero elemento centrale della pagina.
+   - Canvas più grande in desktop, con fallback su schermi più piccoli.
+
+3. Sezione avanzata
+   - La sezione “Dettagli avanzati, storico, export e impostazioni monitor” è stata rimossa dalla vista live.
+   - Le funzioni restano disponibili tramite pagine dedicate, menu contestuali e link operativi già presenti.
+
+4. Invariato
+   - Import 300+ destinazioni.
+   - Limite ping simultanei fino a 1024.
+   - Grafico finale Helix/Kuma.
+   - Destination Manager.
+   - Right Dock e sidebar adattiva.
+   - WinMTR Lite.
+   - Sicurezza locale 127.0.0.1 + token.
+   - Pacchetto Windows EXE-only.
+
+Nota stabilità test:
+- Logging degli eventi reso sincrono per evitare race condition durante test e cleanup directory temporanee.

@@ -1,0 +1,34 @@
+{
+ "nuova->vecchia->nuova: configurazione identica": true,
+ "campioni 7g visti": [
+  2886,
+  2887,
+  2888
+ ],
+ "indirizzo pubblico: accesso": 403,
+ "indirizzo del laboratorio privato": true,
+ "rete: API anonima": 401,
+ "rete: login": 200,
+ "rete: monitor dopo login": 31,
+ "certificato": {
+  "chiave": "256 bit",
+  "firma": "ecdsa-with-SHA256",
+  "validita": [
+   "Dec 26 17:35:23 2026 GMT",
+   "Jan 27 17:40:23 2028 GMT"
+  ],
+  "IP_nel_SAN": true
+ },
+ "login errati": [
+  401,
+  401,
+  401,
+  401,
+  401,
+  429,
+  429
+ ],
+ "permessi chiave TLS": [
+  "0o600"
+ ]
+}

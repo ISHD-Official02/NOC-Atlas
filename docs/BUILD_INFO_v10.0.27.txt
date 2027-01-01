@@ -1,0 +1,4 @@
+v10.0.27 Windows NOC Command Center Android Mobile UX Consolidation
+
+Micro-patch UI Android/mobile UX partendo da v10.0.26.
+Consolida topbar, bottom navigation, Destinazioni, Monitor/Latenze Live, WinMTR e Dashboard mobile/landscape senza modifiche funzionali al motore.

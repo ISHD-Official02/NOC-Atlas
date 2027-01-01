@@ -1,0 +1,110 @@
+BUILD AUDIT - v10.0.39 Windows NOC Command Center Stability And Security Final Audit Fix
+
+Base esclusiva:
+- v10.0.38 Windows NOC Command Center WinMTR Table And Chrome Android Scroll Fix.
+
+Data audit/package:
+- 2026-08-04
+
+Scope modifiche applicate:
+- Sicurezza LAN diretta senza password Admin: aggiunto controllo finale prima del listener; se LAN/remoto viene richiesto da CLI senza Password Admin configurata, il bind viene forzato in fallback sicuro su 127.0.0.1, porta automatica locale e access mode local.
+- Aggiunto main_test.go con test mirati per enforceSafeLANAccess.
+- Versioni batch CMD aggiornate a v10.0.39, inclusi AVVIA_LOCALE.cmd, AVVIA_LAN_PRODUZIONE.cmd, AVVIA_DEBUG.cmd e script di supporto.
+- AVVIA_LAN_PRODUZIONE.cmd: parametro --lan-ip passato in modo quotato: --lan-ip="!NOC_LAN_IP!".
+- web/app.js: consolidate duplicazioni top-level residue; resta una sola implementazione finale di renderNodeToPngDataURL e captureFullSectionScreenshot.
+- web/app.js: scheduleWinMTRTableRelayoutV1038 collegato tramite applyMTRTableLayout, riutilizzando i percorsi già presenti per cambio vista WinMTR, refresh/render WinMTR, resize/orientationchange e toggle pannelli/layout.
+- Rimosso residuo runtime/test internal/core/history/monitors/m0_history.jsonl dal Source.
+- Aggiornati VERSION, README, BUILD_AUDIT, BUILD_INFO, CHANGELOG, LEGGIMI_EXE_ONLY, NOTE_SICUREZZA_LAN_VPN, cache busting frontend e service worker.
+- Rigenerazione checksum finale prevista dopo packaging.
+
+Non modificato:
+- GUI Windows desktop approvata.
+- GUI smartphone Android approvata.
+- Layout Android portrait/landscape già stabilizzato.
+- Chrome Android scroll fix.
+- Screenshot completo WYSIWYG come comportamento finale.
+- Backend measurement core.
+- Semantica Packet Loss RAW.
+- Scheduler 300+.
+- Avvia/Ferma monitoraggio, sospensione/ripresa target e stato suspension.
+- WinMTR engine e calcoli: Sent/Recv, PL%, jitter, last/avg/min/max, hop problematici e reverse DNS.
+- Import/export CSV/JSON/TXT/report.
+- Storico, eventi, retention screenshot/API operative e struttura dati.
+- Colori, palette, layout, card, grafici e navigazione.
+
+Test eseguiti:
+Frontend:
+- node --check web/app.js: OK
+- node --check web/sw.js: OK
+- parsing JSON web/i18n/en.json e web/i18n/it.json: OK
+- controllo HTML struttura base: OK
+- controllo ID duplicati HTML: OK, 334 ID, 0 duplicati
+- controllo duplicati top-level screenshot: OK
+  - renderNodeToPngDataURL: 1 definizione
+  - captureFullSectionScreenshot: 1 definizione
+  - activeScreenshotElement: 1 definizione
+  - cloneLivePageForScreenshot: 1 definizione
+  - screenshotPageMetrics: 1 definizione
+  - screenshotSectionName: 1 definizione
+  - screenshotTargetName: 1 definizione
+- scheduleWinMTRTableRelayoutV1038: definito e richiamato tramite applyMTRTableLayout
+
+Backend Go:
+- go test ./...: OK
+- go vet ./...: OK
+- go test -race ./internal/core ./internal/server: OK
+- go mod verify: OK
+- build Windows x64 produzione: OK
+- build Windows x64 debug: OK
+- build Linux runtime smoke: OK
+
+Smoke runtime locale:
+- Avvio locale su 127.0.0.1 porta 18090: OK
+- /api/health: OK
+- /api/app/status con token: OK
+- /api/operations/summary con token: OK
+- API protetta /api/settings senza token: OK, HTTP 401
+- Import CSV smoke 20 righe: OK, imported=20, skipped=0
+- Host injection 127.0.0.1;whoami su add monitor: OK, bloccato con HTTP 400
+- Export inventory CSV: OK
+- Export latency CSV: OK
+- Export latency JSON: OK
+- Export latency TXT: OK
+- Report latency MD: OK
+- Screenshot PNG API con PNG valido 1x1: OK
+- 10 cicli suspend/resume: OK
+- Endpoint WinMTR targets history=1: OK
+- Presenza view principali in index.html: Dashboard/Home, Monitor/Latenze Live, Destinazioni, WinMTR, Eventi/Altro, Impostazioni: OK
+
+Smoke sicurezza LAN:
+- Avvio con --lan-plug-play senza Password Admin configurata: OK
+- Risultato atteso: fallback sicuro su 127.0.0.1
+- Server bind finale: 127.0.0.1
+- Nessuna esposizione 0.0.0.0 rilevata nel log di smoke
+
+Controlli sicurezza statici/packaging:
+- Nessun CORS aperto inutilmente rilevato nel routing statico.
+- API operative protette da token/sessione.
+- /api/settings senza token risponde 401.
+- Password/hash/salt non esposti da /api/settings senza autenticazione.
+- Host con caratteri pericolosi bloccato dal validatore host.
+- Nessuna costruzione shell diretta per l'esecuzione ping/traceroute/WinMTR core rilevata nel path auditato.
+- Screenshot: content-type JSON, limiti payload, validazione PNG e sanitizzazione path presenti.
+- Import DOCX/testo: limiti dimensione e protezioni ZIP/path traversal già presenti e preservate.
+- CSP/security headers preservati.
+- Residuo runtime/test internal/core/history/monitors/m0_history.jsonl rimosso.
+
+Nota importante toolchain Go:
+- L'ambiente di compilazione locale disponibile in questa sessione contiene solo: go version go1.23.2 linux/amd64.
+- Il tentativo di installare/scaricare un toolchain Go più recente è fallito per assenza di accesso DNS/internet dal container operativo.
+- Per trasparenza, il binario Windows generato in questo ambiente riporta ancora metadata Go: go1.23.2.
+- Non è stato falsificato il metadata del binario.
+- Quindi questa v10.0.39 corregge stabilità, sicurezza LAN, frontend, packaging e checksum, ma il requisito “binario finale non deve riportare Go 1.23.2” NON può essere dichiarato soddisfatto in questo ambiente.
+- Per una stable pubblica finale al 100%, ricompilare gli stessi sorgenti v10.0.39 con Go aggiornato/supportato su una macchina con toolchain Go recente disponibile, poi rigenerare i checksum.
+
+Conclusione audit:
+- Stabilità applicativa/source: OK come candidata v10.0.39.
+- Sicurezza LAN senza password: OK, corretta.
+- Pulizia frontend screenshot/WinMTR relayout: OK.
+- Packaging/checksum: da completare nella fase finale di ZIP.
+- Limite residuo: toolchain Go dell'ambiente, non aggirato e non falsificato.

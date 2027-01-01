@@ -1,0 +1,32 @@
+NOC Material Pro Network Suite v3.2 Helix Core UX Clean + Destination Manager Stable
+
+Base di riferimento:
+- v3.1 Helix Core Second Stable
+
+Obiettivo:
+- mantenere invariati GUI Helix Ops, grafico finale, Light/Dark mode, sidebar adattiva, right dock, pannello controlli collassabile, WinMTR, export, sicurezza locale e workflow principale;
+- ridurre la confusione nella pagina Latenze;
+- aggiungere gestione completa delle destinazioni.
+
+Modifiche funzionali:
+- aggiunta rimozione singola destinazione dal pannello controlli e dal Right Dock;
+- aggiunta selezione multipla destinazioni tramite checkbox;
+- aggiunta rimozione destinazioni selezionate;
+- aggiunta selezione destinazioni visibili;
+- aggiunta selezione/rimozione destinazioni problematiche;
+- aggiunta selezione/rimozione duplicati basati su host/IP;
+- aggiunta scelta: conserva storico oppure elimina storico durante rimozione;
+- aggiunto endpoint API batch /api/latency/monitors/delete-batch;
+- esteso endpoint delete per supportare deleteHistory.
+
+Pulizia UX:
+- aggiunta Modalità base / avanzata;
+- spostate opzioni tecniche, filtri gruppo/tag, import/export e gestione destinazioni dentro pannello richiudibile;
+- Right Dock arricchito con azioni compatte per selezione/rimozione;
+- azioni destructive con conferma esplicita e riepilogo destinazioni.
+
+Verifiche:
+- node --check web/app.js: OK
+- go test ./...: OK
+- build Windows x64 normale: OK
+- build Windows x64 debug: OK

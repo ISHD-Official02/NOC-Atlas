@@ -1,0 +1,68 @@
+=== v10.0.16 Windows NOC Command Center Dashboard Scheduler Layout And Card Proportion Fix ===
+
+Problema / opportunità rilevata
+- La v10.0.14 ha completato il polish visivo della Dashboard, ma la card grande "Stato sistema" ripeteva dati già presenti nei KPI superiori, nella barra Priorità adesso e nei grafici.
+- La Home risultava quindi ancora parzialmente ridondante.
+
+Motivo per cui si parte dalla v10.0.14
+- La v10.0.14 è la base dashboard più vicina allo screen approvato: 4 grafici, KPI superiori, barra priorità, Top 5 e azioni rapide già corretti.
+
+Obiettivo della patch
+- Rimuovere la card ridondante "Stato sistema" dalla Home.
+- Mantenere "Scheduler & ritardi" perché contiene dati tecnici utili e non duplicati.
+- Accorciare la Dashboard e ridurre le duplicazioni senza aggiungere nuove funzioni.
+
+File modificati
+- web/index.html: rimozione sezione Home "Stato sistema", aggiunta classi dashboard v10.0.15, aggiornamento versione/about.
+- web/app.js: versione frontend aggiornata e rendering "Scheduler & ritardi" riorganizzato con focus su Worker, Coda, Burst e Fairness.
+- web/style.css: nuovo blocco CSS scoped a #view-dashboard.dashboard-system-card-cleanup.
+- web/sw.js: cache v10.0.15.
+- internal/core/app.go: stringa versione.
+- README.txt, VERSION.txt, CHANGELOG.txt, CHANGELOG_v10.0.15_..., BUILD_AUDIT_v10.0.15.txt, docs/BUILD_INFO_v10.0.15.txt, checksum.
+
+Classi CSS aggiunte/modificate
+- dashboard-system-card-cleanup
+- dashboard-scheduler-focus
+- dashboard-no-system-duplicate
+- dashboard-scheduler-compact-grid / op-kv-primary / op-kv-detail scoped alla Dashboard.
+
+Funzioni JS modificate
+- renderOperationsIntelligence(): solo ordine e markup del blocco Scheduler & ritardi nella Dashboard.
+
+Cosa è stato rimosso
+- Card grande "Stato sistema" dalla Home/Dashboard.
+
+Cosa è stato rifinito
+- Layout della riga operativa dopo i grafici.
+- Scheduler & ritardi più compatto e focalizzato.
+- Target non testati / in ritardo mantiene Top 5 compatto.
+
+Cosa NON è stato toccato
+- Destinazioni, Lista destinazioni e Azioni destinazioni.
+- Live Monitor.
+- Storico / Stato.
+- Diagnostica / WinMTR.
+- Engine Status.
+- Topbar, sidebar e navigazione generale.
+- Backend/API.
+- Core ICMP, scheduler 300+ reale, Packet Loss RAW, WinMTR.
+- Storico, eventi e import/export backend.
+
+Test eseguiti
+- node --check web/app.js: OK
+- parsing HTML: OK
+- parsing JSON IT/EN: OK
+- go test ./...: OK
+- go vet ./...: OK
+- build Windows x64 produzione: OK
+- build Windows x64 debug: OK
+- runtime locale /api/health e /api/app/status: OK
+- import CSV QA 350 righe: OK
+- /api/operations/summary: OK
+- export operations report e latency CSV/JSON/TXT/inventory CSV: OK
+- verifica assenza card dashboard-system-status-compact nella Home: OK
+- verifica presenza Scheduler & ritardi e 4 grafici Dashboard: OK
+- integrità ZIP finali: OK
+
+Risultato finale
+- v10.0.16 Windows NOC Command Center Dashboard Scheduler Layout And Card Proportion Fix pronta per test reale Windows.

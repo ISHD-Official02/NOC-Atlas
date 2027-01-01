@@ -1,0 +1,17 @@
+NOC Material Pro Network Suite v10.0.4 - Build/Audit Note
+Windows NOC Command Center Sidebar Menu Bar Polish Fix
+
+Audit locale eseguibile in ambiente Linux:
+- Frontend syntax check: node --check web/app.js
+- HTML parser: python html.parser su web/index.html
+- Go unit/build checks: go test ./... e go vet ./...
+- Cross build Windows x64: GOOS=windows GOARCH=amd64 go build
+- ZIP integrity: unzip -t sui pacchetti finali
+
+Scope confermato:
+- Modifiche frontend/UI: CSS sidebar/topbar e piccolo aggiornamento UI state in app.js.
+- Nessuna modifica intenzionale al motore ICMP.
+- Nessuna modifica intenzionale allo scheduler 300+.
+- Nessuna modifica intenzionale a Packet Loss RAW.
+- Nessuna modifica intenzionale alla logica WinMTR.
+- Nessuna modifica intenzionale a storico, eventi, import/export.

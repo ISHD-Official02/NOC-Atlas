@@ -1,0 +1,13 @@
+NOC Material Pro Network Suite v10.0.85 Windows NOC Command Center Chrome Android Final One Finger Horizontal Scroll Controller Fix
+
+- Correzione architetturale del problema Chrome Android: non viene aggiunta un'altra patch sopra 10.0.84.
+- Rimossi dal percorso attivo il fallback Pointer Events v10.0.84 e la dipendenza runtime dal gate v10.0.82.
+- Unico proprietario dell'asse X su Chrome Android: controller Touch Events sullo scrollport.
+- Un solo dito orizzontale modifica direttamente scrollLeft.
+- Un solo dito verticale non viene cancellato e resta allo scrolling nativo della pagina.
+- Due o più tocchi disinnestano il controller personalizzato; nessuna gesture a due dita richiesta.
+- touch-action: pan-y pinch-zoom sullo scrollport Chrome Android.
+- preventDefault usato esclusivamente dopo lock X confermato.
+- Rimossi i selettori CSS finali v1082/v1084 per evitare doppia ownership.
+- Aggiunto ResizeObserver per riapplicare il setup quando cambia la larghezza della superficie.
+- Backend Go e motori di monitoraggio invariati.

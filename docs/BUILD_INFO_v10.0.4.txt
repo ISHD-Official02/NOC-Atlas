@@ -1,0 +1,15 @@
+NOC Material Pro Network Suite v10.0.4
+Windows NOC Command Center Sidebar Menu Bar Polish Fix
+
+Base: v10.0.3 Windows NOC Command Center Resizable Monitor Panel UI Fix.
+Tipo: micro-patch frontend/UI.
+
+Modifiche:
+- Sidebar laterale rifinita in modalità completa, compatta e nascosta.
+- Icone centrate in modalità compatta.
+- Tooltip hover in modalità compatta disattivati per evitare sovrapposizioni.
+- Topbar/contenuto riallineati con sidebar.
+- Stato sidebar persistente.
+- Ctrl+B cicla completa/compatta/nascosta.
+
+Core measurement untouched.

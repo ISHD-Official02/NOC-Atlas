@@ -1,0 +1,5 @@
+Patch v7.0.3 - Live Screenshot Exact View + Monitor Text Fix
+- Base: v7.0.2 Hybrid Ops Theme Safe Addon
+- Fix screenshot: stato scroll/virtual list preservato nel clone WYSIWYG.
+- Fix lista monitor: card più alte, testo non sovrapposto, metriche separate.
+- Scope invariato: nessuna modifica a ICMP, WinMTR, CSV, LAN, sicurezza o temi.

@@ -1,0 +1,81 @@
+NOC Atlas v1.0.0 Stable
+HTTPS-Only Transport + No Default Destinations QA Closure
+Date: 2026-09-11
+
+SCOPE
+=====
+This closure removes plaintext HTTP support definitively while preserving the v1.0.0 feature set.
+No application version bump was performed.
+
+FINAL TRANSPORT POLICY
+======================
+1. Exactly one dashboard listener is started: native HTTPS.
+2. Default HTTPS port remains 55281.
+3. No HTTP listener is started on LAN, VPN, Tailscale or 127.0.0.1 loopback.
+4. The previous HTTP-only and HTTP+HTTPS modes are not selectable in the UI and cannot be restored by legacy settings.
+5. A TLS initialization/bind error is fatal for dashboard startup; there is no plaintext fallback.
+6. LAN/VPN/Tailscale functionality is preserved through native HTTPS.
+7. Existing self-signed local certificate generation/custom cert+key support remains available.
+8. TLS minimum remains TLS 1.2.
+
+DESTINATION DATA POLICY
+=======================
+- No bundled destinations CSV.
+- No bundled pre-populated destination list.
+- Historical docs/import_examples destination sample files were removed from the release source.
+- Manual creation/import of destinations remains part of the program and was not removed.
+
+PRESERVATION REVIEW
+===================
+The exact baseline was diffed before final build. Changes are limited to HTTPS transport configuration/runtime/UI, HTTPS-oriented helper scripts/tests/documentation and removal of bundled destination examples.
+The internal/network package was not modified.
+The core screenshot implementation in web/app.js is outside the changed transport hunks; screenshot/export controls and handlers remain present.
+The WinMTR implementation was not removed or rewritten by this closure.
+Monitoring, history, import/export, Android layout/navigation, authentication/session, single-instance and other v1.0.0 functionality remain present.
+
+RUNTIME SMOKE
+=============
+Linux amd64 smoke binary built from the same current source using Go 1.27.1.
+- security-safe-mode startup: PASS
+- log: Transport mode: HTTPS only
+- HTTPS /connect: 200
+- process listening sockets: exactly one TCP listener
+- plaintext HTTP to same TLS port: rejected by TLS server with 400 and no application HTTP service
+
+STATIC / REGRESSION QA
+======================
+- gofmt: PASS
+- go vet ./...: PASS
+- go test ./...: PASS
+- go test -shuffle=on -count=10 ./...: PASS
+- go test -race ./internal/core ./internal/network ./internal/server: PASS
+- node --check web/app.js: PASS
+- node --check web/sw.js: PASS
+- stable_v100_graph_test.js: PASS
+- stable_v100_auth_transport_test.js: PASS
+- no .csv files present in current release source: PASS
+- Windows helper scripts contain no old http://, :55280 backend, HTTP+HTTPS or Solo HTTP configuration path: PASS
+
+WINDOWS BUILD QA
+================
+Toolchain: go1.27.1 linux/amd64, target windows/amd64, CGO_ENABLED=0.
+GUI public build: -trimpath -ldflags="-H=windowsgui", NON-STRIPPED.
+No packer/UPX/obfuscation/self-extractor/downloader.
+Two independent GUI builds: byte-for-byte identical: PASS.
+Two independent DEBUG builds: byte-for-byte identical: PASS.
+PE inspection: Windows 10.00 x86-64 GUI/console as expected: PASS.
+go version -m: Go 1.27.1 / windows / amd64 / CGO disabled: PASS.
+
+FINAL HASHES
+============
+NOCAtlas.exe: 69d3ce00bbc63fc3e4459cc4b6fc934feeaee00490ff2e6b4e6f1149809a0f23
+NOCAtlas_DEBUG.exe: 3bff9bb6dc867ac54464a527a5ba5e3bf2128d085512327433309683565bbe8e
+AVVIA_LAN_PRODUZIONE.cmd: 853022dd48bba7b748677426d8d3d2f27e313bd0b21ece958eb9b738238a013c
+CONFIGURA_FIREWALL_PRIVATO.cmd: fd2691098b933c2c0a33c0addffdac847c032413d97465bc4f48d8b1cd648b36
+TEST_LAN_CONNECTIVITY.cmd: af0b177d4a0dd78408196c3a0ca21ef22f10639ac8f969dad48f5071a8b7b836
+VERIFICA_PORTA_LAN.cmd: 1b8ca2ad190f480d70fdd8f206d28b33bf1c1485acb9069b8b9ec7c0d6e3bedf
+DIAGNOSTICA_LAN_SMARTPHONE.cmd: ddea157417e5ce235bdff76b231790fb3278fb7116f0d29159627b528ba62b39
+
+BUILD-ENVIRONMENT LIMIT
+=======================
+Windows-native Firewall/UAC, Windows ICMP API behavior and a real Tailscale client cannot be executed inside this Linux build environment. The release preserves those paths and provides HTTPS-only Windows helpers, but final native-device verification remains separate from the cross-build QA above.

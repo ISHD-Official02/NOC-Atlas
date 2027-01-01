@@ -1,0 +1,21 @@
+NOC Material Pro Network Suite v4.1.2 LAN Hardening Diagnostics Fix
+
+Obiettivo:
+- Rendere più semplice e verificabile l'accesso LAN da smartphone/tablet/altro PC.
+- Evitare ambiguità tra modalità locale, LAN, bind reale e access mode runtime.
+
+Fix principali:
+- Aggiunta pagina /connect non protetta da token per verificare se il browser raggiunge il server.
+- Aggiunto START_LAN_8080_FIRST_SETUP.cmd per configurare Password Admin e avviare direttamente LAN 0.0.0.0:8080.
+- Aggiunto START_LAN_8080_DEBUG.cmd per avvio forzato LAN su 8080.
+- Aggiunto ADD_FIREWALL_RULE_8080_ADMIN.cmd per creare la regola firewall TCP 8080 su rete privata.
+- Aggiunto TEST_LAN_CONNECTIVITY.cmd per mostrare IP, netstat e health locale.
+- Corretto accessMode runtime: se si avvia con --lan/--lan-8080/--bind=0.0.0.0 il middleware usa modalità LAN e non resta bloccato sulla modalità local salvata nelle impostazioni.
+- Versione aggiornata a 4.1.2-lan-hardening-diagnostics-fix.
+
+Procedura consigliata:
+1. Eseguire ADD_FIREWALL_RULE_8080_ADMIN.cmd come amministratore.
+2. Eseguire START_LAN_8080_FIRST_SETUP.cmd e impostare Password Admin.
+3. Aprire da PC: http://127.0.0.1:8080/connect
+4. Aprire da smartphone: http://IP_DEL_PC:8080/connect
+5. Se /connect si apre, aprire http://IP_DEL_PC:8080 e fare login.

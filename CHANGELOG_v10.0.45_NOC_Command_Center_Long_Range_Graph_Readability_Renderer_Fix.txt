@@ -1,0 +1,27 @@
+v10.0.45 Windows NOC Command Center Long Range Graph Readability Renderer Fix
+
+Modifiche v10.0.45:
+- micro-patch solo grafico/frontend per 24h, 7d e 30d;
+- introdotta modalita riepilogo temporale per range lunghi;
+- downsampling adattivo in base alla larghezza reale del canvas e al profilo mobile/desktop;
+- aggregazione in bucket temporali con media/min/max/ultimo valore valido, conteggio campioni ed eventi bucket;
+- ridotta la densita visiva della linea su 24h/7d/30d senza perdita dei dati originali;
+- ultimo marker verde e ultimo campione reale preservati;
+- footer grafico aggiornato con Modalita: dettagliata / riepilogo temporale;
+- migliorata la leggibilita del footer su Android senza cambiare tema o layout globale.
+
+Non modificati:
+- core ICMP;
+- Packet Loss RAW;
+- jitter;
+- scheduler;
+- WinMTR;
+- Dashboard;
+- Destinazioni;
+- import/export;
+- sospensione/ripresa target;
+- eventi;
+- sicurezza LAN/admin/read-only;
+- metadati EXE;
+- validazione screenshot PNG;
+- screenshot WYSIWYG, salvo compatibilita visuale del grafico aggiornato.

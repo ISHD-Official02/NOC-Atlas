@@ -1,0 +1,15 @@
+NOC Material Pro Network Suite v6.0.1 Windows Live Latency + WinMTR 200+ Targets Performance Optimization
+
+Base: v6.0.0 Definitive Clean Core + Full Bug Audit Edition.
+
+Questa release non cambia GUI, grafici o funzioni approvate. Introduce ottimizzazioni interne per scenari con 200+ destinazioni:
+- scheduler ICMP con avvio monitor distribuito;
+- refresh frontend adattivo;
+- uso di latency changes incrementale dopo fetch completo;
+- riduzione fetch dashboard/eventi non necessari;
+- profilo Large Scale / 200+ Targets;
+- ottimizzazione cache rendering WinMTR target list e hop rows;
+- endpoint /api/performance/diagnostics;
+- audit e report performance v6.0.1.
+
+Mantenuti: ICMP reale, Dashboard Access, /connect, NOC Wall, Events, Reports, Settings, Diagnostica app, WinMTR, Route Intelligence, script .cmd e struttura Windows portable.

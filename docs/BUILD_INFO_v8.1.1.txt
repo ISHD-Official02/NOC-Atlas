@@ -1,0 +1,18 @@
+NOC Material Pro Network Suite
+Versione: v8.1.1 Windows Security Hardening And Bug Audit Fix
+Base: v8.1.0 Windows Operations Intelligence 300Plus Edition
+Build date: 2026-07-16T09:22:26Z
+
+Test eseguiti:
+- node --check web/app.js: OK
+- node --check web/sw.js: OK
+- go test ./...: OK
+- go vet ./...: OK
+- go test -race ./...: OK
+- GOOS=windows GOARCH=amd64 go build GUI: OK
+- GOOS=windows GOARCH=amd64 go build DEBUG: OK
+- file PE Windows x64: OK
+
+SHA256 eseguibili:
+f732fa40fe59a7c552347d2c62c498026cd7cefc973baac3f93e191eee5ffb9a  NOCMaterialPro.exe
+b9206ac674036034b4f719b2c26d92baabc2b2c96e0e9dec848d3d1827bea5c4  NOCMaterialPro_DEBUG.exe

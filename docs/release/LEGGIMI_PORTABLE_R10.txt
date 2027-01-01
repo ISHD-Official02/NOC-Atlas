@@ -1,0 +1,31 @@
+NOC Atlas v1.0.0 Stable Portable Windows x64 — Responsive Capture r10
+Data: 30/11/2026 | Candidata integrata da collaudare su Windows/Android reali.
+
+AVVIO E AGGIORNAMENTO SICURO
+1. Chiudere NOC Atlas r9 e verificare che il processo sia terminato.
+2. Conservare una copia completa della cartella r9, inclusa data (storico, certificati, impostazioni).
+3. Estrarre il nuovo ZIP in una NUOVA cartella, senza sovrascrivere la r9.
+4. Eseguire tools\VERIFY_SHA256.cmd prima di copiare i dati; la cartella data e' vuota nel pacchetto.
+5. Copiare data dalla vecchia installazione alla nuova a programma arrestato.
+6. Avviare AVVIA_LOCALE.cmd oppure AVVIA_LAN_PRODUZIONE.cmd. Una sola istanza.
+7. Verificare HTTPS, Live/Hover, ICMP, WinMTR, screenshot e GUI smartphone/tablet.
+8. Chiudere le schede della vecchia GUI, riaprire e ricaricare per acquisire la revisione r10. Su desktop Ctrl+F5 se necessario. Non cancellare indiscriminatamente i dati del browser.
+9. Solo dopo un collaudo soddisfacente adottare la nuova cartella. Per rollback chiudere la candidata e riavviare la r9 dalla cartella originale. Non sovrascrivere lo storico r9 con quello di prova.
+
+STRUTTURA INVARIATA
+- data: dati runtime; non cancellare quelli esistenti.
+- docs: guide, changelog, licenze e rapporti, anche storici.
+- tools: strumenti CMD originali.
+- SHA256SUMS.txt: hash dei file distribuiti, esclusi il manifest stesso e data runtime.
+- NOCAtlas.exe: Windows x64 portable, nessuna console o installazione. Versione 1.0.0 Stable.
+
+NOVITA R10
+- Classificazione touch Android anche in modalita sito desktop; scrolling documento e riallineamento shell alla rotazione.
+- Screenshot: stili tipografici calcolati e geometria schede originali, riproduzione CSSOM, gestione valori lunghi nella copia di esportazione.
+- Screenshot: limite di 36 milioni di pixel per decoder e canvas, rilascio risorse, nessun resize sintetico.
+- Renderer Atlas Signal Master, CSS live, tutti i sorgenti Go e motori ICMP/WinMTR invariati.
+- Revisione cache delle risorse frontend aggiornata; versione ufficiale invariata.
+- Chromium in emulazione: scrolling e tap superati; su Chrome/Edge/Samsung Internet Android reali verifica obbligatoria. Nessuna certificazione di burn-in Windows o iOS/iPadOS.
+
+Report: docs/qa/Responsive_Capture_r10_2026-11-30/REPORT_R10.md
+SHA256(NOCAtlas.exe): 27e6074ed5f373adbfaba74fe667e7dc3a0fb8583463c409429b0edc33e95a68

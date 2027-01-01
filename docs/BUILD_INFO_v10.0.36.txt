@@ -1,0 +1,13 @@
+BUILD INFO - v10.0.38 Windows NOC Command Center WinMTR Table And Chrome Android Scroll Fix
+
+Base: v10.0.35 Android Screenshot Simplification And Header Fit Fix.
+Patch: Screenshot WYSIWYG Full Capture Fix.
+
+Screenshot completo:
+- resta a click singolo;
+- cattura WYSIWYG della GUI interna del programma;
+- include topbar/header/pill NOC Command Center, bottom navigation mobile e contenuti visibili dell'app;
+- non cattura barra indirizzi browser, status bar Android, navbar Android o UI del sistema operativo perché esterni al DOM dell'app;
+- mantiene width lock, crop ragionevole, filename automatico, grafici/canvas non tagliati e try/finally.
+
+QA: vedere BUILD_AUDIT_v10.0.38.txt.

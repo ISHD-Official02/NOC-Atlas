@@ -1,0 +1,9 @@
+NOC Material Pro Network Suite v10.0.86 Windows NOC Command Center Chrome Android Native One Finger Scroll Restoration Fix
+
+- Correzione root-cause dello scroll orizzontale WinMTR su Chrome Android.
+- Confronto con la v10.0.45: ripristinata la ownership nativa del gesto tramite overflow-x:auto + touch-action:pan-x pan-y.
+- Rimosso il controller Touch Events v10.0.85 e la precedente catena custom Pointer/Touch per l'asse X.
+- Nessun preventDefault e nessuna scrittura manuale di scrollLeft per WinMTR.
+- Un dito orizzontale viene gestito direttamente dal browser; il verticale resta scroll pagina nativo.
+- Tabella WinMTR reale mantenuta anche su smartphone Android; nessun ritorno obbligatorio alle card.
+- Backend e motori di monitoraggio invariati.

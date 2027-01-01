@@ -1,0 +1,11 @@
+Se Windows mostra "Impossibile aprire i file":
+
+1. Tasto destro sullo ZIP prima di estrarlo.
+2. Proprietà.
+3. Spunta Sblocca / Annulla blocco, se presente.
+4. Applica e OK.
+5. Estrai di nuovo lo ZIP in una cartella locale, ad esempio C:\NOCMaterialPro\.
+6. Avvia START_NORMAL.cmd o l'eseguibile principale.
+
+Alternativa PowerShell nella cartella estratta:
+Get-ChildItem -Recurse | Unblock-File

@@ -1,0 +1,12 @@
+NOC Material Pro Network Suite v2.2 Sentinel Command Pro Stable
+
+Implementazione GUI basata sullo screen demo Sentinel Command UI fornito dall'utente.
+
+Interventi principali:
+- Layout Latency Monitor riallineato al mockup: topbar tecnica, card metriche, chart centrale, Monitor List e Event Timeline a destra.
+- Pannello operativo trasformato in drawer per non appesantire la vista principale.
+- Card metriche e legenda grafico rinominate in stile professionale.
+- CSS Sentinel Command Pro aggiunto in override senza rimuovere le funzionalità complete.
+- Versione frontend/backend aggiornata a v2.2.0-complete-sentinel-command-pro-stable.
+
+Nota: il backend resta quello completo Security Stable, non la preview minimale.

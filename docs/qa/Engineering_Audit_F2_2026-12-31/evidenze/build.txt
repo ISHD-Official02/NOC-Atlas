@@ -1,0 +1,30 @@
+go build ripetuto in due cartelle e cache diverse
+5b45aad647372e48cc39209239051e543ddcc2306fdc82590ce0f06df69847af  rel/b1/NOCAtlas.exe
+c19bb0fa32f166b9efc4ab07ad686c5118eb63d141a22a7beeb4f2e37e3e61c6  rel/b1/NOCAtlas_DEBUG.exe
+5b45aad647372e48cc39209239051e543ddcc2306fdc82590ce0f06df69847af  rel/b2/NOCAtlas.exe
+c19bb0fa32f166b9efc4ab07ad686c5118eb63d141a22a7beeb4f2e37e3e61c6  rel/b2/NOCAtlas_DEBUG.exe
+NOCAtlas.exe 15586816 byte 5b45aad647372e48cc39209239051e543ddcc2306fdc82590ce0f06df69847af
+  formato PE32+ macchina AMD64 sottosistema Windows GUI timestamp 0 
+  ASLR True DEP True HighEntropyVA True 
+  firma Authenticode assente 
+  DLL importate ['kernel32.dll'] 
+  UPX False 
+  FileVersion 1.0.0.0 True
+NOCAtlas_DEBUG.exe 15586816 byte c19bb0fa32f166b9efc4ab07ad686c5118eb63d141a22a7beeb4f2e37e3e61c6
+  formato PE32+ macchina AMD64 sottosistema console timestamp 0 
+  ASLR True DEP True HighEntropyVA True 
+  firma Authenticode assente 
+  DLL importate ['kernel32.dll'] 
+  UPX False 
+  FileVersion 1.0.0.0 True
+rel/b1/NOCAtlas.exe: go1.27.5
+	path	nocmaterialpro.local/suite
+	mod	nocmaterialpro.local/suite	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=windows
+	build	GOAMD64=v1
+Baseline ricompilata: c9eb5bacc767cf79f354a4489db76f6595947292eceaaff1f2077abe0eb83272

@@ -1,0 +1,22 @@
+NOC Material Pro Network Suite
+Patch: v2.4.0 Nebula Sentinel Performance Clear
+
+Obiettivo:
+- mantenere la GUI Nebula Sentinel scelta dall'utente;
+- renderla meno scura e più leggibile;
+- ridurre il carico grafico e i redraw troppo frequenti;
+- migliorare la fluidità con molti monitor.
+
+Interventi principali:
+- palette Nebula Clear Dark: superfici più chiare, bordi più leggibili, meno nero assoluto;
+- ridotti blur/backdrop-filter/glow/box-shadow pesanti;
+- default grafici con animazione ridotta;
+- refresh UI effettivo minimo 1000 ms in Balanced/Performance Clear;
+- fetch monitor principale alleggerito usando endpoint light senza storico completo per tutti gli host;
+- storico dettagli monitor caricato con throttling e cache temporale;
+- WinMTR overview non ridisegnato quando la vista MTR non è attiva;
+- sparkline ridotte con cadenza più bassa;
+- default backend: MaxConcurrentPings 24, UIRefreshMs 1000, GraphPoints 220, MaxConcurrentMTR 3.
+
+Nota:
+- Lo stile rimane Nebula Sentinel, ma in modalità Performance Clear.

@@ -1,0 +1,90 @@
+=== v10.0.10 Windows NOC Command Center Destinations Full Height List Layout Fix ===
+
+Tipo patch:
+Micro-patch frontend/UI layout-only, limitata alla pagina Destinazioni.
+
+Obiettivo:
+Correggere il comportamento della pagina Destinazioni in cui il pannello "Lista destinazioni" non sfruttava tutto lo spazio verticale disponibile. Con 200/300+ destinazioni, la lista mostrava poche righe e lasciava spazio residuo inutilizzato nella sezione destra.
+
+Problema rilevato:
+Nella v10.0.9 lo stato Engine Status risultava corretto e stabile, ma il layout della pagina Destinazioni conservava un'altezza effettiva non allineata con lo spazio disponibile della sezione. Il pannello destro aveva vincoli CSS precedenti che impedivano alla lista di espandersi fino alla parte bassa utile della pagina.
+
+Causa probabile:
+Il pannello "Lista destinazioni" usava un'altezza CSS indipendente dal contenuto/pannello azioni della stessa pagina. La lista interna era già predisposta per lo scroll, ma il contenitore padre non riceveva un'altezza coerente con lo spazio realmente disponibile nella pagina Destinazioni.
+
+File modificati:
+- web/style.css
+- web/app.js
+- web/index.html
+- web/sw.js
+- web/i18n/it.json
+- web/i18n/en.json
+- internal/core/app.go (solo stringa versione)
+- VERSION.txt
+- README.txt
+- CHANGELOG.txt
+- docs/BUILD_INFO.txt
+- docs/BUILD_INFO_v10.0.10.txt
+- BUILD_AUDIT_v10.0.10.txt
+
+Classi CSS modificate/aggiunte:
+- #view-destinations
+- .destination-manager-layout
+- .destination-list-panel
+- #destinationsManagerList.destinations-manager-list
+- .destination-manager-footer
+
+Funzioni JS modificate/aggiunte:
+- fitDestinationsFullHeightList()
+- scheduleDestinationsFullHeightListFit()
+- renderDestinationsPage() richiama il ricalcolo layout solo per Destinazioni.
+- listener resize limitato alla pagina Destinazioni.
+
+Cosa è stato corretto:
+- La Lista destinazioni ora riceve un'altezza dinamica dedicata tramite variabile CSS locale alla pagina Destinazioni.
+- L'altezza viene calcolata in base allo spazio viewport disponibile e all'altezza reale del pannello azioni della pagina Destinazioni.
+- La lista interna usa flex/scroll e occupa lo spazio residuo prima della barra riepilogo.
+- La barra riepilogo rimane compatta e leggibile in basso al pannello.
+- Con 200/300+ destinazioni vengono mostrate più righe prima dello scroll.
+- Il grande vuoto inutilizzato sotto la sezione destra viene eliminato.
+
+Cosa NON è stato toccato:
+- Live Monitor
+- Storico / Stato
+- Diagnostica / WinMTR
+- Engine Status v10.0.9
+- Topbar
+- Sidebar
+- Navigazione generale
+- Grafico latenze
+- Dashboard
+- Eventi
+- Storico misurazioni
+- Import/export backend
+- API backend
+- Core ICMP
+- Scheduler 300+
+- Packet Loss RAW
+- WinMTR
+- Logiche di misura
+- Logiche backend consolidate
+- Formato CSV
+- Compatibilità Windows x64
+
+QA eseguito:
+- node --check web/app.js
+- parsing HTML
+- parsing JSON IT/EN
+- go test ./...
+- go vet ./...
+- build Windows x64 produzione
+- build Windows x64 debug
+- controllo selettivo differenze rispetto a v10.0.9
+- verifica che le modifiche runtime siano limitate a Destinazioni e versione/cache
+- test layout headless inline con 321 destinazioni simulate
+- verifica lista scrollabile con 300+ destinazioni
+- verifica barra riepilogo leggibile e ancorata sotto la lista
+- verifica che Engine Status non sia stato modificato funzionalmente
+
+Risultato finale:
+v10.0.10 Windows NOC Command Center Destinations Full Height List Layout Fix corregge esclusivamente l'utilizzo dello spazio verticale nella pagina Destinazioni. La patch conserva la correzione Engine Status della v10.0.9 e non modifica il motore stabile del programma.

@@ -1,0 +1,30 @@
+BUILD AUDIT - v10.0.34 Windows NOC Command Center Android Screenshot And Mobile Visual Final Lock
+
+Base:
+- v10.0.33 Windows NOC Command Center Mobile Screenshot Export Polish
+
+Scope:
+- Solo frontend/UI screenshot/export e micro visual QA mobile.
+- Nessuna modifica funzionale a backend, API, scheduler, ICMP, Packet Loss RAW, WinMTR engine, storico, eventi o import/export dati.
+
+File modificati principali:
+- web/app.js
+- web/style.css
+- web/index.html
+- web/sw.js
+- VERSION.txt
+- README.txt
+- CHANGELOG.txt
+
+Controlli previsti/eseguiti:
+- node --check web/app.js
+- parsing HTML
+- parsing JSON web/i18n
+- controllo CSS braces
+- go test ./...
+- go vet ./...
+- build Windows x64 produzione/debug
+- runtime locale + API smoke
+- screenshot save API smoke PNG
+- import/export smoke
+- zip integrity

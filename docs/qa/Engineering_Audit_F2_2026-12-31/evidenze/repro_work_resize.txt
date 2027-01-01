@@ -1,0 +1,2 @@
+work prima ['100 / 100', '200 / 200', '0', '33,6 ms', '0', '100,0% attivi'] 
+   dopo ridimensionamento ['100 / 100', '200 / 200', '0', '33,6 ms', '0', '100,0% attivi'] PASS

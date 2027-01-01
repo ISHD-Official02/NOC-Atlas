@@ -1,0 +1,51 @@
+BUILD AUDIT - v10.0.88 Windows NOC Command Center Chrome Android Stable One Finger Live Table Scroll Fix
+
+SEGNALAZIONE REALE
+- v10.0.87: scroll orizzontale a un dito operativo per alcuni secondi, poi non più operativo su Chrome Android reale.
+
+ANALISI TEMPORALE
+- refresh UI minimo: ~1200 ms in profilo normale;
+- nella vista WinMTR refreshAll() richiama renderMTRTargets() -> renderSelectedMTR();
+- quando cambiano Sent/Recv/latenze, la versione precedente sostituiva completamente #mtrRows tramite innerHTML;
+- renderSelectedMTR() chiamava inoltre applyMTRTableLayout();
+- applyMTRTableLayout() modificava max-height inline e attivava winmtr-relayout-v1038 per 220 ms;
+- la v10.0.45 in portrait non esponeva la tabella larga ma le card, quindi questo caso live-table portrait non era realmente coperto dalla vecchia versione funzionante.
+
+ROOT CAUSE HARDENING
+La superficie nativa scrollabile veniva mantenuta a livello CSS, ma il contenuto e il layout sottostante continuavano a essere invalidati ciclicamente durante l'uso. v10.0.88 stabilizza la superficie anziché tentare di sostituire lo scrolling del browser.
+
+GESTURE OWNERSHIP
+- Chrome Android resta proprietario di pan-x/pan-y;
+- nessun preventDefault nel nuovo percorso;
+- nessun calcolo dx/dy;
+- nessun pointer capture;
+- nessuna scrittura scrollLeft per trascinare;
+- touchstart/touchend/touchcancel/scroll sono passive e servono soltanto a sospendere il rendering live durante touch/momentum.
+
+LIVE TABLE
+- le righe tr sono keyed per hop e vengono riutilizzate;
+- le celle vengono aggiornate in-place soltanto se il valore cambia;
+- le righe non vengono eliminate/ricreate durante una gesture;
+- durante touch o scroll recente il refresh tabellare viene marcato dirty e rinviato;
+- al termine dell'inerzia i dati correnti vengono applicati;
+- scrollLeft viene conservato soltanto durante il reconciliation post-gesture, mai per simulare la gesture.
+
+LAYOUT
+- nessun toggle winmtr-relayout-v1038 sul percorso Chrome Android live;
+- nessuna mutazione max-height inline del wrapper sul percorso Chrome Android mobile;
+- overflow-x:auto;
+- overflow-y:hidden;
+- touch-action:pan-x pan-y;
+- tabella mobile a larghezza stabile 1360 px;
+- mobile cards non ricostruite quando nascoste su Chrome Android.
+
+TEST TEMPORALE TOUCH / LIVE UPDATE
+- test controllato Chromium Android con update dati ogni 100 ms;
+- scrollLeft: 0 -> 384 px al primo swipe a un dito;
+- dopo ~3 s: 384 -> 748 px;
+- dopo ~8 s: 748 -> 1000 px;
+- swipe inverso: 1000 -> 632 px;
+- identita' della prima riga DOM preservata attraverso i cicli;
+- verticale: pagina 0 -> 147 px con scrollLeft invariato;
+- rendering sospeso mentre touchActive=true e riconciliato dopo touchend/idle;
+- esito controllato: PASS.

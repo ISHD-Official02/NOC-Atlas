@@ -1,0 +1,22 @@
+NOC Material Pro Network Suite
+Versione: 8.2.0-windows-definitive-measurement-reliability-clean-runtime-stable-edition
+Build time: 2026-07-16 11:07:01
+
+Test eseguiti:
+- node --check web/app.js: OK
+- node --check web/sw.js: OK
+- go test ./...: OK
+- go vet ./...: OK
+- go test -race ./...: OK
+- build Windows x64 GUI: OK
+- build Windows x64 DEBUG: OK
+- verifica PE Windows x64: OK
+
+Output:
+- NOCMaterialPro_NetworkSuite_v8.2.0_Windows_Definitive_Measurement_Reliability_Clean_Runtime_Stable_Edition_Source.zip
+- NOCMaterialPro_NetworkSuite_v8.2.0_Windows_Definitive_Measurement_Reliability_Clean_Runtime_Stable_Edition_WIN_x64_EXE_ONLY.zip
+
+SHA256 EXE:
+8b2df49ded3103ea01c9e9e809f1f7ab9a5c016e2b8a3bdcb13bd1083bdf6fd0  NOCMaterialPro.exe
+7322aa5029aedb3e7304648f190587fb5d36ded6396393542823e818cc21ca83  NOCMaterialPro_DEBUG.exe
+

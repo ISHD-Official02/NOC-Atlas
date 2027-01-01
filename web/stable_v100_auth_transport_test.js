@@ -1,0 +1,40 @@
+'use strict';
+const fs = require('fs');
+const path = require('path');
+function read(p){ return fs.readFileSync(path.join(__dirname, '..', p), 'utf8'); }
+function assert(ok,msg){ if(!ok){ throw new Error(msg); } }
+const main = read('main.go');
+const src = fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+const core = read('internal/core/app.go');
+assert(main.includes('transportMode := "https"'), 'HTTPS-only startup mode missing');
+assert(main.includes('httpsServer.ServeTLS(httpsLn, tlsCertFile, tlsKeyFile)'), 'native HTTPS listener missing');
+assert(main.includes('TLSConfig:         &tls.Config{MinVersion: tls.VersionTLS12}'), 'TLS minimum version guard missing');
+assert(!main.includes('httpServer.Serve('), 'plaintext HTTP server must not be started');
+assert(!main.includes('httpsOnlyLoopbackGateway('), 'legacy loopback HTTP gateway must be removed');
+assert(!main.includes('func listenDashboard('), 'legacy HTTP listener helper must be removed');
+assert(core.includes('ns.DashboardTransportMode = "https"'), 'settings must force HTTPS');
+assert(core.includes('ns.DashboardPort = 0'), 'legacy HTTP port must be retired');
+assert(src.includes("dashboardTransportMode: 'https'"), 'frontend must persist HTTPS-only mode');
+assert(src.includes('dashboardHttpsEnabled: true'), 'frontend must keep HTTPS enabled');
+const retiredDualValue = 'value="http' + '_https"';
+assert(!html.includes(retiredDualValue), 'dual transport option must be removed');
+const retiredHTTPValue = 'value="ht' + 'tp">';
+assert(!html.includes(retiredHTTPValue), 'HTTP-only option must be removed');
+assert(!html.includes('id="setDashboardPort"'), 'HTTP port control must be removed');
+
+assert(html.includes('id="setDashboardProtocol"'), 'HTTPS-only protocol control missing');
+assert(html.includes('<option value="https" selected>Solo HTTPS · predefinito</option>'), 'single HTTPS protocol option missing');
+assert(html.includes('/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213-audit-20261231'), 'app.js cache-buster missing');
+assert(html.includes('/style.css?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213-audit-20261231'), 'style.css cache-buster missing');
+assert(core.includes('ensureBaselineDataFiles()'), 'first-run runtime data scaffold missing');
+const retiredDualLabel = 'HTTP' + ' + HTTPS';
+assert(!html.includes(retiredDualLabel), 'dual transport label must not appear in the active dashboard UI');
+const retiredHTTPOnlyLabel = 'Solo ' + 'HTTP · legacy/compatibilità';
+assert(!html.includes(retiredHTTPOnlyLabel), 'HTTP-only legacy label must not appear in the active dashboard UI');
+const sw = fs.readFileSync(path.join(__dirname, 'sw.js'), 'utf8');
+assert(sw.includes("noc-atlas-1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213-audit-20261231"), 'frontend cache namespace must be refreshed');
+assert(src.includes("/sw.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213-audit-20261231"), 'service worker registration cache-buster missing');
+assert(!src.includes("downloadSavedScreenshotLocally(resp)"), 'browser duplicate screenshot download must stay disabled');
+assert(src.includes("post('/api/screenshots/save'"), 'program-folder screenshot persistence missing');
+console.log('NOC Atlas v1.0.0 HTTPS-only auth transport regression checks: PASS');

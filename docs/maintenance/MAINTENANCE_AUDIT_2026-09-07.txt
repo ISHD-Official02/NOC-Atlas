@@ -1,0 +1,88 @@
+NOC Atlas v1.0.0 Stable - Maintenance hardening and Stop Generation Safety audit
+Date: 2026-09-07
+Application version: 1.0.0-stable (UNCHANGED)
+
+Scope
+-----
+This package remains NOC Atlas v1.0.0 Stable. The maintenance work started from the verified
+v1.0.0 Stable packages and was intentionally kept surgical. The application version was not
+changed.
+
+Repository / packaging hardening already applied
+-----------------------------------------------
+- first-setup LAN password no longer passes through cmd.exe delayed expansion;
+- LICENSE, SECURITY.md, CONTRIBUTING.md, .gitignore, REPOSITORY_GUIDE.md,
+  TOOLCHAIN_POLICY.md, BUILD_WINDOWS_X64.cmd and GitHub Actions CI added to Source;
+- THIRD_PARTY_LICENSES.txt aligned to NOC Atlas branding and included in EXE_ONLY;
+- DEBUG build command restored to `go build -trimpath` without -s/-w;
+- CI includes gofmt, go vet, normal tests, shuffled tests, race detector, JavaScript checks
+  and Windows cross-build gates;
+- historical documentation was preserved.
+
+Stop Generation Safety correction
+---------------------------------
+A deeper independent audit reproduced a real edge case already present in the original Stable:
+a ping that was already in-flight immediately before StopLatency(), or before StopMonitor()
+stopped the last running target, could complete after Stop while its scheduler generation was
+still considered current. A local CANCELLED/no-sample result could therefore move a monitor
+from PAUSED to WARNING and append post-stop history. Packet Loss RAW and measured downtime were
+not inflated, but the post-stop state/history boundary was not strict enough.
+
+The correction is intentionally minimal:
+- StopLatency() now increments schedulerGeneration after cancelling the scheduler;
+- StopMonitor() increments schedulerGeneration when the stopped target was the last running one;
+- no ICMP send/receive classification, Packet Loss RAW formula, WinMTR logic, history aggregation,
+  frontend, Android layout or authentication semantics were changed.
+
+Regression tests
+----------------
+Added: internal/core/stop_generation_v100_test.go
+- TestStableV100GlobalStopInvalidatesInFlightGeneration
+- TestStableV100LastMonitorStopInvalidatesInFlightGeneration
+
+Before the source correction, both tests failed deterministically because schedulerGeneration
+remained unchanged. After the correction both pass and a late result is discarded as stale.
+Dedicated repeated run: 100/100 PASS.
+
+Validation executed after the runtime correction
+------------------------------------------------
+- VERSION.txt: exactly 1.0.0-stable.
+- runtime constant core.Version: exactly 1.0.0-stable.
+- gofmt check on all Go files: PASS.
+- go vet ./...: PASS.
+- go test -count=1 ./...: PASS.
+- go test -race -count=1 ./...: PASS.
+- 10 independent go test -shuffle=on -count=1 cycles: 10/10 PASS.
+- targeted Stop Generation Safety tests, count=100: 100/100 PASS.
+- node --check web/app.js: PASS.
+- node --check web/sw.js: PASS.
+- node web/stable_v100_graph_test.js: PASS.
+- Linux smoke test of the rebuilt source: /api/health HTTP 200; protected API without token
+  HTTP 401; protected API with valid token HTTP 200; reported version 1.0.0-stable.
+- Windows amd64 GUI and DEBUG cross-build with CGO disabled: PASS.
+
+Bundled Windows binaries
+------------------------
+The bundled binaries were rebuilt from the corrected source with Go 1.23.2, the same compiler
+line used by the original Stable. This avoids mixing the Stop safety correction with a toolchain
+upgrade in the same maintenance step. They are therefore intentionally NOT byte-identical to the
+pre-fix Stable binaries.
+
+NOCAtlas.exe SHA-256:
+d904c55e0876276cf5019ed4299f87f12f4ca6952f323a40726f2effcbfaa81f
+
+NOCAtlas_DEBUG.exe SHA-256:
+83551f48e0ac87d874d9ab38df5f8a1a3404aad1cb4464e724f78a9a8ba54dac
+
+Toolchain policy
+----------------
+The future controlled toolchain validation target remains Go 1.27.1. This package is not
+described as a Go 1.27.1 build. A future Go 1.27.1 rebuild must pass the full regression/race
+and real Windows 10/11 validation process while keeping the application version 1.0.0-stable
+unless the maintainer explicitly decides otherwise.
+
+Known validation boundary
+-------------------------
+The current environment can cross-build Windows PE binaries but cannot execute native Windows
+ICMP APIs. Final real-device validation on Windows 10/11, including ICMP/ICMPv6, WinMTR, LAN and
+long-running soak behaviour, remains the physical platform acceptance test.

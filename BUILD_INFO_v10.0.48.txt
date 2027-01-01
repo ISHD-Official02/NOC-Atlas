@@ -1,0 +1,19 @@
+BUILD INFO - v10.0.48 Windows NOC Command Center Unused Right Dock Topbar Button Removal
+
+Versione runtime:
+10.0.48-windows-noc-command-center-unused-right-dock-topbar-button-removal
+
+Base di partenza:
+v10.0.47 Windows NOC Command Center Resizable Sidebar And Content Width Layout Fix
+
+Pacchetti generati:
+- NOCMaterialPro_NetworkSuite_v10.0.48_Windows_NOC_Command_Center_Unused_Right_Dock_Topbar_Button_Removal_Source.zip
+- NOCMaterialPro_NetworkSuite_v10.0.48_Windows_NOC_Command_Center_Unused_Right_Dock_Topbar_Button_Removal_WIN_x64_EXE_ONLY.zip
+
+Scopo:
+Micro-patch frontend conservativa: rimozione del pulsante topbar inutilizzato del pannello destro Monitor/Eventi, senza rimuovere il pannello destro e senza toccare core ICMP, scheduler, WinMTR, storico o sicurezza.
+
+Note funzionali:
+- Il pannello destro Monitor/Eventi resta disponibile nella pagina Live Monitor.
+- Il controllo interno del pannello e Ctrl+E restano attivi.
+- La topbar risulta più pulita e con meno elementi non utilizzati.

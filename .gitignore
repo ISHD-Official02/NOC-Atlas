@@ -1,0 +1,44 @@
+# NOC Atlas runtime data
+/data/
+/exports/
+/reports/runtime/
+*.log
+*.log.*
+*.tmp
+*.temp
+*.bak
+*.corrupt.*
+
+# Local/private settings and generated state
+settings.json
+monitors.json
+mtr_targets.json
+events.json
+*.local.json
+.env
+.env.*
+
+# Build outputs
+*.exe
+*.test
+*.out
+coverage*.txt
+coverage*.html
+/dist/
+/build/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Go workspace/cache helpers
+go.work
+go.work.sum
+
+# Node/editor temporary files
+node_modules/
+*.swp
+*~

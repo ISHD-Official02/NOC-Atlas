@@ -1,0 +1,38 @@
+BUILD AUDIT - v10.0.86 Windows NOC Command Center Chrome Android Native One Finger Scroll Restoration Fix
+
+OBIETTIVO
+Correggere la regressione dello scroll orizzontale a un dito su Chrome Android senza aggiungere un nuovo controller gesture.
+
+CORREZIONE ARCHITETTURALE v10.0.86
+- ripristinato il browser-native pan-x/pan-y della v10.0.45 sul wrapper WinMTR;
+- rimossi dal percorso attivo i controller Touch/Pointer Events delle v10.0.83-v10.0.85;
+- assenti listener touchstart/touchmove/touchend/touchcancel dedicati allo scroll WinMTR;
+- assente preventDefault nello scroll WinMTR;
+- assenti scritture manuali di scrollLeft nel controller WinMTR;
+- touch-action finale del wrapper: pan-x pan-y;
+- overflow-x finale del wrapper: auto;
+- tabella reale forzata visibile anche sotto 768 px su Android;
+- card WinMTR nascoste nel percorso Android nativo.
+
+SCOPE
+Frontend Android/WinMTR soltanto. Backend Go, ICMP/ICMPv6, scheduler, storico, grafici, LAN, sicurezza e screenshot invariati.
+
+VERSIONING
+- versione tecnica embedded: 10.0.86-windows-chrome-android-native-one-finger-scroll-restoration-fix;
+- FileVersion/ProductVersion Windows: 10.0.86.0.
+
+BROWSER TEST
+- Chromium Android touch emulation: scrollLeft 0 -> 517 px con un solo touch point;
+- touch-action calcolato: pan-x pan-y;
+- overflow-x calcolato: auto;
+- controller touch custom assente.
+
+VALIDAZIONI BUILD
+- node --check web/app.js: OK
+- node --check web/sw.js: OK
+- JSON IT/EN/manifest: OK
+- go test ./...: OK
+- go vet ./...: OK
+- build Windows x64 GUI: OK
+- build Windows x64 DEBUG: OK
+- FileVersion/ProductVersion embedded: 10.0.86.0

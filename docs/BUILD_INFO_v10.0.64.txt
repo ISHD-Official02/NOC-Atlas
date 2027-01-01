@@ -1,0 +1,32 @@
+BUILD INFO - v10.0.64 Windows NOC Command Center Android Topbar WinMTR Landscape And Device Classifier Final Fix
+
+Versione:
+10.0.64-windows-android-topbar-winmtr-landscape-and-device-classifier-final-fix
+
+Base di partenza:
+v10.0.63 Windows NOC Command Center Android Responsive State Persistence And CSS Layer Cleanup Fix
+
+Scopo:
+Hotfix frontend Android conservativa per rifinire definitivamente topbar mobile, WinMTR landscape e classificazione smartphone/tablet.
+
+Modifiche principali:
+- topbar Android mobile non più forzata in nowrap con overflow hidden;
+- controlli topbar raggiungibili tramite wrap controllato, senza scroll orizzontale globale;
+- WinMTR in modalità card anche su smartphone Android landscape >767 px;
+- nuovo classifier per distinguere telefono Android da tablet Android;
+- nuove classi finali android-responsive-final-v1064, android-phone-landscape-v1064, android-tablet-nav-v1064 e winmtr-mobile-card-v1064;
+- tablet Android con sidebar/tablet layout e bottom navigation disattivata;
+- invariati backend, IPv6, WinMTR IPv6, LAN, screenshot, scheduler e GUI desktop.
+
+Verifiche:
+- node --check web/app.js
+- validazione JSON manifest
+- CSS braces balanced
+- gofmt
+- go test ./...
+- build Windows amd64 GUI/DEBUG
+- smoke test HTTP locale /api/health e /connect
+- checksum e ZIP integrity
+
+Nota:
+Il rendering reale Android fisico va confermato dall'utente su Chrome Android, Samsung Internet, Edge Android e Firefox Android.

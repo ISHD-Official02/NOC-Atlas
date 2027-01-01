@@ -1,0 +1,15 @@
+NOC Material Pro Network Suite v10.0.89 Windows NOC Command Center Full Stability Security Performance Audit Fix
+
+- Audit completo della v10.0.88 con test standard, race detector, vet, validazione frontend/JSON e test browser touch.
+- Corretto conflitto tra timer di resize/layout e timer di redraw dei grafici.
+- Eliminati refresh duplicati su startup e visibility resume; retry heartbeat serializzati.
+- Corretto logWriter: security.log viene finalmente rispettato come destinazione primaria.
+- Reverse DNS WinMTR spostato fuori dal mutex globale e reso asincrono con timeout, cache e deduplica.
+- Corretto throttling WinMTR permanente causato da skippedPings/maxSchedulerDelay storici.
+- Screenshot resi collision-safe con timestamp millisecondi + suffisso casuale.
+- HTTP server con Read/Write/Idle timeout, MaxHeaderBytes e shutdown graceful.
+- Corretto cleanup Windows Firewall: rimozione esplicita delle regole LAN LocalSubnet/LAN Port correnti e storiche recenti.
+- WinMTR Chrome Android: mantenuto scrolling nativo a un dito; durante touch/momentum nessun relayout/detail/canvas churn; renderer righe stabile preservato.
+- Grafici WinMTR ridisegnati soltanto quando dati o geometria cambiano.
+- Packet Loss RAW, ICMPv4/ICMPv6, scheduler centrale, storico e long-range graph renderer preservati.
+- Packaging cleanup: rimosso dal root della distribuzione il vecchio report generato v6.0.4, non pertinente alla release corrente.

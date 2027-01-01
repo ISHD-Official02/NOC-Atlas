@@ -1,0 +1,19 @@
+CHANGELOG - v10.0.94 Windows NOC Command Center Android Monitor Cross Browser Rotation Full Width And Footer Fix
+
+Base: v10.0.93.
+Scope: Android Monitor landscape graph/footer only. Portrait, desktop, bottom navigation, backend and network engines unchanged.
+
+Root cause corrected:
+- v10.0.91-v10.0.93 could write an inline canvas width in pixels with !important while Android was still settling portrait/landscape geometry.
+- that stale portrait-sized inline width could remain authoritative after rotation on Chrome, Edge, Firefox and Samsung Internet because inline !important wins over stylesheet !important.
+
+Fix v10.0.94:
+- Android Monitor canvas visual width is no longer pinned to a measured pixel width.
+- CSS permanently owns visual sizing with width/inline-size:100% and max-width:100%.
+- JavaScript resizes only the canvas backing store from the browser-resolved chart-shell content width.
+- orientation detection no longer trusts screen.orientation as authoritative during Android rotation.
+- legacy inline width/max-width locks are removed before every Android Monitor draw.
+- final landscape layer removes legacy containment/max-height clipping from chart and history footer.
+- footer remains an explicit 3 columns x 2 rows layout with visible overflow.
+
+Unchanged: Android portrait, desktop GUI, bottom navigation, ICMPv4/ICMPv6, Packet Loss RAW, scheduler, WinMTR engine, history semantics and APIs.

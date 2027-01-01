@@ -1,0 +1,70 @@
+{
+ "base": {
+  "dashboard": {
+   "fotogrammi": 720,
+   "mediana_ms": 16.7,
+   "p95_ms": 16.7,
+   "p99_ms": 16.8,
+   "max_ms": 16.8,
+   "oltre_50ms": 0
+  },
+  "latency": {
+   "fotogrammi": 721,
+   "mediana_ms": 16.7,
+   "p95_ms": 16.7,
+   "p99_ms": 16.8,
+   "max_ms": 16.8,
+   "oltre_50ms": 0
+  },
+  "mtr": {
+   "fotogrammi": 721,
+   "mediana_ms": 16.7,
+   "p95_ms": 16.7,
+   "p99_ms": 16.8,
+   "max_ms": 16.8,
+   "oltre_50ms": 0
+  },
+  "destinations": {
+   "fotogrammi": 716,
+   "mediana_ms": 16.7,
+   "p95_ms": 16.8,
+   "p99_ms": 16.8,
+   "max_ms": 49.9,
+   "oltre_50ms": 0
+  }
+ },
+ "work": {
+  "dashboard": {
+   "fotogrammi": 720,
+   "mediana_ms": 16.7,
+   "p95_ms": 16.8,
+   "p99_ms": 16.8,
+   "max_ms": 16.8,
+   "oltre_50ms": 0
+  },
+  "latency": {
+   "fotogrammi": 721,
+   "mediana_ms": 16.7,
+   "p95_ms": 16.7,
+   "p99_ms": 16.8,
+   "max_ms": 16.8,
+   "oltre_50ms": 0
+  },
+  "mtr": {
+   "fotogrammi": 721,
+   "mediana_ms": 16.7,
+   "p95_ms": 16.7,
+   "p99_ms": 16.8,
+   "max_ms": 16.8,
+   "oltre_50ms": 0
+  },
+  "destinations": {
+   "fotogrammi": 718,
+   "mediana_ms": 16.7,
+   "p95_ms": 16.8,
+   "p99_ms": 16.8,
+   "max_ms": 33.4,
+   "oltre_50ms": 0
+  }
+ }
+}

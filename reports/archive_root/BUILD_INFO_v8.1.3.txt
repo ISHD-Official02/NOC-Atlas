@@ -1,0 +1,23 @@
+NOC Material Pro Network Suite
+Versione: v8.1.3 Windows Screenshot WYSIWYG Long Name Layout Fix
+Data build: 2026-07-16T10:27:30Z
+
+Base:
+- v8.1.2 Windows Target Inventory Visibility And CSV Count Fix
+
+Comandi test eseguiti:
+- node --check web/app.js: OK
+- node --check web/sw.js: OK
+- go test ./...: OK
+- go vet ./...: OK
+- go test -race ./...: OK
+- GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build GUI: OK
+- GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build DEBUG: OK
+- file PE Windows x64: OK
+- zip integrity: OK dopo packaging
+
+SHA256:
+1c318a2a9c2cee003917b4025cb16f0b66711f33c01da64823621a128e61e308  NOCMaterialPro.exe
+9cd7268fcf905d1c53efb4539826e4100525902884aecfcce877716a3c13c3fb  NOCMaterialPro_DEBUG.exe
+1c318a2a9c2cee003917b4025cb16f0b66711f33c01da64823621a128e61e308  NOCMaterialPro_NetworkSuite_v8.1.3_Windows_Screenshot_WYSIWYG_Long_Name_Layout_Fix.exe
+9cd7268fcf905d1c53efb4539826e4100525902884aecfcce877716a3c13c3fb  NOCMaterialPro_NetworkSuite_v8.1.3_Windows_Screenshot_WYSIWYG_Long_Name_Layout_Fix_DEBUG.exe

@@ -1,0 +1,7 @@
+NOC Material Pro Network Suite v7.0.2
+Patch: Hybrid Ops Theme Safe Add-on
+Base: v7.0.1 Windows 200Plus Monitor List Readability Performance Fix
+
+Aggiunto esclusivamente il tema Hybrid Ops come profilo colore aggiuntivo.
+Light Ops e Dark Ops non sono stati modificati.
+Motori ICMP/WinMTR, CSV, LAN, screenshot, sicurezza e lista monitor 200+ non sono stati modificati funzionalmente.

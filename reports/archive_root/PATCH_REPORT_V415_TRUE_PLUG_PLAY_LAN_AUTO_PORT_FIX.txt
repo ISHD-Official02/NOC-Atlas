@@ -1,0 +1,12 @@
+NOC Material Pro Network Suite v4.1.5 True Plug & Play LAN Auto Port Fix
+
+Fix principali:
+- LAN plug & play reale.
+- Porta 8080 non piu bloccante: fallback automatico su 18080/18081/18082/18083/18084/19090/19091/20080/20081/28080/30080 o porta libera automatica.
+- URL smartphone/tablet sempre generato con IP LAN reale, mai 0.0.0.0.
+- Esclusione IP virtuali 172.x / WSL / Hyper-V / Docker migliorata.
+- Script AVVIA_LAN_PLUG_PLAY.cmd aggiunto.
+- Script ABILITA_ACCESSO_LAN_FIREWALL.cmd aggiunto con elevazione automatica.
+- TEST_LAN_CONNECTIVITY.cmd aggiornato.
+- Log diagnostico LAN in data/logs/lan_access.log.
+- Grafica e funzioni v4.1.x mantenute.

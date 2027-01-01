@@ -1,0 +1,12 @@
+NOC Material Pro Network Suite v10.0.2
+Windows NOC Command Center Live Monitor Layout Fix And Jitter Integration
+
+Frontend/UI-only micro-patch:
+- Screenshot button repositioned.
+- Duplicate Live Monitor banner removed.
+- Single Live Monitor info block retained.
+- Jitter visible in subtitle and metric cards.
+- Right Monitor/Eventi dock widened.
+- Light Ops hidden from UI theme selection.
+
+Core measurement logic unchanged.

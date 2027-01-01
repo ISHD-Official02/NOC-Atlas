@@ -1,0 +1,26 @@
+PATCH REPORT - SECURITY STABLE
+==============================
+
+Base usata:
+2-NOCMaterialProSuite_V1_8_Performance_WINMTR_ORDER_STABLE_FINAL.zip
+
+Modifiche principali:
+- Versione aggiornata a 1.8-security-stable.
+- Server locale confermato su 127.0.0.1.
+- Remote access indicato come disabled.
+- Token locale rafforzato a 32 byte crypto/rand.
+- Token completo rimosso da appInfo/status/diagnostics, sostituito da fingerprint.
+- Endpoint /api/health libero per health check locale; endpoint app protetti.
+- Rate limit locale leggero.
+- Header HTTP di sicurezza aggiunti.
+- Validazione backend host/IP più restrittiva.
+- Sanitizzazione label, tag, gruppi e nomi file.
+- CSV injection mitigation sui principali export CSV.
+- Scrittura JSON atomica con backup .bak.
+- Log sanitizzati, security.log e rotazione log.
+- Script Security Safe Mode aggiunto.
+- Packaging Security Stable con x64 principale, x86 Legacy e Debug x64.
+
+Limiti:
+- Firma digitale non applicata: serve certificato.
+- govulncheck non eseguito perché non installato nell'ambiente.

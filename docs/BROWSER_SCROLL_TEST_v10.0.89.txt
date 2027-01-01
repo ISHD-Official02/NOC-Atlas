@@ -1,0 +1,41 @@
+BROWSER / TOUCH TEST - v10.0.89
+
+Target emulato:
+- Chromium 152
+- Android mobile / SM-S938B user-agent
+- viewport 412x915
+- touch emulation maxTouchPoints=5
+
+Renderer testato:
+- funzioni reali estratte da web/app.js v10.0.89;
+- CSS reale web/style.css;
+- 20 hop / tabella orizzontale;
+- aggiornamenti live artificiali ogni 100 ms (10 Hz), più frequenti del normale refresh NOC.
+
+Risultati swipe orizzontale a un dito:
+- scroll iniziale: 0 px;
+- primo swipe: ~471 px;
+- dopo ~3 s di aggiornamenti: posizione mantenuta, nuovo swipe ~901 px;
+- dopo ~8 s di aggiornamenti: posizione mantenuta, nuovo swipe fino al limite ~974 px;
+- swipe inverso: ~533 px;
+- touch-action computato: pan-x pan-y;
+- overflow-x computato: auto;
+- identità delle righe DOM preservata durante tutti i cicli.
+
+Render guard:
+- dati artificiali continuano ad avanzare mentre touchActive=true;
+- testo della riga resta invariato durante il contatto;
+- dirty=true durante il blocco render;
+- dopo touchend/idle l'ultimo stato viene applicato e dirty torna false.
+
+Verifica verticale separata:
+- Chromium Android con overflow-x:auto / overflow-y:hidden / touch-action:pan-x pan-y propaga correttamente il pan verticale alla pagina in test isolato.
+
+Backend reale:
+- avvio Go v10.0.89 su 127.0.0.1:18089;
+- smoke API HTTP 200: /api/health, /api/app/status, /api/app/info, /api/latency/monitors/light, /api/mtr/targets, /api/settings, /api/status/summary, /api/reliability/summary, /api/dashboard/access.
+
+Limite ambiente di test:
+- la sandbox blocca per policy la navigazione Playwright diretta verso host locali/arbitrari (ERR_BLOCKED_BY_ADMINISTRATOR), quindi il test browser della superficie touch e lo smoke test del backend sono stati eseguiti separatamente.
+
+Esito controllato: PASS per renderer touch/live-update e API smoke.

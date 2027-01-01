@@ -1,0 +1,62 @@
+BUILD AUDIT - v10.0.25 Windows NOC Command Center Mobile Destination List And Chart Axis Polish
+
+Base usata:
+- v10.0.24 Windows NOC Command Center Mobile Responsive Layout Polish Source
+
+Scope reale:
+- Micro-patch UI/CSS/frontend responsive mobile.
+- Correzione altezza/scroll Lista destinazioni su smartphone.
+- Correzione densità label orarie asse X grafico Latenze Live mobile.
+
+File modificati intenzionalmente:
+- web/style.css
+- web/app.js
+- web/index.html
+- web/sw.js
+- internal/core/app.go solo versione
+- README.txt
+- CHANGELOG.txt
+- VERSION.txt
+- CHANGELOG_v10.0.25_NOC_Command_Center_Mobile_Destination_List_And_Chart_Axis_Polish.txt
+- docs/BUILD_INFO_v10.0.25.txt
+- BUILD_AUDIT_v10.0.25.txt
+- CHECKSUMS.txt / SHA256.txt
+
+Non modificato funzionalmente:
+- backend Go operativo
+- API operative
+- API sospensione/ripresa target v10.0.23
+- Avvia/Ferma monitoraggio
+- scheduler 300+
+- core ICMP
+- Packet Loss RAW
+- WinMTR engine / calcoli WinMTR
+- storico / eventi / import-export / CSV
+- sicurezza LAN/token
+
+Test eseguiti:
+- node --check web/app.js: OK
+- parsing HTML web/index.html: OK
+- parsing JSON web/*.json: OK
+- controllo bilanciamento CSS/commenti: OK
+- go test -timeout 60s ./...: OK
+- go vet ./...: OK
+- build Windows x64 produzione: OK
+- build Windows x64 debug: OK
+- runtime locale Linux: OK
+- /api/health: OK
+- /api/app/status: OK
+- /api/targets/suspension/state: OK
+- /api/targets/suspension/suspend-all: OK
+- /api/targets/suspension/resume: OK
+- pause/resume 10 cicli: OK
+- import CSV 350 righe: OK
+- export inventory CSV: OK
+- export latency CSV/JSON/TXT: OK
+- export operations report: OK
+- verifica statica selettori responsive 360/390/412/430: OK
+- zip integrity Source: OK
+- zip integrity EXE_ONLY: OK
+
+Nota mobile:
+- Chromium headless nel container può essere instabile per limiti sandbox/DBus; la verifica grafica finale deve essere confermata su Samsung Browser/Android reale.

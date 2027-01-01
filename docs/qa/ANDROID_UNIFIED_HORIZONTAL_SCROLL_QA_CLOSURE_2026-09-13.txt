@@ -1,0 +1,56 @@
+NOC Atlas v1.0.0 Stable
+Unified Android Cross-Browser Horizontal Scroll QA Closure
+Date: 2026-09-13
+
+VERSION STATE
+=============
+Product version remains v1.0.0.
+Runtime version remains 1.0.0-stable.
+
+CONFIRMED ROOT CAUSE
+====================
+The Screenshot Local Save + CSV-Clean First Run branch correctly contained the
+new screenshot/download and zero-CSV first-run corrections, but it omitted the
+two later Android native-scroll closure layers:
+
+- android-native-horizontal-scroll-v1096
+- android-main-workspace-xscroll-v1097
+
+Legacy responsive CSS therefore continued to apply overflow-x:hidden and
+touch-action:pan-y along the Android workspace/scrollport ancestor chain.
+Chromium and Firefox correctly rejected horizontal panning. Samsung Internet
+was more permissive and masked the branch regression.
+
+UNIFIED CORRECTION
+==================
+- The current Screenshot Local Save + CSV-Clean First Run source remains the base.
+- v1096 restores native X+Y gesture ownership through data-scrollport ancestors.
+- v1097 makes .main the Android phone/tablet two-axis workspace scrollport.
+- .view.active no longer clips genuine workspace overflow.
+- WinMTR retains a real >=1360 px table width and its independent scrollport.
+- html/body remain locked on X so the browser document itself does not drift.
+- Cache identifiers are advanced to stable-unified-xscroll-r6.
+- The build procedure now runs stable_v100_android_xscroll_test.js.
+
+INTENTIONALLY NOT CHANGED
+=========================
+- ICMP, Packet Loss RAW, jitter and scheduler engines
+- WinMTR backend and hop collection
+- HTTPS-only/Tailscale/authentication behavior
+- screenshot rendering, server archive and browser-device download
+- runtime data scaffold, destinations and CSV behavior
+- graph/history logic and application version
+
+GESTURE POLICY
+==============
+The browser owns scrolling. This closure adds no Touch/Pointer drag controller,
+no preventDefault(), no pointer capture, no axis lock and no manual scrollLeft
+writes for horizontal gesture emulation.
+
+FINAL DEVICE CHECK
+==================
+The generated build must be tested on the real Android device with Chrome,
+Chrome Beta, Microsoft Edge, Firefox and Samsung Internet in portrait and
+landscape. Horizontal panning must work in the main workspace and in wide data
+tables while vertical scrolling, navigation, screenshot download and WinMTR
+remain functional.

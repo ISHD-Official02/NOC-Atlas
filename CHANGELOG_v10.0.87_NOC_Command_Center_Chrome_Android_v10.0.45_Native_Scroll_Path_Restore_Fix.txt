@@ -1,0 +1,9 @@
+NOC Material Pro Network Suite v10.0.87
+Chrome Android v10.0.45 Native Scroll Path Restore Fix
+
+- Ripristinato il percorso runtime originale v10.0.38/v10.0.45: winmtr-table-chrome-scroll-fix-v1038 + chrome-android-winmtr-scroll-fix-v1038.
+- Le due classi non vengono piu eliminate dal cleanup legacy v10.0.65.
+- Rimossi dal percorso attivo WinMTR i layer sperimentali v10.0.82-v10.0.86.
+- Nessun controller touch/pointer, nessun preventDefault WinMTR, nessuna scrittura manuale di scrollLeft.
+- Chrome Android mantiene la tabella reale anche in portrait; card disattivate solo per questo percorso.
+- Backend e motori di monitoraggio invariati.

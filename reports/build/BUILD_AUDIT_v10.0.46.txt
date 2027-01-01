@@ -1,0 +1,35 @@
+BUILD AUDIT - v10.0.46 Windows NOC Command Center Unused Status Wall And Global Search Removal
+
+Base reale:
+- v10.0.45 Windows NOC Command Center Long Range Graph Readability Renderer Fix Source
+
+Scopo:
+- Rimozione definitiva dalla GUI delle sezioni non utilizzate: Stato servizi / Status Page locale, NOC Wall e barra di ricerca globale superiore.
+- Micro-patch conservativa: nessuna modifica al motore ICMP, scheduler, storico, grafici 24h/7d/30d, WinMTR, import/export, eventi o sicurezza LAN.
+
+Modifiche verificate:
+- web/index.html: rimosse le voci sidebar Status/NOC Wall, le viste #view-status/#view-nocwall, il campo searchBox globale, il workflow verso status e la checkbox NOC Wall.
+- web/app.js: rimossi render dedicati, binding runtime, navigazioni e refresh collegati a Status Page locale, NOC Wall e searchBox globale.
+- web/app.js: aggiunta normalizzazione layout; eventuali vecchie preferenze salvate come Status Wall / Status Dashboard vengono riportate automaticamente a Comfortable.
+- web/style.css: rimossi i riferimenti CSS specifici a #view-nocwall, .nocwall, .noc-wall-* e #searchBox; topbar ridistribuita senza colonna di ricerca globale.
+- internal/server/router.go: rimossi /api/nocwall, /api/status/groups, /api/status/page e /status.
+- internal/core/app.go / models.go: rimossa l'impostazione enableNocWall.
+- versioninfo_windows_amd64.syso: aggiornati FileVersion/ProductVersion a 10.0.46.0.
+
+Endpoint mantenuti volutamente:
+- /api/status/summary
+- /api/status/worst-destinations
+- /api/status/recent-incidents
+Questi endpoint restano perché alimentano parti della Dashboard principale e non rappresentano le pagine rimosse.
+
+Validazioni eseguite:
+- node --check web/app.js: OK.
+- gofmt sui file Go modificati: OK.
+- go test ./...: OK.
+- build Windows amd64 GUI: OK.
+- build Windows amd64 DEBUG console: OK.
+- smoke test HTTP locale con go run --no-browser --port dedicata: OK.
+- verifica HTML servito: nessuna vista #view-status/#view-nocwall e nessun campo #searchBox.
+- verifica endpoint rimossi: /api/nocwall, /api/status/groups, /api/status/page e /status restituiscono 404.
+- verifica endpoint Dashboard conservato: /api/status/summary restituisce 200.
+- verifica binari Windows: assenti stringhe view-status, view-nocwall, searchBox, nocWallGrid, /api/nocwall, /api/status/groups e /api/status/page.

@@ -1,0 +1,30 @@
+BUILD AUDIT v10.0.13 Windows NOC Command Center Dashboard Graph Density And Operational Polish
+
+Base: v10.0.12 Windows NOC Command Center Dashboard Compact Charts And Short Home Layout
+Scope: Home / Dashboard / Centro controllo monitoraggio only.
+Backend/API/core ICMP/scheduler/Packet Loss RAW/WinMTR/Destinazioni/Live Monitor/Engine Status not functionally modified.
+
+Static checks and build results are recorded in the assistant response.
+
+Test eseguiti:
+- node --check web/app.js: OK
+- parsing HTML web/index.html: OK
+- parsing JSON web/*.json: OK
+- go test ./...: OK
+- go vet ./...: OK
+- build Windows x64 produzione: OK
+- build Windows x64 debug: OK
+- runtime locale Linux di verifica: OK
+- /api/health: OK
+- /api/app/status con token: OK
+- import CSV QA 350 righe: OK (250 importati, 100 duplicati CSV saltati)
+- /api/operations/summary: OK
+- export operations report: OK
+- export latency CSV/JSON/TXT: OK
+- export inventory CSV: OK
+- verifica HTML presenza dashboardHealthGroupBars / dashboard-graph-density / v10.0.13: OK
+
+Nota:
+Il browser headless Chromium su 127.0.0.1 può essere bloccato dalla policy del container. La verifica grafica definitiva resta da fare su Windows reale.
+
+- integrità ZIP finali Source e WIN_x64_EXE_ONLY: OK

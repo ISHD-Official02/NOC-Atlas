@@ -1,0 +1,39 @@
+ANDROID MONITOR LAYOUT TEST - v10.0.91
+
+Target: Android Monitor portrait/landscape graph layout.
+Renderer: Chromium headless con device metrics mobile e CSS reale della release.
+
+412x915 portrait
+- shell: 366 x 564 px
+- canvas: 344 x 311 px
+- canvas/shell width: 94,0%
+- footer: 344 x 179 px
+- page horizontal overflow: NO
+
+915x412 landscape (profilo S25 Ultra CSS viewport)
+- shell: 837 x 320 px
+- canvas: 819 x 185 px
+- canvas/shell width: 97,8%
+- footer: 819 x 69 px
+- footer: 2 righe da 3 blocchi
+- page horizontal overflow: NO
+
+360x800 portrait
+- shell: 314 x 525 px
+- canvas: 292 x 272 px
+- page horizontal overflow: NO
+
+800x360 landscape
+- shell: 722 x 307 px
+- canvas: 704 x 170 px
+- canvas/shell width: 97,5%
+- footer: 704 x 72 px
+- page horizontal overflow: NO
+
+Rotation stale-width test
+- canvas prima: 344 px
+- parent landscape: 915 px
+- canvas dopo resize widthFromParent: 899 px
+- backing width: 899 px
+- inline style finale: width:100%
+- PASS

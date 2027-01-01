@@ -1,0 +1,26 @@
+BUILD AUDIT - v10.0.38 Windows NOC Command Center WinMTR Table And Chrome Android Scroll Fix
+
+Base usata:
+NOCMaterialPro_NetworkSuite_v10.0.37_Windows_NOC_Command_Center_Stable_Release_Candidate_Audit_Cleanup_Source.zip
+
+Tipo patch:
+Micro-patch frontend/UI WinMTR table + Chrome Android scroll.
+
+File principali modificati:
+- web/style.css
+- web/app.js
+- web/index.html
+- web/sw.js
+- VERSION.txt
+- README.txt
+- CHANGELOG.txt
+- docs/BUILD_INFO.txt
+
+Garanzie scope:
+- Non toccato WinMTR engine.
+- Non toccati calcoli hop, Sent/Recv, Packet Loss, jitter, reverse DNS.
+- Non toccati backend/API operative, scheduler, core ICMP, Avvia/Ferma, storico/eventi/import/export.
+- Screenshot WYSIWYG preservato.
+
+QA richiesto:
+node --check, parsing HTML/JSON, CSS check, go test/vet/mod verify, build Windows prod/debug, runtime smoke, API smoke, import/export smoke, screenshot PNG smoke, security smoke, checksum e zip integrity.

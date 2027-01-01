@@ -1,0 +1,14 @@
+NOC Material Pro Network Suite v10.0.6 - Build/Audit Note
+Windows NOC Command Center Monitor Side Panel Scroll And Overflow Fix
+
+Patch scope:
+- frontend/UI layout only;
+- Live Monitor side control panel scroll/overflow fixes;
+- no intentional changes to measurement core, scheduler, Packet Loss RAW, WinMTR logic, history, events, import or export.
+
+Expected validation:
+- Live Monitor side panel scrolls to the bottom;
+- advanced options and Destination Manager buttons are reachable;
+- no clipped buttons in the side panel;
+- desktop and mobile layouts remain usable;
+- topbar and screenshot button remain as fixed in v10.0.5.

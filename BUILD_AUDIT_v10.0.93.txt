@@ -1,0 +1,21 @@
+BUILD AUDIT - v10.0.93 Windows NOC Command Center Android Monitor Landscape Deterministic Full Width Canvas And Footer Fix
+
+BASE AUDITATA
+- v10.0.92 Windows NOC Command Center Android Monitor Landscape Full Width Plot And Footer Final Fix.
+
+CAUSE CORRETTE
+1. Il layer v10.0.92 dipendeva ancora da classi Android aggiunte a runtime da app.js; vecchie regole !important potevano tornare dominanti sul dispositivo reale.
+2. contain:layout paint e vecchi max-height potevano continuare a tagliare il footer quando il layer runtime non era ancora attivo.
+3. Il renderer misurava soprattutto la chart shell; v10.0.93 usa la massima larghezza utile tra shell e antenati Monitor, limitata al layout viewport.
+
+FIX
+- html.android-device-v1093 applicata sincronicamente nell'head prima di style.css.
+- CSS finale landscape Android indipendente dalla classificazione responsive runtime.
+- contain:none, max-height:none e overflow:visible sulla catena Monitor/chart/footer.
+- canvas full-width con selettori ad alta specificita; 3x2 footer con altezza minima esplicita.
+- ResizeObserver esteso a shell e antenati; sincronizzazioni tardive 0/80/180/360/720 ms.
+- nessuna modifica touch, bottom navigation, portrait, desktop o backend.
+
+VALIDAZIONE GEOMETRICA CSS SENZA CLASSI RUNTIME
+- 915x412: shell 839 px; canvas 817 px (~97.4%); footer 817x67 px completamente dentro shell; page overflow X assente.
+- 800x360: shell 724 px; canvas 702 px (~97.0%); footer 702x68.8 px completamente dentro shell; page overflow X assente.

@@ -1,0 +1,23 @@
+BUILD INFO - v10.0.63 Windows NOC Command Center Android Responsive State Persistence And CSS Layer Cleanup Fix
+
+Versione:
+10.0.63-windows-android-responsive-state-persistence-and-css-layer-cleanup-fix
+
+Base:
+v10.0.62 Windows NOC Command Center Android Tablet Margin And Landscape Breakpoint Final Fix
+
+Scopo:
+Stabilizzare definitivamente la gestione responsive Android dopo le patch v10.0.59-v10.0.62, evitando che le classi mobile/tablet/drawer vengano cancellate da applyShellClasses() durante cambi tema/layout/sidebar/right dock.
+
+Verifiche previste:
+- node --check web/app.js
+- validazione JSON/manifest
+- CSS braces balanced
+- gofmt
+- go test ./...
+- build Windows amd64 GUI/DEBUG
+- smoke test HTTP locale e LAN mode
+- ZIP integrity e checksum
+
+Nota:
+Il rendering Android reale resta da confermare fisicamente su smartphone/tablet con Chrome Android, Samsung Internet, Edge Android e Firefox Android.

@@ -1,0 +1,60 @@
+NOC Material Pro Network Suite v6.0.2 Windows - Full Section Screenshot Export
+
+Base:
+- v6.0.1 Windows Live Latency + WinMTR 200+ Targets Performance Optimization
+
+Obiettivo:
+- Aggiungere una funzione professionale di Screenshot completo per esportare in PNG la sezione attiva completa, inclusi contenuti fuori viewport/scroll.
+
+Aggiunto:
+- Pulsante top bar "Screenshot completo".
+- Cattura frontend full-section senza CDN e senza chiamate Internet.
+- Conversione canvas/grafici in immagini prima della cattura.
+- Preparazione clone DOM temporaneo senza alterare il layout reale.
+- Endpoint POST /api/screenshots/save.
+- Endpoint GET /api/screenshots/list.
+- Salvataggio locale in exports/screenshots/.
+- Filename automatico con sezione, target e timestamp.
+- Localizzazione IT/EN per messaggi screenshot.
+- Log sicurezza leggero sugli eventi screenshot.
+
+Sicurezza:
+- Nessun upload esterno.
+- Nessun cloud.
+- Nessun CDN.
+- Nessun comando shell per generare screenshot.
+- Path limitato a exports/screenshots/.
+- Filename sanificato.
+- Blocco path traversal.
+- Validazione base PNG.
+- Limite dimensione payload/PNG.
+
+Invariato:
+- GUI Helix Core Dark Dashboard UI.
+- Grafico latenze live.
+- WinMTR Lite Multi Target.
+- Route Health / Route Intelligence.
+- Backend ICMP reale.
+- Dashboard Access.
+- /connect.
+- NOC Wall.
+- Events / Reports / Settings / Diagnostica app.
+- Endpoint /api/latency/changes.
+- Endpoint /api/performance/diagnostics.
+- Profilo Large Scale / 200+ Targets.
+
+Test eseguiti:
+- node --check web/app.js: OK
+- JSON IT/EN: OK
+- go test ./...: OK
+- build Windows x64 GUI: OK
+- build Windows x64 DEBUG console: OK
+- avvio locale di test su Linux per endpoint HTTP: OK
+- /api/health: OK
+- /api/screenshots/save con PNG valido: OK
+- /api/screenshots/list: OK
+- salvataggio in exports/screenshots/: OK
+
+Limiti noti:
+- La resa reale di screenshot complessi, grafici e scroll lunghi va verificata anche su Windows fisico/browser reale.
+- Se una sezione supera dimensioni molto elevate, il browser può limitare la dimensione massima del canvas.

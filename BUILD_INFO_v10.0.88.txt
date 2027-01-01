@@ -1,0 +1,21 @@
+BUILD INFO - v10.0.88 Windows NOC Command Center Chrome Android Stable One Finger Live Table Scroll Fix
+
+Versione tecnica:
+10.0.88-windows-chrome-android-stable-one-finger-live-table-scroll-fix
+
+Base:
+v10.0.87
+
+Scopo:
+- risolvere il caso reale in cui lo scroll orizzontale a un dito funziona inizialmente su Chrome Android e poi smette dopo pochi secondi;
+- mantenere lo scrolling nativo del browser, senza controller drag personalizzati.
+
+Correzioni principali:
+- righe WinMTR Chrome Android aggiornate con riconciliazione DOM stabile invece di sostituzione completa di tbody tramite innerHTML;
+- durante touch e momentum scroll le mutazioni delle righe vengono sospese e applicate dopo l'idle;
+- listener touch/scroll esclusivamente passive, senza preventDefault e senza gestione manuale della gesture;
+- applyMTRTableLayout non modifica più max-height inline del wrapper durante il percorso Chrome Android mobile;
+- disattivato il toggle winmtr-relayout-v1038 durante il live scrolling Chrome Android;
+- mobile cards nascoste non vengono più ricostruite a ogni refresh sul percorso tabella Chrome;
+- scrollLeft preservato durante gli aggiornamenti DOM fuori dalla gesture;
+- scrollport X reso stabile con overflow-x:auto, overflow-y:hidden, touch-action pan-x pan-y e larghezza tabella deterministica.

@@ -1,0 +1,15 @@
+NOC Material Pro Network Suite v10.0.9
+Windows NOC Command Center Engine Status And Destinations Layout Runtime Fix
+
+Base: v10.0.8 Windows NOC Command Center Destination Actions Binding And QA Fix.
+
+Tipo: micro-patch frontend/UI + QA runtime.
+
+Obiettivo:
+Correggere il falso OFFLINE/rosso-verde del chip ENGINE STATUS e migliorare il layout della pagina Destinazioni con lista full-height, scroll interno e riepilogo basso.
+
+Backend/core:
+Non modificati intenzionalmente: ICMP, scheduler 300+, Packet Loss RAW, WinMTR, storico, eventi, import/export backend e formato CSV.
+
+QA:
+node --check, HTML parser, JSON parser, go test, go vet, Windows x64 build, runtime API health/status/inventory, import 300/350 target ed export CSV/JSON/TXT eseguiti con esito OK.

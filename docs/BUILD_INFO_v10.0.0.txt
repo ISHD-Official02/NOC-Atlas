@@ -1,0 +1,17 @@
+NOC Material Pro Network Suite v10.0.0
+Windows NOC Command Center Full UI Rebuild On Stable Core
+
+Base: v9.0.3 Windows Stability Hardening And Package Cleanup
+Scope: true frontend/UI rebuild on stable core
+Reference: docs/NOC_COMMAND_CENTER_APPROVED_REFERENCE_LOCK.png
+
+Core policy:
+- no intentional measurement engine rewrite
+- no scheduler rewrite
+- no Packet Loss RAW semantic change
+- no WinMTR behavior change
+
+Build commands used:
+- go test ./...
+- GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -H=windowsgui" -o NOCMaterialPro.exe .
+- GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -o NOCMaterialPro_DEBUG.exe .

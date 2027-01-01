@@ -1,0 +1,16 @@
+BUILD INFO - v10.0.42 Windows NOC Command Center Graph History Range And Long Run Frontend State Recovery Fix
+
+Version slug:
+10.0.42-windows-noc-command-center-graph-history-range-and-long-run-frontend-state-recovery-fix
+
+Base:
+- v10.0.41 Windows NOC Command Center Right Monitor List Windows 11 Layout Fix
+
+Pacchetti finali:
+- NOCMaterialPro_NetworkSuite_v10.0.42_Windows_NOC_Command_Center_Graph_History_Range_And_Long_Run_Frontend_State_Recovery_Fix_Source.zip
+- NOCMaterialPro_NetworkSuite_v10.0.42_Windows_NOC_Command_Center_Graph_History_Range_And_Long_Run_Frontend_State_Recovery_Fix_WIN_x64_EXE_ONLY.zip
+
+Scope:
+Micro-patch frontend conservativa per grafico/range/downsampling e recupero stato UI dopo uso prolungato.
+
+Vedere BUILD_AUDIT_v10.0.42.txt per test, limiti e note.

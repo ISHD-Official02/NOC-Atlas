@@ -1,0 +1,42 @@
+{
+ "n": 60,
+ "clients": 1,
+ "reps": 1,
+ "secs": 5,
+ "runs": {
+  "base": [
+   {
+    "startup_s": 0.513,
+    "cpu_dashboard_pct": 1.4,
+    "cpu_latency_pct": 0.4,
+    "api_changes_ms": 3.6,
+    "api_status_ms": 2.3,
+    "api_mtr_ms": 2.6,
+    "api_ops_ms": 2.2,
+    "api_history_ms": 562.7,
+    "probes_sent": 0,
+    "elapsed_s": 28.8,
+    "skips": 0,
+    "rss_peak_mb": 625.0,
+    "exit": 0
+   }
+  ],
+  "work": [
+   {
+    "startup_s": 0.566,
+    "cpu_dashboard_pct": 1.0,
+    "cpu_latency_pct": 0.8,
+    "api_changes_ms": 3.5,
+    "api_status_ms": 2.1,
+    "api_mtr_ms": 2.2,
+    "api_ops_ms": 2.1,
+    "api_history_ms": 527.3,
+    "probes_sent": 46,
+    "elapsed_s": 27.8,
+    "skips": 0,
+    "rss_peak_mb": 636.2,
+    "exit": 0
+   }
+  ]
+ }
+}

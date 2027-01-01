@@ -1,0 +1,17 @@
+BUILD INFO - v10.0.45 Windows NOC Command Center Long Range Graph Readability Renderer Fix
+
+Versione:
+10.0.45-windows-noc-command-center-long-range-graph-readability-renderer-fix
+
+Base:
+NOCMaterialPro_NetworkSuite_v10.0.44_Windows_NOC_Command_Center_Long_Range_Graph_Clarity_And_Partial_History_Fix_Source.zip
+
+Output:
+- NOCMaterialPro_NetworkSuite_v10.0.45_Windows_NOC_Command_Center_Long_Range_Graph_Readability_Renderer_Fix_Source.zip
+- NOCMaterialPro_NetworkSuite_v10.0.45_Windows_NOC_Command_Center_Long_Range_Graph_Readability_Renderer_Fix_WIN_x64_EXE_ONLY.zip
+
+Tipo patch:
+Micro-patch frontend grafico long range 24h/7d/30d.
+
+Data build:
+2026-08-14

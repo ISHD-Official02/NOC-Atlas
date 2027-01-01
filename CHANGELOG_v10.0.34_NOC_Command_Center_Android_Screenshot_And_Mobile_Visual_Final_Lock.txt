@@ -1,0 +1,46 @@
+CHANGELOG
+v10.0.34 Windows NOC Command Center Android Screenshot And Mobile Visual Final Lock
+
+Base usata
+- NOCMaterialPro_NetworkSuite_v10.0.33_Windows_NOC_Command_Center_Mobile_Screenshot_Export_Polish_Source.zip
+
+Motivo della patch
+- Chiudere la GUI smartphone definitiva con una micro-patch limitata a screenshot/export puliti e micro visual QA mobile.
+- Gli screenshot inviati mostravano esportazioni a volte troppo strette, bottom navigation ancora presente nelle catture pulite, spazio vuoto finale eccessivo, dropdown/header invasivo e dati locali visibili in Impostazioni.
+
+Modifiche frontend
+- web/app.js:
+  - aggiunto width lock v10.0.34 per evitare target di cattura troppo stretti o colonne anomale;
+  - screenshot clean ora usa la vista attiva come target stabile, invece di catturare l'intero body quando non serve;
+  - crop altezza contenuto per ridurre lo spazio vuoto finale negli screenshot puliti;
+  - classi temporanee/reversibili v10.0.34: screenshot-clean-v1034, screenshot-exporting-v1034, screenshot-hide-navigation-v1034, screenshot-width-lock-v1034, screenshot-crop-content-v1034, screenshot-privacy-mode-v1034;
+  - privacy screenshot Impostazioni: percorsi locali/backend, dettagli sessione/health sensibili e QR LAN vengono nascosti/mascherati nel clone di cattura, senza modificare i dati reali;
+  - error handling screenshot più chiaro e cleanup garantito.
+- web/style.css:
+  - nuovo blocco scoped v10.0.34 Android Screenshot And Mobile Visual Final Lock;
+  - nasconde bottom navigation solo durante screenshot clean;
+  - evita header/dropdown invasivi nella cattura pulita;
+  - preserva grafici/canvas, inclusa la correzione v10.0.32 per Latenze Live landscape;
+  - non modifica layout normale Android o Windows.
+- web/index.html, web/sw.js, VERSION, README, BUILD_INFO, BUILD_AUDIT: aggiornamento versione/cache/documentazione.
+
+Cosa è stato preservato
+- Layout Android normale v10.0.33.
+- Correzione scroll Chrome Android v10.0.30.
+- Correzione grafico Latenze Live landscape v10.0.32.
+- Windows desktop invariato sul layout.
+- Dashboard, Monitor, Destinazioni, WinMTR, Eventi e Impostazioni non rifatti.
+
+Cosa NON è stato toccato
+- Backend Go, API operative, API sospensione/ripresa target.
+- Avvia/Ferma monitoraggio.
+- Scheduler 300+.
+- Core ICMP.
+- Packet Loss RAW.
+- WinMTR engine e calcoli hop/Sent/Recv/Loss/Jitter.
+- Storico, eventi, import/export dati e CSV.
+- Sicurezza LAN/token.
+- Tema, palette e identità grafica.
+
+Risultato
+- Candidata v10.0.34 focalizzata sulla chiusura screenshot/mobile visual final lock: export puliti più proporzionati, meno vuoto, senza bottom nav in clean, con privacy Impostazioni e width lock contro catture anomale.

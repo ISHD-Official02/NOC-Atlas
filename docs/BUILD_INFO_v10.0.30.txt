@@ -1,0 +1,5 @@
+NOC Material Pro Network Suite
+v10.0.32 Windows NOC Command Center Android Landscape Chart Clipping Fix
+
+Patch mirata a sbloccare lo scroll verticale su Google Chrome Android nella linea v10.0.29 Android cross-browser.
+Windows desktop e Samsung Browser Android non vengono modificati intenzionalmente.

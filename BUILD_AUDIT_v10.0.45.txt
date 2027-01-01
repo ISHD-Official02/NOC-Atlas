@@ -1,0 +1,18 @@
+BUILD AUDIT - v10.0.45 Windows NOC Command Center Long Range Graph Readability Renderer Fix
+
+Scope:
+Micro-patch conservativa solo frontend/grafico per migliorare la leggibilita dei range 24h, 7d e 30d dopo molte ore.
+
+File toccati intenzionalmente:
+- web/app.js: modalita riepilogo temporale, bucket adattivi, footer Modalita, range bars leggere, marker eventi limitati sui long range.
+- web/style.css: piccole regole footer grafico v10.0.45.
+- web/index.html: cache busting e descrizione About.
+- web/sw.js: cache busting service worker.
+- internal/core/app.go: solo costante Version.
+- README/CHANGELOG/BUILD_INFO/VERSION/script .cmd/checksum: aggiornamento packaging.
+
+Non toccati:
+core ICMP, Packet Loss RAW, jitter, scheduler, WinMTR, Dashboard, Destinazioni, import/export, sicurezza LAN/admin/read-only, validazione PNG screenshot e logica screenshot WYSIWYG.
+
+Rischio regressione stimato:
+Basso, perche la modifica e confinata al rendering frontend del grafico e non modifica dati/backend/calcoli.

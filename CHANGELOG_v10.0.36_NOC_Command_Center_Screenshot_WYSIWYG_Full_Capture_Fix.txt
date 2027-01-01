@@ -1,0 +1,29 @@
+CHANGELOG - v10.0.38 Windows NOC Command Center WinMTR Table And Chrome Android Scroll Fix
+
+Base usata:
+- NOCMaterialPro_NetworkSuite_v10.0.35_Windows_NOC_Command_Center_Android_Screenshot_Simplification_And_Header_Fit_Fix_Source.zip
+
+Motivo della patch:
+- L'utente ha chiarito che Screenshot completo deve riprendere tutto ciò che compare nella GUI del programma.
+- Le modalità clean precedenti potevano nascondere bottom navigation, header/topbar o pill NOC Command Center, comportamento non corretto per Screenshot completo.
+
+Modifiche tecniche:
+- Screenshot completo resta a click singolo.
+- Modalità default cambiata in WYSIWYG full capture.
+- Disattivato hide-navigation dal percorso Screenshot completo.
+- activeScreenshotElement('full') usa il DOM dell'app per includere topbar/header/pill e bottom navigation.
+- Aggiunte classi v10.0.38: screenshot-wysiwyg-v1036, screenshot-exporting-v1036, screenshot-width-lock-v1036, screenshot-crop-content-v1036, screenshot-privacy-mode-v1036.
+- Aggiornati CSS screenshot per preservare topbar/header/bottom nav e grafici/canvas durante la cattura.
+- Privacy Impostazioni resa non distruttiva: eventuali path/token/URL vengono mascherati mantenendo struttura e dimensioni.
+
+Cosa viene catturato:
+- GUI interna del programma: topbar, header, pill/dropdown NOC Command Center, bottom navigation mobile, pulsanti, card, grafici, legenda e contenuto della vista corrente.
+
+Cosa non può essere catturato:
+- Barra indirizzi del browser, barra inferiore Samsung/Chrome, status bar Android, navbar Android o elementi del sistema operativo perché esterni al DOM dell'app.
+
+Cosa NON è stato toccato:
+- backend Go; API operative; API sospensione/ripresa; Avvia/Ferma monitoraggio; scheduler 300+; core ICMP; Packet Loss RAW; WinMTR engine/calcoli; storico; eventi; import/export dati; CSV; sicurezza LAN/token; layout Android normale; layout Windows desktop; tema/palette.
+
+Risultato finale:
+- Screenshot completo ora è WYSIWYG rispetto alla GUI del programma e conserva la stabilità tecnica delle patch precedenti.

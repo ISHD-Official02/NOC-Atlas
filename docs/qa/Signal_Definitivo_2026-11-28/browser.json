@@ -1,0 +1,902 @@
+[
+  {
+    "theme": "dark",
+    "name": "desktop",
+    "variant": "signal",
+    "errors": [],
+    "ok": true,
+    "full": "Scala lineare completa",
+    "focus": {
+      "active": true,
+      "rect": {
+        "x": 9,
+        "y": 9,
+        "width": 1468,
+        "height": 1013.6875,
+        "top": 9,
+        "right": 1477,
+        "bottom": 1022.6875,
+        "left": 9
+      }
+    },
+    "fillOff": "Area: OFF",
+    "peakTip": "Picco RAW: 367 ms\nTimestamp: 27/11/2026, 21:26:33\nBucket: 27/11/2026, 21:24:29 \u2192 27/11/2026, 21:29:29\nCampioni: 10 (10 validi)\nMedia bucket: 3,96 ms\nMin/Max bucket: 2 ms / 367 ms\nUltimo valido bucket: N/D\nPacket Loss RAW: 0,0%\nTimestamp max: 27/11/2026, 21:26:33\nSentICMP/RecvICMP: 10 / 10",
+    "classes": "comfort mobile-responsive-polish-active desktop-browser chrome-browser sentinel-command noc-command-center-v10 helix-ops kuma-graph functional-clean adaptive-sidebar right-dock collapsible-control-panel live-layout-clean destination-actions-consolidated destination-actions-qa mobile-responsive-layout-polish-v1024 mobile-destination-list-chart-axis-polish-v1025 sidebar-expanded rightdock-expanded controlpanel-expanded ux-base theme-dark mobile-nav-fixed",
+    "boxes": {
+      ".shell": {
+        "x": 0,
+        "w": 1486,
+        "right": 1486
+      },
+      ".main": {
+        "x": 236,
+        "w": 1250,
+        "right": 1486
+      },
+      "#view-latency": {
+        "x": 236,
+        "w": 1250,
+        "right": 1486
+      },
+      "#nocLiveLayout": {
+        "x": 258,
+        "w": 1206,
+        "right": 1464
+      },
+      ".latency-detail-pane": {
+        "x": 258,
+        "w": 760,
+        "right": 1018
+      },
+      ".latency-single-page-panel": {
+        "x": 258,
+        "w": 760,
+        "right": 1018
+      },
+      ".chart-shell.pro-latency-chart": {
+        "x": 291,
+        "w": 694,
+        "right": 985
+      },
+      "#detailMetricChart": {
+        "x": 306,
+        "w": 664,
+        "right": 970
+      }
+    },
+    "width": 664,
+    "height": 389.109375,
+    "docWidth": 1486,
+    "peaks": "\u2191 2 intervalli fuori scala \u00b7 max 367,0 ms",
+    "mode": "Scala adattiva \u00b7 0\u201310 ms",
+    "peakTimestamp": 1795814793280,
+    "expected": 1795814793280,
+    "style": "signal",
+    "fillHidden": false
+  },
+  {
+    "theme": "dark",
+    "name": "phone_portrait",
+    "variant": "signal",
+    "errors": [],
+    "ok": true,
+    "full": "Scala lineare completa",
+    "focus": {
+      "active": true,
+      "rect": {
+        "x": 9,
+        "y": 9,
+        "width": 372,
+        "height": 933.921875,
+        "top": 9,
+        "right": 381,
+        "bottom": 942.921875,
+        "left": 9
+      }
+    },
+    "fillOff": "Area: OFF",
+    "peakTip": "Picco RAW: 367 ms\nTimestamp: 27/11/2026, 21:26:35\nBucket: 27/11/2026, 21:19:31 \u2192 27/11/2026, 21:29:31\nCampioni: 20 (20 validi)\nMedia bucket: 3,89 ms\nMin/Max bucket: 2 ms / 367 ms\nUltimo valido bucket: N/D\nPacket Loss RAW: 0,0%\nTimestamp max: 27/11/2026, 21:26:35\nSentICMP/RecvICMP: 20 / 20\nJitter medio: N/D",
+    "classes": "comfort mobile-responsive-polish-active chrome-browser mobile-ui mobile-ux-compact mobile-portrait mobile-app-shell sentinel-command noc-command-center-v10 helix-ops kuma-graph functional-clean adaptive-sidebar right-dock collapsible-control-panel live-layout-clean destination-actions-consolidated destination-actions-qa mobile-responsive-layout-polish-v1024 mobile-destination-list-chart-axis-polish-v1025 controlpanel-expanded ux-base noc-responsive-live-shell noc-premium-responsive-v100 sidebar-hidden rightdock-hidden controlpanel-hidden theme-dark mobile-nav-fixed",
+    "boxes": {
+      ".shell": {
+        "x": 0,
+        "w": 390,
+        "right": 390
+      },
+      ".main": {
+        "x": 0,
+        "w": 390,
+        "right": 390
+      },
+      "#view-latency": {
+        "x": 7,
+        "w": 376,
+        "right": 383
+      },
+      "#nocLiveLayout": {
+        "x": 7,
+        "w": 376,
+        "right": 383
+      },
+      ".latency-detail-pane": {
+        "x": 7,
+        "w": 376,
+        "right": 383
+      },
+      ".latency-single-page-panel": {
+        "x": 7,
+        "w": 376,
+        "right": 383
+      },
+      ".chart-shell.pro-latency-chart": {
+        "x": 18,
+        "w": 354,
+        "right": 372
+      },
+      "#detailMetricChart": {
+        "x": 27,
+        "w": 336,
+        "right": 363
+      }
+    },
+    "width": 336,
+    "height": 371.359375,
+    "docWidth": 390,
+    "peaks": "\u2191 2 intervalli fuori scala \u00b7 max 367,0 ms",
+    "mode": "Scala adattiva \u00b7 0\u201310 ms",
+    "peakTimestamp": 1795814795067,
+    "expected": 1795814795067,
+    "style": "signal",
+    "fillHidden": false
+  },
+  {
+    "theme": "dark",
+    "name": "phone_landscape",
+    "variant": "signal",
+    "errors": [],
+    "ok": true,
+    "full": "Scala lineare completa",
+    "focus": {
+      "active": true,
+      "rect": {
+        "x": 9,
+        "y": 9,
+        "width": 826,
+        "height": 371.6875,
+        "top": 9,
+        "right": 835,
+        "bottom": 380.6875,
+        "left": 9
+      }
+    },
+    "fillOff": "Area: OFF",
+    "peakTip": "Picco RAW: 367 ms\nTimestamp: 27/11/2026, 21:26:36\nBucket: 27/11/2026, 21:24:33 \u2192 27/11/2026, 21:29:33\nCampioni: 10 (10 validi)\nMedia bucket: 3,96 ms\nMin/Max bucket: 2 ms / 367 ms\nUltimo valido bucket: N/D\nPacket Loss RAW: 0,0%\nTimestamp max: 27/11/2026, 21:26:36\nSentICMP/RecvICMP: 10 / 10",
+    "classes": "comfort mobile-responsive-polish-active chrome-browser mobile-ui mobile-ux-compact mobile-landscape mobile-compact-height mobile-landscape-space-optimized mobile-app-shell sentinel-command noc-command-center-v10 helix-ops kuma-graph functional-clean adaptive-sidebar right-dock collapsible-control-panel live-layout-clean destination-actions-consolidated destination-actions-qa mobile-responsive-layout-polish-v1024 mobile-destination-list-chart-axis-polish-v1025 controlpanel-expanded ux-base noc-responsive-live-shell noc-premium-responsive-v100 sidebar-hidden rightdock-hidden controlpanel-hidden theme-dark mobile-nav-fixed",
+    "boxes": {
+      ".shell": {
+        "x": 0,
+        "w": 844,
+        "right": 844
+      },
+      ".main": {
+        "x": 0,
+        "w": 844,
+        "right": 844
+      },
+      "#view-latency": {
+        "x": 7,
+        "w": 830,
+        "right": 837
+      },
+      "#nocLiveLayout": {
+        "x": 29,
+        "w": 786,
+        "right": 815
+      },
+      ".latency-detail-pane": {
+        "x": 29,
+        "w": 786,
+        "right": 815
+      },
+      ".latency-single-page-panel": {
+        "x": 29,
+        "w": 786,
+        "right": 815
+      },
+      ".chart-shell.pro-latency-chart": {
+        "x": 54,
+        "w": 736,
+        "right": 790
+      },
+      "#detailMetricChart": {
+        "x": 63,
+        "w": 718,
+        "right": 781
+      }
+    },
+    "width": 718,
+    "height": 261.296875,
+    "docWidth": 844,
+    "peaks": "\u2191 2 intervalli fuori scala \u00b7 max 367,0 ms",
+    "mode": "Scala adattiva \u00b7 0\u201310 ms",
+    "peakTimestamp": 1795814796639,
+    "expected": 1795814796639,
+    "style": "signal",
+    "fillHidden": false
+  },
+  {
+    "theme": "dark",
+    "name": "tablet_portrait",
+    "variant": "signal",
+    "errors": [],
+    "ok": true,
+    "full": "Scala lineare completa",
+    "focus": {
+      "active": true,
+      "rect": {
+        "x": 9,
+        "y": 9,
+        "width": 816,
+        "height": 1183.6875,
+        "top": 9,
+        "right": 825,
+        "bottom": 1192.6875,
+        "left": 9
+      }
+    },
+    "fillOff": "Area: OFF",
+    "peakTip": "Picco RAW: 367 ms\nTimestamp: 27/11/2026, 21:26:38\nBucket: 27/11/2026, 21:24:35 \u2192 27/11/2026, 21:29:35\nCampioni: 10 (10 validi)\nMedia bucket: 3,96 ms\nMin/Max bucket: 2 ms / 367 ms\nUltimo valido bucket: N/D\nPacket Loss RAW: 0,0%\nTimestamp max: 27/11/2026, 21:26:38\nSentICMP/RecvICMP: 10 / 10",
+    "classes": "comfort mobile-responsive-polish-active chrome-browser tablet-ui tablet-app-shell sentinel-command noc-command-center-v10 helix-ops kuma-graph functional-clean adaptive-sidebar right-dock collapsible-control-panel live-layout-clean destination-actions-consolidated destination-actions-qa mobile-responsive-layout-polish-v1024 mobile-destination-list-chart-axis-polish-v1025 sidebar-expanded rightdock-expanded controlpanel-expanded ux-base noc-responsive-live-shell noc-premium-responsive-v100 theme-dark mobile-nav-fixed",
+    "boxes": {
+      ".shell": {
+        "x": 0,
+        "w": 834,
+        "right": 834
+      },
+      ".main": {
+        "x": 0,
+        "w": 834,
+        "right": 834
+      },
+      "#view-latency": {
+        "x": 0,
+        "w": 834,
+        "right": 834
+      },
+      "#nocLiveLayout": {
+        "x": 22,
+        "w": 790,
+        "right": 812
+      },
+      ".latency-detail-pane": {
+        "x": 22,
+        "w": 790,
+        "right": 812
+      },
+      ".latency-single-page-panel": {
+        "x": 22,
+        "w": 790,
+        "right": 812
+      },
+      ".chart-shell.pro-latency-chart": {
+        "x": 55,
+        "w": 724,
+        "right": 779
+      },
+      "#detailMetricChart": {
+        "x": 70,
+        "w": 694,
+        "right": 764
+      }
+    },
+    "width": 694,
+    "height": 500,
+    "docWidth": 834,
+    "peaks": "\u2191 2 intervalli fuori scala \u00b7 max 367,0 ms",
+    "mode": "Scala adattiva \u00b7 0\u201310 ms",
+    "peakTimestamp": 1795814798520,
+    "expected": 1795814798520,
+    "style": "signal",
+    "fillHidden": false
+  },
+  {
+    "theme": "dark",
+    "name": "tablet_landscape",
+    "variant": "signal",
+    "errors": [],
+    "ok": true,
+    "full": "Scala lineare completa",
+    "focus": {
+      "active": true,
+      "rect": {
+        "x": 9,
+        "y": 9,
+        "width": 1176,
+        "height": 823.6875,
+        "top": 9,
+        "right": 1185,
+        "bottom": 832.6875,
+        "left": 9
+      }
+    },
+    "fillOff": "Area: OFF",
+    "peakTip": "Picco RAW: 367 ms\nTimestamp: 27/11/2026, 21:26:39\nBucket: 27/11/2026, 21:24:36 \u2192 27/11/2026, 21:29:36\nCampioni: 10 (10 validi)\nMedia bucket: 3,96 ms\nMin/Max bucket: 2 ms / 367 ms\nUltimo valido bucket: N/D\nPacket Loss RAW: 0,0%\nTimestamp max: 27/11/2026, 21:26:39\nSentICMP/RecvICMP: 10 / 10",
+    "classes": "comfort mobile-responsive-polish-active chrome-browser tablet-ui tablet-landscape tablet-app-shell sentinel-command noc-command-center-v10 helix-ops kuma-graph functional-clean adaptive-sidebar right-dock collapsible-control-panel live-layout-clean destination-actions-consolidated destination-actions-qa mobile-responsive-layout-polish-v1024 mobile-destination-list-chart-axis-polish-v1025 sidebar-expanded rightdock-expanded controlpanel-expanded ux-base noc-responsive-live-shell noc-premium-responsive-v100 theme-dark mobile-nav-fixed",
+    "boxes": {
+      ".shell": {
+        "x": 0,
+        "w": 1194,
+        "right": 1194
+      },
+      ".main": {
+        "x": 236,
+        "w": 958,
+        "right": 1194
+      },
+      "#view-latency": {
+        "x": 236,
+        "w": 958,
+        "right": 1194
+      },
+      "#nocLiveLayout": {
+        "x": 258,
+        "w": 914,
+        "right": 1172
+      },
+      ".latency-detail-pane": {
+        "x": 258,
+        "w": 914,
+        "right": 1172
+      },
+      ".latency-single-page-panel": {
+        "x": 258,
+        "w": 914,
+        "right": 1172
+      },
+      ".chart-shell.pro-latency-chart": {
+        "x": 291,
+        "w": 848,
+        "right": 1139
+      },
+      "#detailMetricChart": {
+        "x": 306,
+        "w": 818,
+        "right": 1124
+      }
+    },
+    "width": 818,
+    "height": 358.609375,
+    "docWidth": 1194,
+    "peaks": "\u2191 2 intervalli fuori scala \u00b7 max 367,0 ms",
+    "mode": "Scala adattiva \u00b7 0\u201310 ms",
+    "peakTimestamp": 1795814799920,
+    "expected": 1795814799920,
+    "style": "signal",
+    "fillHidden": false
+  },
+  {
+    "theme": "dark",
+    "name": "phone_320",
+    "variant": "signal",
+    "errors": [],
+    "ok": true,
+    "full": "Scala lineare completa",
+    "focus": {
+      "active": true,
+      "rect": {
+        "x": 9,
+        "y": 9,
+        "width": 302,
+        "height": 805.078125,
+        "top": 9,
+        "right": 311,
+        "bottom": 814.078125,
+        "left": 9
+      }
+    },
+    "fillOff": "Area: OFF",
+    "peakTip": "Picco RAW: 367 ms\nTimestamp: 27/11/2026, 21:26:41\nBucket: 27/11/2026, 21:19:38 \u2192 27/11/2026, 21:34:38\nCampioni: 30 (30 validi)\nMedia bucket: 3,72 ms\nMin/Max bucket: 2 ms / 367 ms\nUltimo valido bucket: N/D\nPacket Loss RAW: 0,0%\nTimestamp max: 27/11/2026, 21:26:41\nSentICMP/RecvICMP: 30 / 30\nJitter medio: N/D",
+    "classes": "comfort mobile-responsive-polish-active chrome-browser mobile-ui mobile-ux-compact mobile-portrait mobile-app-shell sentinel-command noc-command-center-v10 helix-ops kuma-graph functional-clean adaptive-sidebar right-dock collapsible-control-panel live-layout-clean destination-actions-consolidated destination-actions-qa mobile-responsive-layout-polish-v1024 mobile-destination-list-chart-axis-polish-v1025 controlpanel-expanded ux-base noc-responsive-live-shell noc-premium-responsive-v100 sidebar-hidden rightdock-hidden controlpanel-hidden theme-dark mobile-nav-fixed",
+    "boxes": {
+      ".shell": {
+        "x": 0,
+        "w": 320,
+        "right": 320
+      },
+      ".main": {
+        "x": 0,
+        "w": 320,
+        "right": 320
+      },
+      "#view-latency": {
+        "x": 7,
+        "w": 306,
+        "right": 313
+      },
+      "#nocLiveLayout": {
+        "x": 7,
+        "w": 306,
+        "right": 313
+      },
+      ".latency-detail-pane": {
+        "x": 7,
+        "w": 306,
+        "right": 313
+      },
+      ".latency-single-page-panel": {
+        "x": 7,
+        "w": 306,
+        "right": 313
+      },
+      ".chart-shell.pro-latency-chart": {
+        "x": 18,
+        "w": 284,
+        "right": 302
+      },
+      "#detailMetricChart": {
+        "x": 27,
+        "w": 266,
+        "right": 293
+      }
+    },
+    "width": 266,
+    "height": 281.59375,
+    "docWidth": 320,
+    "peaks": "\u2191 2 intervalli fuori scala \u00b7 max 367,0 ms",
+    "mode": "Scala adattiva \u00b7 0\u201310 ms",
+    "peakTimestamp": 1795814801544,
+    "expected": 1795814801544,
+    "style": "signal",
+    "fillHidden": false
+  },
+  {
+    "theme": "light",
+    "name": "desktop",
+    "variant": "signal",
+    "errors": [],
+    "ok": true,
+    "full": "Scala lineare completa",
+    "focus": {
+      "active": true,
+      "rect": {
+        "x": 9,
+        "y": 9,
+        "width": 1468,
+        "height": 1013.6875,
+        "top": 9,
+        "right": 1477,
+        "bottom": 1022.6875,
+        "left": 9
+      }
+    },
+    "fillOff": "Area: OFF",
+    "peakTip": "Picco RAW: 367 ms\nTimestamp: 27/11/2026, 21:26:43\nBucket: 27/11/2026, 21:24:39 \u2192 27/11/2026, 21:29:39\nCampioni: 10 (10 validi)\nMedia bucket: 3,96 ms\nMin/Max bucket: 2 ms / 367 ms\nUltimo valido bucket: N/D\nPacket Loss RAW: 0,0%\nTimestamp max: 27/11/2026, 21:26:43\nSentICMP/RecvICMP: 10 / 10",
+    "classes": "comfort mobile-responsive-polish-active desktop-browser chrome-browser sentinel-command noc-command-center-v10 helix-ops kuma-graph functional-clean adaptive-sidebar right-dock collapsible-control-panel live-layout-clean destination-actions-consolidated destination-actions-qa mobile-responsive-layout-polish-v1024 mobile-destination-list-chart-axis-polish-v1025 sidebar-expanded rightdock-expanded controlpanel-expanded ux-base theme-light mobile-nav-fixed",
+    "boxes": {
+      ".shell": {
+        "x": 0,
+        "w": 1486,
+        "right": 1486
+      },
+      ".main": {
+        "x": 236,
+        "w": 1250,
+        "right": 1486
+      },
+      "#view-latency": {
+        "x": 236,
+        "w": 1250,
+        "right": 1486
+      },
+      "#nocLiveLayout": {
+        "x": 258,
+        "w": 1206,
+        "right": 1464
+      },
+      ".latency-detail-pane": {
+        "x": 258,
+        "w": 760,
+        "right": 1018
+      },
+      ".latency-single-page-panel": {
+        "x": 258,
+        "w": 760,
+        "right": 1018
+      },
+      ".chart-shell.pro-latency-chart": {
+        "x": 291,
+        "w": 694,
+        "right": 985
+      },
+      "#detailMetricChart": {
+        "x": 306,
+        "w": 664,
+        "right": 970
+      }
+    },
+    "width": 664,
+    "height": 389.109375,
+    "docWidth": 1486,
+    "peaks": "\u2191 2 intervalli fuori scala \u00b7 max 367,0 ms",
+    "mode": "Scala adattiva \u00b7 0\u201310 ms",
+    "peakTimestamp": 1795814803083,
+    "expected": 1795814803083,
+    "style": "signal",
+    "fillHidden": false
+  },
+  {
+    "theme": "light",
+    "name": "phone_portrait",
+    "variant": "signal",
+    "errors": [],
+    "ok": true,
+    "full": "Scala lineare completa",
+    "focus": {
+      "active": true,
+      "rect": {
+        "x": 9,
+        "y": 9,
+        "width": 372,
+        "height": 933.921875,
+        "top": 9,
+        "right": 381,
+        "bottom": 942.921875,
+        "left": 9
+      }
+    },
+    "fillOff": "Area: OFF",
+    "peakTip": "Picco RAW: 367 ms\nTimestamp: 27/11/2026, 21:26:44\nBucket: 27/11/2026, 21:19:41 \u2192 27/11/2026, 21:29:41\nCampioni: 20 (20 validi)\nMedia bucket: 3,89 ms\nMin/Max bucket: 2 ms / 367 ms\nUltimo valido bucket: N/D\nPacket Loss RAW: 0,0%\nTimestamp max: 27/11/2026, 21:26:44\nSentICMP/RecvICMP: 20 / 20\nJitter medio: N/D",
+    "classes": "comfort mobile-responsive-polish-active chrome-browser mobile-ui mobile-ux-compact mobile-portrait mobile-app-shell sentinel-command noc-command-center-v10 helix-ops kuma-graph functional-clean adaptive-sidebar right-dock collapsible-control-panel live-layout-clean destination-actions-consolidated destination-actions-qa mobile-responsive-layout-polish-v1024 mobile-destination-list-chart-axis-polish-v1025 controlpanel-expanded ux-base noc-responsive-live-shell noc-premium-responsive-v100 sidebar-hidden rightdock-hidden controlpanel-hidden theme-light mobile-nav-fixed",
+    "boxes": {
+      ".shell": {
+        "x": 0,
+        "w": 390,
+        "right": 390
+      },
+      ".main": {
+        "x": 0,
+        "w": 390,
+        "right": 390
+      },
+      "#view-latency": {
+        "x": 7,
+        "w": 376,
+        "right": 383
+      },
+      "#nocLiveLayout": {
+        "x": 7,
+        "w": 376,
+        "right": 383
+      },
+      ".latency-detail-pane": {
+        "x": 7,
+        "w": 376,
+        "right": 383
+      },
+      ".latency-single-page-panel": {
+        "x": 7,
+        "w": 376,
+        "right": 383
+      },
+      ".chart-shell.pro-latency-chart": {
+        "x": 18,
+        "w": 354,
+        "right": 372
+      },
+      "#detailMetricChart": {
+        "x": 27,
+        "w": 336,
+        "right": 363
+      }
+    },
+    "width": 336,
+    "height": 371.359375,
+    "docWidth": 390,
+    "peaks": "\u2191 2 intervalli fuori scala \u00b7 max 367,0 ms",
+    "mode": "Scala adattiva \u00b7 0\u201310 ms",
+    "peakTimestamp": 1795814804620,
+    "expected": 1795814804620,
+    "style": "signal",
+    "fillHidden": false
+  },
+  {
+    "theme": "light",
+    "name": "phone_landscape",
+    "variant": "signal",
+    "errors": [],
+    "ok": true,
+    "full": "Scala lineare completa",
+    "focus": {
+      "active": true,
+      "rect": {
+        "x": 9,
+        "y": 9,
+        "width": 826,
+        "height": 371.6875,
+        "top": 9,
+        "right": 835,
+        "bottom": 380.6875,
+        "left": 9
+      }
+    },
+    "fillOff": "Area: OFF",
+    "peakTip": "Picco RAW: 367 ms\nTimestamp: 27/11/2026, 21:26:45\nBucket: 27/11/2026, 21:24:42 \u2192 27/11/2026, 21:29:42\nCampioni: 10 (10 validi)\nMedia bucket: 3,96 ms\nMin/Max bucket: 2 ms / 367 ms\nUltimo valido bucket: N/D\nPacket Loss RAW: 0,0%\nTimestamp max: 27/11/2026, 21:26:45\nSentICMP/RecvICMP: 10 / 10",
+    "classes": "comfort mobile-responsive-polish-active chrome-browser mobile-ui mobile-ux-compact mobile-landscape mobile-compact-height mobile-landscape-space-optimized mobile-app-shell sentinel-command noc-command-center-v10 helix-ops kuma-graph functional-clean adaptive-sidebar right-dock collapsible-control-panel live-layout-clean destination-actions-consolidated destination-actions-qa mobile-responsive-layout-polish-v1024 mobile-destination-list-chart-axis-polish-v1025 controlpanel-expanded ux-base noc-responsive-live-shell noc-premium-responsive-v100 sidebar-hidden rightdock-hidden controlpanel-hidden theme-light mobile-nav-fixed",
+    "boxes": {
+      ".shell": {
+        "x": 0,
+        "w": 844,
+        "right": 844
+      },
+      ".main": {
+        "x": 0,
+        "w": 844,
+        "right": 844
+      },
+      "#view-latency": {
+        "x": 7,
+        "w": 830,
+        "right": 837
+      },
+      "#nocLiveLayout": {
+        "x": 29,
+        "w": 786,
+        "right": 815
+      },
+      ".latency-detail-pane": {
+        "x": 29,
+        "w": 786,
+        "right": 815
+      },
+      ".latency-single-page-panel": {
+        "x": 29,
+        "w": 786,
+        "right": 815
+      },
+      ".chart-shell.pro-latency-chart": {
+        "x": 54,
+        "w": 736,
+        "right": 790
+      },
+      "#detailMetricChart": {
+        "x": 63,
+        "w": 718,
+        "right": 781
+      }
+    },
+    "width": 718,
+    "height": 261.296875,
+    "docWidth": 844,
+    "peaks": "\u2191 2 intervalli fuori scala \u00b7 max 367,0 ms",
+    "mode": "Scala adattiva \u00b7 0\u201310 ms",
+    "peakTimestamp": 1795814805986,
+    "expected": 1795814805986,
+    "style": "signal",
+    "fillHidden": false
+  },
+  {
+    "theme": "light",
+    "name": "tablet_portrait",
+    "variant": "signal",
+    "errors": [],
+    "ok": true,
+    "full": "Scala lineare completa",
+    "focus": {
+      "active": true,
+      "rect": {
+        "x": 9,
+        "y": 9,
+        "width": 816,
+        "height": 1183.6875,
+        "top": 9,
+        "right": 825,
+        "bottom": 1192.6875,
+        "left": 9
+      }
+    },
+    "fillOff": "Area: OFF",
+    "peakTip": "Picco RAW: 367 ms\nTimestamp: 27/11/2026, 21:26:47\nBucket: 27/11/2026, 21:24:43 \u2192 27/11/2026, 21:29:43\nCampioni: 10 (10 validi)\nMedia bucket: 3,96 ms\nMin/Max bucket: 2 ms / 367 ms\nUltimo valido bucket: N/D\nPacket Loss RAW: 0,0%\nTimestamp max: 27/11/2026, 21:26:47\nSentICMP/RecvICMP: 10 / 10",
+    "classes": "comfort mobile-responsive-polish-active chrome-browser tablet-ui tablet-app-shell sentinel-command noc-command-center-v10 helix-ops kuma-graph functional-clean adaptive-sidebar right-dock collapsible-control-panel live-layout-clean destination-actions-consolidated destination-actions-qa mobile-responsive-layout-polish-v1024 mobile-destination-list-chart-axis-polish-v1025 sidebar-expanded rightdock-expanded controlpanel-expanded ux-base noc-responsive-live-shell noc-premium-responsive-v100 theme-light mobile-nav-fixed",
+    "boxes": {
+      ".shell": {
+        "x": 0,
+        "w": 834,
+        "right": 834
+      },
+      ".main": {
+        "x": 0,
+        "w": 834,
+        "right": 834
+      },
+      "#view-latency": {
+        "x": 0,
+        "w": 834,
+        "right": 834
+      },
+      "#nocLiveLayout": {
+        "x": 22,
+        "w": 790,
+        "right": 812
+      },
+      ".latency-detail-pane": {
+        "x": 22,
+        "w": 790,
+        "right": 812
+      },
+      ".latency-single-page-panel": {
+        "x": 22,
+        "w": 790,
+        "right": 812
+      },
+      ".chart-shell.pro-latency-chart": {
+        "x": 55,
+        "w": 724,
+        "right": 779
+      },
+      "#detailMetricChart": {
+        "x": 70,
+        "w": 694,
+        "right": 764
+      }
+    },
+    "width": 694,
+    "height": 500,
+    "docWidth": 834,
+    "peaks": "\u2191 2 intervalli fuori scala \u00b7 max 367,0 ms",
+    "mode": "Scala adattiva \u00b7 0\u201310 ms",
+    "peakTimestamp": 1795814807283,
+    "expected": 1795814807283,
+    "style": "signal",
+    "fillHidden": false
+  },
+  {
+    "theme": "light",
+    "name": "tablet_landscape",
+    "variant": "signal",
+    "errors": [],
+    "ok": true,
+    "full": "Scala lineare completa",
+    "focus": {
+      "active": true,
+      "rect": {
+        "x": 9,
+        "y": 9,
+        "width": 1176,
+        "height": 823.6875,
+        "top": 9,
+        "right": 1185,
+        "bottom": 832.6875,
+        "left": 9
+      }
+    },
+    "fillOff": "Area: OFF",
+    "peakTip": "Picco RAW: 367 ms\nTimestamp: 27/11/2026, 21:26:48\nBucket: 27/11/2026, 21:24:45 \u2192 27/11/2026, 21:29:45\nCampioni: 10 (10 validi)\nMedia bucket: 3,96 ms\nMin/Max bucket: 2 ms / 367 ms\nUltimo valido bucket: N/D\nPacket Loss RAW: 0,0%\nTimestamp max: 27/11/2026, 21:26:48\nSentICMP/RecvICMP: 10 / 10",
+    "classes": "comfort mobile-responsive-polish-active chrome-browser tablet-ui tablet-landscape tablet-app-shell sentinel-command noc-command-center-v10 helix-ops kuma-graph functional-clean adaptive-sidebar right-dock collapsible-control-panel live-layout-clean destination-actions-consolidated destination-actions-qa mobile-responsive-layout-polish-v1024 mobile-destination-list-chart-axis-polish-v1025 sidebar-expanded rightdock-expanded controlpanel-expanded ux-base noc-responsive-live-shell noc-premium-responsive-v100 theme-light mobile-nav-fixed",
+    "boxes": {
+      ".shell": {
+        "x": 0,
+        "w": 1194,
+        "right": 1194
+      },
+      ".main": {
+        "x": 236,
+        "w": 958,
+        "right": 1194
+      },
+      "#view-latency": {
+        "x": 236,
+        "w": 958,
+        "right": 1194
+      },
+      "#nocLiveLayout": {
+        "x": 258,
+        "w": 914,
+        "right": 1172
+      },
+      ".latency-detail-pane": {
+        "x": 258,
+        "w": 914,
+        "right": 1172
+      },
+      ".latency-single-page-panel": {
+        "x": 258,
+        "w": 914,
+        "right": 1172
+      },
+      ".chart-shell.pro-latency-chart": {
+        "x": 291,
+        "w": 848,
+        "right": 1139
+      },
+      "#detailMetricChart": {
+        "x": 306,
+        "w": 818,
+        "right": 1124
+      }
+    },
+    "width": 818,
+    "height": 358.609375,
+    "docWidth": 1194,
+    "peaks": "\u2191 2 intervalli fuori scala \u00b7 max 367,0 ms",
+    "mode": "Scala adattiva \u00b7 0\u201310 ms",
+    "peakTimestamp": 1795814808660,
+    "expected": 1795814808660,
+    "style": "signal",
+    "fillHidden": false
+  },
+  {
+    "theme": "light",
+    "name": "phone_320",
+    "variant": "signal",
+    "errors": [],
+    "ok": true,
+    "full": "Scala lineare completa",
+    "focus": {
+      "active": true,
+      "rect": {
+        "x": 9,
+        "y": 9,
+        "width": 302,
+        "height": 649.5625,
+        "top": 9,
+        "right": 311,
+        "bottom": 658.5625,
+        "left": 9
+      }
+    },
+    "fillOff": "Area: OFF",
+    "peakTip": "Picco RAW: 367 ms\nTimestamp: 27/11/2026, 21:26:49\nBucket: 27/11/2026, 21:19:46 \u2192 27/11/2026, 21:34:46\nCampioni: 30 (30 validi)\nMedia bucket: 3,72 ms\nMin/Max bucket: 2 ms / 367 ms\nUltimo valido bucket: N/D\nPacket Loss RAW: 0,0%\nTimestamp max: 27/11/2026, 21:26:49\nSentICMP/RecvICMP: 30 / 30\nJitter medio: N/D",
+    "classes": "comfort mobile-responsive-polish-active chrome-browser mobile-ui mobile-ux-compact mobile-portrait mobile-app-shell sentinel-command noc-command-center-v10 helix-ops kuma-graph functional-clean adaptive-sidebar right-dock collapsible-control-panel live-layout-clean destination-actions-consolidated destination-actions-qa mobile-responsive-layout-polish-v1024 mobile-destination-list-chart-axis-polish-v1025 controlpanel-expanded ux-base noc-responsive-live-shell noc-premium-responsive-v100 sidebar-hidden rightdock-hidden controlpanel-hidden theme-light mobile-nav-fixed",
+    "boxes": {
+      ".shell": {
+        "x": 0,
+        "w": 320,
+        "right": 320
+      },
+      ".main": {
+        "x": 0,
+        "w": 320,
+        "right": 320
+      },
+      "#view-latency": {
+        "x": 7,
+        "w": 306,
+        "right": 313
+      },
+      "#nocLiveLayout": {
+        "x": 7,
+        "w": 306,
+        "right": 313
+      },
+      ".latency-detail-pane": {
+        "x": 7,
+        "w": 306,
+        "right": 313
+      },
+      ".latency-single-page-panel": {
+        "x": 7,
+        "w": 306,
+        "right": 313
+      },
+      ".chart-shell.pro-latency-chart": {
+        "x": 18,
+        "w": 284,
+        "right": 302
+      },
+      "#detailMetricChart": {
+        "x": 27,
+        "w": 266,
+        "right": 293
+      }
+    },
+    "width": 266,
+    "height": 281.59375,
+    "docWidth": 320,
+    "peaks": "\u2191 2 intervalli fuori scala \u00b7 max 367,0 ms",
+    "mode": "Scala adattiva \u00b7 0\u201310 ms",
+    "peakTimestamp": 1795814809804,
+    "expected": 1795814809804,
+    "style": "signal",
+    "fillHidden": false
+  }
+]

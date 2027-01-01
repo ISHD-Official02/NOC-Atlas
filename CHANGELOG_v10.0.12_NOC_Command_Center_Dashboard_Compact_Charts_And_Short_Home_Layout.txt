@@ -1,0 +1,45 @@
+v10.0.12 Windows NOC Command Center Dashboard Compact Charts And Short Home Layout
+
+Problema / opportunità rilevata:
+La Home precedente conteneva molte informazioni utili, ma la prova v10.0.11 risultava troppo lunga e troppo carica: troppe card, troppe linee nello stesso grafico e liste estese.
+
+Motivo base:
+Si riparte dalla v10.0.10 stabile, non dalla v10.0.11, per preservare Destinazioni Full Height e Engine Status senza ereditare l'impostazione grafica troppo pesante della timeline.
+
+Obiettivo:
+Creare una Home più corta, più visiva e più operativa, con grafici compatti e liste TOP 5.
+
+File modificati:
+- web/app.js: rendering dashboard, grafici SVG locali, buffer frontend Health Trend, TOP 5 e azioni rapide.
+- web/style.css: classi CSS dedicate a #view-dashboard.
+- web/index.html: struttura Home/Dashboard compatta.
+- web/sw.js: cache version.
+- internal/core/app.go: stringa versione.
+- README.txt, docs/BUILD_INFO_v10.0.12.txt, BUILD_AUDIT_v10.0.12.txt, checksum.
+
+Classi CSS principali:
+- dashboard-compact-home
+- dashboard-compact-chart-grid
+- dashboard-health-trend-card
+- dashboard-target-state-card
+- dashboard-main-problems-card
+- dashboard-priority-strip
+- dashboard-top5-list
+- dashboard-quick-actions-compact
+
+Logica grafici:
+- NOC Health Trend: linea Health Score 0-100, sessione corrente o ultimi 15 minuti.
+- Stato target: composizione Online / Warning / Offline / Non verificati.
+- Problemi principali: barre per Offline reali, Warning, Non verificati e Incidenti aperti.
+
+Buffer frontend:
+Buffer temporaneo in memoria, non persistente. Non salva storico su disco e non modifica API/backend.
+
+Logica TOP 5:
+La Home mostra solo i primi 5 elementi per gruppi, destinazioni peggiori, incidenti recenti e target non testati/in ritardo. I dettagli completi restano nelle sezioni dedicate.
+
+Non modificato:
+Destinazioni, Lista destinazioni, Live Monitor, Storico/Stato, Diagnostica/WinMTR, Engine Status, topbar/sidebar/navigazione, backend/API, core ICMP, scheduler 300+, Packet Loss RAW, WinMTR, storico/eventi e import/export backend.
+
+Risultato finale:
+Dashboard/Home più corta, più leggibile e più orientata al controllo operativo NOC.

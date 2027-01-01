@@ -1,0 +1,10 @@
+NOC Material Pro Network Suite v3.0.3 Helix Core Settings Fix Stable
+
+Correzione direzione V3:
+- La v3.0 minimale non rispecchiava la versione precedente.
+- Questa build prende come riferimento reale la v2.11.2 Helix Ops Graph Fix Stable.
+- Mantiene GUI Helix Ops, Light/Dark mode, sidebar adattiva, right dock Monitor/Eventi, pannello controlli collassabile e funzioni complete.
+- Obiettivo: base V3 più coerente con la versione precedente, evitando una regressione funzionale/grafica.
+
+Nota tecnica:
+Questa build è una versione di riallineamento reference-based. Per una riscrittura pura completa, la prossima fase consigliata è refactor progressivo dei moduli interni senza cambiare GUI e workflow utente.

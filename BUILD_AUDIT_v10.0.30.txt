@@ -1,0 +1,27 @@
+BUILD AUDIT - v10.0.32 Windows NOC Command Center Android Landscape Chart Clipping Fix
+
+Base: v10.0.29 Android Cross Browser UX Optimization.
+Scope: micro-patch Chrome Android scroll, solo UI/CSS/frontend.
+
+Non modificati funzionalmente:
+- backend Go
+- API operative
+- API sospensione/ripresa target
+- Avvia/Ferma monitoraggio
+- scheduler 300+
+- core ICMP
+- Packet Loss RAW
+- WinMTR engine/calcoli
+- storico
+- eventi
+- import/export
+- CSV
+- sicurezza LAN/token
+- layout Windows desktop
+
+Audit:
+- verificato che le nuove regole CSS siano scoped su Chrome Android mobile.
+- evitati selettori generici desktop.
+- la nuova classe JS chrome-android-scroll-unlock-v1030 viene applicata solo con Chrome Android + mobile.
+- nessun refresh dati aggressivo aggiunto.
+- nessun listener orientation/resize duplicato aggiunto.

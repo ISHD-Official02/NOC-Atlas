@@ -1,0 +1,12 @@
+ANDROID MONITOR ROTATION REGRESSION TEST - v10.0.94
+
+Target: Monitor Android landscape, tutti i browser.
+
+Regressione bloccata:
+- vietato usare forceCssWidthPx nel percorso drawMetricChart Android;
+- vietato lasciare width/inline-size/max-width in pixel sul #detailMetricChart;
+- CSS deve mantenere #detailMetricChart width:100%!important e max-width:100%!important;
+- JavaScript puo modificare canvas.width/canvas.height (backing store), non bloccare la larghezza CSS in pixel;
+- footer landscape deve essere 3 colonne x 2 righe con max-height:none e overflow:visible.
+
+Nota: il test end-to-end browser Android fisico non e simulabile completamente nell'ambiente di build; verificare comunque la release sul dispositivo reale.

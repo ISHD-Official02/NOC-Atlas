@@ -1,0 +1,31 @@
+NOC Atlas v1.0.0 Stable Portable Windows x64 — Signal Responsive RTT Batch r9
+Data: 30/11/2026 | Candidata da collaudare su Windows/Android reali.
+
+AVVIO E AGGIORNAMENTO SICURO
+1. Chiudere NOC Atlas r8 e verificare che il processo sia terminato.
+2. Conservare una copia completa della cartella r8, inclusa data (storico, certificati, impostazioni).
+3. Estrarre il nuovo ZIP in una NUOVA cartella, senza sovrascrivere la r8.
+4. Eseguire tools\VERIFY_SHA256.cmd prima di copiare i dati; la cartella data e' vuota nel pacchetto.
+5. Copiare data dalla vecchia installazione alla nuova a programma arrestato.
+6. Avviare AVVIA_LOCALE.cmd oppure AVVIA_LAN_PRODUZIONE.cmd (aggiorna la regola firewall privata per il nuovo percorso). Una sola istanza.
+7. Verificare HTTPS, Live/Hover, ICMP, WinMTR, screenshot e GUI smartphone/tablet. Se il browser mostra la vecchia GUI, chiudere le schede e ricaricare; Ctrl+F5 su desktop. Non cancellare indiscriminatamente i dati del browser.
+8. Solo dopo un collaudo soddisfacente adottare la nuova cartella. Per rollback chiudere la candidata e riavviare la r8 dalla cartella originale. Non sovrascrivere lo storico r8 con quello di prova.
+
+STRUTTURA INVARIATA
+- data\: dati runtime; non cancellare quelli esistenti.
+- docs\guide, docs\release, docs\licenses, docs\qa, docs\security, docs\maintenance: guide, changelog, licenze e rapporti, anche storici.
+- tools\: strumenti CMD originali.
+- SHA256SUMS.txt: hash dei file distribuiti, esclusi il manifest stesso e data runtime.
+- NOCAtlas.exe: Windows x64 portable, nessuna console o installazione. Versione 1.0.0 Stable.
+
+NOVITA R9
+- GUI Android compatta, contenimento destinazioni/CSV/statistiche, scrolling nativo, navigazione e tooltip.
+- Impostazioni > Alert & Soglie: soglie RTT del grafico adattive per destinazione o fisse; ricalibrazione manuale. Baseline per browser, alert server invariati.
+- Screenshot multipli: periodi, temi, scale, area ON/OFF; massimo 12 varianti per destinazione/periodo. Tenere il browser aperto e attivo.
+- Motori ICMP/WinMTR e ottimizzazioni RAM r8 invariati nel codice di produzione.
+
+LEGGERE PRIMA DEL COLLAUDO
+- docs\release\CHANGELOG_R9_2026-11-30.md
+- docs\guide\LEGGIMI_R9_SCREENSHOT_RTT.txt
+- docs\qa\Responsive_RTT_Batch_r9_2026-11-30\REPORT_R9.md
+I documenti precedenti riportano build e hash storici. Per questa distribuzione valgono BUILD_INFO.txt e SHA256SUMS.txt correnti.

@@ -1,0 +1,24 @@
+BUILD INFO - v10.0.89 Windows NOC Command Center Full Stability Security Performance Audit Fix
+
+Versione tecnica:
+10.0.89-windows-full-stability-security-performance-audit-fix
+
+Base:
+v10.0.88 Windows NOC Command Center Chrome Android Stable One Finger Live Table Scroll Fix
+
+Ambito:
+- audit completo backend Go / frontend HTML-CSS-JS / scheduler / WinMTR / storico / API / sicurezza LAN / packaging;
+- correzione conflitto timer resize e refresh frontend duplicati;
+- logging asincrono corretto: security.log rispetta il file di destinazione;
+- reverse DNS WinMTR asincrono, fuori dal mutex globale, con timeout/cache/deduplica;
+- throttling WinMTR basato su pressione corrente/recente, non su contatori massimi storici;
+- screenshot collision-safe anche per salvataggi ravvicinati;
+- HTTP server hardening e shutdown graceful;
+- riduzione redraw WinMTR e mantenimento della superficie scrollabile durante touch/momentum;
+- preservato scroll nativo Chrome Android a un dito della v10.0.88.
+
+Invarianti:
+- Packet Loss RAW = perdita derivata esclusivamente da ICMP Sent/Received reali;
+- IPv4/IPv6 e WinMTR hop-by-hop preservati;
+- nessun controller JS di drag orizzontale reintrodotto;
+- storico 24h/7d/30d e renderer long-range preservati.

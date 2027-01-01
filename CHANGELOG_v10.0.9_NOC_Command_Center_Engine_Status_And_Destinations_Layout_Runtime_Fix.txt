@@ -1,0 +1,106 @@
+=== v10.0.9 Windows NOC Command Center Engine Status And Destinations Layout Runtime Fix ===
+
+Tipo intervento:
+Micro-patch frontend/UI + QA runtime mirata, derivata esclusivamente dalla v10.0.8 Windows NOC Command Center Destination Actions Binding And QA Fix.
+
+Problema rilevato:
+- Nella top bar il chip ENGINE STATUS poteva mostrare OFFLINE in rosso con testo o accenti ancora verdi.
+- La pagina Destinazioni continuava a caricare la lista, ma un errore JavaScript frontend poteva far sembrare il backend/motore offline.
+- Nel pannello Lista destinazioni restava molto spazio verticale non utilizzato nella parte bassa.
+
+Causa:
+- In web/app.js la funzione refreshDestinationActionBindings() conteneva una chiamata ricorsiva a sé stessa.
+- La ricorsione poteva generare Maximum call stack size exceeded durante il refresh globale.
+- L'eccezione runtime veniva intercettata dal catch del refresh generale e interpretata come errore backend/offline.
+- Alcune regole CSS forzavano il colore verde del testo del chip ENGINE STATUS anche quando lo stato era OFFLINE.
+- Il pannello Destinazioni non usava un layout verticale full-height con lista centrale a scroll interno e riepilogo basso.
+
+File modificati:
+- web/app.js
+- web/style.css
+- web/index.html
+- web/sw.js
+- internal/core/app.go
+- VERSION.txt
+- README.txt
+- CHANGELOG.txt
+- script CMD con intestazioni versione aggiornate
+
+Funzioni modificate / aggiunte:
+- refreshDestinationActionBindings(): rimossa la ricorsione infinita e mantenuta solo la sincronizzazione reale dei binding.
+- syncDestinationExportLinks(): aggiunta sincronizzazione href export token-aware per CSV/JSON/TXT.
+- normalizeBackendState(): normalizzazione stato backend/frontend.
+- backendStateLabel(): etichette coerenti RUNNING / SLOW / AUTH / OFFLINE / ERROR / CHECKING.
+- backendStateChipClass(): mapping classi CSS semanticamente coerente.
+- setBackendState(): aggiorna anche la classe del chip ENGINE STATUS e non solo il testo interno.
+- refreshAll(): la sincronizzazione Destinazioni viene eseguita dentro safeUI, così un errore frontend non viene interpretato come backend offline.
+- destinationManagerFooterHTML(): nuovo riepilogo basso nella pagina Destinazioni.
+- renderDestinationsPage(): aggiorna lista, riepilogo e footer in modo coerente.
+- selectVisibleDestinations(): in pagina Destinazioni seleziona realmente le destinazioni visibili secondo i filtri della pagina.
+- selectProblemDestinations(): in pagina Destinazioni rispetta i filtri della pagina.
+- clearDestinationSelection() / selectDuplicateDestinations(): aggiornamento coerente della pagina Destinazioni.
+
+CSS modificato:
+- Aggiunte classi stato ENGINE STATUS:
+  - .engine-chip.is-running
+  - .engine-chip.is-slow
+  - .engine-chip.is-offline
+  - .engine-chip.is-error
+  - .engine-chip.is-auth
+  - .engine-chip.is-unknown
+- Aggiunti colori coerenti per testo, icona e pallino stato.
+- Rimosso l'effetto pratico dei CSS che forzavano sempre il testo verde tramite override finale più specifico.
+- Pagina Destinazioni trasformata in layout full-height:
+  - header in alto;
+  - filtri in alto;
+  - lista centrale con flex: 1 e scroll interno;
+  - footer riepilogo in basso;
+  - responsive desktop/tablet/mobile preservato.
+
+Cosa è stato corretto:
+- Eliminato il bug runtime da ricorsione infinita in refreshDestinationActionBindings().
+- Ridotto il rischio di falsi OFFLINE causati da errori frontend della pagina Destinazioni.
+- Reso ENGINE STATUS cromaticamente coerente:
+  - RUNNING verde;
+  - SLOW giallo/arancio;
+  - OFFLINE / ERROR rosso;
+  - AUTH arancio;
+  - CHECKING neutro.
+- Migliorato l'utilizzo dello spazio nella Lista destinazioni.
+- Aggiunto riepilogo compatto con totale, visibili, online, warning, offline, pausa, duplicati, selezionate e ultimo aggiornamento.
+- Migliorata la coerenza della selezione visibile dentro la pagina Destinazioni.
+
+Cosa non è stato toccato:
+- Core ICMP.
+- Scheduler 300+.
+- Packet Loss RAW.
+- WinMTR logic.
+- Storico misurazioni.
+- Eventi.
+- Import/export backend.
+- Formato CSV supportato.
+- Logiche backend consolidate.
+- Grafico latenze approvato.
+- Motore di misura stabile v9/v10.
+
+Test eseguiti:
+- node --check web/app.js: OK.
+- Parsing HTML web/index.html: OK.
+- go test ./...: OK.
+- go vet ./...: OK.
+- Build Windows x64: OK.
+- Avvio runtime locale in ambiente Linux con ./nocmaterialpro: OK.
+- /api/health raggiungibile: OK.
+- /api/app/status raggiungibile: OK.
+- /api/targets/inventory raggiungibile: OK.
+- HTML Destinazioni presente con footer destinationsManagerFooter: OK.
+- Verifica statica assenza ricorsione refreshDestinationActionBindings(): OK.
+- Simulazione stato engine via classi CSS: RUNNING/SLOW/OFFLINE/AUTH/UNKNOWN presenti e coerenti.
+- ZIP integrity Source: OK.
+- ZIP integrity WIN_x64_EXE_ONLY: OK.
+
+Nota QA:
+La console browser reale su Windows va comunque controllata durante il test utente finale, ma la causa principale del falso OFFLINE individuata nella v10.0.8 è stata rimossa.
+
+Risultato finale:
+v10.0.9 Windows NOC Command Center Engine Status And Destinations Layout Runtime Fix è una micro-patch conservativa che corregge il comportamento runtime/visivo dello stato ENGINE STATUS e migliora il layout della pagina Destinazioni senza alterare il motore stabile del programma.

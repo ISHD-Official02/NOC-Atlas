@@ -1,0 +1,25 @@
+NOCMaterialPro NetworkSuite v10.0.0
+Windows NOC Command Center Full UI Rebuild On Stable Core
+
+Base stabile: v9.0.3 Windows Stability Hardening And Package Cleanup.
+
+Modifiche principali:
+- Restyling reale del frontend in stile NOC Command Center Premium Dark UI.
+- Nuova shell visiva: sidebar moderna, top bar operativa, engine status sempre visibile, footer operativo.
+- Panoramica ridisegnata con KPI globali, copertura monitoraggio, health operativo, scheduler audit, incidenti recenti e peggiori destinazioni.
+- Live Monitor ridisegnato per lettura chiara di latenza, packet loss, uptime, grafico live e lista monitor.
+- Destinazioni ridisegnata come pagina inventario/gestione monitor con ricerca, filtri, contatori e azioni rapide.
+- Storico / Stato, Diagnostica / WinMTR, Eventi, Strumenti & Export e Impostazioni uniformati al nuovo design system.
+- Aggiunti design tokens e component styling NOC Command Center per card, panel, table, badge, buttons, forms, chart container e mobile layout.
+- Aggiornati versioning frontend, cache-busting e service worker a v10.0.0.
+- Aggiornati README, VERSION e note build.
+
+Funzionalità preservate:
+- Core ICMP e Packet Loss RAW invariati.
+- Scheduler 300+ stabile preservato.
+- WinMTR Lite e multi-target preservati.
+- Import CSV formato Nome,Host,Gruppo,Tag,IntervalloSec preservato.
+- Storico, eventi, export, impostazioni, LAN mode, screenshot e responsive preservati.
+
+Criterio di release:
+v10.0.0 è una major release grafica sopra core stabile. La logica di misura non è stata riscritta.

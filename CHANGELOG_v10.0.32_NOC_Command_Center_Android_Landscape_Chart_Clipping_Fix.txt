@@ -1,0 +1,77 @@
+v10.0.32 Windows NOC Command Center Android Landscape Chart Clipping Fix
+
+Base usata:
+- NOCMaterialPro_NetworkSuite_v10.0.31_Windows_NOC_Command_Center_Android_Final_Density_And_Toolbar_Fit_Source.zip
+
+Motivo della patch:
+- dagli screenshot Android landscape il grafico Latenze Live risultava tagliato/clippato sia su Samsung Browser sia su Chrome Android / Chrome Beta.
+- il problema non era lo scroll Chrome Android, già corretto in v10.0.30, ma l'altezza troppo aggressiva del wrapper/canvas in landscape dopo le ottimizzazioni di densità mobile.
+
+Approccio:
+- micro-patch solo UI/CSS/frontend Android landscape.
+- meglio permettere un po' più di scroll verticale in landscape che avere un grafico non leggibile.
+- nessuna nuova funzione, nessuna nuova API, nessun refactoring.
+
+File modificati principali:
+- web/style.css
+- web/app.js
+- web/index.html
+- web/sw.js
+- internal/core/app.go
+- README.txt
+- CHANGELOG.txt
+- VERSION.txt
+- docs/BUILD_INFO_v10.0.32.txt
+- BUILD_AUDIT_v10.0.32.txt
+- CHECKSUMS.txt / SHA256SUMS.txt rigenerati
+
+CSS Android landscape chart:
+- aggiunto blocco scoped: v10.0.32 - Android Landscape Chart Clipping Fix.
+- nuove regole limitate a body.android-landscape-chart-clipping-fix-v1032.android-mobile.mobile-landscape.
+- min-height sicura per .chart-shell.pro-latency-chart / .pro-latency-chart.
+- canvas #detailMetricChart riportato sopra soglie leggibili in landscape.
+- max-height aggressivi delle versioni precedenti neutralizzati solo in Android landscape.
+- overflow del wrapper grafico reso non clippante dove necessario.
+
+Helper JS/canvas/layout:
+- aggiunta classe dinamica android-landscape-chart-clipping-fix-v1032 solo quando il client è Android + mobile + landscape.
+- drawMetricChart() usa defaultHeight/maxCssHeight più sicuri quando la classe v10.0.32 è attiva.
+- non sono stati aggiunti listener nuovi; si riutilizzano resize/orientation/visualViewport già presenti.
+- nessun refresh dati aggressivo, nessun reset storico, nessuna alterazione campioni/timestamp/export.
+
+Correzione Samsung Browser:
+- il grafico Latenze Live in landscape riceve altezza minima sufficiente.
+- wrapper/canvas non vengono compressi dai max-height della density Android.
+- scroll Samsung Browser preservato.
+
+Correzione Chrome Android / Chrome Beta:
+- il grafico Latenze Live in landscape riceve le stesse soglie sicure comuni Android.
+- preservate le regole chrome-android-scroll-unlock-v1030 della v10.0.30.
+- touch-action pan-y mantenuto sul canvas per non bloccare lo scroll verticale.
+
+Portrait preservato:
+- nessuna modifica intenzionale al layout Android portrait.
+- Dashboard, Destinazioni, Monitor e WinMTR portrait restano come v10.0.31.
+
+Windows preservato:
+- nessuna regola desktop generica nuova.
+- le nuove regole sono scoped su Android/mobile/landscape.
+- layout Windows desktop, grafici desktop, topbar/sidebar desktop e comportamento mouse restano invariati.
+
+Non toccato:
+- backend Go
+- API operative
+- API sospensione/ripresa target
+- Avvia/Ferma monitoraggio
+- scheduler 300+
+- core ICMP
+- Packet Loss RAW
+- WinMTR engine/calcoli
+- storico
+- eventi
+- import/export backend
+- CSV
+- sicurezza LAN/token
+
+Risultato finale:
+- v10.0.32 corregge il clipping del grafico Latenze Live in Android landscape su Samsung Browser e Chrome Android/Chrome Beta, mantenendo invariati Windows desktop e tutte le logiche operative.

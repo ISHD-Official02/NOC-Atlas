@@ -1,0 +1,13 @@
+NOC Material Pro Network Suite v10.0.4 - Build/Audit Note
+
+Scope: frontend/UI polish only.
+Base: v10.0.1 Windows NOC Command Center UI Polish And Layout Fix.
+
+Applied checks planned:
+- HTML structure check.
+- JavaScript syntax check.
+- Go tests.
+- Windows x64 cross-build.
+- ZIP integrity test.
+
+Manual Windows long-run validation remains required for real ICMP and 300+ target runtime behavior.

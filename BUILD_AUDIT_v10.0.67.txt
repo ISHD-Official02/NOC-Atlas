@@ -1,0 +1,31 @@
+BUILD INFO - v10.0.81 Windows NOC Command Center Android Clean One Finger Horizontal Scroll Fix
+
+Versione tecnica:
+10.0.81-windows-android-clean-one-finger-horizontal-scroll-fix
+
+Base di partenza:
+v10.0.66 Windows NOC Command Center Android Bottom Settings And Drawer Menu Final Fix
+
+Scopo:
+Micro-patch frontend Android richiesta dopo la v10.0.66: rimuovere il pulsante ☰ dalla topbar smartphone Android senza perdere l'accesso alle sezioni secondarie.
+
+Modifiche principali:
+- pulsante ☰ nascosto/disattivato nella UI smartphone Android;
+- drawer laterale smartphone disattivato come percorso di navigazione mobile;
+- Ctrl+B e handler sidebar non aprono più il drawer su smartphone;
+- bottom navigation Android smartphone invariata: Dashboard / Monitor / WinMTR / Eventi / Impostazioni;
+- aggiunta sezione "Altre sezioni" dentro Impostazioni con accesso a Destinazioni, Strumenti & Export e Diagnostica app;
+- testi interni aggiornati: la documentazione UI non indica più il menu completo dal pulsante ☰ su smartphone Android;
+- aggiunto layer CSS finale android-secondary-nav-v1067 per chiudere residui visuali del drawer e stabilizzare i collegamenti secondari.
+
+Invariati:
+IPv6 latenze ICMPv6, WinMTR IPv6 hop-by-hop, normalizzazione IPv6, IPv4/Auto IPv4-first, LAN, screenshot WYSIWYG, Dashboard/Live Monitor desktop, Destinazioni/Eventi/Export/Impostazioni desktop, sidebar regolabile desktop/tablet, topbar desktop, core ICMP, scheduler, Packet Loss RAW, jitter e storico/grafici 15m/1h/6h/24h/7d/30d.
+Verifiche eseguite in ambiente Linux/container:
+- node --check web/app.js: OK;
+- audit statico HTML/CSS/JS navigazione Android: OK;
+- test browser simulato Playwright con storage/fetch mock su S25 portrait, S25 landscape, small Android, Samsung Internet e tablet Android: OK;
+- go test ./...: OK;
+- build Windows amd64 con Go: OK.
+
+Nota verifica runtime:
+L'EXE Windows e stato compilato in cross-build; l'avvio reale su Windows 10/11 e il test su smartphone Android fisico vanno comunque confermati sul PC finale.

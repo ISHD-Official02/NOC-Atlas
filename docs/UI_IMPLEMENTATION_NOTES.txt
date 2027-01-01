@@ -1,0 +1,18 @@
+NOC Material Pro Network Suite v2.1 Sentinel Command UI
+======================================================
+
+Questa build implementa la direzione grafica Sentinel Command UI mostrata nello screen demo:
+- shell dark premium con sidebar NOC/SOC;
+- topbar con badge LOCALHOST SECURE, ricerca e stato motore;
+- pagina Latency Monitor con struttura a tre aree: lista monitor, grafico centrale, monitor list/event timeline a destra;
+- card metriche, uptime strip, grafico canvas e tabella WinMTR ridisegnati;
+- zero animazioni invasive nella lista monitor e WinMTR;
+- mantenimento del motore completo v1.8/v2.0: latenze, WinMTR Lite, status page, incidenti, export e sicurezza token.
+
+Nota: l'immagine SENTINEL_COMMAND_UI_DEMO.png e' solo un riferimento visuale; la GUI reale e' implementata in HTML/CSS/JS embedded dentro l'EXE.
+
+
+## v2.5 Helix Ops
+- Versione C: più tecnica e professionale.
+- Alto contrasto sui testi, meno glow, meno blur.
+- Layout invariato per non perdere familiarità, ma componenti più leggibili.

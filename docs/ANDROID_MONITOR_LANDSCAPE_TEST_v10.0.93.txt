@@ -1,0 +1,15 @@
+ANDROID MONITOR LANDSCAPE TEST - v10.0.93
+
+Scenario robusto senza classi responsive runtime (solo html.android-device-v1093, applicata prima del CSS):
+- 915x412: shell 839 px; canvas 817 px (~97,4%); footer 817x67 px completamente dentro shell; overflow X pagina assente.
+- 800x360: shell 724 px; canvas 702 px (~97,0%); footer 702x68,8 px completamente dentro shell; overflow X pagina assente.
+
+Correzioni verificate:
+- CSS Android landscape indipendente da app.js runtime classes;
+- contain:none e max-height:none su pannello/chart/footer;
+- canvas full-width con selettori finali ad alta specificita;
+- footer 3 colonne x 2 righe con altezza minima esplicita;
+- renderer misura la massima larghezza utile tra shell e antenati Monitor;
+- ResizeObserver esteso e sincronizzazione tardiva multi-stage.
+
+Portrait, desktop, bottom navigation e backend invariati.

@@ -1,0 +1,15 @@
+NOC Material Pro Network Suite v3.1 Helix Core Second Stable
+==================================================================
+
+Fix principale:
+- Grafico latenze reso piu leggibile e meno grigio/scuro.
+- Area chart piu leggera, con linea blu/cyan stile monitoring.
+- Caso con pochi punti corretto: se c'e un solo campione viene disegnata una linea orizzontale leggibile invece di un punto isolato.
+- Card metriche corrette per evitare wrapping brutto del valore in ms.
+- Aggiunti campi di latenza ad alta precisione lato API quando disponibili.
+- Su Windows viene misurato anche il tempo ICMP con timer ad alta risoluzione, non solo il valore intero restituito dalla Windows ICMP API.
+- Frontend aggiornato per preferire i campi exact in grafico, card e tooltip.
+
+Note:
+- I dati storici precedenti che non hanno campi exact restano compatibili e vengono mostrati usando i vecchi valori interi.
+- I nuovi campioni mostrano valori con un decimale nelle card e fino a due decimali nel tooltip.

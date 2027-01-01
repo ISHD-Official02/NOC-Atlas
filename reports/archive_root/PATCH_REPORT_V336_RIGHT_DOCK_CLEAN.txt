@@ -1,0 +1,12 @@
+NOC Material Pro Network Suite v3.3.7 - Live Layout Clean Stable
+
+Obiettivo:
+Pulire la sezione Monitor/Eventi a destra, rendendola meno confusionaria senza modificare motore, grafico, import, WinMTR o workflow principale.
+
+Interventi:
+1. Header pannello destro semplificato.
+2. Menu contestuale ancorato al pulsante a destra.
+3. Modalità selezione multipla esplicita.
+4. Barra selezione nascosta in modalità normale.
+5. Card monitor del Right Dock più leggibili.
+6. Nessun cambio alla logica di monitoraggio o alle impostazioni performance.

@@ -1,0 +1,22 @@
+NOC Material Pro Network Suite v3.3.4 - Import 300+ Stable
+
+Obiettivo:
+- Risolvere definitivamente il problema per import superiori a 300 destinazioni.
+
+Fix principale:
+- Gli ID monitor non vengono più generati con time.Now().UnixNano().
+- Nelle importazioni massive, soprattutto su Windows, la risoluzione del timer può produrre ID duplicati e sovrascrivere monitor già importati.
+- Ora ogni nuova destinazione usa un ID stabile basato su hash SHA-256 dell'host.
+- Questo impedisce collisioni anche importando centinaia o migliaia di destinazioni in un unico file.
+
+Confermato:
+- Import CSV/TXT/DOCX.
+- Separatore virgola, punto e virgola, pipe, tab.
+- Host-only una destinazione per riga.
+- IntervalloSec=30 salvato come 30 secondi reali.
+- GUI, grafico, Destination Manager, WinMTR, right dock e pacchetto EXE-only invariati.
+
+Test effettuato:
+- Import 500 destinazioni generate: OK.
+- Snapshot monitor dopo import: 500 destinazioni presenti.
+- go test ./...: OK.

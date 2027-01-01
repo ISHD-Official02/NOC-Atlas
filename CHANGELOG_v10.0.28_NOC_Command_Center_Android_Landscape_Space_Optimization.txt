@@ -1,0 +1,94 @@
+v10.0.28 Windows NOC Command Center Android Landscape Space Optimization
+
+Base usata:
+- NOCMaterialPro_NetworkSuite_v10.0.27_Windows_NOC_Command_Center_Android_Mobile_UX_Consolidation_Source.zip
+
+Motivo della patch:
+- Il video Android/Samsung Browser mostrava che la v10.0.27 in portrait era buona, mentre in landscape funzionava ma restava sacrificata per altezza utile ridotta.
+- Samsung Browser occupa spazio con le proprie barre, mentre topbar e bottom navigation del programma consumavano ancora troppa altezza in orizzontale.
+
+Problema landscape rilevato dal video:
+- contenuto utile schiacciato verticalmente;
+- topbar ancora troppo visibile;
+- bottom navigation ancora alta in landscape;
+- grafici e card operative con poco spazio;
+- alcune viste ancora troppo verticali anche in orizzontale.
+
+File modificati:
+- web/style.css
+- web/app.js
+- web/index.html
+- web/sw.js
+- internal/core/app.go solo versione
+- README.txt
+- VERSION.txt
+- docs/BUILD_INFO_v10.0.28.txt
+- BUILD_AUDIT_v10.0.28.txt
+- checksum SHA256/CHECKSUMS
+
+CSS landscape aggiunto/modificato:
+- aggiunto blocco scoped v10.0.28 "Android Landscape Space Optimization";
+- landscape compact mode più aggressivo per body.android-mobile/body.samsung-browser/mobile-landscape/mobile-compact-height;
+- regole dedicate per max-height 520px e 430px;
+- topbar, bottom nav, card, pannelli e grafici più bassi in landscape;
+- safe-area e padding-bottom landscape rifiniti.
+
+Helper JS layout/orientation:
+- aggiornate variabili --mobile-nav-height e --mobile-landscape-nav-height in landscape;
+- aggiunta classe mobile-landscape-space-optimized;
+- ridimensionamento grafico Latenze Live più compatto in landscape;
+- riduzione tick asse X in landscape senza alterare timestamp, campioni, storico, export o calcoli.
+
+Miglioramenti topbar landscape:
+- topbar più bassa;
+- pill/brand più compatti;
+- titolo più controllato;
+- Engine Status non modificato funzionalmente.
+
+Miglioramenti bottom navigation landscape:
+- altezza ridotta;
+- padding verticale ridotto;
+- pulsanti ancora cliccabili;
+- maggiore spazio utile per contenuto.
+
+Miglioramenti Dashboard landscape:
+- KPI meno alti;
+- griglie più compatte;
+- grafici con altezza massima controllata;
+- nessun nuovo grafico e nessuna reintroduzione di NOC Health Trend/Stato sistema.
+
+Miglioramenti Destinazioni landscape:
+- pannelli più bassi;
+- Azioni destinazioni più compatte;
+- card target più corte;
+- pulsanti Live/Duplica/Rimuovi più bassi;
+- lista più efficiente in orizzontale.
+
+Miglioramenti Monitor landscape:
+- grafico Latenze Live più basso in landscape;
+- metriche Current/Average/Min/Max/Packet loss/Jitter più compatte;
+- pulsanti meno alti;
+- nessun reset dati durante rotazione.
+
+Miglioramenti WinMTR landscape:
+- card hop più basse;
+- metriche più compatte;
+- layout a due colonne quando lo spazio lo consente;
+- WinMTR engine, ordine hop, Sent/Recv, loss e jitter invariati.
+
+Cosa NON è stato toccato:
+- backend Go funzionale;
+- API operative;
+- API sospensione/ripresa target;
+- Avvia/Ferma monitoraggio;
+- scheduler 300+;
+- core ICMP;
+- Packet Loss RAW;
+- WinMTR engine e calcoli;
+- storico, eventi, import/export, CSV;
+- sicurezza LAN/token;
+- layout desktop funzionale;
+- logica portrait v10.0.27 salvo compatibilità non invasiva.
+
+Risultato finale:
+- v10.0.28 ottimizza Android/Samsung Browser in landscape con più spazio utile verticale, topbar meno invasiva, bottom navigation più sottile, grafici adattivi e card più basse, senza modificare il funzionamento del programma.

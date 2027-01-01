@@ -1,0 +1,34 @@
+BUILD INFO - v10.0.81 Windows NOC Command Center Android Clean One Finger Horizontal Scroll Fix
+
+Versione tecnica:
+10.0.81-windows-android-clean-one-finger-horizontal-scroll-fix
+
+Base di partenza:
+v10.0.67 Windows NOC Command Center Android Hamburger Removal And Secondary Navigation Fix
+
+Scopo:
+Micro-patch frontend Android successiva alla v10.0.67 per pulire residui testuali/versione e rifinire la navigazione secondaria smartphone dopo la rimozione del pulsante ☰.
+
+Modifiche principali:
+- aggiornati web/i18n/it.json e web/i18n/en.json: l'About non torna più a testi v10.0.66 dopo cambio lingua;
+- aggiornato brand sidebar/tablet da v10.0.66 a v10.0.81;
+- aggiornati title, cache-busting CSS/JS, service worker e FRONTEND_VERSION;
+- aggiunto layer CSS finale android-secondary-nav-v1068;
+- android-secondary-nav-panel nascosto di default e visibile solo su smartphone Android;
+- bottom navigation Android mantiene Impostazioni attivo anche quando si entra in Destinazioni, Strumenti & Export o Diagnostica app dai collegamenti secondari;
+- puliti commenti/testi runtime che potevano ancora suggerire apertura del menu dal pulsante ☰.
+
+Invariati:
+Backend Go, ICMP/ICMPv6, WinMTR IPv6 hop-by-hop, LAN, screenshot WYSIWYG, scheduler, Packet Loss RAW, jitter, storico/grafici 15m/1h/6h/24h/7d/30d, layout desktop e layout tablet.
+
+Verifiche previste/eseguite nel pacchetto:
+- controllo sintassi web/app.js;
+- audit statico HTML/CSS/JS Android;
+- verifica i18n JSON;
+- verifica mapping data-view/view;
+- go test ./...;
+- build Windows amd64;
+- rigenerazione SHA256SUMS/CHECKSUMS.
+
+Nota verifica runtime:
+L'EXE Windows viene compilato in cross-build; l'avvio reale su Windows 10/11 e il test su smartphone Android fisico vanno confermati sul PC finale.

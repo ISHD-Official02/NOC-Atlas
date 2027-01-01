@@ -1,0 +1,20 @@
+NOC Material Pro Network Suite v5.0.0 Definitive Clean Core Edition
+
+Intervento: Clean Rebuild controllata del frontend sopra v4.1.13.
+
+Mantenuto:
+- backend reale e ICMP reale;
+- accesso LAN plug & play;
+- /connect;
+- login Admin e Read-only;
+- porta automatica e rilevamento IP LAN;
+- storico, import/export, reset grafici, NOC Wall, Events, Settings;
+- script CMD esistenti.
+
+Ottimizzato:
+- mobile-first shell per smartphone;
+- CSS finale consolidato, senza desktop compresso su mobile;
+- grafici con canvas cleanup e animazioni off di default;
+- render della sola vista attiva per ridurre lag;
+- resize debounced e redraw più leggero;
+- valori mancanti/null e no 0 ms falsi già preservati dal motore v4.1.13.

@@ -1,0 +1,800 @@
+[
+  {
+    "name": "desktop",
+    "rev": "r9",
+    "chart_sha256_dataurl": "4d3bf8bcd3fb932f6ab97de46dbf68091b4a7d7aeb3e2f0540d22983febc8d46",
+    "live": {
+      "anaCurrent": {
+        "text": "306,0 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "23px",
+          "font-weight": "850",
+          "line-height": "23.92px",
+          "letter-spacing": "-1.725px"
+        }
+      },
+      "anaAvg": {
+        "text": "242,4 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "23px",
+          "font-weight": "850",
+          "line-height": "23.92px",
+          "letter-spacing": "-1.725px"
+        }
+      },
+      "anaMin": {
+        "text": "228,0 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "23px",
+          "font-weight": "850",
+          "line-height": "23.92px",
+          "letter-spacing": "-1.725px"
+        }
+      },
+      "anaMax": {
+        "text": "12345,6 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "23px",
+          "font-weight": "850",
+          "line-height": "23.92px",
+          "letter-spacing": "-1.725px"
+        }
+      },
+      "anaLoss": {
+        "text": "0,2%",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "23px",
+          "font-weight": "850",
+          "line-height": "23.92px",
+          "letter-spacing": "-1.725px"
+        }
+      },
+      "anaJitter": {
+        "text": "3,4 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "23px",
+          "font-weight": "850",
+          "line-height": "23.92px",
+          "letter-spacing": "-1.725px"
+        }
+      }
+    },
+    "clone": {
+      "anaCurrent": {
+        "text": "306,0 ms",
+        "style": {
+          "font-family": "",
+          "font-size": "",
+          "font-weight": "",
+          "line-height": "",
+          "letter-spacing": ""
+        }
+      },
+      "anaAvg": {
+        "text": "242,4 ms",
+        "style": {
+          "font-family": "",
+          "font-size": "",
+          "font-weight": "",
+          "line-height": "",
+          "letter-spacing": ""
+        }
+      },
+      "anaMin": {
+        "text": "228,0 ms",
+        "style": {
+          "font-family": "",
+          "font-size": "",
+          "font-weight": "",
+          "line-height": "",
+          "letter-spacing": ""
+        }
+      },
+      "anaMax": {
+        "text": "12345,6 ms",
+        "style": {
+          "font-family": "",
+          "font-size": "",
+          "font-weight": "",
+          "line-height": "",
+          "letter-spacing": ""
+        }
+      },
+      "anaLoss": {
+        "text": "0,2%",
+        "style": {
+          "font-family": "",
+          "font-size": "",
+          "font-weight": "",
+          "line-height": "",
+          "letter-spacing": ""
+        }
+      },
+      "anaJitter": {
+        "text": "3,4 ms",
+        "style": {
+          "font-family": "",
+          "font-size": "",
+          "font-weight": "",
+          "line-height": "",
+          "letter-spacing": ""
+        }
+      }
+    },
+    "png": [
+      1440,
+      1118
+    ]
+  },
+  {
+    "name": "desktop",
+    "rev": "r10",
+    "chart_sha256_dataurl": "4d3bf8bcd3fb932f6ab97de46dbf68091b4a7d7aeb3e2f0540d22983febc8d46",
+    "live": {
+      "anaCurrent": {
+        "text": "306,0 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "23px",
+          "font-weight": "850",
+          "line-height": "23.92px",
+          "letter-spacing": "-1.725px"
+        }
+      },
+      "anaAvg": {
+        "text": "242,4 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "23px",
+          "font-weight": "850",
+          "line-height": "23.92px",
+          "letter-spacing": "-1.725px"
+        }
+      },
+      "anaMin": {
+        "text": "228,0 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "23px",
+          "font-weight": "850",
+          "line-height": "23.92px",
+          "letter-spacing": "-1.725px"
+        }
+      },
+      "anaMax": {
+        "text": "12345,6 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "23px",
+          "font-weight": "850",
+          "line-height": "23.92px",
+          "letter-spacing": "-1.725px"
+        }
+      },
+      "anaLoss": {
+        "text": "0,2%",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "23px",
+          "font-weight": "850",
+          "line-height": "23.92px",
+          "letter-spacing": "-1.725px"
+        }
+      },
+      "anaJitter": {
+        "text": "3,4 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "23px",
+          "font-weight": "850",
+          "line-height": "23.92px",
+          "letter-spacing": "-1.725px"
+        }
+      }
+    },
+    "clone": {
+      "anaCurrent": {
+        "text": "306,0 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "23px",
+          "font-weight": "850",
+          "line-height": "23.92px",
+          "letter-spacing": "-1.725px"
+        }
+      },
+      "anaAvg": {
+        "text": "242,4 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "23px",
+          "font-weight": "850",
+          "line-height": "23.92px",
+          "letter-spacing": "-1.725px"
+        }
+      },
+      "anaMin": {
+        "text": "228,0 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "23px",
+          "font-weight": "850",
+          "line-height": "23.92px",
+          "letter-spacing": "-1.725px"
+        }
+      },
+      "anaMax": {
+        "text": "12345,6 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "23px",
+          "font-weight": "850",
+          "line-height": "23.92px",
+          "letter-spacing": "-1.725px"
+        }
+      },
+      "anaLoss": {
+        "text": "0,2%",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "23px",
+          "font-weight": "850",
+          "line-height": "23.92px",
+          "letter-spacing": "-1.725px"
+        }
+      },
+      "anaJitter": {
+        "text": "3,4 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "23px",
+          "font-weight": "850",
+          "line-height": "23.92px",
+          "letter-spacing": "-1.725px"
+        }
+      }
+    },
+    "png": [
+      1440,
+      1118
+    ]
+  },
+  {
+    "name": "narrow",
+    "rev": "r9",
+    "chart_sha256_dataurl": "2648ca775c4673ea8d930c76c36e3ec7110f7355d5974ed054dacc491e1300f0",
+    "live": {
+      "anaCurrent": {
+        "text": "306,0 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "24px",
+          "font-weight": "850",
+          "line-height": "24.96px",
+          "letter-spacing": "-1.56px"
+        }
+      },
+      "anaAvg": {
+        "text": "242,4 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "24px",
+          "font-weight": "850",
+          "line-height": "24.96px",
+          "letter-spacing": "-1.56px"
+        }
+      },
+      "anaMin": {
+        "text": "228,0 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "24px",
+          "font-weight": "850",
+          "line-height": "24.96px",
+          "letter-spacing": "-1.56px"
+        }
+      },
+      "anaMax": {
+        "text": "12345,6 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "24px",
+          "font-weight": "850",
+          "line-height": "24.96px",
+          "letter-spacing": "-1.56px"
+        }
+      },
+      "anaLoss": {
+        "text": "0,2%",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "24px",
+          "font-weight": "850",
+          "line-height": "24.96px",
+          "letter-spacing": "-1.56px"
+        }
+      },
+      "anaJitter": {
+        "text": "3,4 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "24px",
+          "font-weight": "850",
+          "line-height": "24.96px",
+          "letter-spacing": "-1.56px"
+        }
+      }
+    },
+    "clone": {
+      "anaCurrent": {
+        "text": "306,0 ms",
+        "style": {
+          "font-family": "",
+          "font-size": "",
+          "font-weight": "",
+          "line-height": "",
+          "letter-spacing": ""
+        }
+      },
+      "anaAvg": {
+        "text": "242,4 ms",
+        "style": {
+          "font-family": "",
+          "font-size": "",
+          "font-weight": "",
+          "line-height": "",
+          "letter-spacing": ""
+        }
+      },
+      "anaMin": {
+        "text": "228,0 ms",
+        "style": {
+          "font-family": "",
+          "font-size": "",
+          "font-weight": "",
+          "line-height": "",
+          "letter-spacing": ""
+        }
+      },
+      "anaMax": {
+        "text": "12345,6 ms",
+        "style": {
+          "font-family": "",
+          "font-size": "",
+          "font-weight": "",
+          "line-height": "",
+          "letter-spacing": ""
+        }
+      },
+      "anaLoss": {
+        "text": "0,2%",
+        "style": {
+          "font-family": "",
+          "font-size": "",
+          "font-weight": "",
+          "line-height": "",
+          "letter-spacing": ""
+        }
+      },
+      "anaJitter": {
+        "text": "3,4 ms",
+        "style": {
+          "font-family": "",
+          "font-size": "",
+          "font-weight": "",
+          "line-height": "",
+          "letter-spacing": ""
+        }
+      }
+    },
+    "png": [
+      1180,
+      2443
+    ]
+  },
+  {
+    "name": "narrow",
+    "rev": "r10",
+    "chart_sha256_dataurl": "2648ca775c4673ea8d930c76c36e3ec7110f7355d5974ed054dacc491e1300f0",
+    "live": {
+      "anaCurrent": {
+        "text": "306,0 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "24px",
+          "font-weight": "850",
+          "line-height": "24.96px",
+          "letter-spacing": "-1.56px"
+        }
+      },
+      "anaAvg": {
+        "text": "242,4 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "24px",
+          "font-weight": "850",
+          "line-height": "24.96px",
+          "letter-spacing": "-1.56px"
+        }
+      },
+      "anaMin": {
+        "text": "228,0 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "24px",
+          "font-weight": "850",
+          "line-height": "24.96px",
+          "letter-spacing": "-1.56px"
+        }
+      },
+      "anaMax": {
+        "text": "12345,6 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "24px",
+          "font-weight": "850",
+          "line-height": "24.96px",
+          "letter-spacing": "-1.56px"
+        }
+      },
+      "anaLoss": {
+        "text": "0,2%",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "24px",
+          "font-weight": "850",
+          "line-height": "24.96px",
+          "letter-spacing": "-1.56px"
+        }
+      },
+      "anaJitter": {
+        "text": "3,4 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "24px",
+          "font-weight": "850",
+          "line-height": "24.96px",
+          "letter-spacing": "-1.56px"
+        }
+      }
+    },
+    "clone": {
+      "anaCurrent": {
+        "text": "306,0 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "24px",
+          "font-weight": "850",
+          "line-height": "24.96px",
+          "letter-spacing": "-1.56px"
+        }
+      },
+      "anaAvg": {
+        "text": "242,4 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "24px",
+          "font-weight": "850",
+          "line-height": "24.96px",
+          "letter-spacing": "-1.56px"
+        }
+      },
+      "anaMin": {
+        "text": "228,0 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "24px",
+          "font-weight": "850",
+          "line-height": "24.96px",
+          "letter-spacing": "-1.56px"
+        }
+      },
+      "anaMax": {
+        "text": "12345,6 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "24px",
+          "font-weight": "850",
+          "line-height": "24.96px",
+          "letter-spacing": "-1.56px"
+        }
+      },
+      "anaLoss": {
+        "text": "0,2%",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "24px",
+          "font-weight": "850",
+          "line-height": "24.96px",
+          "letter-spacing": "-1.56px"
+        }
+      },
+      "anaJitter": {
+        "text": "3,4 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "24px",
+          "font-weight": "850",
+          "line-height": "24.96px",
+          "letter-spacing": "-1.56px"
+        }
+      }
+    },
+    "png": [
+      1180,
+      2443
+    ]
+  },
+  {
+    "name": "phone",
+    "rev": "r9",
+    "chart_sha256_dataurl": "96468820199026dbe6f38f6216731ab04dc6d650938d79cc2efa257b056abf34",
+    "live": {
+      "anaCurrent": {
+        "text": "306,0 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "16px",
+          "font-weight": "850",
+          "line-height": "18.4px",
+          "letter-spacing": "-0.56px"
+        }
+      },
+      "anaAvg": {
+        "text": "242,4 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "16px",
+          "font-weight": "850",
+          "line-height": "18.4px",
+          "letter-spacing": "-0.56px"
+        }
+      },
+      "anaMin": {
+        "text": "228,0 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "16px",
+          "font-weight": "850",
+          "line-height": "18.4px",
+          "letter-spacing": "-0.56px"
+        }
+      },
+      "anaMax": {
+        "text": "12345,6 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "16px",
+          "font-weight": "850",
+          "line-height": "18.4px",
+          "letter-spacing": "-0.56px"
+        }
+      },
+      "anaLoss": {
+        "text": "0,2%",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "16px",
+          "font-weight": "850",
+          "line-height": "18.4px",
+          "letter-spacing": "-0.56px"
+        }
+      },
+      "anaJitter": {
+        "text": "3,4 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "16px",
+          "font-weight": "850",
+          "line-height": "18.4px",
+          "letter-spacing": "-0.56px"
+        }
+      }
+    },
+    "clone": {
+      "anaCurrent": {
+        "text": "306,0 ms",
+        "style": {
+          "font-family": "",
+          "font-size": "",
+          "font-weight": "",
+          "line-height": "",
+          "letter-spacing": ""
+        }
+      },
+      "anaAvg": {
+        "text": "242,4 ms",
+        "style": {
+          "font-family": "",
+          "font-size": "",
+          "font-weight": "",
+          "line-height": "",
+          "letter-spacing": ""
+        }
+      },
+      "anaMin": {
+        "text": "228,0 ms",
+        "style": {
+          "font-family": "",
+          "font-size": "",
+          "font-weight": "",
+          "line-height": "",
+          "letter-spacing": ""
+        }
+      },
+      "anaMax": {
+        "text": "12345,6 ms",
+        "style": {
+          "font-family": "",
+          "font-size": "",
+          "font-weight": "",
+          "line-height": "",
+          "letter-spacing": ""
+        }
+      },
+      "anaLoss": {
+        "text": "0,2%",
+        "style": {
+          "font-family": "",
+          "font-size": "",
+          "font-weight": "",
+          "line-height": "",
+          "letter-spacing": ""
+        }
+      },
+      "anaJitter": {
+        "text": "3,4 ms",
+        "style": {
+          "font-family": "",
+          "font-size": "",
+          "font-weight": "",
+          "line-height": "",
+          "letter-spacing": ""
+        }
+      }
+    },
+    "png": [
+      384,
+      2592
+    ]
+  },
+  {
+    "name": "phone",
+    "rev": "r10",
+    "chart_sha256_dataurl": "96468820199026dbe6f38f6216731ab04dc6d650938d79cc2efa257b056abf34",
+    "live": {
+      "anaCurrent": {
+        "text": "306,0 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "16px",
+          "font-weight": "850",
+          "line-height": "18.4px",
+          "letter-spacing": "-0.56px"
+        }
+      },
+      "anaAvg": {
+        "text": "242,4 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "16px",
+          "font-weight": "850",
+          "line-height": "18.4px",
+          "letter-spacing": "-0.56px"
+        }
+      },
+      "anaMin": {
+        "text": "228,0 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "16px",
+          "font-weight": "850",
+          "line-height": "18.4px",
+          "letter-spacing": "-0.56px"
+        }
+      },
+      "anaMax": {
+        "text": "12345,6 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "16px",
+          "font-weight": "850",
+          "line-height": "18.4px",
+          "letter-spacing": "-0.56px"
+        }
+      },
+      "anaLoss": {
+        "text": "0,2%",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "16px",
+          "font-weight": "850",
+          "line-height": "18.4px",
+          "letter-spacing": "-0.56px"
+        }
+      },
+      "anaJitter": {
+        "text": "3,4 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "16px",
+          "font-weight": "850",
+          "line-height": "18.4px",
+          "letter-spacing": "-0.56px"
+        }
+      }
+    },
+    "clone": {
+      "anaCurrent": {
+        "text": "306,0 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "16px",
+          "font-weight": "850",
+          "line-height": "18.4px",
+          "letter-spacing": "-0.56px"
+        }
+      },
+      "anaAvg": {
+        "text": "242,4 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "16px",
+          "font-weight": "850",
+          "line-height": "18.4px",
+          "letter-spacing": "-0.56px"
+        }
+      },
+      "anaMin": {
+        "text": "228,0 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "16px",
+          "font-weight": "850",
+          "line-height": "18.4px",
+          "letter-spacing": "-0.56px"
+        }
+      },
+      "anaMax": {
+        "text": "12345,6 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "16px",
+          "font-weight": "850",
+          "line-height": "18.4px",
+          "letter-spacing": "-0.56px"
+        }
+      },
+      "anaLoss": {
+        "text": "0,2%",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "16px",
+          "font-weight": "850",
+          "line-height": "18.4px",
+          "letter-spacing": "-0.56px"
+        }
+      },
+      "anaJitter": {
+        "text": "3,4 ms",
+        "style": {
+          "font-family": "\"Segoe UI Variable\", \"Segoe UI\", Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+          "font-size": "16px",
+          "font-weight": "850",
+          "line-height": "18.4px",
+          "letter-spacing": "-0.56px"
+        }
+      }
+    },
+    "png": [
+      384,
+      2592
+    ]
+  }
+]

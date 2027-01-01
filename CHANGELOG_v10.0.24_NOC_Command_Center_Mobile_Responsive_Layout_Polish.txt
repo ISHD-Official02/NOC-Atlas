@@ -1,0 +1,68 @@
+=== v10.0.24 Windows NOC Command Center Mobile Responsive Layout Polish ===
+
+Base usata:
+- NOCMaterialPro_NetworkSuite_v10.0.23_Windows_NOC_Command_Center_Safe_Target_Suspension_Controls_Source.zip
+- v10.0.21 e v10.0.22 NON usate come base.
+
+Motivo della patch:
+- v10.0.23 confermata stabile funzionalmente, ma dagli screenshot Samsung Browser/Android alcune sezioni erano ancora dense o poco comode.
+
+Problemi mobile rilevati:
+- KPI Dashboard strette.
+- WinMTR mobile troppo denso.
+- Hop WinMTR con valori ravvicinati.
+- Grafico Latenze Live e metriche da rendere più proporzionati.
+- Bottom navigation e safe-area da rifinire.
+- Header/pill mobile da rendere meno invasiva.
+
+File modificati:
+- web/style.css
+- web/app.js solo versione/classe responsive
+- web/index.html solo versione/about/body class
+- web/sw.js cache
+- internal/core/app.go solo versione
+- README/VERSION/docs/BUILD_INFO/BUILD_AUDIT/checksum
+
+CSS responsive aggiunto/modificato:
+- Nuovo blocco v10.0.24 con media query 900/640/480/390 px e landscape.
+- Regole mobile per Dashboard, Monitor, WinMTR, bottom navigation e topbar.
+
+Miglioramenti Dashboard mobile:
+- KPI più leggibili.
+- Priorità adesso più respirata.
+- Sezioni Top 5/incidenti/peggiori destinazioni meno compresse.
+- Mantenuti solo i tre grafici approvati: Stato target, Problemi principali, Health per gruppo Top 5.
+- NON reintrodotti NOC Health Trend o Stato sistema.
+- Nessun nuovo grafico.
+
+Miglioramenti Monitor mobile:
+- Grafico con altezza controllata.
+- Metriche Current/Average/Min/Max/Packet loss/Jitter più leggibili.
+- Pulsanti mobile più comodi al tocco.
+- Padding inferiore più sicuro rispetto alla bottom navigation.
+
+Miglioramenti WinMTR mobile:
+- Card hop full width in portrait.
+- Header hop più leggibile.
+- Last/Avg, Loss RAW, Sent/Recv, Best/Worst/Jitter/Stato separati meglio.
+- Nessuna modifica a calcoli, ordine hop, Sent/Recv, Packet Loss, jitter, reverse DNS o multi-target.
+
+Miglioramenti bottom navigation:
+- Safe-area più robusta.
+- Maggiore padding-bottom contenuto.
+- Pulsanti più comodi su smartphone.
+
+Cosa NON è stato toccato:
+- Backend Go operativo.
+- API esistenti e API sospensione/ripresa v10.0.23.
+- Avvia/Ferma monitoraggio.
+- Scheduler 300+.
+- Core ICMP.
+- Packet Loss RAW.
+- WinMTR engine.
+- Storico, eventi, import/export, CSV.
+- Sicurezza LAN/token.
+
+Risultato finale:
+- Micro-patch UI/mobile pronta per test reale su Samsung Browser/Android.
+- Funzionamento v10.0.23 preservato.

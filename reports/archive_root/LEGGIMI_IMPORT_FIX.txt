@@ -1,0 +1,21 @@
+NOC Material Pro Network Suite v3.3.1 Helix Core Import Fix Stable
+
+Questa build corregge l'import delle destinazioni.
+
+Correzioni:
+- TXT/CSV con punto e virgola ; supportato correttamente.
+- CSV con virgola supportato.
+- Host-only TXT supportato.
+- BOM UTF-8 ignorato.
+- Header Nome,Host,... ignorato anche se il file contiene righe commento prima dell'header.
+- IntervalloSec=30 viene salvato come 30 secondi, non come 1 secondo.
+- Host pulito automaticamente da URL, porte e parentesi IPv6 quando possibile.
+
+Formato consigliato:
+Nome;Host;Gruppo;Tag;IntervalloSec;TimeoutMs;WarningMs;Note
+
+Esempio:
+Google DNS;8.8.8.8;DNS;google|public;30;1500;80;CriticalMs=150
+Cloudflare DNS;1.1.1.1;DNS;cloudflare|public;30;1500;80;CriticalMs=150
+
+Tutto il resto della v3.3 rimane invariato.

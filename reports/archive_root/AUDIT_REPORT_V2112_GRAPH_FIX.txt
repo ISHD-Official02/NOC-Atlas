@@ -1,0 +1,15 @@
+NOC Material Pro Network Suite v2.11.2 - Graph Fix Audit
+
+Controlli eseguiti:
+- node --check web/app.js: OK
+- go test ./...: OK
+- Build Windows x64 normale: OK
+- Build Windows x64 debug: OK
+- Launcher .cmd aggiornati ai nomi v2.11.2: OK
+
+Problemi corretti nel grafico:
+- Errore runtime nel canvas della barra stato periodo causato da palette chart non inizializzata.
+- Redraw/animazione più stabile quando arrivano nuovi punti storico.
+- Asse X più robusto con un singolo punto e label non tagliate.
+- Baseline asse X/Y più leggibile.
+- Marker DNS/timeout/down migliorati.

@@ -1,0 +1,15 @@
+v10.0.25 Windows NOC Command Center Mobile Destination List And Chart Axis Polish
+
+Base:
+NOCMaterialPro_NetworkSuite_v10.0.24_Windows_NOC_Command_Center_Mobile_Responsive_Layout_Polish_Source.zip
+
+Scope:
+UI/CSS/frontend responsive mobile only.
+
+Modified areas:
+- Mobile destination list height/scroll behavior.
+- Mobile Live Latency chart X-axis label density.
+- Version/cache/docs/checksums.
+
+Not modified:
+backend, APIs, scheduler, Avvia/Ferma monitoraggio, Packet Loss RAW, WinMTR engine, history, events, import/export, CSV.

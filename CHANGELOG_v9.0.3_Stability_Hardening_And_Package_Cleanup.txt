@@ -1,0 +1,43 @@
+NOC Material Pro Network Suite v9.0.3
+Windows Stability Hardening And Package Cleanup
+
+Base di partenza: v9.0.2 Windows 300Plus Full Engine Stability Audit Fix, confermata stabile dopo oltre 7 ore di test reale con oltre 300 destinazioni attive.
+
+Obiettivo:
+Patch conservativa di hardening, pulizia, diagnostica e packaging. Nessun restyling, nessuna modifica a GUI/grafico/layout e nessuna rivoluzione del motore 300+ stabile.
+
+Correzioni principali:
+- warmupActive diagnostico ora viene chiuso in modo più coerente quando il primo ciclo reale è completato o non esistono più target in attesa primo campione;
+- aggiunto controllo scheduler/sample generation sui risultati ping del Central Paced Scheduler, per evitare che campioni vecchi dopo un replan possano sporcare lo stato corrente;
+- migliorata la coerenza delle metriche /api/engine/stats senza appesantire la GUI;
+- security/access log reso non bloccante tramite coda log asincrona condivisa;
+- import CSV aggiornato per preservare target già pausati manualmente quando vengono reimportati;
+- service worker/cache name aggiornati a v9.0.3;
+- riferimenti attivi di versione aggiornati a v9.0.3;
+- script CMD/PowerShell e naming firewall ripuliti;
+- checksum pacchetto generati sui file realmente presenti;
+- aggiunte note operative di sicurezza LAN/VPN.
+
+Preservato:
+- Central Paced Scheduler v9.0.2;
+- spacing 315 target / 30s circa 95 ms;
+- MaxConcurrentPings 32 in profilo 300+;
+- MaxConcurrentMTR 1 in profilo 300+;
+- Packet Loss RAW solo su ICMP realmente inviato e perso;
+- DNS/skip/backpressure/no sample separati dal Packet Loss RAW;
+- GUI Hybrid Ops, grafico latenze e layout invariati;
+- WinMTR protetto dal carico massivo.
+
+Note sicurezza:
+Il programma è pensato per uso locale o LAN privata fidata. Evitare esposizione diretta su Internet e port forwarding pubblico. Per accesso remoto usare VPN privata come WireGuard, Tailscale, ZeroTier o equivalente. Non condividere screenshot/log che contengono token nell'URL.
+
+Test eseguiti:
+- gofmt;
+- go test ./...;
+- go vet ./...;
+- go test -race internal/core internal/server;
+- cross-build Windows x64;
+- verifica packaging ZIP e checksum.
+
+Istruzioni avvio:
+Usare AVVIA_LOCALE.cmd per uso locale oppure AVVIA_LAN_PRODUZIONE.cmd per dashboard LAN su rete privata fidata.

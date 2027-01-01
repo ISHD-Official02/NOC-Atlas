@@ -1,0 +1,68 @@
+NOC Atlas v1.0.0 Stable
+Android Document Horizontal Scroll QA Closure - 13/09/2026
+=======================================================================
+
+SCOPO
+-----
+Correggere esclusivamente lo spostamento laterale dell'intera area centrale
+su smartphone Android, mantenendo invariata la versione 1.0.0-stable e tutte
+le funzionalita applicative.
+
+CAUSA STRUTTURALE
+-----------------
+Il precedente layer v1097 assegnava overflow-x:auto a .main, ma html/body,
+.shell e le regole responsive continuavano a limitare la larghezza a
+100vw/100%. Su Chrome, Chrome Beta, Edge e Firefox non nasceva quindi sempre
+un overflow orizzontale reale. Samsung Internet risultava piu permissivo e
+mascherava la contraddizione.
+
+CORREZIONE v1098
+----------------
+- document.scrollingElement/html e l'unico scroll owner esterno X/Y;
+- body, shell e main consegnano l'overflow orizzontale al documento;
+- l'area centrale ha una larghezza finita e realmente superiore al viewport:
+  almeno 760 CSS px in portrait e 1180 CSS px in landscape;
+- il fix e attivato dall'identita Android, non dalla classificazione mobile o
+  tablet che puo cambiare durante rotazione, split-screen o modalita desktop;
+- bottom navigation fissa e controlli restano cliccabili;
+- tabelle e WinMTR conservano i loro scrollport nativi indipendenti;
+- nessun gesture controller JavaScript, preventDefault, pointer capture o
+  scrittura manuale di scrollLeft.
+
+PERIMETRO INVARIATO
+-------------------
+Backend/API, motore ICMP, Packet Loss RAW, jitter, scheduler, WinMTR engine,
+storico 24h/7d/30d, screenshot locale/server, import/export, autenticazione,
+HTTPS, LAN/VPN/Tailscale, dati e layout Windows/desktop non sono modificati.
+
+PRIMO AVVIO
+-----------
+Nessuna destinazione predefinita e nessun file CSV incluso o generato.
+Lo scaffold runtime data e le cartelle screenshot/storico restano presenti.
+
+VALIDAZIONE ESEGUITA
+--------------------
+- sintassi JavaScript e Service Worker: PASS;
+- regression graph/auth/Android scroll: PASS;
+- bilanciamento CSS e ordine finale dei layer: PASS;
+- gofmt, go vet e go test: PASS;
+- shuffle x10: PASS;
+- race detector core/network/server: PASS;
+- test import coinvolto nel raro teardown temporaneo, ripetuto x100: PASS;
+- test screenshot server ripetuti x20: PASS;
+- test primo avvio senza destinazioni/CSV ripetuto x100: PASS;
+- build Windows x64 GUI/DEBUG con Go 1.27.1 e CGO disabilitato: PASS;
+- doppia build deterministica e confronto byte-per-byte: PASS;
+- controllo marker v1098/r7 e screenshot nel PE: PASS;
+- controllo zero CSV nella sorgente: PASS.
+
+NOCAtlas.exe SHA-256:
+f31009150272691924fd9189d235fb40689559d94e5e710febfdb4f96b20d958
+
+NOCAtlas_DEBUG.exe SHA-256:
+f3f42442bea24ec0c7ec0fab9e186cf4f1460e281d635572e60063fd312da87e
+
+LIMITE DELLA VALIDAZIONE
+------------------------
+La prova fisica finale resta da eseguire sul Galaxy S25 Ultra con Chrome,
+Firefox, Edge e Samsung Internet, in portrait e landscape.

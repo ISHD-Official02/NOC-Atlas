@@ -1,0 +1,1 @@
+Checkpoint cumulativo Fasi 4–9, NON build installabile. Usare modified/ oppure patch cumulativa sulla r8 originale verificata, non entrambe. Patch incrementale solo per Fase 8. Leggere report e manifest. Test browser richiedono copia completa in work/.

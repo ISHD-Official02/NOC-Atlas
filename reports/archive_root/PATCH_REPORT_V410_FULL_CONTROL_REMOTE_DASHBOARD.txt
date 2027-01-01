@@ -1,0 +1,16 @@
+Patch v4.1.0 Full Control Remote Dashboard Edition
+
+Implementato sopra la base ufficiale v4.0.2 Helix Core Adaptive Graph Layout Stable.
+
+Aggiunte principali:
+- Accesso Dashboard configurabile: local, LAN, remote-secure.
+- Bind/porta da impostazioni e fallback sicuro su 127.0.0.1 se LAN/remoto non ha password admin.
+- Session login con ruoli admin/readonly e protezione endpoint API.
+- NOC Wall integrata come vista dedicata.
+- Dashboard Access panel in Settings.
+- Endpoint /api/auth/*, /api/dashboard/access, /api/nocwall.
+- Backup automatici prima di import/reset/delete/settings update.
+- Versione GUI/backend aggiornata a v4.1.0.
+
+Grafica:
+- Nessun restyling: mantenuto tema Helix Core Adaptive Graph Layout.

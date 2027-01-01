@@ -1,0 +1,29 @@
+NOC Atlas v1.0.0 Stable Portable — Correzione rimozione multipla >1000 monitor
+Data build: 02/11/2026 | Go 1.27.3 | Windows x64 | TEST CANDIDATE
+Versione NOC Atlas: v1.0.0 Stable (invariata)
+Base di sviluppo: Large Scale / 2000+ Targets del 02/11/2026.
+
+PROBLEMA RISOLTO
+Il server rifiutava /api/latency/monitors/delete-batch se la selezione aveva piu' di 1000 ID, mostrando "troppi monitor selezionati".
+La nuova API permette fino a 5000 ID per singola richiesta: 2000 destinazioni sono quindi eliminabili in un'unica operazione.
+La rimozione e' eseguita in memoria sotto mutex e persistita una sola volta al termine, anziche' riscrivere file e storico dopo ogni singolo monitor.
+Prima dell'operazione viene creato un backup della configurazione: se non e' possibile crearne uno, la rimozione e' rifiutata.
+In caso di errori relativi a monitor inesistenti, l'API fornisce gli ID realmente eliminati e gli errori; la GUI non cancella erroneamente tutta la selezione.
+
+COME USARE
+1. Selezionare 1001-2000 monitor nella pagina Destinazioni o nel pannello Monitor.
+2. Premere Rimuovi e verificare il numero indicato nella finestra di conferma.
+3. Controllare la scelta relativa allo storico: normalmente viene mantenuto.
+4. Confermare soltanto dopo avere una copia di sicurezza della cartella data.
+5. Attendere il completamento e verificare il numero di monitor rimasti.
+6. Se compaiono errori, consultare la console/browser e il riepilogo.
+
+SICUREZZA E LIMITAZIONI
+- Rimozione irreversibile dei monitor; lo storico e' eliminato solo se viene richiesta l'opzione specifica.
+- Un errore di scrittura in fase di salvataggio puo' lasciare lo stato in memoria diverso da quello su disco; la GUI si aggiorna e segnala l'errore.
+- Nessuna prova reale con 2000 monitor operativi Windows: e' stato effettuato un test di 2000 monitor simulati.
+- La procedura non imposta automaticamente 2000 nuovi IP, ne' modifica intervalli ICMP/WinMTR.
+- Windows Native Service escluso; nessuna modifica al sistema operativo.
+
+VALIDAZIONE
+Test Go, race Go, vet Linux e Windows, test JavaScript e compilazione riproducibile Windows x64 superati nell'ambiente di prova. Occorre collaudo nativo su copia dei dati e conferma dei risultati prima della promozione.

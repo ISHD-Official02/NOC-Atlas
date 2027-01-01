@@ -1,0 +1,23 @@
+NOC Material Pro Network Suite v9.0.1
+Windows 300Plus Central Paced Scheduler Stability Lock
+
+Base: v9.0.0 Windows Definitive Stable Measurement Core And WinMTR Reference Edition.
+
+Focus: stabilità 300+ target tramite Central Paced Scheduler.
+
+Punti chiave:
+- Scheduler centrale unico per monitor ICMP.
+- Pacing automatico: intervallo / numero target attivi.
+- Profilo automatico 300+ Stable oltre 250 target.
+- MaxConcurrentPings runtime 32.
+- UI refresh minimo 3000 ms.
+- WinMTR protetto a massimo 1 sessione in modalità massiva.
+- DNS cache con errori separati dal Packet Loss RAW.
+- Endpoint diagnostico /api/engine/stats.
+
+GUI/Grafico:
+- Invariati rispetto a v9.0.0/v8.3.0 reference.
+
+Test:
+- go test ./...
+- Windows x64 build OK.

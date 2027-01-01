@@ -1,0 +1,11 @@
+NOC Material Pro Network Suite v3.3.1 Helix Core Import Fix Stable
+
+Correzioni principali:
+- Fix parser import destinazioni con separatore punto e virgola (;).
+- Fix import CSV con BOM UTF-8.
+- Fix riconoscimento header anche se non è la prima riga utile.
+- Fix IntervalloSec: valori come 30 vengono ora salvati come 30 secondi, non 30 ms/1 secondo.
+- Pulizia host da URL, porte e parentesi IPv6 quando possibile.
+- Compatibilità mantenuta con TXT host-only e CSV con virgola.
+
+Tutto il resto della v3.3 rimane invariato: GUI Helix Ops, grafico, Destination Manager, Right Dock, Light/Dark mode, WinMTR e sicurezza locale.

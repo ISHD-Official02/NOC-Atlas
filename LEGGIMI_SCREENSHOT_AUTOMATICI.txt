@@ -1,0 +1,70 @@
+NOTA 30/11/2026 — R9: il testo seguente e storico. Per la candidata corrente consultare BUILD_INFO.txt, CHANGELOG_R9_2026-11-30.md, LEGGIMI_R9_SCREENSHOT_RTT.txt e i report QA r9. Nel pacchetto EXE_ONLY tali documenti sono in docs/release, docs/guide e docs/qa.
+
+NOC ATLAS v1.0.0 STABLE — SCREENSHOT AUTOMATICI / BUILD CANDIDATA
+Data: 01/11/2026 | Toolchain: Go 1.27.3 | Windows x64 Portable
+
+STATO: TEST CANDIDATE. La build di riferimento del 23/10/2026 deve rimanere intatta.
+Non sostituire la build attiva finche non sono concluse le verifiche native Windows/Android.
+Windows Native Service NON incluso. Versione applicativa invariata: 1.0.0-stable.
+
+COME UTILIZZARE
+1. Estrarre EXE_ONLY in una NUOVA cartella portable, separata da quella operativa.
+2. Sullo stesso PC, chiudere regolarmente la vecchia istanza prima di avviare il test:
+   la versione portable usa la singola istanza e la stessa porta HTTPS.
+   In alternativa, utilizzare una macchina Windows di prova separata.
+   Non sovrascrivere i file o i dati della build originale.
+3. Avviare NOC Atlas, completare il consueto accesso HTTPS.
+4. Aprire la pagina MONITOR (Latenze) e premere «Screenshot multipli».
+5. Cercare per nome/IP/gruppo e selezionare uno, alcuni o tutti i monitor.
+6. Scegliere «Ultimi 7 giorni» e/o «Ultimi 30 giorni».
+7. Verificare il numero previsto: monitor selezionati x intervalli.
+8. Premere «Avvia acquisizione»; non chiudere o sospendere il browser durante la coda.
+9. Premere «Interrompi» per arrestare ordinatamente al completamento della fase corrente.
+10. Al termine leggere i conteggi e gli errori nella GUI.
+
+I file si trovano sul PC NOC Atlas, nella cartella:
+ data/exports/Screenshot_Automatici/<ID sessione>/7d/ oppure /30d/
+I nomi includono etichetta monitor, ID univoco, periodo, data e un suffisso casuale.
+Gli screenshot manuali rimangono salvati nel percorso originale data/exports/screenshots/.
+Le vecchie regole di pulizia screenshot manuali non cancellano gli screenshot massivi.
+
+LIMITI CONOSCIUTI
+- La coda viene gestita dal browser che ha avviato l'operazione: deve rimanere aperto e
+  attivo. Le schede in background/Android possono essere sospese e interromperla.
+- Il renderer e' quello gia' disponibile nella GUI, ma qualità grafica e correttezza dei
+  PNG devono essere validate su Windows 10 Pro e browser Android reali.
+- Il periodo e' una finestra mobile richiesta all'API quando e' elaborato ogni target.
+  Ogni richiesta usa lo storico effettivamente disponibile; non inventa dati mancanti.
+- Il riepilogo finale e' mostrato nella GUI, non e' un file manifesto persistente.
+- La scelta arbitraria della cartella e gli intervalli personalizzati non sono inclusi
+  in questa candidata: priorita' a selezione target e 7/30 giorni.
+- Non eseguire test di carico con target di terzi senza autorizzazione.
+- Questa non e' una conferma del burn-in di 72 ore, di IPv6 o dell'assenza di regressioni.
+
+NOVITA' LAYOUT (questa candidata)
+- Il pulsante "Screenshot multipli" si trova ora nella BARRA SUPERIORE,
+  immediatamente a destra del pulsante "Screenshot completo".
+- Non compare piu' nella riga di comandi del grafico: il titolo della destinazione
+  e la descrizione recuperano lo spazio precedente.
+- Su desktop stretto, Android e tablet e' mostrato come pulsante con icona e
+  descrizione accessibile nel title / aria-label.
+- Funzioni screenshot (selezione monitor, 7/30 giorni, coda e percorso PNG): invariate.
+
+CHECKSUM E RICOMPILAZIONE
+NOCAtlas.exe SHA-256: 02bbec7e12af718d9237b4456d2dff59f27e28a28a4f85bcf5e5c7492f8e2506
+NOCAtlas_DEBUG.exe SHA-256: fad4add6a6f4fbc5e2d9b86a5f3120e4424f0cd86dc09a869facb1bf733fe894 (solo pacchetto Source)
+go build -buildvcs=false -trimpath -ldflags="-H=windowsgui" -o NOCAtlas.exe .
+go build -buildvcs=false -trimpath -o NOCAtlas_DEBUG.exe .
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0, compilatore Go 1.27.3.
+Nessun UPX/packer/stripping -s -w. Nessun CSV target aggiunto.
+LICENSE originale non modificato (non equiparare automaticamente alla GPL).
+
+CORREZIONE ANDROID CHROME / SAMSUNG INTERNET (01/11/2026)
+- Corretto lo scroll verticale della finestra screenshot automatici.
+- Campo Cerca completo, pulsante Chiudi su una sola riga.
+- Intervalli 7/30 giorni leggibili in verticale e orizzontale.
+- Comandi inferiori raggiungibili tramite swipe sui display piccoli.
+- Questa candidata richiede ancora test reali su entrambi i browser Android.
+
+Chrome Android — Correzione della barra inferiore (01/11/2026):
+Quando la finestra Screenshot automatici e' aperta, la barra mobile di NOC Atlas viene temporaneamente nascosta per lasciare accessibili Avvia acquisizione e Interrompi. La barra viene ripristinata dopo Chiudi. La funzione di screenshot manuale non e' modificata.

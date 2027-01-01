@@ -1,0 +1,12 @@
+t=10s baseline inviate=119 saltate=146 | nuova inviate=112 saltate=0
+t=20s baseline inviate=205 saltate=294 | nuova inviate=200 saltate=0
+t=30s baseline inviate=292 saltate=442 | nuova inviate=289 saltate=0
+t=40s baseline inviate=385 saltate=574 | nuova inviate=398 saltate=0
+t=50s baseline inviate=453 saltate=760 | nuova inviate=475 saltate=0
+t=60s baseline inviate=540 saltate=904 | nuova inviate=559 saltate=0
+t=70s baseline inviate=632 saltate=1044 | nuova inviate=661 saltate=0
+t=80s baseline inviate=712 saltate=1204 | nuova inviate=755 saltate=0
+t=90s baseline inviate=784 saltate=1378 | nuova inviate=842 saltate=0
+t=100s baseline inviate=884 saltate=1496 | nuova inviate=946 saltate=0
+t=110s baseline inviate=964 saltate=1658 | nuova inviate=1031 saltate=0
+t=120s baseline inviate=1051 saltate=1808 | nuova inviate=1110 saltate=0

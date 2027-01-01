@@ -1,0 +1,14 @@
+NOC Material Pro Network Suite v10.0.7
+Windows NOC Command Center Destination Actions Consolidation UI Fix
+
+Build/audit eseguiti in ambiente Linux con cross-build Windows x64.
+
+Verifiche eseguite:
+- node --check web/app.js: OK
+- parsing HTML web/index.html: OK
+- go test ./...: OK
+- go vet ./...: OK
+- GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build: OK
+- ZIP integrity test: OK
+
+Nota: test reale di avvio Windows e test prolungato 300+ target devono essere eseguiti sul PC Windows dell'utente.

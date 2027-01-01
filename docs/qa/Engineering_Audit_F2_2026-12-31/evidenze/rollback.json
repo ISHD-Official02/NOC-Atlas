@@ -1,0 +1,25 @@
+{
+ "passaggi": [
+  [
+   "nuova",
+   92,
+   0,
+   true
+  ],
+  [
+   "baseline",
+   165,
+   0,
+   true,
+   "grafico 1h: 8 bucket"
+  ],
+  [
+   "nuova di nuovo",
+   238,
+   0,
+   true,
+   "grafico 1h: 14 bucket"
+  ]
+ ],
+ "esito": "PASS"
+}

@@ -1,0 +1,24 @@
+NOC Atlas v1.0.0 Stable - HTTPS-only + runtime data scaffold first-run QA closure
+Date: 2026-09-11
+
+Scope
+- Application version remains v1.0.0 / 1.0.0-stable.
+- Dashboard protocol control exposes one option only: Solo HTTPS - predefinito.
+- Plaintext HTTP remains removed from runtime; no fallback/downgrade is reintroduced.
+- Fresh installations start with zero latency destinations and zero WinMTR targets.
+- The runtime data scaffold is preserved: settings/events state plus exports/screenshots, history, reports, logs, backup and settings directories.
+- monitors.json and mtr_targets.json are created as empty arrays on a new data directory and existing files are never overwritten by the scaffold initializer.
+- No default destination CSV is shipped or generated.
+- Service Worker/app/style cache-busters are refreshed so browsers replace the previous dashboard UI.
+- Screenshot, monitoring, WinMTR, history, LAN/VPN/Tailscale and authentication code paths remain present.
+
+Required release checks
+- gofmt / go vet / go test ./...
+- go test -race ./...
+- JavaScript syntax + stable graph/auth transport regressions
+- fresh-install runtime-data scaffold regression
+- screenshot save/list regression
+- served UI: exactly one HTTPS protocol option, no HTTP + HTTPS / Solo HTTP option
+- runtime smoke: HTTPS-only listener + complete data scaffold + empty destination inventories
+- package scan: no .csv destination payload
+- deterministic Windows amd64 build comparison

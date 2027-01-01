@@ -1,0 +1,99 @@
+{
+  "base_source_sha256": "a7d5201c25f457c0cbceaa5b9c906ce81f7006d6729de3b1724464e74488b71d",
+  "phase8_checkpoint_sha256": "bee3843d035ab3064dd99b74aa74102bc00d31a476244554518442cd113afb5e",
+  "toolchain_archive_sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
+  "local_changes": [
+    {
+      "path": "internal/server/signal_live_clock_test.go",
+      "before": "17c275895f1d2cc2aed7689d7d06b11dcd80599f6c2e7d93a546be2eb31d6283",
+      "after": "0d5ca5936cf41b03f95b8afa2ee86cc1f0ad0c9914d66563fee776b8f6022657"
+    }
+  ],
+  "cumulative_changes": [
+    {
+      "path": "internal/server/signal_live_clock_test.go",
+      "before": "17c275895f1d2cc2aed7689d7d06b11dcd80599f6c2e7d93a546be2eb31d6283",
+      "after": "0d5ca5936cf41b03f95b8afa2ee86cc1f0ad0c9914d66563fee776b8f6022657"
+    },
+    {
+      "path": "web/app.js",
+      "before": "6e550c4532bc865e779442fd112e5a4cf94edb89e3198df7a4f4a5537729e61b",
+      "after": "21b73ddf4f1b3ed53d62a07bbf7f814759ea24148d70d2ae64aa556548764ae7"
+    },
+    {
+      "path": "web/index.html",
+      "before": "439f144eb77a85359f03d4ff46e64f60bbcf3a782a6ceb1202a93b27eecdea82",
+      "after": "725080ba046331ebd067a426d91fb8112af00fb35e30d7890cbbacacbd659432"
+    },
+    {
+      "path": "web/stable_v100_adaptive_rtt_test.js",
+      "before": null,
+      "after": "556c77c5b459bb4bf4b67342145f089d68b24dc5395da786102943fb97c43470"
+    },
+    {
+      "path": "web/stable_v100_android_xscroll_test.js",
+      "before": "ec4fe46f5c32cee9c05846d26cd4f9229abd895cd7193a2076ef14e68770175d",
+      "after": "e6394f768c813a99a3c184d24750412308d66eb5de421007c5c9db52ad15feb1"
+    },
+    {
+      "path": "web/stable_v100_auth_transport_test.js",
+      "before": "0fbcfebb4d51ae7866e72cb7f2643379fab7672d9ce4971c0058dc8b199280f2",
+      "after": "161e4bb0a3e8613f143206b06d41b774bf81fbf8da7437de4a786be6cd50a226"
+    },
+    {
+      "path": "web/stable_v100_batch_delete_test.js",
+      "before": "9341bf474a5fb57ebc685c0a007ea6aa6827e1cf5683a24b3e7f370434162d5a",
+      "after": "a539c1d319fa22746ef99d914846491d42b872b019d70752fd8870bc3fd86352"
+    },
+    {
+      "path": "web/stable_v100_bulk_android_layout_test.js",
+      "before": "1bcfb451ef7952e5662672613baeb406f208f61f17088119359f90d56cd7de47",
+      "after": "a798834804962ec2ba41486062477ddf3e981b378f9bfe8d09c5fe6081ccb004"
+    },
+    {
+      "path": "web/stable_v100_bulk_config_test.js",
+      "before": null,
+      "after": "cd88a370cbb100b9bb656f569363415b6ebfc1280e2e4f611aabbf4fae8e81bd"
+    },
+    {
+      "path": "web/stable_v100_bulk_screenshot_test.js",
+      "before": "a1d3b81560d745b2918edaedc7708687a5d9733fe17a5122231e985127917386",
+      "after": "5b4d9fc445c9278bbf5324de6fab16fa2004ee567482810270fdb6fb0958eef1"
+    },
+    {
+      "path": "web/stable_v100_phone_compact_qa_test.js",
+      "before": "028affb19d87a9bc3a030fd4dfdc286b600f10e5b5dbdd42a4d5fb4774c0e9e6",
+      "after": "a9f10feebe87bff1520f92ffece1ad4ff1df9c3bf958a599d1b069fb68f1d441"
+    },
+    {
+      "path": "web/stable_v100_premium_dock_fix_test.js",
+      "before": "285e7a1c1b2a3fe213061089089a25605e72016efac31e600625625af12b8655",
+      "after": "a320378d8f4b26cf802f279599c1d7b2c6c2e08965f864c5a3819f452d155c64"
+    },
+    {
+      "path": "web/stable_v100_scale1000_profile_test.js",
+      "before": "90247ef907370de487b9a8eaf2beabd84b4410733bba57722f2bff8a2f15661d",
+      "after": "cfa98f0d89a419e91239f3576d1da6e41ed5d0e7088921b3ff9154a6a9d6ba74"
+    },
+    {
+      "path": "web/stable_v100_scale2000_profile_test.js",
+      "before": "995dbd21c988c0524438e00952f2e77c7de0fb0c64bb135cbb85a7a48f41cb0a",
+      "after": "d674ddf4e36392e41eed96f2685a98c2d7825f1935b4fbde8b3d1a07e65be852"
+    },
+    {
+      "path": "web/stable_v100_unified_tablet_qa_test.js",
+      "before": "092bfbbc049220e4fe564af805e2e845cec0abe559d60107dff91b9f6a1899cd",
+      "after": "8aa99a32f04ca61f947d9c4b2a1126d116dfc37a123eead66422ebb267832614"
+    },
+    {
+      "path": "web/style.css",
+      "before": "4c74087f2591c76a230cc195b894ba5a2a8476f3bed0c973a31b2d78905619c8",
+      "after": "4a6c25bd44dd6a46776d214700b049eb921904fc10504d728be8c8d743fb3c73"
+    },
+    {
+      "path": "web/sw.js",
+      "before": "56d315d7d5b6634f6bc35f63795f1646d5f7dd534b418baa39d2dbc4d3d642a4",
+      "after": "87bcfeaaa7d80745491e97c67a64ac4501f4b1f98bcda4038c8164b3483bc43d"
+    }
+  ]
+}

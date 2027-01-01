@@ -1,0 +1,26 @@
+BUILD INFO - v10.0.52 Windows NOC Command Center Screenshot Visible Content And LAN Subnet Access Fix
+
+Versione tecnica:
+10.0.52-windows-screenshot-visible-content-and-lan-subnet-access-fix
+
+Build prodotta da sorgente v10.0.51 con hotfix v10.0.52.
+
+File principali:
+- NOCMaterialPro.exe
+- NOCMaterialPro_DEBUG.exe
+- NOCMaterialPro_NetworkSuite_v10.0.52_Windows_NOC_Command_Center_Screenshot_Visible_Content_And_LAN_Subnet_Access_Fix.exe
+- NOCMaterialPro_NetworkSuite_v10.0.52_Windows_NOC_Command_Center_Screenshot_Visible_Content_And_LAN_Subnet_Access_Fix_DEBUG.exe
+
+Verifiche:
+- node --check web/app.js
+- validazione JSON i18n
+- gofmt
+- go test ./...
+- build Windows amd64 GUI
+- build Windows amd64 DEBUG console
+- smoke test HTTP locale /api/health e /connect
+- smoke test LAN bind 0.0.0.0 con password admin temporanea
+- ZIP integrity
+
+Limite:
+La verifica smartphone fisica deve essere confermata su Windows reale nella rete dell'utente.

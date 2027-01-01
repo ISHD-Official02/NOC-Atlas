@@ -1,0 +1,99 @@
+NOC Atlas v1.0.0 Stable - CSRF & Session Closure Audit
+=======================================================
+Date: 2026-09-10
+Application version: 1.0.0-stable (UNCHANGED)
+Toolchain: Go 1.27.1 linux/amd64 -> Windows amd64, CGO disabled
+
+SCOPE
+-----
+This closure is deliberately narrow around browser request origin, session invalidation/rotation,
+HTTP method discipline and public AV-friendly build policy. The known-good LAN launcher, ICMP/ICMPv6,
+WinMTR, scheduler, graph engine, Stop Generation Safety and CSV behavior were not functionally changed.
+
+CSRF / BROWSER REQUEST BOUNDARY
+-------------------------------
+- Unsafe API methods: POST, PUT, PATCH, DELETE.
+- Exact same-origin comparison includes scheme + hostname/IP + effective port.
+- Same host/IP on a different port is therefore cross-origin and rejected.
+- Sec-Fetch-Site values same-site/cross-site are rejected for browser mutations.
+- Origin:null and malformed Origin values are rejected.
+- Cross-origin Referer fallback is rejected when Origin is absent.
+- Direct/native local tools with no Origin/Fetch Metadata remain supported for diagnostics/automation.
+- Rejections are HTTP 403 and are recorded as CSRF security events when AppState is present.
+
+SESSION CLOSURE
+---------------
+- Dashboard security-relevant changes are detected after a successful settings update:
+  access mode, bind IP, port, session timeout, require-auth, Admin password hash/salt,
+  Read-only password hash/salt.
+- Every pre-existing session is deleted atomically.
+- The authenticated admin caller receives a fresh crypto/rand session cookie generated after the
+  new settings are active. Existing stolen/secondary session IDs therefore stop authenticating.
+- The fresh cookie remains HttpOnly/SameSite=Lax and uses the new configured session timeout.
+- Password-change regression confirms the old session is rejected and the new password can log in.
+- Non-security settings changes do not rotate or invalidate sessions.
+
+HTTP METHOD DISCIPLINE
+----------------------
+- 46 registered mutation endpoints are centrally classified POST-only.
+- /api/settings, /api/latency/view-state and /api/latency/history/retention are GET+POST.
+- Remaining API endpoints are GET-only.
+- Wrong methods return HTTP 405 and an Allow response header.
+- OPTIONS receives 204 without enabling cross-origin CORS credentials.
+
+AV-FRIENDLY PUBLIC BUILD POLICY
+-------------------------------
+- Public GUI build is NON-STRIPPED: `go build -trimpath -ldflags="-H=windowsgui"`.
+- No `-s`, no `-w`, no UPX, no packer, no obfuscation, no self-extractor.
+- Windows GUI subsystem remains enabled; no console is introduced.
+- `go tool nm` finds 10,943 symbols in the new GUI build versus 0 in the prior stripped GUI.
+- PE DllCharacteristics remains 0x8160 (HIGH_ENTROPY_VA + DYNAMIC_BASE + NX_COMPAT + TERMINAL_SERVER_AWARE).
+
+CI / VULNERABILITY SCANNING
+---------------------------
+- Existing immutable SHA-pinned GitHub Actions remain unchanged.
+- Linux and Windows-native CI jobs install and run pinned
+  golang.org/x/vuln/cmd/govulncheck@v1.8.0.
+- The CI change does not add a runtime dependency to NOC Atlas.
+- govulncheck execution itself is a CI acceptance boundary because this isolated build environment
+  cannot install/query the vulnerability database directly; the workflow is configured to fail on findings.
+
+VALIDATION RESULTS
+------------------
+PASS: gofmt
+PASS: go vet ./...
+PASS: go test -count=1 ./...
+PASS: race detector root/internal-core/internal-network/internal-server
+PASS: shuffled tests count=10 on root/core/network/server
+PASS: CSRF/session/method regression group count=100
+PASS: existing server security group count=100
+PASS: core Stop/CSV/ID/import closure group count=100
+PASS: password-change session rotation count=100
+PASS: node --check web/app.js
+PASS: node --check web/sw.js
+PASS: stable graph regression
+PASS: stable auth transport regression
+PASS: API POST-only classification cross-check: 46 local POST handlers, 0 missing, 0 extra
+PASS: two independent non-stripped Windows GUI rebuilds byte-for-byte identical
+PASS: two independent Windows DEBUG rebuilds byte-for-byte identical
+PASS: launcher SHA unchanged from the known-good Windows-tested launcher
+PASS: real Go 1.27.1 HTTP smoke: /api/health=200; bootstrap bearer on normal API=401; first bootstrap=200; replay=401; session API=200
+PASS: real browser-origin smoke: exact-origin mutation=200; same-host/different-port=403; cross-site=403; Origin:null=403; POST to read-only API=405 + Allow
+PASS: real security-settings session rotation smoke: settings update=200 + X-NOC-Session-Rotated:1; pre-change cookie=401; rotated cookie=200
+
+CURRENT BINARIES
+----------------
+NOCAtlas.exe SHA-256: 13c7722c4febf912aa15b23eb227406a01001dea82891ecfd7b49203d8d7819d
+NOCAtlas_DEBUG.exe SHA-256: 2c6a0daa5f1877b59b962637e8f55916a777386cfa83ee4c85823e1cf2fe729b
+AVVIA_LAN_PRODUZIONE.cmd SHA-256: f62a0289921c7f260c7a94336899326fc03c9f1ea7e64258cd3c832118edd7f3
+
+REMAINING EXTERNAL ACCEPTANCE BOUNDARIES
+----------------------------------------
+- Run the configured GitHub CI Linux + Windows jobs, including govulncheck, on the published repository.
+- Native Windows 10/11 runtime/network/ICMP/ICMPv6/WinMTR/firewall/sleep-wake validation.
+- Long-duration 200/300+ target soak on the final binary.
+- Authenticode signing with the maintainer's real certificate, then final Defender/SmartScreen/VirusTotal
+  evaluation against the exact signed hash.
+- Separate CSP/UI refactor is still required to remove `unsafe-inline` without risking the stabilized UI.
+
+No application version bump was made.

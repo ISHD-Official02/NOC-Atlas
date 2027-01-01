@@ -1,0 +1,147 @@
+name: NOC Atlas Stable CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go 1.27.5
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: '1.27.5'
+          check-latest: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+
+      - name: Verify runtime version lock
+        shell: bash
+        run: |
+          grep -Fx '1.0.0-stable' VERSION.txt
+          grep -R 'const Version = "1.0.0-stable"' -n --include='*.go' .
+
+      - name: Verify gofmt
+        shell: bash
+        run: |
+          mapfile -t gofiles < <(find . -type f -name '*.go' -print | sort)
+          files="$(gofmt -l "${gofiles[@]}")"
+          if [ -n "$files" ]; then
+            printf '%s\n' 'Files requiring gofmt:' "$files"
+            exit 1
+          fi
+
+      - name: Go vet
+        run: go vet ./...
+
+      - name: Install govulncheck v1.8.0
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.8.0
+
+      - name: Go vulnerability scan
+        run: govulncheck ./...
+
+      - name: Go tests
+        run: go test ./...
+
+      - name: Go tests shuffled
+        run: go test -shuffle=on -count=10 -p=1 ./...
+
+      - name: Go race detector
+        run: go test -race -short -p=1 -timeout 20m ./...
+
+      - name: JavaScript syntax
+        run: |
+          node --check web/app.js
+          node --check web/sw.js
+
+      - name: Stable graph regression
+        run: node web/stable_v100_graph_test.js
+
+      - name: Stable auth transport regression
+        run: node web/stable_v100_auth_transport_test.js
+
+      - name: Bulk screenshots GUI regression
+        run: |
+          node web/stable_v100_bulk_screenshot_test.js
+          node web/stable_v100_scale1000_profile_test.js
+          node web/stable_v100_scale2000_profile_test.js
+          node tests/audit_20261226_web_test.js
+          node tests/audit_20261231_web_test.js
+
+      - name: Windows amd64 cross-build
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: '0'
+        run: |
+          go build -trimpath -ldflags="-H=windowsgui" -o /tmp/NOCAtlas.exe .
+          go build -trimpath -o /tmp/NOCAtlas_DEBUG.exe .
+
+  windows-native:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go 1.27.5
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: '1.27.5'
+          check-latest: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+
+      - name: Verify runtime version lock
+        shell: pwsh
+        run: |
+          if ((Get-Content -Raw VERSION.txt).Trim() -ne '1.0.0-stable') { throw 'VERSION.txt mismatch' }
+          if (-not (Select-String -Path internal/core/app.go -SimpleMatch 'const Version = "1.0.0-stable"')) { throw 'Go runtime version mismatch' }
+
+      - name: Go vet on Windows
+        run: go vet ./...
+
+      - name: Install govulncheck v1.8.0 on Windows
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.8.0
+
+      - name: Go vulnerability scan on Windows
+        run: govulncheck ./...
+
+      - name: Go tests on Windows
+        run: go test -count=1 -p=1 ./...
+
+      - name: Go tests shuffled on Windows
+        run: go test -shuffle=on -count=3 -p=1 ./...
+
+      - name: JavaScript regressions on Windows
+        shell: pwsh
+        run: |
+          node --check web/app.js
+          node --check web/sw.js
+          node web/stable_v100_graph_test.js
+          node web/stable_v100_auth_transport_test.js
+          node web/stable_v100_bulk_screenshot_test.js
+          node web/stable_v100_scale1000_profile_test.js
+          node web/stable_v100_scale2000_profile_test.js
+          node tests/audit_20261226_web_test.js
+          node tests/audit_20261231_web_test.js
+
+      - name: Native Windows amd64 build
+        shell: pwsh
+        env:
+          CGO_ENABLED: '0'
+        run: |
+          go build -trimpath -ldflags='-H=windowsgui' -o NOCAtlas_CI.exe .
+          go build -trimpath -o NOCAtlas_DEBUG_CI.exe .

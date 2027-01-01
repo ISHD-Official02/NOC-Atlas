@@ -1,0 +1,23 @@
+NOC Material Pro Network Suite v4.1.11 Mobile Clean UI Polish
+
+Base: v4.1.10 Mobile Safe Rollback Fix.
+
+Obiettivo:
+- migliorare esclusivamente la GUI smartphone/tablet;
+- mantenere invariati LAN plug & play, script, backend, /connect, login, API e desktop.
+
+Modifiche principali:
+- CSS mobile safe patch;
+- Overview mobile piu pulita;
+- Monitor mobile piu ordinato;
+- NOC Wall mobile piu leggibile;
+- Eventi e Settings mobile rifiniti;
+- bottom navigation piu compatta;
+- touch experience migliorata;
+- nessun intervento sul backend LAN.
+
+Test previsti:
+- go test ./...
+- node --check web/app.js
+- build Windows x64 GUI/DEBUG
+- avvio locale /connect

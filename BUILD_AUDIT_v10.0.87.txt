@@ -1,0 +1,20 @@
+BUILD AUDIT - v10.0.87 Windows NOC Command Center Chrome Android v10.0.45 Native Scroll Path Restore Fix
+
+ROOT CAUSE / DECISIONE
+- v10.0.45 in portrait usa card, quindi non testa una tabella orizzontale in quel breakpoint.
+- v10.0.45 in landscape attiva le classi winmtr-table-chrome-scroll-fix-v1038 e chrome-android-winmtr-scroll-fix-v1038 e usa scrolling nativo.
+- dalla v10.0.65 tali classi venivano rimosse esplicitamente dal cleanup legacy.
+- v10.0.86 imitava il contratto CSS con nuove classi, ma non riattivava il percorso runtime storico.
+- v10.0.87 riattiva il percorso storico e impedisce al cleanup legacy di cancellarlo.
+
+GESTURE OWNERSHIP
+- nessun touchstart/touchmove/touchend/touchcancel WinMTR custom;
+- nessun pointer drag WinMTR custom;
+- nessun preventDefault WinMTR;
+- nessun scrollLeft manuale WinMTR;
+- Chrome possiede pan-x/pan-y nativamente.
+
+CACHE
+- asset CSS/JS cache-busted con v10.0.87;
+- service worker cache dedicata;
+- su HTTP LAN non secure il service worker non viene registrato dal frontend.

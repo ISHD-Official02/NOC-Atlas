@@ -1,0 +1,22 @@
+NOC Material Pro Network Suite v10.0.90 Windows NOC Command Center Android GUI Responsive Consistency And Navigation Final Fix
+
+- Audit mirato della GUI Android smartphone/tablet, portrait/landscape e browser mobili.
+- Corretto mobileViewportMetrics: layout/device/orientation non dipendono piu dalla visualViewport ridotta da tastiera, browser chrome o pinch-zoom.
+- Corretto orientationchange: i tre passaggi 60/280/680 ms ora vengono eseguiti davvero e non si cancellano reciprocamente.
+- visualViewport resize/scroll aggiorna solo --visual-vw/--visual-vh, evitando full redraw e riclassificazioni non necessarie.
+- Touch target smartphone landscape portati ad almeno 44 px.
+- Safe-area della bottom navigation normalizzata: inset applicato una sola volta.
+- Sidebar Android tablet “Nascosta” corretta: nessuna colonna vuota da 72 px; modalità “Compatta” preservata a 72 px.
+- Modalita mobile nav “static” corretta: barra realmente non fissa e a fondo contenuto.
+- Safe-area main content e login sheet migliorate per cutout e tastiera.
+- PWA manifest aggiornato da v10.0.88 residua a v10.0.90.
+- Scroll WinMTR nativo Chrome Android a un dito preservato senza controller gesture JavaScript.
+- Topbar smartphone corretta e verificata: Screenshot/Engine/Tema restano in una singola riga contenuta senza sovrapposizioni.
+- Topbar tablet stretta corretta: .top-actions non eccede più la topbar e il selettore Tema non invade la Dashboard.
+- Sidebar tablet expanded/compact/hidden verificata anche a 600 CSS px; rimossi spazio morto e compressione del main.
+- Matrice geometrica Chromium Android finale su 14 profili: tutti i controlli PASS (overflow pagina, containment topbar, touch target, bottom navigation, sidebar).
+- Backend Go, ICMPv4/IPv6, Packet Loss RAW, scheduler, storico e API invariati.
+
+- Topbar smartphone/tablet verificata geometricamente: nessuna sovrapposizione; sui tablet stretti i tre controlli visibili restano in una singola riga contenuta.
+- Sidebar tablet expanded/compact/hidden verificata anche a 600 CSS px; nessuna fascia vuota o compressione del main.
+- Matrice finale Chromium Android su 14 profili: PASS per overflow pagina, containment topbar, touch target, bottom navigation e sidebar.

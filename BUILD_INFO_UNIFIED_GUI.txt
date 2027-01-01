@@ -1,0 +1,6 @@
+NOC Atlas v1.0.0 Stable — Unified Responsive GUI TEST CANDIDATE
+Build date: 2026-11-20
+Go 1.27.3; Windows x64 GUI; CGO_ENABLED=0; portable; no Windows Service.
+Base: Tablet GUI corrective 2026-11-20 (itself derived from 2026-11-02 Large Scale 2000).
+SHA-256 of Windows NOCAtlas.exe: e3ecce1745c42925eed3b7ec5c8c9a7d02ac981ef966929c4dd8197cf04631da.
+See REPORT_QA_UNIFIED_GUI_2026-11-20.md.

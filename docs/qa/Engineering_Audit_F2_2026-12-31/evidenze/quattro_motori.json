@@ -1,0 +1,351 @@
+[
+ {
+  "prova": "ICMP IPv4 isolato",
+  "secondi": 45,
+  "cpu_pct": 0.8,
+  "rss_mb": 14,
+  "handle": 10,
+  "thread": 8,
+  "motori": {
+   "ICMP IPv4": {
+    "destinazioni": 100,
+    "previste": 900,
+    "inviate": 899,
+    "risposte": 882,
+    "timeout": 17,
+    "loss_pct": 1.891,
+    "errori_dns": 0,
+    "saltate": 0,
+    "backpressure": 0,
+    "senza_campione": 0,
+    "in_corso": 0,
+    "ritardo_max_ms": 1,
+    "rtt_medio": 29.6,
+    "famiglia_errata": 0,
+    "riconciliati": true,
+    "intervallo_effettivo_s": 5
+   }
+  },
+  "exit": 0
+ },
+ {
+  "prova": "ICMP IPv6 isolato",
+  "secondi": 45,
+  "cpu_pct": 0.8,
+  "rss_mb": 14,
+  "handle": 10,
+  "thread": 8,
+  "motori": {
+   "ICMP IPv6": {
+    "destinazioni": 100,
+    "previste": 900,
+    "inviate": 900,
+    "risposte": 900,
+    "timeout": 0,
+    "loss_pct": 0.0,
+    "errori_dns": 0,
+    "saltate": 0,
+    "backpressure": 0,
+    "senza_campione": 0,
+    "in_corso": 0,
+    "ritardo_max_ms": 1,
+    "rtt_medio": 38.53,
+    "famiglia_errata": 0,
+    "riconciliati": true,
+    "intervallo_effettivo_s": 5
+   }
+  },
+  "exit": 0
+ },
+ {
+  "prova": "WinMTR IPv4 isolato",
+  "secondi": 45,
+  "cpu_pct": 0.2,
+  "rss_mb": 12,
+  "handle": 10,
+  "thread": 7,
+  "motori": {
+   "WinMTR IPv4": {
+    "sessioni": 2,
+    "cicli": 42,
+    "target_inviate": 44,
+    "target_risposte": 42,
+    "perse_prima_della_risposta": 2,
+    "in_attesa": 0,
+    "cicli_ignoti": 0,
+    "cambi_percorso": 0,
+    "hop": [
+     11,
+     10
+    ],
+    "famiglia_errata": 0,
+    "hop_contigui": true
+   }
+  },
+  "exit": 0
+ },
+ {
+  "prova": "WinMTR IPv6 isolato",
+  "secondi": 45,
+  "cpu_pct": 0.2,
+  "rss_mb": 13,
+  "handle": 10,
+  "thread": 8,
+  "motori": {
+   "WinMTR IPv6": {
+    "sessioni": 2,
+    "cicli": 40,
+    "target_inviate": 40,
+    "target_risposte": 40,
+    "perse_prima_della_risposta": 0,
+    "in_attesa": 0,
+    "cicli_ignoti": 0,
+    "cambi_percorso": 0,
+    "hop": [
+     11,
+     6
+    ],
+    "famiglia_errata": 0,
+    "hop_contigui": true
+   }
+  },
+  "exit": 0
+ },
+ {
+  "prova": "quattro motori, 200 destinazioni",
+  "secondi": 45,
+  "cpu_pct": 1.6,
+  "rss_mb": 17,
+  "handle": 10,
+  "thread": 8,
+  "motori": {
+   "ICMP IPv4": {
+    "destinazioni": 100,
+    "previste": 900,
+    "inviate": 900,
+    "risposte": 893,
+    "timeout": 7,
+    "loss_pct": 0.7778,
+    "errori_dns": 0,
+    "saltate": 0,
+    "backpressure": 0,
+    "senza_campione": 0,
+    "in_corso": 0,
+    "ritardo_max_ms": 1,
+    "rtt_medio": 29.98,
+    "famiglia_errata": 0,
+    "riconciliati": true,
+    "intervallo_effettivo_s": 5
+   },
+   "ICMP IPv6": {
+    "destinazioni": 100,
+    "previste": 900,
+    "inviate": 900,
+    "risposte": 895,
+    "timeout": 5,
+    "loss_pct": 0.5556,
+    "errori_dns": 0,
+    "saltate": 0,
+    "backpressure": 0,
+    "senza_campione": 0,
+    "in_corso": 0,
+    "ritardo_max_ms": 2,
+    "rtt_medio": 38.54,
+    "famiglia_errata": 0,
+    "riconciliati": true,
+    "intervallo_effettivo_s": 5
+   },
+   "WinMTR IPv4": {
+    "sessioni": 2,
+    "cicli": 43,
+    "target_inviate": 43,
+    "target_risposte": 43,
+    "perse_prima_della_risposta": 0,
+    "in_attesa": 0,
+    "cicli_ignoti": 0,
+    "cambi_percorso": 0,
+    "hop": [
+     11,
+     10
+    ],
+    "famiglia_errata": 0,
+    "hop_contigui": true
+   },
+   "WinMTR IPv6": {
+    "sessioni": 2,
+    "cicli": 40,
+    "target_inviate": 40,
+    "target_risposte": 40,
+    "perse_prima_della_risposta": 0,
+    "in_attesa": 0,
+    "cicli_ignoti": 0,
+    "cambi_percorso": 0,
+    "hop": [
+     11,
+     6
+    ],
+    "famiglia_errata": 0,
+    "hop_contigui": true
+   }
+  },
+  "exit": 0
+ },
+ {
+  "prova": "quattro motori, 380 destinazioni",
+  "secondi": 45,
+  "cpu_pct": 1.7,
+  "rss_mb": 14,
+  "handle": 10,
+  "thread": 8,
+  "motori": {
+   "ICMP IPv4": {
+    "destinazioni": 190,
+    "previste": 285,
+    "inviate": 284,
+    "risposte": 284,
+    "timeout": 0,
+    "loss_pct": 0.0,
+    "errori_dns": 0,
+    "saltate": 0,
+    "backpressure": 0,
+    "senza_campione": 0,
+    "in_corso": 0,
+    "ritardo_max_ms": 1,
+    "rtt_medio": 32.08,
+    "famiglia_errata": 0,
+    "riconciliati": true,
+    "intervallo_effettivo_s": 30
+   },
+   "ICMP IPv6": {
+    "destinazioni": 190,
+    "previste": 285,
+    "inviate": 286,
+    "risposte": 286,
+    "timeout": 0,
+    "loss_pct": 0.0,
+    "errori_dns": 0,
+    "saltate": 0,
+    "backpressure": 0,
+    "senza_campione": 0,
+    "in_corso": 0,
+    "ritardo_max_ms": 1,
+    "rtt_medio": 38.77,
+    "famiglia_errata": 0,
+    "riconciliati": true,
+    "intervallo_effettivo_s": 30
+   },
+   "WinMTR IPv4": {
+    "sessioni": 2,
+    "cicli": 20,
+    "target_inviate": 20,
+    "target_risposte": 20,
+    "perse_prima_della_risposta": 0,
+    "in_attesa": 0,
+    "cicli_ignoti": 0,
+    "cambi_percorso": 0,
+    "hop": [
+     11,
+     10
+    ],
+    "famiglia_errata": 0,
+    "hop_contigui": true
+   },
+   "WinMTR IPv6": {
+    "sessioni": 2,
+    "cicli": 16,
+    "target_inviate": 16,
+    "target_risposte": 16,
+    "perse_prima_della_risposta": 0,
+    "in_attesa": 0,
+    "cicli_ignoti": 0,
+    "cambi_percorso": 0,
+    "hop": [
+     11,
+     6
+    ],
+    "famiglia_errata": 0,
+    "hop_contigui": true
+   }
+  },
+  "exit": 0
+ },
+ {
+  "prova": "quattro motori, 533 destinazioni",
+  "secondi": 45,
+  "cpu_pct": 1.8,
+  "rss_mb": 15,
+  "handle": 10,
+  "thread": 8,
+  "motori": {
+   "ICMP IPv4": {
+    "destinazioni": 267,
+    "previste": 400,
+    "inviate": 398,
+    "risposte": 398,
+    "timeout": 0,
+    "loss_pct": 0.0,
+    "errori_dns": 0,
+    "saltate": 0,
+    "backpressure": 0,
+    "senza_campione": 0,
+    "in_corso": 0,
+    "ritardo_max_ms": 1,
+    "rtt_medio": 31.15,
+    "famiglia_errata": 0,
+    "riconciliati": true,
+    "intervallo_effettivo_s": 30
+   },
+   "ICMP IPv6": {
+    "destinazioni": 266,
+    "previste": 399,
+    "inviate": 400,
+    "risposte": 399,
+    "timeout": 1,
+    "loss_pct": 0.25,
+    "errori_dns": 0,
+    "saltate": 0,
+    "backpressure": 0,
+    "senza_campione": 0,
+    "in_corso": 0,
+    "ritardo_max_ms": 1,
+    "rtt_medio": 39.2,
+    "famiglia_errata": 0,
+    "riconciliati": true,
+    "intervallo_effettivo_s": 30
+   },
+   "WinMTR IPv4": {
+    "sessioni": 2,
+    "cicli": 16,
+    "target_inviate": 16,
+    "target_risposte": 16,
+    "perse_prima_della_risposta": 0,
+    "in_attesa": 0,
+    "cicli_ignoti": 0,
+    "cambi_percorso": 0,
+    "hop": [
+     11,
+     10
+    ],
+    "famiglia_errata": 0,
+    "hop_contigui": true
+   },
+   "WinMTR IPv6": {
+    "sessioni": 2,
+    "cicli": 22,
+    "target_inviate": 22,
+    "target_risposte": 22,
+    "perse_prima_della_risposta": 0,
+    "in_attesa": 0,
+    "cicli_ignoti": 0,
+    "cambi_percorso": 0,
+    "hop": [
+     11,
+     6
+    ],
+    "famiglia_errata": 0,
+    "hop_contigui": true
+   }
+  },
+  "exit": 0
+ }
+]

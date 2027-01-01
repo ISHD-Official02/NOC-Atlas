@@ -1,0 +1,22 @@
+BUILD_AUDIT_v10.0.27
+
+Versione: v10.0.27 Windows NOC Command Center Android Mobile UX Consolidation
+Base: v10.0.26 Android Rotation And Landscape UX Fix
+Scope: solo UI/CSS/frontend mobile UX, con versione/cache/changelog.
+
+Vincoli rispettati:
+- Nessuna modifica funzionale a backend, API, scheduler, core ICMP, Packet Loss RAW, WinMTR engine, storico, eventi, import/export, CSV, sicurezza LAN/token.
+- Desktop preservato: regole scoped a mobile/tablet/Android/landscape.
+
+QA da questa build:
+- node --check web/app.js
+- parsing HTML
+- parsing JSON web
+- controllo CSS
+- go test ./...
+- go vet ./...
+- build Windows x64 produzione/debug
+- runtime locale e API smoke
+- suspension API smoke
+- import/export smoke
+- zip integrity

@@ -1,0 +1,17 @@
+BUILD INFO - v10.0.39 Windows NOC Command Center Stability And Security Final Audit Fix
+
+Versione:
+10.0.39-windows-noc-command-center-stability-and-security-final-audit-fix
+
+Base esclusiva:
+v10.0.38 Windows NOC Command Center WinMTR Table And Chrome Android Scroll Fix
+
+Output previsti:
+- NOCMaterialPro_NetworkSuite_v10.0.39_Windows_NOC_Command_Center_Stability_And_Security_Final_Audit_Fix_Source.zip
+- NOCMaterialPro_NetworkSuite_v10.0.39_Windows_NOC_Command_Center_Stability_And_Security_Final_Audit_Fix_WIN_x64_EXE_ONLY.zip
+
+Scope:
+Micro-release conservativa di stabilità, sicurezza e pulizia packaging.
+
+Nota build environment:
+vedere BUILD_AUDIT_v10.0.39.txt per il dettaglio dei test e dei limiti eventuali dell'ambiente di compilazione.

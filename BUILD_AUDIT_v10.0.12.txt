@@ -1,0 +1,58 @@
+v10.0.12 Windows NOC Command Center Dashboard Compact Charts And Short Home Layout
+
+Base verificata:
+- v10.0.10 Windows NOC Command Center Destinations Full Height List Layout Fix
+- La v10.0.11 non e' stata usata come base perche' risultava graficamente troppo carica.
+
+Ambito patch:
+- Home / Dashboard / Centro controllo monitoraggio only
+- Grafici SVG locali e buffer frontend temporaneo in memoria
+- Liste Home ridotte a TOP 5
+- Nessuna modifica funzionale a backend/API/motore
+
+File modificati:
+- web/index.html
+- web/app.js
+- web/style.css
+- web/sw.js
+- internal/core/app.go
+- README / changelog / build info / checksum
+
+QA eseguito:
+- node --check web/app.js: OK
+- parsing HTML web/index.html: OK
+- parsing JSON web/i18n/it.json e web/i18n/en.json: OK
+- test isolato funzioni Dashboard Compact Charts: OK
+- go test ./...: OK
+- go vet ./...: OK
+- build Windows x64 produzione: OK
+- build Windows x64 debug: OK
+- runtime locale go run --no-browser --port=18112: OK
+- /api/health con token: OK
+- /api/app/status con token: OK
+- import CSV QA 350 righe: OK (349 importate, 1 duplicato interno scartato correttamente)
+- /api/operations/summary con 300+ target: OK
+- export /api/operations/report: OK
+- export /api/latency/export/csv: OK
+- export /api/latency/export/json: OK
+- export /api/latency/export/txt: OK
+- export /api/targets/inventory/export/csv: OK
+- integrita' ZIP finali: OK
+
+Nota browser:
+Il test Chromium headless diretto su 127.0.0.1 nel container non e' stato completato per blocco/timeout dell'ambiente Chromium locale. Le verifiche runtime API e il test isolato delle funzioni dashboard sono OK; la verifica grafica finale resta da fare su Windows reale.
+
+Preservato:
+- Destinazioni / Lista destinazioni / Azioni destinazioni
+- Live Monitor
+- Storico / Stato
+- Diagnostica / WinMTR
+- Engine Status
+- topbar / sidebar / navigazione generale
+- grafico latenze Live Monitor
+- backend/API
+- core ICMP
+- scheduler 300+
+- Packet Loss RAW
+- WinMTR
+- storico/eventi/import/export backend

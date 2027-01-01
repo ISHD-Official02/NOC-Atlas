@@ -1,0 +1,19 @@
+BUILD INFO - v10.0.86 Windows NOC Command Center Chrome Android Native One Finger Scroll Restoration Fix
+
+Versione tecnica:
+10.0.86-windows-chrome-android-native-one-finger-scroll-restoration-fix
+
+Base:
+v10.0.85 Windows NOC Command Center Chrome Android Final One Finger Horizontal Scroll Controller Fix
+
+Riferimento regressione:
+v10.0.45 Windows NOC Command Center Long Range Graph Readability Renderer Fix, dove Chrome Android usa lo scroll nativo del wrapper WinMTR.
+
+Soluzione v10.0.86:
+- eliminato il controller Touch Events v10.0.85 dal percorso WinMTR;
+- nessun touchstart/touchmove/touchend/touchcancel dedicato allo scroll;
+- nessun preventDefault dedicato allo scroll WinMTR;
+- nessuna scrittura manuale di scrollLeft;
+- wrapper WinMTR: overflow-x:auto, overflow-y:visible, -webkit-overflow-scrolling:touch, touch-action:pan-x pan-y;
+- pagina/antenati mantengono overflow-x:hidden e pan-y, lasciando il wrapper come unico scrollport orizzontale;
+- tabella reale mantenuta su smartphone, card WinMTR nascoste nel percorso Android nativo.

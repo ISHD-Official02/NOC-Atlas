@@ -1,0 +1,14 @@
+NOC Material Pro Network Suite v10.0.81 Windows NOC Command Center Android Clean One Finger Horizontal Scroll Fix
+
+Base: v10.0.66 Windows NOC Command Center Android Bottom Settings And Drawer Menu Final Fix
+
+Correzioni:
+- Rimosso dalla UI smartphone Android il pulsante ☰ della topbar.
+- Disattivata l'apertura del drawer laterale su smartphone Android.
+- Mantenuta la bottom navigation a 5 pulsanti: Dashboard, Monitor, WinMTR, Eventi, Impostazioni.
+- Aggiunta in Impostazioni la sezione "Altre sezioni" per raggiungere Destinazioni, Strumenti & Export e Diagnostica app.
+- Aggiornati i testi che nella v10.0.66 indicavano ancora il menu completo dal pulsante ☰.
+- Aggiunto layer CSS v10.0.67 per impedire residui di overlay/drawer su smartphone Android.
+
+Non modificato:
+IPv6, WinMTR IPv6, LAN, screenshot, backend, scheduler, grafici, storico, Dashboard desktop, Live Monitor desktop, sidebar regolabile e sicurezza locale/LAN.

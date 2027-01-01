@@ -1,0 +1,15 @@
+NOC Material Pro Network Suite v10.0.90 Windows NOC Command Center Android GUI Responsive Consistency And Navigation Final Fix
+
+- Audit mirato della GUI Android smartphone/tablet, portrait/landscape e browser mobili.
+- Corretto mobileViewportMetrics: layout/device/orientation non dipendono piu dalla visualViewport ridotta da tastiera, browser chrome o pinch-zoom.
+- Corretto orientationchange: i tre passaggi 60/280/680 ms ora vengono eseguiti davvero e non si cancellano reciprocamente.
+- visualViewport resize/scroll aggiorna solo --visual-vw/--visual-vh, evitando full redraw e riclassificazioni non necessarie.
+- Touch target smartphone landscape portati ad almeno 44 px.
+- Safe-area della bottom navigation normalizzata: inset applicato una sola volta.
+- Sidebar Android tablet “Nascosta” corretta: nessuna colonna vuota da 72 px; modalità “Compatta” preservata a 72 px.
+- Modalita mobile nav “static” corretta: barra realmente non fissa e a fondo contenuto.
+- Safe-area main content e login sheet migliorate per cutout e tastiera.
+- PWA manifest aggiornato da v10.0.88 residua a v10.0.90.
+- Scroll WinMTR nativo Chrome Android a un dito preservato senza controller gesture JavaScript.
+- Backend Go, ICMPv4/IPv6, Packet Loss RAW, scheduler, storico e API invariati.
+

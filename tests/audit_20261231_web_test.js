@@ -1,0 +1,26 @@
+// Regression tests of the 31/12/2026 audit, phase 2 (code outside the renderer).
+const fs=require('fs'),vm=require('vm');const src=fs.readFileSync(process.argv[2]||require('path').join(__dirname,'..','web','app.js'),'utf8');
+const fn=n=>{const i=src.search(new RegExp(`(async )?function ${n}\\(`));if(i<0)return '';let d=0,k=src.indexOf('{',src.indexOf(')',i));for(let j=k;j<src.length;j++){if(src[j]==='{')d++;else if(src[j]==='}'&&--d===0)return src.slice(i,j+1);}};
+let bad=0;const ck=(id,name,got,want)=>{const ok=JSON.stringify(got)===JSON.stringify(want);if(!ok)bad++;console.log(`${ok?'PASS':'FAIL'} ${id} ${name}: ottenuto ${JSON.stringify(got)}${ok?'':' atteso '+JSON.stringify(want)}`);};
+const run=(names,code,g={})=>{const c={settings:{language:'it'},...g};vm.createContext(c);vm.runInContext(names.map(fn).join('\n')+'\n'+code,c);return c.out;};
+const P=['fmtDecimalLocale','pct','pctDecimals'];
+ck('J01','percentuali minime',run(P,'out=[0,0.1,0.05,0.01,0.001,0.0004,99.96,99.999,100,12.34].map(pct)'),['0,0%','0,1%','0,05%','0,01%','0,001%','0,0004%','99,96%','99,999%','100,0%','12,3%']);
+ck('J02','RTT e jitter 0 ms dopo aggiornamento',run(['mergeMonitorChanges'],`monitors=[{id:'a',lastLatencyExactMs:7,jitterExactMs:7,timeoutCount:3}];mergeMonitorChanges([{id:'a',lastLatencyMs:0}]);out=[monitors[0].lastLatencyExactMs??null,monitors[0].jitterExactMs??null,monitors[0].timeoutCount??null]`),[null,null,null]);
+const card=run(['esc','fmtDecimalLocale','pct','pctDecimals','monitorLoss','latencySidebarCard'],`out=latencySidebarCard({id:'a',sent:0,received:0,lossPercent:0,state:'WAIT'})`,{selectedMonitor:'',selectedDestinationIds:new Set(),shortStatusText:()=>'',isProblemStatus:()=>false,monitorLatencyDisplay:()=>'N/D',monitorVisualParts:()=>({full:'',title:'',subtitle:''}),statusClass:()=>''});
+ck('J03','Loss senza sonde inviate',/<small>([^<]*)<\/small><\/aside>/.exec(card)[1],'N/D');
+ck('J04','intervallo 90 s',run(['clampIntervalSec','formatInterval'],'out=[45,60,90,300].map(formatInterval)'),['45s','1m','1m 30s','5m']);
+const adv=run(['esc','fmtDecimalLocale','pct','pctDecimals','monitorLoss','advancedMonitorTable','lostPackets'],`out=advancedMonitorTable([{id:'a',sent:10,received:7,lossPercent:30,timeoutCount:3,timeoutConsecutive:0,dnsErrorCount:2}])`,{badge:()=>'',ipFamilyText:()=>'',monitorLatencyDisplay:()=>'',monitorJitterDisplay:()=>'',ms:()=>'',windowLatencyValue:()=>0,snapshotWindowLoss:()=>'',formatInterval:()=>'',fmtTime:()=>'',monitorActions:()=>'',monitorTable:(h,r)=>[h.indexOf('Timeout'),h.indexOf('DNS err'),r]});
+{const td=adv[2].match(/<td>.*?<\/td>/g).map(x=>x.replace(/<[^>]*>/g,''));ck('J05','colonne Timeout e DNS',[td[adv[0]],td[adv[1]]],['3','2']);}
+ck('J06','filtro Senza gruppo',run(['destinationManagerPageItems','destinationGroupLabel'],'out=destinationManagerPageItems().length',{$:s=>({'#destManagerGroup':{value:'Senza gruppo'}}[s]),monitors:[{id:'a',group:'',name:'x'}],statusScore:()=>0}),1);
+const png=[];const ctx=new Proxy({fillText:(t)=>png.push(String(t))},{get:(o,k)=>o[k]||(()=>{}),set:()=>true});
+run(['fmtDecimalLocale','pct','pctDecimals','firstFinite','mtrTargetHop','mtrTargetLoss','exportMTRPng'],'exportMTRPng();out=1',{currentTarget:()=>({target:'x',status:{hops:[{hop:1,sent:0,lossPercent:0}]}}),mtrMs:()=>'N/D',mtrMsRaw:()=>'N/D',classifyMtrHop:()=>({status:'N/D'}),document:{createElement:()=>({getContext:()=>ctx,toDataURL:()=>'',click(){}})}});
+ck('J07','PNG WinMTR senza target confermato',[/Loss: (.*)$/.exec(png.find(x=>x.includes('Loss: ')))[1],png[png.length-8]],['N/D','N/D']);
+let drawn;run(['firstFinite','drawMTRSessionChart'],'drawMTRSessionChart([{time:1,avgLatencyMs:0,avgLatencyMsExact:0,packetLoss:100,noReply:true},{time:2,avgLatencyMs:9,avgLatencyMsExact:9,packetLoss:50}])',{$:()=>null,drawLineChart:(c,p)=>{drawn=p.filter(x=>x.y>=0).map(x=>x.y)}});
+ck('J08','sessione WinMTR senza risposte non disegnata a 0 ms',drawn,[9]);
+const now=Date.now();
+{const o={};const el=()=>({textContent:'',style:{},classList:{add(){},remove(){}}});const els={};run(['dashNum','dashClamp','dashboardTrend15m'],`out=typeof dashboardTrend15m==='function'?dashboardTrend15m(90,buf,${now}):null`,{buf:[{ts:now-14*60000,health:60},...Array.from({length:8},(_,i)=>({ts:now-(20-i*2.5)*1000,health:90}))]});ck('J09','tendenza calcolata davvero su 15 minuti',run(['dashNum','dashClamp','dashboardTrend15m'],`out=typeof dashboardTrend15m==='function'?dashboardTrend15m(90,buf,${now}):'confronto con 6 campioni prima (circa 15 s)'`,{buf:[{ts:now-14*60000,health:60},{ts:now-3000,health:90}]}),30);}
+ck('J10','eventi di monitor omonimi separati',(()=>{const h=run(['detailTabHTML','monitorOwnsEvent'],`out=detailTabHTML({id:'a',name:'Server'},'events')`,{eventsCache:[{monitorId:'a',monitor:'Server',m:'mio'},{monitorId:'b',monitor:'Server',m:'altro'}],eventHTML:e=>e.m,t:x=>x});return h.includes('altro')})(),false);
+ck('J11','vista WinMTR predefinita selezionata',run(['mtrTableLayoutOption'],"out=['auto','',undefined,'Compact','expanded'].map(mtrTableLayoutOption)"),['comfort','comfort','comfort','compact','expanded']);
+ck('J12','durata storico conservata',run(['retentionDaysToSave'],"out=[retentionDaysToSave('0',30),retentionDaysToSave('',60),retentionDaysToSave('7',30)]"),[30,60,7]);
+process.exitCode=bad?1:0;
+if(!bad)console.log('audit 2026-12-31: PASS');

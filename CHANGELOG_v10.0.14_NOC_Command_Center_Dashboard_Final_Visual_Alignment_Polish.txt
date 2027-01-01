@@ -1,0 +1,88 @@
+=== v10.0.14 Windows NOC Command Center Dashboard Final Visual Alignment Polish ===
+
+Problema/opportunità rilevata:
+- La v10.0.13 ha raggiunto una Dashboard molto più compatta e utile, ma alcune card risultavano ancora leggermente compresse, soprattutto Stato target, Problemi principali e Health per gruppo Top 5.
+- L'obiettivo era allineare meglio la Home allo screen demo approvato senza aggiungere nuove funzioni.
+
+Motivo per cui si parte dalla v10.0.13:
+- La v10.0.13 è la base più vicina alla direzione desiderata: Home corta, 4 grafici compatti, Priorità adesso, Stato sistema, Scheduler & ritardi, liste TOP 5 e Azioni rapide.
+
+Obiettivo della patch:
+- polish visivo finale dashboard-only.
+- migliorare proporzioni, allineamenti, spaziature e leggibilità.
+- non aumentare lunghezza verticale.
+- non toccare altre sezioni.
+
+File modificati:
+- web/index.html: versione/cache, classe dashboard-final-polish su #view-dashboard, About aggiornato.
+- web/app.js: versione frontend, query service worker, micro-riduzione testo secondario Health per gruppo Top 5.
+- web/style.css: nuovo blocco CSS v10.0.14 scoped esclusivamente a #view-dashboard.dashboard-final-polish.
+- web/sw.js: cache v10.0.14.
+- internal/core/app.go: stringa versione.
+- README.txt, VERSION.txt, CHANGELOG.txt, CHANGELOG_v10.0.14_..., BUILD_AUDIT_v10.0.14.txt, docs/BUILD_INFO_v10.0.14.txt, checksum.
+
+Classi CSS aggiunte/modificate:
+- dashboard-final-polish
+- dashboard-kpi-row polish scoped
+- dashboard-priority-strip polish scoped
+- dashboard-compact-chart-grid polish scoped
+- dashboard-target-state-card / dashboard-donut-layout polish scoped
+- dashboard-main-problems-card / dashboard-problem-row polish scoped
+- dashboard-health-group-chart-card / dashboard-health-group-row polish scoped
+- dashboard-system-status-compact polish scoped
+- dashboard-scheduler-delay-card polish scoped
+- dashboard-top5-compact-list polish scoped
+- dashboard-quick-actions-grid polish scoped
+
+Funzioni JS modificate:
+- nessuna logica funzionale modificata.
+- aggiornata stringa FRONTEND_VERSION.
+- aggiornata query service worker.
+- renderDashboardHealthGroupChart: testo secondario più corto per evitare wrap nella card compatta.
+
+Cosa è stato rifinito:
+- leggibilità Stato target.
+- spaziatura tra donut e legenda.
+- allineamento numeri e percentuali.
+- proporzione barre Problemi principali.
+- spaziatura Health per gruppo Top 5.
+- card operative Stato sistema / Scheduler & ritardi / Target non testati.
+- liste TOP 5 e Azioni rapide più dense.
+
+Cosa NON è stato toccato:
+- Destinazioni / Lista destinazioni / Azioni destinazioni.
+- Live Monitor.
+- Storico / Stato.
+- Diagnostica / WinMTR.
+- Engine Status.
+- topbar/sidebar/navigazione globale.
+- grafico latenze Live Monitor.
+- backend/API.
+- core ICMP.
+- scheduler 300+.
+- Packet Loss RAW.
+- WinMTR.
+- storico/eventi/import/export backend.
+
+Test eseguiti:
+- node --check web/app.js: OK
+- parsing HTML web/index.html: OK
+- parsing JSON IT/EN: OK
+- go test ./...: OK
+- go vet ./...: OK
+- build Windows x64 produzione: OK
+- build Windows x64 debug: OK
+- runtime locale Linux di verifica su porta 18114: OK
+- /api/health: OK
+- /api/app/status: OK
+- import CSV QA 350 righe: OK
+- /api/operations/summary: OK
+- export operations report: OK
+- export latency CSV/JSON/TXT: OK
+- export inventory CSV: OK
+- verifica HTML presenza dashboard-final-polish e v10.0.14: OK
+- confronto regressioni: modifiche non-packaging limitate a web/app.js, web/style.css, web/index.html, web/sw.js e internal/core/app.go.
+- integrità ZIP finali: OK
+
+Risultato finale:
+- v10.0.14 Windows NOC Command Center Dashboard Final Visual Alignment Polish pronta per test reale Windows.

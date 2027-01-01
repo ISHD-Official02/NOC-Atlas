@@ -1,0 +1,31 @@
+NOC Atlas v1.0.0 Stable - GUI Smartphone Refinement (TEST CANDIDATE)
+Data: 20 novembre 2026 | Windows x64 portable | Go 1.27.3
+
+Correzioni dedicate agli smartphone, in verticale e orizzontale:
+- Le 6 metriche del Live Monitor si distribuiscono su due colonne in verticale
+  e, quando lo spazio lo consente, tre colonne in orizzontale.
+- Il pannello controlli fuori schermo non riserva spazio prima del grafico
+  sugli smartphone orizzontali bassi. Gli strumenti rimangono presenti.
+- Il pannello Destinazioni/Eventi conserva pulsanti e filtri, con intestazione
+  piu' compatta e pulsante Chiudi funzionante anche su schermi bassi.
+- Corretto un overflow orizzontale da 8 CSS px su un viewport da 568x320.
+- Nessuna modifica a ICMP, WinMTR, TLS, API, scheduler o storico.
+- Versione applicativa sempre 1.0.0-stable, senza nuove dipendenze.
+
+Organizzazione documentale portable:
+- Tutti gli script CMD e gli entrypoint operativi rimangono nella root.
+- Le guide operative, README, LICENSE, VERSION e SHA256SUMS restano accessibili.
+- Le note delle build e i report QA precedenti sono conservati in docs/.
+- Elenco esatto degli spostamenti: docs/release/INDICE_DOCUMENTI_SPOSTATI_2026-11-20.txt
+- La cartella data NON e' stata inclusa nella distribuzione nuova, e non va
+  sostituita o cancellata nella tua installazione funzionante.
+
+INSTALLAZIONE/ROLLBACK:
+1) Conserva integralmente la cartella della DockFix funzionante.
+2) Effettua un backup separato di data e della configurazione.
+3) Estrai la candidata in una cartella diversa; non avviare due istanze insieme.
+4) Collauda prima Galaxy S25 Ultra verticale/orizzontale e DOOGEE Tab E3,
+   poi WinMTR, eventi, storico e screenshot.
+5) In caso di regressione torna alla vecchia cartella senza sostituire i dati.
+
+I test automatici non sostituiscono prove su Windows, Android e browser reali.

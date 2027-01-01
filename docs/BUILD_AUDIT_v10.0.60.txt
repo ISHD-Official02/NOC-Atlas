@@ -1,0 +1,12 @@
+BUILD INFO - v10.0.60 Windows NOC Command Center Android Section Access And Navigation Restore Fix
+
+Versione interna:
+10.0.60-windows-android-section-access-and-navigation-restore-fix
+
+Build target:
+- Windows amd64 GUI
+- Windows amd64 DEBUG console
+
+Note:
+- Hotfix Android navigation/section access.
+- Nessuna modifica a backend/ICMP/WinMTR/LAN/screenshot.

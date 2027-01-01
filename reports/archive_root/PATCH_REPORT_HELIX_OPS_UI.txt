@@ -1,0 +1,12 @@
+PATCH REPORT - v2.6 Helix Ops Stable
+
+Base: v2.5 Nebula Ops Pro Stable.
+
+Interventi principali:
+- Restyling Helix Ops con sidebar/topbar scure e area operativa chiara.
+- Dark mode completa: Light Ops, Dark Ops, Auto.
+- Impostazione tema persistente in settings.json.
+- Corretto setLayout: ora preserva il tema e non elimina le classi UI.
+- CSS finale ad alta specificità per migliorare leggibilità senza rompere il motore.
+- Palette canvas del grafico collegata a CSS variables per light/dark mode.
+- Aggiornati versioning, README, changelog e script di avvio.

@@ -1,0 +1,34 @@
+BUILD AUDIT - v10.0.28 Windows NOC Command Center Android Landscape Space Optimization
+
+Base: v10.0.27 Android Mobile UX Consolidation Source.
+Scope: UI/CSS/frontend landscape only.
+Functional backend changes: none.
+Backend/API/scheduler/Packet Loss RAW/WinMTR engine/import-export untouched functionally.
+
+Test eseguiti:
+- node --check web/app.js: OK
+- parsing HTML web/index.html: OK
+- parsing JSON web: OK
+- controllo CSS bilanciamento parentesi e blocco v10.0.28: OK
+- go test -timeout 60s ./...: OK
+- go vet ./...: OK
+- build Windows x64 produzione: OK
+- build Windows x64 debug: OK
+- runtime locale Linux smoke: OK
+- /api/health: OK
+- /api/app/status: OK
+- /api/targets/suspension/state: OK
+- /api/targets/suspension/suspend-all: OK
+- /api/targets/suspension/resume: OK
+- pause/resume 10 cicli: OK
+- /api/operations/summary: OK
+- import CSV 350 righe: OK
+- export inventory CSV: OK
+- export latency CSV/JSON/TXT: OK
+- operations report export: OK
+- runtime index HTML: OK
+- verifica statica selettori orientation/landscape v10.0.28: OK
+- integrità Source ZIP: OK
+- integrità EXE ONLY ZIP: OK
+
+Nota: la verifica grafica finale deve essere eseguita su Samsung Browser/Android reale, perché il target è la UX landscape reale con toolbar browser attiva.

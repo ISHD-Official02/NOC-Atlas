@@ -1,0 +1,51 @@
+BUILD AUDIT v10.0.32 Windows NOC Command Center Android Landscape Chart Clipping Fix
+
+Base:
+- v10.0.31 Windows NOC Command Center Android Final Density And Toolbar Fit
+
+Scope reale:
+- solo UI/CSS/frontend Android landscape per grafico Latenze Live.
+- nessuna modifica funzionale a backend, API, scheduler, ICMP, Packet Loss RAW, WinMTR engine, storico, eventi, import/export o Avvia/Ferma monitoraggio.
+
+Audit del problema:
+- screenshot Android landscape mostrano clipping verticale del grafico Latenze Live sia su Samsung Browser sia su Chrome Android/Chrome Beta.
+- regole landscape/density v10.0.28-v10.0.31 contenevano min-height/max-height molto aggressive per .pro-latency-chart e #detailMetricChart.
+- drawMetricChart() limitava maxCssHeight del grafico in landscape a 190px, insufficiente per le nuove combinazioni Android landscape + density + toolbar browser.
+
+Fix applicato:
+- classe android-landscape-chart-clipping-fix-v1032 attiva solo su Android + mobile + landscape.
+- CSS scoped per innalzare min-height del wrapper grafico e canvas in Android landscape.
+- max-height aggressivi neutralizzati solo per il grafico Latenze Live Android landscape.
+- drawMetricChart() usa defaultHeight/maxCssHeight più sicuri quando la classe v10.0.32 è attiva.
+- overflow del wrapper grafico reso non clippante dove necessario.
+
+Regressioni evitate:
+- Windows desktop non riceve la classe v10.0.32.
+- Android portrait non riceve la classe v10.0.32.
+- Chrome Android scroll unlock v10.0.30 preservato.
+- densità v10.0.31 preservata salvo l'altezza minima necessaria del grafico in landscape.
+
+Test eseguiti:
+- node --check web/app.js
+- parsing HTML
+- parsing JSON web
+- controllo CSS/braces
+- go test -timeout 60s ./...
+- go vet ./...
+- build Windows x64 produzione
+- build Windows x64 debug
+- runtime locale
+- /api/health
+- /api/app/status
+- /api/targets/suspension/state
+- /api/targets/suspension/suspend-all
+- /api/targets/suspension/resume
+- pause/resume smoke
+- import/export smoke
+- runtime index HTML
+- verifica statica presenza scope Android landscape v10.0.32
+- zip integrity Source
+- zip integrity EXE ONLY
+
+Nota:
+- la verifica grafica finale del clipping deve essere confermata su Samsung Browser/Chrome Android reali in landscape.

@@ -1,0 +1,16 @@
+CHANGELOG - v10.0.91 Windows NOC Command Center Android Monitor Portrait Landscape Graph Layout Final Fix
+
+Base: v10.0.90 Android GUI Responsive Consistency And Navigation Final Fix.
+
+CORREZIONI
+- Android Monitor landscape: il canvas non conserva più la vecchia larghezza portrait dopo rotazione.
+- Il renderer Android dimensiona il backing store dalla larghezza reale di .pro-latency-chart.
+- Rimosso il max-height 210-260px che poteva comprimere/tagliare legenda, grafico e footer in landscape.
+- Canvas landscape esteso a tutta la larghezza utile del pannello.
+- Footer storico Android reso più compatto: 2 colonne portrait, 3 colonne landscape; storico parziale resta full-width.
+- Portrait rifinito senza cambiare struttura, bottom navigation o metriche.
+- Desktop non modificato.
+
+INVARIANTI
+- backend Go, ICMPv4/ICMPv6, Packet Loss RAW, scheduler, WinMTR, storico e API invariati.
+- scroll WinMTR Android a un dito invariato.

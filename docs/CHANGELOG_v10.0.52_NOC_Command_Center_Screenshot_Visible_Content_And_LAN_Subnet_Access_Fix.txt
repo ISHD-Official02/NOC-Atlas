@@ -1,0 +1,16 @@
+NOC Material Pro Network Suite v10.0.52 - Screenshot Visible Content And LAN Subnet Access Fix
+
+Modifiche principali:
+- Screenshot completo WYSIWYG corretto per catturare solo ciò che esiste nella pagina/vista renderizzata.
+- Rimossa l'espansione aggressiva di tutti i pannelli scrollabili interni introdotta nella v10.0.51.
+- Lo screenshot espande solo i contenitori principali necessari alla cattura completa della vista, senza inventare contenuto e senza allungare liste/pannelli secondari.
+- Accesso LAN da smartphone/tablet rafforzato: regole Windows Firewall con RemoteAddress LocalSubnet e Profile Any.
+- AVVIA_LAN_PRODUZIONE.cmd ora attende il log reale e stampa il link LAN effettivo, evitando di usare una porta sbagliata se il programma sceglie una porta alternativa.
+- Aggiunto DIAGNOSTICA_LAN_SMARTPHONE.cmd per controllare IP LAN, profilo rete Windows, listener TCP, log LAN e regole firewall.
+- Pagina /connect resa utile come diagnostica LAN anche quando la dashboard completa è protetta.
+
+Invariati:
+- IPv6 ICMPv6 del monitoraggio latenze.
+- IPv4 e Auto IPv4-first.
+- Dashboard, Live Monitor, Destinazioni, WinMTR IPv4, Eventi, Export, Impostazioni.
+- Grafici 15m/1h/6h/24h/7d/30d, Packet Loss RAW, jitter, scheduler e sicurezza admin/read-only.

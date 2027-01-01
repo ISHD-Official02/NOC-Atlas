@@ -1,0 +1,50 @@
+BUILD AUDIT - v10.0.91 Windows NOC Command Center Android Monitor Portrait Landscape Graph Layout Final Fix
+
+BASE AUDITATA
+- v10.0.90 Windows NOC Command Center Android GUI Responsive Consistency And Navigation Final Fix.
+
+AMBITO
+Correzione mirata esclusivamente alla GUI Android della schermata Monitor, con priorita al comportamento portrait/landscape reale mostrato su smartphone.
+Desktop, backend Go, motori ICMPv4/ICMPv6, Packet Loss RAW, scheduler, WinMTR, storico e API non sono stati modificati funzionalmente.
+
+CAUSE REALI CORRETTE
+1. In landscape il contenitore .pro-latency-chart ereditava un max-height 210-260px incompatibile con legenda + canvas + footer storico; i blocchi inferiori potevano risultare compressi/tagliati.
+2. resizeCanvasSafe calcolava la nuova larghezza dal rettangolo corrente del canvas. Dopo rotazione, un inline width derivato dal portrait poteva diventare il nuovo riferimento e mantenere il grafico troppo stretto rispetto al pannello landscape.
+3. Il footer storico mobile era ottimizzato prevalentemente in colonna; in landscape sprecava larghezza utile e aumentava il rischio di clipping verticale.
+
+FIX
+- resizeCanvasSafe supporta widthFromParent: su Android Monitor il backing store viene dimensionato dalla larghezza reale del contenitore .pro-latency-chart al netto del padding.
+- Il canvas Android Monitor usa width/inline-size 100% e non mantiene una larghezza portrait obsoleta.
+- Rimosso il max-height finale del chart shell Android; altezza canvas controllata separatamente.
+- Portrait: canvas 258-318px e footer a 2 colonne; storico parziale/ultimo campione restano full-width.
+- Landscape: canvas 170-236px in base all'altezza disponibile, footer a 3 colonne e nessun clipping.
+- Nessun nuovo handler touch, preventDefault o modifica allo scroll WinMTR.
+
+TEST GEOMETRICI CHROMIUM ANDROID
+- 412x915: shell 366px, canvas 344px, rapporto 94,0%, overflow pagina NO.
+- 915x412: shell 837px, canvas 819px, rapporto 97,8%, footer 819x69px, overflow pagina NO.
+- 360x800: shell 314px, canvas 292px, rapporto 93,0%, overflow pagina NO.
+- 800x360: shell 722px, canvas 704px, rapporto 97,5%, footer completamente contenuto, overflow pagina NO.
+
+TEST ROTAZIONE STALE WIDTH
+- canvas iniziale simulato: 344px (portrait)
+- parent landscape: 915px
+- resize v10.0.91: css/backing width 899px, style.width=100%
+- risultato: PASS
+
+VERIFICHE SOFTWARE
+- node --check web/app.js: PASS
+- node --check web/sw.js: PASS
+- CSS tinycss2: PASS (0 errori)
+- manifest.webmanifest + i18n IT/EN: PASS
+- HTML: 316 ID, 0 duplicati, data-view validi
+- gofmt: PASS
+- go test ./...: PASS
+- go test -race ./...: PASS
+- go vet ./...: PASS
+- Windows x64 GUI build: PASS
+- Windows x64 DEBUG build: PASS
+- FileVersion/ProductVersion: 10.0.91.0
+
+NOTA
+La release risolve i difetti Android Monitor evidenziati dagli screenshot reali forniti: grafico troppo stretto in landscape e footer storico sacrificato verticalmente. La verifica finale sul dispositivo reale resta il criterio conclusivo per dichiarare la resa definitiva.

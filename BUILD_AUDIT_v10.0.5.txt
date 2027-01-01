@@ -1,0 +1,18 @@
+NOC Material Pro Network Suite v10.0.5 - Build/Audit Note
+Windows NOC Command Center Topbar Search And Screenshot Restore Fix
+
+Patch scope: frontend/UI only.
+
+Fix applicati:
+- topbar senza clipping della search box;
+- pulsante Screenshot completo visibile/cliccabile;
+- layout topbar stabile con sidebar estesa/compatta/nascosta;
+- controlli secondari ordinati per evitare overflow;
+- service worker/cache-busting aggiornati.
+
+Non modificato intenzionalmente:
+- motore ICMP;
+- scheduler 300+;
+- Packet Loss RAW;
+- WinMTR logic;
+- storico/eventi/import/export.

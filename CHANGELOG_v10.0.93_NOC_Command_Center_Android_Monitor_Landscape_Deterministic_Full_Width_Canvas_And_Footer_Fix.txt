@@ -1,0 +1,14 @@
+CHANGELOG - v10.0.93 Windows NOC Command Center Android Monitor Landscape Deterministic Full Width Canvas And Footer Fix
+
+Base: v10.0.92.
+Scope: Android Monitor landscape only. Portrait, desktop, backend and network engines unchanged.
+
+Fix principali:
+- Android marker installed synchronously in <head> before style.css, independent of app.js responsive-class timing.
+- Final landscape CSS no longer depends on android-client-v1092/android-phone runtime classes.
+- Removed legacy contain:layout paint/max-height clipping from the Monitor landscape chart path.
+- Canvas width is derived from the widest usable Monitor ancestor, capped to the layout viewport, then synchronized to CSS and backing store.
+- ResizeObserver now watches chart shell and Monitor ancestors; delayed multi-stage geometry sync covers browser toolbar/orientation settling.
+- Footer forced to a complete 3x2 grid with explicit minimum height and visible overflow.
+
+No changes: Android portrait layout, bottom navigation, desktop GUI, ICMPv4/ICMPv6, Packet Loss RAW, scheduler, WinMTR engine, history semantics, APIs.

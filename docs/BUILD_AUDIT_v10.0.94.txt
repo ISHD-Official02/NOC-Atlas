@@ -1,0 +1,34 @@
+BUILD AUDIT - v10.0.94 Windows NOC Command Center Android Monitor Cross Browser Rotation Full Width And Footer Fix
+
+BASE AUDITATA
+- v10.0.93 Windows NOC Command Center Android Monitor Landscape Deterministic Full Width Canvas And Footer Fix.
+
+CAUSA STRUTTURALE
+1. Le release v10.0.91-v10.0.93 potevano impostare width/inline-size del canvas in pixel con priorita !important.
+2. Se la misura avveniva durante la fase intermedia della rotazione Android, il valore poteva essere quello portrait.
+3. La larghezza inline !important restava piu forte delle regole width:100%!important del foglio di stile, producendo lo stesso difetto su qualunque browser Android.
+4. screen.orientation poteva inoltre arrivare in ritardo rispetto al layout viewport.
+
+FIX
+- nessun pixel-lock visuale nel percorso Android Monitor v10.0.94;
+- canvas visuale sempre width/inline-size 100%;
+- reset esplicito degli inline width/max-width legacy;
+- backing store ridimensionato dalla chart shell gia risolta dal layout engine;
+- landscape determinato da media query/layout viewport e non da screen.orientation;
+- ResizeObserver e resync multi-stage conservati solo per riallineare il backing store;
+- contenimento/max-height legacy neutralizzati nel layer finale landscape;
+- footer 3x2 con altezza automatica e overflow visibile.
+
+VALIDAZIONI SOFTWARE
+- node --check web/app.js: PASS
+- node --check web/sw.js: PASS
+- manifest/i18n JSON: PASS
+- CSS parser: 0 errori
+- HTML: 316 ID, 0 duplicati, data-view validi
+- gofmt: PASS
+- go test ./...: PASS
+- go test -race ./...: PASS
+- go vet ./...: PASS
+
+LIMITAZIONE DEL TEST LOCALE
+- l'ambiente di esecuzione non consente un vero test end-to-end Chromium verso localhost/file. La validazione reale cross-browser Android resta quindi quella sul dispositivo fisico.

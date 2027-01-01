@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const src=fs.readFileSync(__dirname+'/app.js','utf8');
+const take=(a,b)=>src.slice(src.indexOf('function '+a+'('),src.indexOf('function '+b+'('));
+const ctx=vm.createContext({snapshotLatencyValue:()=>39.9,fmtDecimalLocale:(v)=>v.toFixed(1),pct:v=>v.toFixed(1)+'%',settings:{language:'it'}});
+vm.runInContext(take('normalizeUiTheme','resolvedUiTheme')+take('isProblemStatus','rowHasValidLatency')+take('firstNonNegativeStat','summarizeLatencyRows')+take('mtrTxt','mtrFilterHops'),ctx);
+assert.equal(ctx.normalizeUiTheme('deepblue'),'deepblue');assert.equal(ctx.normalizeUiTheme('nonsense'),'hybrid');
+assert.equal(ctx.currentCardLatency({state:'TIMEOUT'}),null);assert.equal(ctx.currentCardLatency({state:'UP'}),39.9);
+assert.equal(ctx.windowJitterStat({avgJitterExactMs:0},[]),0);assert.equal(ctx.windowJitterStat({},[{received:3,avgJitterExactMs:0},{received:1,avgJitterExactMs:4}]),1);
+assert.equal(ctx.displayJitterStat(0),'0.0 ms');assert.equal(ctx.displayJitterStat(null),'N/D');
+assert(ctx.renderLossCell(0,0).includes('N/D'));assert(ctx.renderLossCell(.005,100000).includes('loss-warn'));assert(ctx.renderLossCell(0,100000).includes('loss-zero'));
+const h=[{hop:2,sent:100,received:0,lossPercent:100},{hop:12,sent:1,received:1,isFinalHop:true},{hop:13,sent:1,received:1}];const st={finalHop:12,endToEndMeasured:true,finalHopSent:100,finalHopLoss:2,endToEndJitterSamples:2,endToEndAvgJitterMs:0};
+assert.equal(ctx.classifyMtrHop(h[0],h,st).status,'NO REPLY');assert.equal(ctx.classifyMtrHop(h[2],h,st).status,'N/D');assert.equal(ctx.mtrRouteAnalysis(h,st).avgJitter,0);assert.equal(ctx.mtrRouteAnalysis(h,st).targetLoss,2);
+console.log('PASS statistics_deepblue_test');

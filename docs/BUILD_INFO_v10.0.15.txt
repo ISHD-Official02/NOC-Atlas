@@ -1,0 +1,21 @@
+BUILD AUDIT v10.0.16 Windows NOC Command Center Dashboard Scheduler Layout And Card Proportion Fix
+
+Base verificata: v10.0.14 Windows NOC Command Center Dashboard Final Visual Alignment Polish.
+Ambito patch: Home/Dashboard/Centro controllo monitoraggio only.
+
+Controlli dichiarati:
+- node --check web/app.js: OK
+- parsing HTML: OK
+- parsing JSON IT/EN: OK
+- go test ./...: OK
+- go vet ./...: OK
+- build Windows x64 produzione/debug: OK
+- runtime locale API health/status: OK
+- import CSV QA 350 righe: OK
+- operations summary/export: OK
+- verifica card Stato sistema rimossa dalla Home: OK
+- verifica Scheduler & ritardi presente: OK
+- verifica 4 grafici Dashboard presenti: OK
+- zip integrity: OK
+
+Non modificati funzionalmente: Destinazioni, Live Monitor, WinMTR, Engine Status, backend/API, core ICMP, scheduler 300+, Packet Loss RAW, storico, eventi, import/export backend.

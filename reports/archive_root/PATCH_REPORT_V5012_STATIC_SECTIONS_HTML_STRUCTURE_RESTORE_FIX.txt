@@ -1,0 +1,23 @@
+NOC Material Pro Network Suite v6.0.0 Windows Definitive Clean Core + Full Bug Audit Edition
+
+Base: v5.0.9 Safe Rollback + WinMTR Scoped Fix.
+
+Fix reale applicato:
+- Ripristinata la struttura HTML corretta del blocco WinMTR.
+- Rimosso il tag </div> extra che chiudeva il contenitore <main> prima delle sezioni successive.
+- Le sezioni Diagnostica app, Strumenti & Export e Impostazioni tornano dentro <main class="main"> come nelle versioni precedenti funzionanti.
+- Mantenuti i fix WinMTR scoped della v5.0.9.
+
+Non modificato:
+- Monitor principale
+- grafico latenze principale
+- Dashboard Access /connect LAN smartphone
+- NOC Wall
+- Events
+- Reports logic
+- Settings logic
+- backend ICMP reale
+- struttura Windows e script .cmd
+
+v5.0.8 resta non valida a causa delle regressioni.
+v5.0.10/v5.0.11 non sono state usate come base stabile: il problema non era cache/scroll ma HTML structure.

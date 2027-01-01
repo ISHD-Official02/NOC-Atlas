@@ -1,0 +1,42 @@
+v10.0.38 Windows NOC Command Center WinMTR Table And Chrome Android Scroll Fix
+
+Base usata:
+- NOCMaterialPro_NetworkSuite_v10.0.37_Windows_NOC_Command_Center_Stable_Release_Candidate_Audit_Cleanup_Source.zip
+
+Motivo della patch:
+Dagli screenshot è emerso che la sezione WinMTR aveva due criticità UI: tabella expanded molto larga su Windows desktop, con possibili colonne finali tagliate/scomode, e blocco o scarsa fluidità dello scroll verticale nella sezione WinMTR su Chrome Android.
+
+Correzioni principali:
+- Aggiunto blocco CSS scoped v10.0.38 per #view-mtr e tabella WinMTR.
+- Wrapper tabella WinMTR con overflow-x:auto robusto e max-width controllata.
+- Tabella WinMTR con min-width coerente e colonne numeriche più stabili.
+- In Chrome Android la sezione WinMTR privilegia pan-y e scroll verticale pagina, senza bloccare il gesto sopra wrapper/tabella.
+- In Android mobile solo il wrapper tabella può scorrere orizzontalmente; la pagina mantiene scroll verticale.
+- Padding bottom WinMTR mobile corretto per non far coprire export/pannelli dalla bottom navigation.
+- Aggiunte classi frontend v10.0.38: winmtr-table-chrome-scroll-fix-v1038 e chrome-android-winmtr-scroll-fix-v1038.
+- Aggiunto helper non invasivo di relayout WinMTR dopo toggle expanded/compact.
+
+Perché il bug è UI e non engine:
+I dati mostrati nello screenshot risultano coerenti lato WinMTR. La criticità riguarda larghezza/overflow della tabella e gesture scroll su Chrome Android. Non sono stati modificati engine, calcoli, hop, Sent/Recv, Loss, jitter o API.
+
+Preservato:
+- GUI smartphone già approvata fuori da WinMTR.
+- Screenshot completo WYSIWYG.
+- Grafico Android landscape v10.0.32.
+- Header/pill NOC Command Center v10.0.35.
+- Audit cleanup/checksum/security headers v10.0.37.
+- Layout Windows desktop generale.
+
+Non modificato:
+- WinMTR engine/calcoli/Sent/Recv/Packet Loss/jitter/reverse DNS/multi-target.
+- Backend/API operative.
+- Scheduler 300+.
+- Avvia/Ferma monitoraggio.
+- Core ICMP e Packet Loss RAW.
+- Dashboard, Monitor/Latenze Live, Destinazioni, Eventi, Impostazioni.
+- Storico, eventi, import/export dati e CSV.
+
+Limiti residui:
+- La verifica reale su Chrome Android/Chrome Beta deve essere fatta su device reale.
+- Non è stato eseguito test reale Windows 24/48 ore.
+- Non dichiarare stable 100% definitiva senza test prolungato.

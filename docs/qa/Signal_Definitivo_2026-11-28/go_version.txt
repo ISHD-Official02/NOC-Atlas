@@ -1,0 +1,10 @@
+/tmp/noc_r6/NOCAtlas.exe: go1.27.4
+	path	nocmaterialpro.local/suite
+	mod	nocmaterialpro.local/suite	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=windows
+	build	GOAMD64=v1

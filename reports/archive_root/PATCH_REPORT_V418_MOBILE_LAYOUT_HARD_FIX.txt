@@ -1,0 +1,24 @@
+NOC Material Pro Network Suite v4.1.8 Mobile Layout Hard Fix
+
+Base:
+- NOCMaterialPro_NetworkSuite_v4.1.7_Mobile_UX_Refinement_Edition
+
+Obiettivo:
+- Rendere la vista smartphone un layout mobile dedicato, evitando la compressione della GUI desktop.
+
+Modifiche principali:
+- Rimosse su smartphone sidebar desktop, pannelli laterali, right dock e control rail verticale.
+- Monitor mobile trasformato in pagina verticale dedicata: hero, metriche, controlli, grafico e lista monitor.
+- Card metriche mobile forzate in griglia 2 colonne leggibile.
+- Grafico mobile forzato a larghezza 100% con altezza minima leggibile.
+- Lista monitor mobile come card verticali sotto il grafico.
+- Overview, NOC Wall, Eventi e Settings ottimizzati con layout verticale mobile.
+- Bottom navigation mobile v4.1.7 mantenuta e non invasiva.
+- Desktop invariato.
+- LAN plug & play mantenuta.
+
+Test consigliati su smartphone:
+- Aprire AVVIA_LAN_PLUG_PLAY.cmd.
+- Collegarsi dal telefono al link LAN mostrato.
+- Verificare Overview, Monitor, Wall, Eventi e Settings.
+- Verificare assenza di colonne laterali e pulsanti verticali stretti.

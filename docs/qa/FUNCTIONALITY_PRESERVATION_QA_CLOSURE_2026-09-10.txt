@@ -1,0 +1,96 @@
+NOC Atlas v1.0.0 Stable
+FUNCTIONALITY PRESERVATION & QA CLOSURE
+Date: 2026-09-10
+
+SCOPE
+-----
+This closure is deliberately conservative. It does NOT change the NOC Atlas
+runtime, network engine, UI, API behavior or Windows executable. The purpose is
+to close a source-QA false failure while explicitly preserving LAN/remote-use
+support.
+
+VERSION INVARIANT
+-----------------
+Application/runtime version remains exactly:
+  1.0.0-stable
+
+RUNTIME PRESERVATION
+--------------------
+NOCAtlas.exe SHA-256 remains exactly:
+  13c7722c4febf912aa15b23eb227406a01001dea82891ecfd7b49203d8d7819d
+
+The following functional areas were intentionally left unchanged:
+- ICMP/ICMPv6 monitoring engine and scheduler
+- packet loss, latency and jitter handling
+- 15m/1h/6h/24h/7d/30d graph/history paths
+- WinMTR targets, per-hop data, start/stop and exports
+- destination/group management, import and suspension controls
+- events/incidents/reliability/operations APIs
+- screenshot/export functionality
+- desktop and Android responsive UI/runtime assets
+- bootstrap/session/CSRF closure behavior
+- Admin/Read-only access model
+- LAN binding and LAN access support
+- remote access through trusted private LAN/VPN/Tailscale-style connectivity
+- firewall and LAN helper scripts
+
+LAN / REMOTE ACCESS PRESERVATION
+--------------------------------
+The LAN and firewall helpers are intentionally retained. In particular:
+- AVVIA_LAN_PRODUZIONE.cmd
+- AVVIA_LAN_PLUG_PLAY.cmd (Source package)
+- ABILITA_ACCESSO_LAN_FIREWALL.cmd (Source package)
+- CONFIGURA_FIREWALL_PRIVATO.cmd
+- TEST_LAN_CONNECTIVITY.cmd
+- VERIFICA_PORTA_LAN.cmd
+- RIMUOVI_REGOLA_FIREWALL.cmd
+- RESET_DASHBOARD_ACCESS.cmd
+
+No access feature was removed merely to improve antivirus heuristics.
+
+QA CORRECTION
+-------------
+The historical path scripts/bug_audit_v6.py is retained for compatibility,
+but its checks now target the current NOC Atlas v1.0.0-stable source tree.
+The obsolete v6.0.4/NOC Wall assumptions that produced false FAIL results were
+removed from the active audit. The audit now uses Python standard library only.
+
+Current audit result:
+  PASS
+  - version coherence: PASS
+  - stable critical views: PASS
+  - HTML ID/navigation integrity: PASS
+  - IT/EN JSON validity: PASS
+  - critical API families: PASS
+  - literal /api surface: 122 paths (threshold >=120): PASS
+  - CSRF/session security markers: PASS
+  - PBKDF2 password markers: PASS
+  - LAN/remote helper preservation: PASS
+  - Windows build test wiring: PASS
+
+INDEPENDENT REGRESSION CHECKS
+-----------------------------
+Frontend:
+- node --check web/app.js: PASS
+- node --check web/sw.js: PASS
+- stable_v100_graph_test.js: PASS
+- stable_v100_auth_transport_test.js: PASS
+
+Go compatibility validation was performed on a TEMPORARY COPY only by lowering
+the go directive from 1.27.1 to the locally installed Go 1.23.2. The official
+source package was not changed. Results on that temporary copy:
+- gofmt check: PASS
+- go vet ./...: PASS
+- go test ./...: PASS
+- go test -race ./...: PASS
+- Windows amd64 cross-build: PASS
+
+The official source remains pinned to Go 1.27.1 exactly as supplied.
+
+FINAL RESULT
+------------
+PASS
+
+This QA closure changes no application functionality. Its only active source
+change is the modernization of the historical audit script; the generated audit
+report and this closure note are documentation/QA artifacts.

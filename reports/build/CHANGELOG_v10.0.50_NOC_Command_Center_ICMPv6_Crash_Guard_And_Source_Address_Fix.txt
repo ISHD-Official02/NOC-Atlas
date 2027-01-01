@@ -1,0 +1,16 @@
+v10.0.51 Windows NOC Command Center Full Screenshot And LAN Access Restore Fix
+
+Modifiche v10.0.51:
+- Hotfix conservativo sulla v10.0.49 per risolvere il blocco/crash quando viene inserito un target IPv6.
+- Corretto il percorso Windows ICMPv6: Icmp6SendEcho2 ora riceve un SourceAddress sockaddr_in6 valido e non più NULL.
+- DestinationAddress resta sockaddr_in6 IPv6 reale con famiglia AF_INET6.
+- Aumentato il margine del ReplyBuffer ICMPv6.
+- Aggiunta protezione recover nel wrapper Ping: eventuali panic Go del motore ping diventano errore ICMP controllato e non interrompono il programma.
+- Mantenuto invariato il percorso IPv4 IcmpCreateFile/IcmpSendEcho.
+- Mantenuta la modalità Auto IPv4-first.
+- WinMTR/traceroute IPv6 resta non abilitato: verrà gestito in una patch separata solo dopo validazione stabile del ping IPv6.
+
+Invariati:
+- Dashboard, Live Monitor, Destinazioni, Diagnostica/WinMTR IPv4, Eventi, Strumenti & Export, Impostazioni.
+- Sidebar ridimensionabile v10.0.47 e topbar pulita v10.0.48.
+- Grafici 15m/1h/6h/24h/7d/30d, Packet Loss RAW, jitter, scheduler, import/export, screenshot WYSIWYG, sicurezza LAN/admin/read-only.

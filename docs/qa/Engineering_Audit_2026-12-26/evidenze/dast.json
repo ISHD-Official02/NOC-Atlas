@@ -1,0 +1,31 @@
+{
+ "token riutilizzato": 401,
+ "API anonima": 401,
+ "POST cross-origin": 403,
+ "POST Origin null": 403,
+ "GET su rotta di scrittura": 405,
+ "path traversal": [
+  404,
+  404,
+  400,
+  400
+ ],
+ "segreti in /api/settings": [],
+ "header": {
+  "Content-Security-Policy": "default-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; frame-ancestors 'none'; manifest-src 'self'",
+  "X-Frame-Options": "DENY",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "no-referrer",
+  "Strict-Transport-Security": null,
+  "Access-Control-Allow-Origin": null,
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"
+ },
+ "TLS": {
+  "TLSv1": "rifiutato: SSLError [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert pr",
+  "TLSv1_1": "rifiutato: SSLError [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert pr",
+  "TLSv1_2": "TLSv1.2",
+  "TLSv1_3": "TLSv1.3"
+ },
+ "HTTP in chiaro": "HTTP/1.0 400 Bad Request",
+ "corpo da 80 MB": "connessione chiusa (URLError)"
+}

@@ -1,0 +1,24 @@
+BROWSER SCROLL TEST - v10.0.86
+
+Ambiente controllato:
+- Chromium headless con emulazione smartphone Android / touch;
+- viewport 412x915;
+- superficie WinMTR reale (mtrHopWrap / mtr-hop-table);
+- stylesheet reale v10.0.86;
+- un solo touch point inviato tramite protocollo browser.
+
+Stato iniziale:
+- touch-action: pan-x pan-y
+- overflow-x: auto
+- scrollWidth: 3615 px
+- clientWidth: 314 px
+- scrollLeft: 0 px
+
+Gesture orizzontale a UN dito:
+- scrollLeft finale: 517 px
+- scrollY pagina: 0 px
+- nessun controller Touch/Pointer Events v10.0.85 attivo
+- nessuna scrittura JS manuale di scrollLeft nel percorso gesture
+
+Conclusione:
+Lo scroll orizzontale avviene tramite il motore nativo del browser. Il test controllato non sostituisce la verifica fisica sul dispositivo reale, ma dimostra che la v10.0.86 non dipende più dal controller custom che falliva sul dispositivo.

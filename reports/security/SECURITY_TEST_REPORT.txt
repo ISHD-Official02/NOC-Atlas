@@ -1,0 +1,21 @@
+SECURITY TEST REPORT
+====================
+
+Eseguiti:
+- node --check web/app.js: OK
+- JSON i18n validation: OK
+- gofmt: OK
+- go test ./...: OK
+- go vet ./...: OK
+- build Windows x64 GUI: OK
+- build Windows x64 Debug: OK
+- build Windows x86 Legacy: OK
+- smoke test /api/health senza token: OK
+- smoke test /api/app/info senza token: 401 OK
+- smoke test /api/app/info con token: OK
+- token fingerprint presente e token completo non esposto in appInfo/status/diagnostics: OK
+- server bind 127.0.0.1: OK
+
+Non eseguito in questo ambiente:
+- govulncheck ./...: tool non installato
+- code signing: certificato non disponibile

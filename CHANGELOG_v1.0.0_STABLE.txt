@@ -1,0 +1,469 @@
+# Fase 2 — 31/12/2026 — Build ID engineering-audit-f2-20261231
+
+Versione invariata 1.0.0-stable. Build candidata: non eseguita su Windows, non sostituisce la baseline del 26/12/2026.
+
+- BUG-F2-0001 (P1): WinMTR nasconde il Packet Loss reale verso il target e conta cambi percorso inesistenti. La sonda senza risposta resta in attesa di attribuzione. Se il target torna a rispondere a quel TTL è persa e viene aggiunta a Sent; se risponde un router, o il target risponde più lontano per 10 cicli, il percorso è cambiato e non viene aggiunta perdita.
+- BUG-F2-0002 (P2): Scheduler: con intervalli diversi alcune sonde partono in ritardo e altre risultano 'saltate' senza esserlo. planSchedulerCycle: chi scade nel ciclo parte alla scadenza, chi non scade resta fuori senza essere conteggiato. Con intervalli uguali gli istanti sono identici a prima.
+- BUG-F2-0003 (P1): Una perdita sotto lo 0,1% appare come 0,0%; una disponibilità del 99,96% come 100,0%. I decimali aumentano solo quando servono a distinguere il valore da 0 e da 100. I valori ordinari non cambiano aspetto.
+- BUG-F2-0004 (P2): Report ed esportazioni WinMTR/ICMP stampano 0.0 per perdite piccole. FormatPercent e lossText: stesse regole della GUI, N/D senza sonde.
+- BUG-F2-0005 (P2): Dopo una risposta da 0 ms la GUI continua a mostrare RTT e jitter precedenti. Lo snapshot ricevuto, che è completo, sostituisce quello precedente.
+- BUG-F2-0006 (P2): Un RTT valido di 0 ms è trattato come dato mancante nella salute operativa. Decide CurrentRTTAvailable; media arrotondata e non troncata.
+- BUG-F2-0007 (P2): Loss 0,0% mostrato senza alcuna sonda inviata. N/D quando Sent = 0; campi aggiuntivi lossAvailable e latencyAvailable.
+- BUG-F2-0008 (P2): Verifica con ping esterno: 'Host di destinazione non raggiungibile' contato come risposta. Le righe con errore ICMP vengono sottratte dalle risposte. Con 0 risposte la GUI mostra 0 e N/D.
+- BUG-F2-0009 (P2): WinMTR fonde le risposte di router diversi allo stesso TTL sotto l'ultimo indirizzo. Elenco degli indirizzi osservati con risposte e RTT propri (massimo 16), nel JSON e nel dettaglio hop. Le mancate risposte restano all'hop: non hanno mittente.
+- BUG-F2-0010 (P3): PNG WinMTR: 0,0% per target non confermato o hop senza sonde. N/D.
+- BUG-F2-0011 (P2): Grafico di sessione WinMTR disegna 0 ms quando nessuno ha risposto. Campo aggiuntivo noReply; il punto non viene disegnato. Algoritmo grafico invariato.
+- BUG-F2-0012 (P2): Vista Advanced: colonne Timeout e DNS err azzerate dopo il recupero. timeoutCount e dnsErrorCount.
+- BUG-F2-0013 (P3): Destinazioni: il filtro 'Senza gruppo' non trova nulla. destinationGroupLabel usata sia nell'elenco sia nel filtro.
+- BUG-F2-0014 (P3): Intervallo di 90 s mostrato come 2m. 1m 30s.
+- BUG-F2-0015 (P3): 'Trend ultimi 15 min' confronta circa 15 secondi. Primo valore degli ultimi 15 minuti; il testo riporta i minuti effettivi.
+- BUG-F2-0016 (P2): Eventi e incidenti di monitor omonimi mescolati. Il nome vale solo per le voci salvate senza ID.
+- BUG-F2-0017 (P3): Dopo ridimensionamento o rotazione la latenza media diventa N/D fino all'aggiornamento seguente. Il ridisegno usa l'ultimo stato ricevuto.
+- BUG-F2-0018 (P3): WinMTR: selettore Vista vuoto. 'auto' seleziona Comfort, che è il suo significato.
+- BUG-F2-0019 (P2): Disattivando lo storico la durata di conservazione diventa 1 giorno. La durata scelta viene conservata.
+- BUG-F2-0020 (P3): Ping esterno con molte sonde interrotto a 45 secondi. Limite proporzionale: sonde + 15 s, minimo 45.
+- BUG-F2-0021 (P3): Elenco target WinMTR non aggiornato dopo un cambio nome o una variazione piccola. Chiave con valori esatti, nome, indirizzo e gruppo.
+- SEC-F2-0001 (P3): ping, tracert e rundll32 cercati nel PATH. Percorso completo di System32 da GetSystemDirectoryW
+- SEC-F2-0002 (P2): Una sola richiesta di storico completo occupa 1,3-2 GB di RAM. Invio di una destinazione alla volta, stesso contenuto
+
+Campi aggiunti alle API: `lossAvailable`, `latencyAvailable`, `responders`, `noReply`, `endToEndLostBeforeReply`, `endToEndPendingProbes`, `endToEndUnattributedProbes`. Nessun campo rimosso.
+
+Invariati: renderer Atlas Signal Master, `style.css`, `ping_windows.go`, script CMD, formati di configurazione e storico.
+
+---
+
+2026-12-26 - ENGINEERING AUDIT (Go 1.27.5): vedere docs/qa/Engineering_Audit_2026-12-26/CHANGELOG.md. Versione invariata 1.0.0-stable; renderer e CSS invariati.
+
+2026-11-30 — RESPONSIVE CAPTURE R10: vedere CHANGELOG_R10_2026-11-30.md. Versione invariata 1.0.0-stable; renderer e CSS live invariati.
+
+NOC Atlas v1.0.0 Stable - Changelog
+===================================
+
+2026-09-25 - PACKAGING ORGANIZATION CLOSURE
+- Versione applicazione invariata: v1.0.0 / 1.0.0-stable.
+- NOCAtlas.exe non ricompilato e non modificato: SHA-256 invariato f8b131a10496e2f05e7ca13f5a560b39fbd42a3be8df61db80c9a263cf452a12.
+- Tutti gli script .cmd operativi restano byte-per-byte identici.
+- Nessuna modifica a monitoraggio, scheduler, grafici, storico, screenshot, WinMTR, IPv4/IPv6, Android, HTTPS, autenticazione o dati.
+- I report passivi QA/audit sono stati ordinati in docs\qa, docs\security, docs\maintenance e docs\release.
+- Nessun report rimosso; aggiornati soltanto i riferimenti documentali e SHA256SUMS.txt per i nuovi percorsi.
+- Cartella data e percorso data\exports\screenshots invariati; nessun CSV predefinito introdotto.
+
+2026-09-13 - UNIFIED ANDROID CROSS-BROWSER HORIZONTAL SCROLL CLOSURE
+- Versione applicazione invariata: v1.0.0 / 1.0.0-stable.
+- Base preservata: Screenshot Local Save + CSV-Clean First Run.
+- Ripristinati i marker runtime v1096/v1097 omessi nella fusione precedente.
+- .main e lo scrollport nativo X+Y per smartphone/tablet Android.
+- Le viste attive non tagliano piu un overflow orizzontale reale.
+- Tabelle e WinMTR mantengono scrollport nativi indipendenti.
+- Cache frontend aggiornata a stable-unified-xscroll-r6.
+- Nessun gesture controller JavaScript, preventDefault o drag manuale.
+- Nessuna modifica a backend, motori di monitoraggio, HTTPS, dati o screenshot.
+- Test dedicato stable_v100_android_xscroll_test.js: PASS.
+
+BASE E BRANDING
+- Prima release stabile con nome ufficiale NOC Atlas.
+- Derivata dalla linea tecnica v10.0.95.
+- Versione runtime/frontend: 1.0.0-stable.
+- Eseguibile Windows: NOCAtlas.exe.
+
+PACKET LOSS RAW / ICMP
+- Sent/Received/Lost derivano soltanto da tentativi ICMP reali.
+- DNS ERROR, CANCELLED, UNSUPPORTED, IPV6 NON SUPPORTATO, ICMP ERROR e ICMPV6 ERROR
+  non aumentano Sent e non possono creare packet loss artificiale.
+- IcmpSendEcho/Icmp6SendEcho2 con ritorno zero non viene piu interpretato sempre come timeout:
+  soltanto IP_REQ_TIMED_OUT / 11010 resta un timeout reale.
+- Gli errori locali non fanno piu risultare falsamente DOWN una destinazione remota.
+
+WINMTR
+- Sent viene incrementato soltanto per probe ICMP realmente tentati.
+- Un errore locale non crea hop fittizi e non viene degradato a LOSS.
+- Il percorso WinMTR legacy usa il medesimo limite di concorrenza del motore moderno.
+
+DOWNTIME / DISPONIBILITA
+- Downtime storico aggregato calcolato sulla durata reale dei campioni persi, non sulla
+  durata intera del bucket.
+- Le finestre non aggregate usano la stessa semantica.
+- Il runtime e sample-based: un timeout da 30 s contribuisce 30 s, ma pause, DNS,
+  backpressure, scheduler skip e altri no-sample non fanno crescere il downtime a orologio.
+- Una discontinuita di misurazione chiude l'incidente osservato senza inventare tempo DOWN.
+
+STORICO / GRAFICI
+- Test sintetico permanente su circa 30 giorni / oltre 86.000 campioni a 30 s.
+- Vista 7d aggregata a bucket da 5 minuti; vista 30d a bucket da 15 minuti.
+- Medie long-range pesate per il numero reale di campioni ricevuti.
+- Downsampling frontend pesato per evitare distorsioni della curva su settimane di dati.
+- Endpoint Monitor ottimizzato per riutilizzare una sola scansione pesante della finestra scelta.
+- Preservati full-width, footer, rotazione Android e Y-axis gutter della v10.0.95.
+
+STABILITA / SICUREZZA / PERSISTENZA
+- Generazione token/sessioni fail-closed se crypto/rand non e disponibile.
+- Errori di flush/salvataggio vengono propagati invece di essere silenziati.
+- Shutdown API non procede fingendo successo se il salvataggio finale fallisce.
+- Hardening dei semaphore ping e WinMTR durante cambi di profilo/concorrenza.
+- Regression test aggiunti per fake loss, WinMTR, downtime, storico 30d e renderer grafico.
+
+MANUTENZIONE STABLE 07/09/2026 - VERSIONE INVARIATA
+- Il numero applicazione resta esattamente 1.0.0-stable.
+- AVVIA_LAN_PRODUZIONE.cmd non trasferisce piu la prima Password Admin attraverso
+  l'espansione delayed di cmd.exe; il plaintext esiste temporaneamente nella memoria
+  PowerShell e nell'environment ereditato dal processo NOCAtlas.exe solo per il bootstrap,
+  poi viene rimosso dal processo PowerShell e il BSTR viene azzerato/liberato.
+- Aggiunti LICENSE, SECURITY.md, CONTRIBUTING.md, .gitignore, Repository Guide,
+  Toolchain Policy, build script Go 1.27.1 e GitHub Actions CI nel Source.
+- La procedura DEBUG e stata corretta e fissata al comando Stable verificato
+  `go build -trimpath -o NOCAtlas_DEBUG.exe .`, senza stripping -s/-w.
+- La CI esegue anche test shuffled e `go test -race ./...` e usa setup-node v7.
+- LICENSE/CONTRIBUTING/SECURITY sono stati rifiniti per eliminare ambiguita di pubblicazione.
+- THIRD_PARTY_LICENSES.txt aggiornato al branding NOC Atlas e incluso anche nell'EXE_ONLY.
+- In quella prima passata di manutenzione non erano stati modificati file Go/frontend/runtime.
+- I binari originali erano stati inizialmente preservati durante il solo hardening di packaging.
+- La documentazione storica e stata preservata; nessun audit/changelog storico e stato rimosso.
+
+MANUTENZIONE STABLE 07/09/2026 - STOP GENERATION SAFETY
+- Versione applicazione invariata: 1.0.0-stable.
+- Corretto un raro risultato tardivo dopo StopLatency() / stop dell'ultimo monitor.
+- I due percorsi Stop incrementano ora schedulerGeneration e invalidano i ping gia in-flight.
+- Un risultato tardivo viene scartato come stale/no-sample: non cambia PAUSED in WARNING,
+  non aggiunge history post-stop e non altera Sent/Received/Packet Loss RAW/downtime.
+- Aggiunti regression test deterministici in internal/core/stop_generation_v100_test.go.
+- I test fallivano sulla Stable precedente e passano dopo la micro-correzione.
+- Stress test dedicato: 100/100 PASS.
+- go test ./..., go vet, go test -race ./... e 10 cicli shuffled: PASS.
+- Frontend/Android/WinMTR/ICMP/ICMPv6/aggregazione storico non modificati.
+- Eseguibili Windows ricompilati realmente con Go 1.23.2, stessa toolchain della Stable originale.
+- NOCAtlas.exe SHA-256: d904c55e0876276cf5019ed4299f87f12f4ca6952f323a40726f2effcbfaa81f
+- NOCAtlas_DEBUG.exe SHA-256: 83551f48e0ac87d874d9ab38df5f8a1a3404aad1cb4464e724f78a9a8ba54dac
+
+MANUTENZIONE STABLE 08/09/2026 - CSV / CI / LAN HARDENING
+- Versione applicazione invariata: 1.0.0-stable.
+- Uniformata la protezione anti-formula negli export CSV Target Inventory e Reliability.
+- Latency Graph CSV ora usa encoding/csv: escaping corretto di virgole/virgolette e
+  neutralizzazione dei campi che iniziano con =, +, - o @.
+- Aggiunti regression test CSV dedicati; stress dedicato 100/100 PASS.
+- GitHub Actions fissate a commit SHA immutabili per checkout/setup-go/setup-node.
+- Tentativo storico: AVVIA_LAN_PRODUZIONE.cmd validava l'IPv4 prima dell'avvio;
+  questo layer e stato successivamente ritirato dopo falsi rifiuti reali su Windows.
+- Le regole firewall create sono raggruppate in 'NOC Atlas'; la rimozione non usa piu
+  wildcard generiche che potrebbero coinvolgere regole omonime create manualmente.
+- Stop Generation Safety ritestato 100/100 PASS e non modificato.
+- go test ./..., go vet, race detector sui pacchetti core/network/server e test JS: PASS.
+- Eseguibili Windows ricompilati dalla sorgente aggiornata mantenendo 1.0.0-stable.
+- Toolchain del rebuild in questo ambiente: Go 1.23.2; CI/build policy resta Go 1.27.1.
+- NOCAtlas.exe SHA-256: 58f9fc4a0d547ab6f5378192e5b108bbbcf7f37c0d73715acc211fca4f578ef2
+- NOCAtlas_DEBUG.exe SHA-256: e03223cdc795273a40ccca1816ad8a3d470da5abff1e9048501802de1aed76fb
+
+MANUTENZIONE STABLE 08/09/2026 - CONNECT ACCESS BOUNDARY / DOCUMENTATION ALIGNMENT
+- Versione applicazione invariata: 1.0.0-stable.
+- Rimossa la deroga che rendeva /connect raggiungibile da qualunque RemoteAddr in modalita LAN.
+- /connect resta senza token per finalita diagnostiche, ma solo dopo il controllo
+  localhost / LAN privata / VPN privata gia usato dal resto della dashboard.
+- Regression test permanenti: client LAN privato -> HTTP 200; client IPv4 pubblico -> HTTP 403.
+- Test /connect dedicati ripetuti 100/100 PASS.
+- Stop Generation Safety e CSV security ritestati 100/100 PASS e non modificati.
+- Riallineati TOOLCHAIN_POLICY.md, REPOSITORY_GUIDE.md, LEGGIMI_EXE_ONLY.txt e documentazione finale.
+- Eseguibili Windows ricompilati dalla sorgente aggiornata mantenendo 1.0.0-stable.
+- Toolchain effettiva del rebuild: Go 1.23.2; Go 1.27.1 resta il target esplicito del refresh toolchain.
+- NOCAtlas.exe SHA-256: 56ce8e8ff147371efa91a5166f59bc4fb16fd776fbfb1ac8b3616b21737856eb
+- NOCAtlas_DEBUG.exe SHA-256: 9b0f653f48860b57092ce04e12179e86aebb443bf4248a8ab51331e5882d7d42
+
+2026-09-08 - LAN launcher IPv4 validation compatibility correction (version unchanged)
+- AVVIA_LAN_PRODUZIONE.cmd no longer uses IPAddress.TryParse with a PowerShell [ref] output variable.
+- The selected/detected IPv4 is parsed with IPAddress.Parse, checked as IPv4 and round-tripped
+  to canonical dotted-decimal form before being used.
+- The selected IPv4 is displayed before validation to make future LAN diagnostics explicit.
+- Runtime application version remains 1.0.0-stable.
+2026-09-08 - LAN launcher strict rollback to known-working v1.0.0 Stable script (version unchanged)
+- Real Windows testing confirmed that the subsequent IPAddress.Parse/canonical validator still
+  did not restore the formerly reliable AVVIA_LAN_PRODUZIONE behavior.
+- All IPv4 validation lines added during the 2026-09-08 hardening have therefore been removed.
+- AVVIA_LAN_PRODUZIONE.cmd is byte-for-byte identical to the known-working 2026-09-07 Stable
+  launcher (SHA-256 f62a0289921c7f260c7a94336899326fc03c9f1ea7e64258cd3c832118edd7f3).
+- CSV security, CI SHA pinning, firewall cleanup hardening and /connect private-client boundary
+  remain in place. NOCAtlas.exe/NOCAtlas_DEBUG.exe and 1.0.0-stable are unchanged.
+
+MANUTENZIONE STABLE 08/09/2026 - SERVER-OWNED IDS / API TOKEN TRANSPORT HARDENING
+- Versione applicazione invariata: 1.0.0-stable.
+- CREATE Monitor: qualsiasi ID fornito dal client viene ignorato; l'ID viene determinato dal server.
+- CREATE WinMTR: qualsiasi ID fornito dal client viene ignorato; l'ID viene determinato dal server.
+- Aggiunto controllo collisione esplicito per Monitor e WinMTR: nessuna sovrascrittura silenziosa.
+- UPDATE Monitor/WinMTR rifiuta richieste senza ID.
+- Gli ID WinMTR generati dal server sono ora stabili e derivati dal target normalizzato, mantenendo
+  invariati gli ID gia persistiti caricati da versioni precedenti.
+- Le normali chiamate API frontend inviano il token solo tramite X-NOC-Token e non piu anche in query.
+- Il backend accetta token in query esclusivamente per una whitelist di endpoint GET/HEAD di
+  export/report aperti tramite href/window.open; le normali API con ?token= ricevono 401.
+- Aggiunti regression test Go per ownership/collisioni ID e query-token boundary, piu test JS
+  stable_v100_auth_transport_test.js integrato nella CI.
+- AVVIA_LAN_PRODUZIONE.cmd non modificato e resta byte-per-byte la variante nota funzionante.
+- Rebuild Windows x64 effettivo con Go 1.23.2: NOCAtlas.exe SHA-256 52864f6d34de1f7743a5d4bd2afc3609cc083fe98a4b137e53d3c8dd4e029209.
+- NOCAtlas_DEBUG.exe SHA-256 1297d0bc12f07d443d2e1f77725bd5f2d06ae18a7fd625b887274056138e4ba1.
+
+FINAL CLOSURE 08/09/2026 - GO 1.27.1 / ID LIFECYCLE / SESSION / RATE LIMIT
+- Versione applicazione invariata: 1.0.0-stable.
+- Toolchain effettiva aggiornata a Go 1.27.1; go.mod ora richiede go 1.27.1.
+- Toolchain archive verificato prima dell'uso; CGO disabled per Windows amd64.
+- Go 1.27.1 vet ha fatto emergere due format string dinamiche nei log, corrette con %%s esplicito.
+- Corretto cleanup di un test import che poteva lasciare lo scheduler attivo durante TempDir cleanup.
+- Lifecycle Monitor/WinMTR completato: CREATE server-owned, collision-safe ID, UPDATE anti-duplicato,
+  DUPLICATE funzionante, riuso vecchio host/target e persistenza restart coperti da test.
+- Import Monitor usa allocazione ID collision-safe contro la mappa live e non puo fare overwrite stale.
+- Rate limiter: limite globale/class-based non aggirabile tramite path arbitrari e bucket map bounded.
+- Rimosso ?token= anche da export/report; download frontend tramite fetch + Blob autenticato.
+- Bootstrap bearer -> noc_session HttpOnly SameSite=Lax quando possibile; token rimosso da sessionStorage.
+- Session map bounded a 256.
+- Aggiunta CI Windows nativa con Go 1.27.1 oltre alla CI Linux.
+- gofmt/vet/test/race/shuffle/stress/regressioni JS: PASS.
+- Due rebuild Windows indipendenti byte-per-byte identici.
+- NOCAtlas.exe SHA-256: 74f99ba51d946b4f6747d6b8850ca2a9b5d6971115c2ee7d57aeb877b4980d1b
+- NOCAtlas_DEBUG.exe SHA-256: 54531dd7118362d9437251e2adcd5ff2bbd8997ccf02e34a3794f6ccbbd7e044
+- AVVIA_LAN_PRODUZIONE.cmd non modificato; SHA-256 known-good: f62a0289921c7f260c7a94336899326fc03c9f1ea7e64258cd3c832118edd7f3
+
+
+Security & Determinism Closure - 08/09/2026 (versione invariata)
+----------------------------------------------------------------
+- bootstrap iniziale spostato da ?token= a #token=;
+- bootstrap token reso monouso e non piu valido come bearer API/export;
+- sessione HttpOnly SameSite=Lax obbligatoria dopo bootstrap/login;
+- Service Worker ristretto a cache allowlist statica senza URL con query/path arbitrari;
+- import Monitor con 2+ duplicati dello stesso host reso deterministico: SKIP + errore ambiguo;
+- build locale Windows include il regression test auth transport;
+- Go 1.27.1: vet/test/race/shuffle/stress/smoke PASS;
+- NOCAtlas.exe SHA-256: 74f99ba51d946b4f6747d6b8850ca2a9b5d6971115c2ee7d57aeb877b4980d1b
+- NOCAtlas_DEBUG.exe SHA-256: 54531dd7118362d9437251e2adcd5ff2bbd8997ccf02e34a3794f6ccbbd7e044
+- versione runtime invariata: 1.0.0-stable.
+
+
+CSRF & SESSION CLOSURE 10/09/2026 - VERSIONE INVARIATA
+------------------------------------------------------
+- Runtime/application version remains 1.0.0-stable.
+- Added centralized browser mutation boundary for /api/: exact Origin comparison includes port.
+- Sec-Fetch-Site same-site/cross-site, Origin null/malformed and cross-origin Referer are rejected
+  for unsafe browser methods; native/local clients with no browser metadata remain supported.
+- Added centralized API method policy: POST-only writes, explicit GET+POST hybrids, GET-only reads.
+- Dashboard credential/access/session-security updates revoke all old sessions and rotate the current
+  authenticated admin session to a fresh crypto/rand HttpOnly cookie.
+- Added regression/stress tests for same-origin/cross-origin behavior, method discipline, password
+  changes, security-session rotation and non-security settings stability.
+- Public NOCAtlas.exe build changed from stripped `-s -w -H=windowsgui` to non-stripped
+  `-H=windowsgui` only, preserving Windows GUI subsystem while aligning the public AV-friendly policy.
+- CI adds pinned govulncheck v1.8.0 on Linux and Windows jobs.
+- AVVIA_LAN_PRODUZIONE.cmd unchanged and remains byte-for-byte known-good.
+- Go 1.27.1 test/vet/race/shuffle/stress validation: PASS.
+- NOCAtlas.exe SHA-256: 13c7722c4febf912aa15b23eb227406a01001dea82891ecfd7b49203d8d7819d
+- NOCAtlas_DEBUG.exe SHA-256: 2c6a0daa5f1877b59b962637e8f55916a777386cfa83ee4c85823e1cf2fe729b
+
+HTTP + HTTPS + TAILSCALE DUAL TRANSPORT QA CLOSURE - 10/09/2026
+----------------------------------------------------------------
+Versione applicazione invariata: 1.0.0-stable.
+- Preservato il listener HTTP esistente.
+- Aggiunto listener HTTPS nativo opzionale e indipendente, default 55281.
+- Aggiunta generazione/reuse certificato locale ECDSA P-256 self-signed e supporto cert/key custom.
+- Aggiunto supporto CLI --https/--no-https/--https-port/--tls-cert/--tls-key/--https-strict-port.
+- Aggiunto riconoscimento sicuro di Tailscale Serve: X-Forwarded-* trusted solo da loopback.
+- CSRF exact-origin aggiornato per TLS terminato da reverse proxy trusted, senza bypass.
+- Sessioni HTTP/HTTPS separate con cookie Secure sul trasporto HTTPS esterno.
+- Rate limit, login tracking, /connect e access mode usano il client effettivo dietro proxy trusted.
+- Modalita local-only preservata: client remoto forwarded resta 403.
+- UI Dashboard Access estesa con toggle HTTPS, porta, cert/key e URL HTTPS.
+- HTTP resta operativo anche se l'avvio HTTPS fallisce.
+- Validazione Go 1.27.1 e regression/smoke dual-transport: PASS.
+- NOCAtlas.exe SHA-256: 6e7e305c90b71c4b02576c1ead11042ac40558d18fdfcfd34dc15b5118e61099
+- NOCAtlas_DEBUG.exe SHA-256: 49c9e0c59759e8271fb3dbc02d9bc9a213a6c6884b1f564bf4874478d7268d61
+
+HTTPS-FIRST DEFAULT TRANSPORT + SINGLE-INSTANCE QA CLOSURE - 10/09/2026
+-----------------------------------------------------------------------
+- Versione applicazione invariata: v1.0.0 / 1.0.0-stable.
+- Nuovo default Dashboard: Solo HTTPS, porta 55281.
+- HTTP LAN/VPN non viene piu esposto per default.
+- Il backend HTTP 127.0.0.1:55280 resta disponibile soltanto localmente per Tailscale Serve/recovery.
+- HTTP diretto sul backend loopback viene reindirizzato temporaneamente a HTTPS; un proxy HTTPS loopback
+  fidato (Tailscale Serve) continua invece a raggiungere direttamente l'applicazione.
+- Nuovo selettore manuale: Solo HTTPS / HTTP + HTTPS / Solo HTTP.
+- Nuovo campo settings dashboardTransportMode; il legacy dashboardHttpsEnabled resta sincronizzato.
+- Fallback anti-lockout: un errore TLS non abilita plaintext sulla LAN, ma mantiene solo recovery localhost.
+- Aggiunto single-instance guard Windows/Linux per impedire backend duplicati e conflitti di porta.
+- Preservati autenticazione, CSRF, cookie Secure, Tailscale proxy trust boundary, Monitor, WinMTR, storico,
+  screenshot/export, Android responsive e tutte le funzioni della Stable.
+- Porta HTTP di servizio locale resa stabile su 55280 anche in modalita local, salvo conflitto reale.
+- Override CLI --access-mode=remote non viene piu degradato a lan dal successivo --bind=0.0.0.0.
+- Runtime transport matrix: Solo HTTPS / HTTP+HTTPS / Solo HTTP: PASS.
+- Runtime TLS failure anti-downgrade: PASS.
+- Runtime Tailscale Serve simulation + login/cookie Secure: PASS.
+- Single-instance Linux runtime: PASS; Windows guard cross-compilato nel PE finale.
+- Due rebuild Windows x64 indipendenti: byte-per-byte identici.
+- Legacy settings senza dashboardTransportMode conservano la scelta precedente: HTTPS attivo -> HTTP + HTTPS; HTTPS disattivo -> Solo HTTP.
+- Corretto il reporting Dashboard Access in HTTPS-first: backend Tailscale HTTP 55280 e HTTPS nativo 55281 restano distinti.
+- Regressioni finali, race, shuffle, server x20 e build deterministiche Windows/Linux: PASS.
+- NOCAtlas.exe SHA-256 finale: fd8aaa6e2319c3f0b7a17d3e152bfe4e48434d3d25d9b0ff99c3613dd44244b5
+- NOCAtlas_DEBUG.exe SHA-256 finale: 7d6590a12309d2a0cf1540b0aa6f4aef6a0954fd48561c59fb9a4d02cf35dad2
+- Linux amd64 usato solo come QA smoke runtime in questo ciclo; nessun binario Linux di produzione e incluso in questa release Windows.
+
+HTTPS-ONLY DEFINITIVE TRANSPORT CLOSURE - 11/09/2026
+=====================================================
+- Versione invariata: 1.0.0-stable.
+
+
+2026-09-12 - Final Test Candidate 1 / Packaging Consistency Closure
+-------------------------------------------------------------------
+- Versione applicazione invariata: v1.0.0 / 1.0.0-stable.
+- Nessuna modifica al codice di produzione o alle funzionalita.
+- Riallineati i binari GUI/DEBUG contenuti nel Source al sorgente corrente.
+- Confermato NOCAtlas.exe identico tra Source, EXE_ONLY e due build indipendenti.
+- Aggiornati esclusivamente documentazione corrente e manifesti SHA-256.
+- Ripetuti gofmt, vet, test, shuffle x10, race, stress core/server x100,
+  test 300+/500 x25, regressioni JavaScript e runtime HTTPS pulito: PASS.
+- Nessuna destinazione, target WinMTR o CSV predefinito aggiunto.
+- Rimosso definitivamente il listener HTTP, incluso il precedente backend loopback.
+- Rimossi i modi HTTP-only e HTTP+HTTPS dal runtime e dalla UI.
+- HTTPS nativo e ora l'unico trasporto dashboard; porta predefinita 55281.
+- Nessun fallback plaintext in caso di errore TLS.
+- LAN/VPN/Tailscale preservati tramite HTTPS nativo.
+- Screenshot, WinMTR, ICMP monitor, storico, import/export e Android preservati.
+- Rimossi i file di esempio destinazioni da docs/import_examples; nessun CSV di destinazioni predefinito incluso.
+- QA Go/JS/race/shuffle/runtime HTTPS smoke/deterministic Windows build: PASS.
+- NOCAtlas.exe SHA-256: 69d3ce00bbc63fc3e4459cc4b6fc934feeaee00490ff2e6b4e6f1149809a0f23
+- NOCAtlas_DEBUG.exe SHA-256: 3bff9bb6dc867ac54464a527a5ba5e3bf2128d085512327433309683565bbe8e
+- Dettagli: docs\security\HTTPS_ONLY_TRANSPORT_QA_CLOSURE_2026-09-11.txt
+
+
+HTTPS-ONLY DATA SCAFFOLD CORRECTION - 2026-09-11
+===============================================
+- Corretto il primo avvio: la cartella data non viene trattata come contenitore da svuotare.
+- settings.json, events.json, monitors.json e mtr_targets.json vengono creati se mancanti; i file esistenti non vengono sovrascritti.
+- monitors.json e mtr_targets.json partono vuoti ([]), quindi nessuna destinazione predefinita.
+- Restano disponibili exports/screenshots, history/monitors, reports/sessions, logs, backup e settings.
+- Nessun CSV destinazioni predefinito viene incluso o generato.
+- Dashboard Protocollo: unica opzione Solo HTTPS - predefinito; cache-buster frontend aggiornato.
+- Versione invariata: 1.0.0-stable.
+
+
+SCREENSHOT LOCALE + PRIMO AVVIO SENZA CSV - 12/09/2026
+=======================================================
+- Versione invariata: v1.0.0 / 1.0.0-stable.
+- Lo screenshot continua a essere archiviato sul PC in data/exports/screenshots.
+- Dopo il salvataggio sul PC, lo stesso PNG viene scaricato anche dal browser/dispositivo richiedente.
+- Aggiunto download autenticato PNG-only con protezione da path traversal.
+- Aggiornata soltanto la cache tecnica frontend a https-only-data-r4, senza cambiare versione.
+- Confermati 0 file CSV nel Source, nell'EXE_ONLY e dopo un avvio reale in una cartella portable nuova.
+- Import/export CSV resta disponibile esclusivamente su azione esplicita dell'utente.
+- Monitor, WinMTR, storico, HTTPS, LAN/VPN/Tailscale, Android e autenticazione restano preservati.
+- NOCAtlas.exe SHA-256: 9ad0e7109b5f50ebb7834e6ca2172625f50952604e5ddec70517fcbd93614519
+- NOCAtlas_DEBUG.exe SHA-256: 390bd9fe57765e463e0af856eed0afd51bfda62d712cf15403560ae6faba09eb
+- QA: docs\qa\SCREENSHOT_LOCAL_SAVE_AND_CSV_CLEAN_FIRST_RUN_QA_CLOSURE_2026-09-12.txt
+
+ANDROID DOCUMENT HORIZONTAL SCROLL CLOSURE - 13/09/2026
+========================================================
+- Versione invariata: v1.0.0 / 1.0.0-stable.
+- Corretto lo spostamento laterale dell'intera area centrale Android.
+- Il documento e ora l'unico scroll container esterno X/Y; eliminato il doppio
+  ownership tra documento e .main della precedente correzione v1097.
+- Aggiunta una larghezza centrale reale e limitata in portrait/landscape.
+- Attivazione legata direttamente ad Android per coprire Chrome/Chrome Beta,
+  Edge e Firefox anche durante rotazione o classificazione viewport transitoria.
+- Tabelle e WinMTR mantengono scroll nativo indipendente.
+- Nessuna modifica a backend, monitoraggio, dati, screenshot, HTTPS o desktop.
+- Dettagli: docs\qa\ANDROID_DOCUMENT_HORIZONTAL_SCROLL_QA_CLOSURE_2026-09-13.txt
+- NOCAtlas.exe SHA-256: f31009150272691924fd9189d235fb40689559d94e5e710febfdb4f96b20d958
+- NOCAtlas_DEBUG.exe SHA-256: f3f42442bea24ec0c7ec0fab9e186cf4f1460e281d635572e60063fd312da87e
+
+CONTINUITA GRAFICO + SCREENSHOT SOLO CARTELLA PROGRAMMA - 14/09/2026
+===================================================================
+- Versione applicazione invariata: v1.0.0 / 1.0.0-stable.
+- Aggiunto un watchdog di continuita del Central Paced Scheduler per impedire
+  che un arresto/stallo del scheduler resti silenzioso mentre ENGINE RUNNING e
+  ancora visualizzato dalla GUI.
+- La correzione non ricostruisce campioni mancanti e non resetta storico,
+  destinazioni, contatori o configurazione.
+- Screenshot: rimossa la seconda copia automatica nei Download del browser;
+  resta una sola copia automatica in data/exports/screenshots.
+- Endpoint autenticato PNG download conservato per export/manuale compatibile.
+- Cache frontend: continuity-screenshot-r8.
+- QA: docs\qa\GRAPH_CONTINUITY_AND_PROGRAM_ONLY_SCREENSHOT_QA_CLOSURE_2026-09-14.txt
+- NOCAtlas.exe SHA-256: f8b131a10496e2f05e7ca13f5a560b39fbd42a3be8df61db80c9a263cf452a12
+- NOCAtlas_DEBUG.exe SHA-256: 4c899641d15ffae6e23f4169fc3245a0712626aa7496e7e2dc6f2ad22106fa9e
+
+=== 2026-11-28 — Atlas Signal Definitivo (signal-master-20261128-r6) ===
+- Correzioni audit: hop finale WinMTR, loss end-to-end N/D se ignoto, responder reale, limite sessioni persistente, callback tardive isolate; retry storico per file e rollback append; PNG decodifica/limiti; otto intervalli screenshot; risposte API tardive rifiutate.
+- ICMP: protezioni lifetime buffer, statistiche esatte, conservazione picchi, campioni tardivi memoria/disco; validazione nativa ancora necessaria.
+- Sicurezza: Go 1.27.4, download radicato, protezioni percorsi, limiti PNG/timeout, permessi dove applicabili; HTTPS-only preservato. Backup configurazioni serializzato e controllato, fail closed nei percorsi API sensibili.
+- Grafico unico Atlas Signal, palette e proporzioni adattive del riferimento, min-max, area opzionale, Focus, scala adattiva/completa, eventi distinti, legenda e picchi RAW.
+- Live: eliminata animazione intermedia, aggiornamento solo a cambiamento dati API o operazione utente; niente demo o RAF temporale. Tooltip completo RAW/bucket e N/D, ultimo valido e contatori coerenti, overlay stabile a mouse fermo e contenuto nel viewport, nessun ridisegno Canvas per hover. Asset r6.
+- Test: 4 package Go + race/vet, 13 script JS, 80/80 matrice Chromium, 12/12 interazioni, 5/5 Live/hover, 2/2 confronto dataset definitivo, PE e riproducibilità binaria. Windows nativo, burn-in e release gate aperti: vedere REPORT_FASE2.md.
+
+[2026-11-28 — r7 HoverFix / Portable layout]
+- Riproduzione r6: gli eventi del tooltip non erano registrati sul Canvas del renderer Atlas Signal; il vecchio renderer chiamava attachChartTooltip(), quello nuovo no.
+- Registrazione idempotente nel wiring iniziale e nel percorso di disegno Atlas Signal, senza chiamate manuali; gestione mouse/penna e fallback mouse per browser senza PointerEvent; chiusura quando si cambia sezione.
+- Aggiornamento identificativo cache/Service Worker r7 affinché il browser carichi il nuovo JavaScript.
+- EXE_ONLY: documentazione in docs/guide, docs/release e docs/licenses; strumenti in tools; root con eseguibile, due launcher, guida rapida e manifest. Adeguati soltanto i percorsi dei CMD spostati, preservate le funzioni.
+- Versione 1.0.0-stable, toolchain Go 1.27.4, HTTPS-only, renderer, CSS, backend, motori e statistiche invariati.
+- Nuova compilazione Windows x64 GUI; collaudo Windows nativo ancora necessario.
+
+[2026-11-28 — r8 MemoryFix]
+- Correzione del limite reale len/cap dello storico residente dopo variazioni del numero di destinazioni; allocazione progressiva invece di riservare subito il massimo. Conservati limite configurato e campioni più recenti.
+- Correzione del superamento del limite della coda di persistenza in caso di retry fallito: stesso criterio preesistente per overflow, contatore esatto; nessuno scarto in scritture sane.
+- Stato dello storico: conteggio e min/max timestamp in un passaggio senza copie o ordinamenti dell'intera cronologia.
+- Query storico: indice compatto per timestamp con confronto integrale di HistoryPoint e molteplicità preservata; eliminata copia del buffer RAW invertito.
+- Lettura JSONL: buffer riutilizzati, nessuna allocazione di slice per ogni gruppo di righe; eliminati scan di span inutili, interrotti solo quando la soglia del bucket adattivo è già determinata.
+- Nessun cambiamento a ICMP/WinMTR, frequenze, formule, ritenzione su disco, API/schema, frontend, CSS, tooltip, Live, HTTPS, launcher, CMD o disposizione EXE_ONLY. Go 1.27.4 e versione 1.0.0-stable invariati.
+- Test sintetico 590 destinazioni/1.062.000 inserimenti: 531.000 punti residenti in entrambe le versioni, heap dopo GC 346,08 -> 231,25 MiB. Non è un burn-in Windows. 24/24 risposte JSON bucket identiche; 2.560 record persistiti senza scarti.
+- Go test, vet Linux/Windows, race con esclusione del solo stress sintetico non concorrente, JS e test browser integrato PASS. Windows x64 ricompilato due volte identico. Collaudo operativo Windows 24/48/72h ancora necessario.
+
+
+# NOC Atlas v1.0.0 Stable Portable Windows x64 — r9
+
+Data: 30/11/2026. Identificativo distribuzione: Signal Responsive RTT Batch r9. Versione applicativa invariata: 1.0.0-stable. Candidata da validare sul campo, non release certificata.
+
+## Correzioni e funzionalità dal 28/11/2026 (r8)
+
+### Fase 4 — Scorrimento e interazioni
+- Eliminati min-width forzati 760/1180 px su Android; documento come contenitore di scroll verticale, regole touch/overflow coerenti, classificazione del viewport corretta. Scorrimento orizzontale confinato alle tabelle dove necessario, incluso WinMTR.
+- Aggiornamento coerente revisione cache HTML, JS e service worker. Blocco Chrome Android ancora da collaudare su hardware reale.
+
+### Fase 5 — GUI responsive
+- Pannello legacy fuori dal flusso quando non utilizzato; comandi e selettore periodo compatti, accesso su richiesta a Destinazioni/Eventi, nessuna duplicazione.
+- Navigazione inferiore con riserva unica, safe area, hit target 44 CSS px e non intercettante quando nascosta; temi coerenti.
+- Maggiore altezza utile grafico telefono, modalità Focus preservata, tooltip più contenuto senza rimuovere informazioni; layout desktop e dimensioni grafico tablet preservati nei test.
+
+### Fase 6 — Destinazioni e statistiche
+- Eliminati overflow, altezze e larghezze forzate; nomi CSV, hostname e IPv4/IPv6 a capo; pulsanti Live/Duplica/Rimuovi sempre contenuti nei viewport provati. In landscape telefono lista sotto comandi.
+- Checkbox nativa coerente, area 44 px e click isolato dalla selezione scheda. Statistiche ICMP flessibili e unità leggibili, senza cambiare valori.
+- Contatore renderizzate coerente con le righe create; zero esplicito conservato nei contatori CSV. Nessuna modifica al parsing/importazione.
+
+### Fase 7 — Classificazione RTT del grafico
+- Baseline per identità monitor, congelata dopo l'apprendimento su dati puliti. Warning = ceil(B + max(12 ms, 12% B, 4 MAD)); Critical = max(Warning+1, ceil(B + max(35 ms, 30% B, 8 MAD))). Fallback assoluto fino a dati adeguati; opzione fissa, ricalibrazione manuale, soglie personalizzate rispettate.
+- Baseline locale al browser, massimo 4096 riferimenti persistenti; non sincronizzata tra dispositivi. Nessun cambiamento a alert/eventi server, statistiche RAW, timeout/DNS, loss, timestamps e downsampling. Lo stato del monitor può essere Warning anche se il grafico adattivo è normale. Se lo storico iniziale è già degradato, il riferimento può non essere rappresentativo: verificare o ricalibrare.
+
+### Fase 8 — Screenshot automatici
+- Prodotto cartesiano temi Hybrid/Dark/Light, scale Adattiva/Completa, Area ON/OFF (massimo 12 varianti) per destinazione e intervallo. Restano 1h, 3h, 6h, 12h, 24h, 7d, 30d e personalizzato. Conteggio dinamico, identificativi nel nome, default aspetto corrente.
+- Coda sequenziale, riuso risposta storico/analytics/status per varianti, override temporanei senza salvare le preferenze, ripristino a fine/Stop, isolamento errori; screenshot manuale e percorso originale preservati.
+- Salvataggio `data/exports/Screenshot_Automatici/<sessione>/<periodo>/`; Focus non è una dimensione batch. Il browser deve rimanere attivo. Nomi lunghi possono essere abbreviati, ID separato; selezioni multiple non persistenti.
+
+### Fasi 9–12 — QA, compilazione, confezionamento
+- Corretto solo il fixture di `TestSignalLiveAnalyticsServerClock` per evitare avvio scheduler durante il test. Nessun file Go di produzione modificato rispetto alla r8.
+- Go 1.27.4, cross-compilazione Windows AMD64, CGO=0, GUI senza console, VERSIONINFO 1.0.0.0, debug soltanto in SOURCE. Due compilazioni GUI identiche. Eseguibile della Fase 10 conservato nelle Fasi 11–12.
+- Aggiornati guida rapida, build info, changelog, guida screenshot, script packaging e build/test, documentazione QA e hash; organizzazione EXE_ONLY invariata. Storico r8 e documenti precedenti conservati.
+
+## Preservato
+ICMP e WinMTR IPv4/IPv6, ottimizzazioni RAM r8, storico e statistiche RAW, Atlas Signal Master, Live/Hover/Focus, screenshot manuali, HTTPS-only, LAN/Tailscale, singola istanza, launcher, version lock e modalità portable. Nessuna variante Windows Native Service.
+
+## Limiti
+Le prove su Linux/Chromium offline e dati sintetici non sostituiscono Windows e Android reali. Avvio PE, monitoraggio reale IPv4/IPv6, blocco Chrome in verticale, overlay browser, resa screenshot mobili e nuovo burn-in RAM sono da validare. Nessuna garanzia di assenza assoluta di regressioni. Nessuna nuova scansione indipendente di vulnerabilità effettuata. Toolchain fornita dall'utente, hash locale verificato, non confrontato con fonte ufficiale indipendente.
+
+SHA-256 GUI: `f2b98d1e377204690df88a4162854cd105674bd0c6b2dab9a3228b547bc1bdc9`
+
+SHA-256 DEBUG: `bb6a1c6ec540e7d57d75797faf48930b3c413cb34e744666890e53ddc50b86e4`
+
+Report dettagliati: `docs/qa/Responsive_RTT_Batch_r9_2026-11-30/`.
+
+
+# Changelog — GUI Fluid (30 novembre 2026)
+Versione ufficiale NOC Atlas v1.0.0 Stable Portable Windows x64. Base esclusiva r10.
+
+- Eliminata la ricostruzione nascosta della pagina Destinazioni durante Live.
+- Aggiornamento del dock responsive chiuso solo nel modello; costruzione della lista corrente al momento dell'apertura.
+- Eliminato rendering del pannello legacy Android già invisibile in precise condizioni CSS r10 (esclusa modalità screenshot).
+- Riconciliazione DOM per chiave nelle liste non virtualizzate e in Destinazioni: riuso nodi invariati, aggiornamento righe variate, ordine e selezioni preservati.
+- Verifica degli ID selezionati tramite Set; chip stato motore senza cicli inutili di rimozione/aggiunta classi.
+- Revisione cache aggiornata. 11 file di test modificati esclusivamente per stringa revisione.
+- Renderer Atlas Signal Master, CSS, font, screenshot, cadenza Live e tutti i 71 sorgenti Go invariati. Nessun restyling o nuovo motore.
+- Ricompilato Windows GUI + debug con Go 1.27.4, seconda compilazione GUI identica. Report, benchmark e prove allegate. Candidata da collaudare su dispositivi reali; r10 resta riferimento fino ad approvazione.

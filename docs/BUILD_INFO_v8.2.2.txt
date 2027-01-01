@@ -1,0 +1,23 @@
+NOCMaterialPro NetworkSuite v8.2.2
+Version: 8.2.2-windows-definitive-timeline-chart-winmtr-finalhop-stability-fix
+Base: v8.2.1 Windows Packet Loss Window And WinMTR EndToEnd Accuracy Fix
+
+Test commands:
+- node --check web/app.js
+- node --check web/sw.js
+- go test ./...
+- go vet ./...
+- go test -race ./...
+- go test ./... -cover
+- GOOS=windows GOARCH=amd64 go build -trimpath -ldflags='-H=windowsgui -s -w'
+- GOOS=windows GOARCH=amd64 go build -trimpath -ldflags='-s -w'
+
+Build target:
+- Windows x64 GUI
+- Windows x64 DEBUG console
+
+SHA256:
+f04f11ee16d6bfd714194fef4d14eee7c43ff1fce50f759487d07a3667bebf78  NOCMaterialPro.exe
+25a7763f3c4beaa5b97a76c52a9f103c1742488755de78d5ba3344371f94c6d0  NOCMaterialPro_DEBUG.exe
+f04f11ee16d6bfd714194fef4d14eee7c43ff1fce50f759487d07a3667bebf78  NOCMaterialPro_NetworkSuite_v8.2.2_Windows_Definitive_Timeline_Chart_WinMTR_FinalHop_Stability_Fix.exe
+25a7763f3c4beaa5b97a76c52a9f103c1742488755de78d5ba3344371f94c6d0  NOCMaterialPro_NetworkSuite_v8.2.2_Windows_Definitive_Timeline_Chart_WinMTR_FinalHop_Stability_Fix_DEBUG.exe

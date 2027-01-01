@@ -1,0 +1,14 @@
+BUILD INFO - v10.0.38 Windows NOC Command Center WinMTR Table And Chrome Android Scroll Fix
+
+Slug:
+10.0.38-windows-noc-command-center-winmtr-table-and-chrome-android-scroll-fix
+
+Base:
+NOCMaterialPro_NetworkSuite_v10.0.37_Windows_NOC_Command_Center_Stable_Release_Candidate_Audit_Cleanup_Source.zip
+
+Output:
+- NOCMaterialPro_NetworkSuite_v10.0.38_Windows_NOC_Command_Center_WinMTR_Table_And_Chrome_Android_Scroll_Fix_Source.zip
+- NOCMaterialPro_NetworkSuite_v10.0.38_Windows_NOC_Command_Center_WinMTR_Table_And_Chrome_Android_Scroll_Fix_WIN_x64_EXE_ONLY.zip
+
+Scope:
+Solo frontend/UI WinMTR table/overflow/touch scroll. Nessuna modifica al motore WinMTR o ai calcoli.

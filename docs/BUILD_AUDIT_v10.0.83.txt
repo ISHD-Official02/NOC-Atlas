@@ -1,0 +1,37 @@
+BUILD AUDIT - v10.0.83 Windows NOC Command Center Chrome Android Deterministic One Finger Horizontal Scroll Fix
+
+Base: v10.0.82.
+
+Problema reale:
+- scroll orizzontale a un dito ancora non funzionante su Chrome Android reale;
+- altri browser Android funzionanti;
+- v10.0.82 già verificata con overflow reale e gesture riuscita in Chromium emulato.
+
+Correzione v10.0.83:
+- fallback Chrome-only con Pointer Events per il solo asse X;
+- scroll verticale e pinch zoom restano nativi con touch-action: pan-y pinch-zoom;
+- nessun preventDefault() nella nuova catena v10.0.83;
+- nessun touch-action:none nella nuova catena;
+- nessun listener Touch Events;
+- nessun intervento globale sulla pagina;
+- nessuna modifica ai browser Android già funzionanti;
+- target interattivi esclusi dall'avvio del drag;
+- stato e listener confinati al singolo wrapper tramite WeakMap.
+
+Verifiche completate:
+- node --check web/app.js: OK;
+- node --check web/sw.js: OK;
+- JSON i18n IT/EN: OK;
+- manifest JSON: OK;
+- go test ./...: OK;
+- go vet ./...: OK;
+- cross-build Windows amd64 GUI release: OK;
+- cross-build Windows amd64 debug console: OK;
+- risorse Windows FileVersion/ProductVersion: 10.0.83.0;
+- test Chromium touchscreen sintetico: drag X -> scrollLeft 0 -> 180 px;
+- test Chromium touchscreen sintetico: swipe Y iniziato sulla stessa superficie -> pagina +246 px, scrollLeft invariato;
+- controllo statico del blocco v10.0.83: nessun preventDefault();
+- backend Go e motori di monitoraggio non modificati.
+
+Nota di validazione:
+La build è tecnicamente verificata. La conferma definitiva del difetto specifico richiede il test sul Chrome Android reale che manifestava il problema, perché la v10.0.82 era già positiva nell'emulazione Chromium ma non sul dispositivo reale.

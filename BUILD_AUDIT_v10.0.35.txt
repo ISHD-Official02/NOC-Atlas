@@ -1,0 +1,52 @@
+BUILD AUDIT - v10.0.38 Windows NOC Command Center WinMTR Table And Chrome Android Scroll Fix
+
+Base esclusiva:
+- v10.0.34 Windows NOC Command Center Android Screenshot And Mobile Visual Final Lock
+
+Scope:
+- frontend/UI screenshot one-click;
+- Android header/dropdown fit fix;
+- screenshot export clean/crop/width/privacy preservation;
+- version/cache/docs/checksum.
+
+File modificati:
+- web/app.js
+- web/style.css
+- web/index.html
+- web/sw.js
+- internal/core/app.go (solo Version)
+- README.txt
+- VERSION.txt
+- CHANGELOG.txt
+- CHANGELOG_v10.0.35_NOC_Command_Center_Android_Screenshot_Simplification_And_Header_Fit_Fix.txt
+- BUILD_AUDIT_v10.0.35.txt
+- docs/BUILD_INFO_v10.0.35.txt
+- docs/BUILD_AUDIT_v10.0.35.txt
+- CHECKSUMS.txt / SHA256SUMS.txt
+
+Garanzie scope:
+- Nessuna modifica intenzionale a backend operativo, API, scheduler, ICMP, Packet Loss RAW, WinMTR engine, storico/eventi/import/export dati.
+- Nessuna modifica intenzionale al layout Windows desktop.
+- Nessun cambio tema/palette.
+
+QA richiesto/eseguito:
+- node --check web/app.js
+- parsing HTML
+- parsing JSON web/i18n
+- controllo CSS/testo
+- go test ./...
+- go vet ./...
+- build Windows x64 produzione
+- build Windows x64 debug
+- runtime locale
+- /api/health
+- /api/app/status
+- /api/targets/suspension/state
+- /api/targets/suspension/suspend-all
+- /api/targets/suspension/resume
+- import/export smoke
+- screenshot save API PNG smoke
+- integrità ZIP finali
+
+Nota:
+- La verifica visuale definitiva di header/dropdown e screenshot va confermata su Samsung Browser e Chrome Android/Chrome Beta reali.

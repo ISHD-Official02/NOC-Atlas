@@ -1,0 +1,24 @@
+NOC Material Pro Network Suite v3.3.3 Helix Core DOCX Import Stable
+
+Obiettivo:
+Risoluzione definitiva del problema import destinazioni, inclusi file DOCX Word e file TXT/CSV misti.
+
+Correzioni:
+- Supporto import diretto .docx lato frontend/backend.
+- Backend estrae word/document.xml dai DOCX e converte il testo in righe importabili.
+- Supporto base64 per upload DOCX, senza interpretare il file Word come testo binario.
+- Supporto TXT, CSV con virgola, CSV/TXT con ;, righe tabellari con | e host-only.
+- Limite body API aumentato a 32 MB.
+- Import da DOCX verificato sul documento reale fornito: 216 importati, 0 scartati.
+- Dopo import la GUI passa alla pagina Destinazioni e resetta i filtri, così si vede l'elenco completo.
+- Input file aggiornato per accettare .txt, .csv, .docx.
+
+Invariato:
+- GUI Helix Ops.
+- Grafico finale.
+- Light/Dark mode.
+- Destination Manager.
+- Right Dock.
+- WinMTR Lite.
+- Sicurezza locale 127.0.0.1 + token.
+- Pacchetto EXE-only.

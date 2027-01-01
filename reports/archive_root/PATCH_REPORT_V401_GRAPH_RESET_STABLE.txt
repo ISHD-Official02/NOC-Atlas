@@ -1,0 +1,14 @@
+NOC Material Pro Network Suite v4.0.1 Helix Core Graph Reset Stable
+
+Patch mirata sulla v4.0 Rebuild Stable.
+
+Novità:
+- Aggiunto reset grafico monitor selezionato.
+- Aggiunto reset grafici destinazioni selezionate.
+- Aggiunto reset grafici di tutte le destinazioni.
+- Il reset cancella solo storico grafico/cache latenze, non destinazioni, gruppi, tag, soglie o configurazione.
+- Backup automatico in data/backup prima del reset globale/selettivo.
+- Nuovo endpoint API protetto: POST /api/latency/graphs/reset.
+- Pulsanti rapidi nella vista Latenze Live e nella sezione Destination Manager.
+
+Tutto il resto rimane invariato rispetto alla v4.0 Helix Core Rebuild Stable.

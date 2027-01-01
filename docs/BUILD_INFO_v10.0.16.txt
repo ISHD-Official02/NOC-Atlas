@@ -1,0 +1,15 @@
+BUILD AUDIT v10.0.16 Windows NOC Command Center Dashboard Scheduler Layout And Card Proportion Fix
+
+Base: v10.0.15 Dashboard System Card Cleanup And Scheduler Focus Polish
+Scope: Home / Dashboard only
+
+Checklist:
+- Stato sistema grande non reintrodotto: OK
+- Scheduler & ritardi presente: OK
+- Scheduler metric row: Worker, Coda, Burst, Fairness: OK
+- Scheduler meta row: Profilo, Modalità: OK
+- 4 grafici Dashboard conservati: OK
+- Nessuna nuova dipendenza esterna: OK
+- Backend/API non modificati: OK
+- Core ICMP/scheduler reale/Packet Loss RAW/WinMTR non modificati: OK
+- Build Windows x64 produzione/debug: OK se compilazione completata

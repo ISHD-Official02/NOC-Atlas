@@ -1,0 +1,62 @@
+BUILD AUDIT - v10.0.38 Windows NOC Command Center WinMTR Table And Chrome Android Scroll Fix
+
+Base usata:
+- NOCMaterialPro_NetworkSuite_v10.0.35_Windows_NOC_Command_Center_Android_Screenshot_Simplification_And_Header_Fit_Fix_Source.zip
+
+Scope reale:
+- Solo frontend/UI screenshot export + versione/cache/documentazione.
+- Screenshot completo WYSIWYG: il percorso default non nasconde più topbar/header/pill NOC Command Center o bottom navigation mobile.
+- Preservati width lock, crop ragionevole, grafici/canvas non tagliati, filename automatico e gestione try/finally.
+
+File principali modificati:
+- web/app.js
+- web/style.css
+- web/index.html
+- web/sw.js
+- VERSION.txt
+- README.txt
+- CHANGELOG.txt
+- CHANGELOG_v10.0.38_NOC_Command_Center_Screenshot_WYSIWYG_Full_Capture_Fix.txt
+- internal/core/app.go (solo versione)
+
+Non modificato funzionalmente:
+- backend Go
+- API operative
+- API sospensione/ripresa target
+- Avvia/Ferma monitoraggio
+- scheduler 300+
+- core ICMP
+- Packet Loss RAW
+- WinMTR engine/calcoli
+- storico/eventi/import-export dati/CSV
+- sicurezza LAN/token
+- layout Android normale
+- layout Windows desktop
+- tema/palette
+
+QA eseguito:
+- node --check web/app.js: OK
+- parsing HTML: OK
+- parsing JSON web/i18n: OK
+- controllo CSS bilanciamento graffe: OK
+- go test -timeout 60s ./...: OK
+- go vet ./...: OK
+- build Windows x64 produzione: OK
+- build Windows x64 debug: OK
+- runtime locale Linux smoke: OK
+- /api/health: OK
+- /api/app/status: OK
+- /api/targets/suspension/state: OK
+- /api/targets/suspension/suspend-all: OK
+- /api/targets/suspension/resume: OK
+- suspend/resume 10 cicli: OK
+- import CSV 350 righe: OK
+- export inventory CSV: OK
+- export latency CSV/JSON/TXT: OK
+- operations report: OK
+- screenshot save API PNG smoke: OK
+- runtime index HTML: OK
+- integrità ZIP finali: OK
+
+Nota:
+- La verifica visuale reale WYSIWYG va eseguita su Samsung Browser/Chrome Android reali perché browser chrome e UI di sistema non fanno parte del DOM catturabile internamente.

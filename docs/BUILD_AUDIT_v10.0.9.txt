@@ -1,0 +1,49 @@
+NOC Material Pro Network Suite v10.0.9
+Windows NOC Command Center Engine Status And Destinations Layout Runtime Fix
+
+Audit sintetico:
+- Patch applicata a frontend/UI/runtime state handling.
+- Rimossa ricorsione infinita in refreshDestinationActionBindings().
+- Engine Status convertito a classi semantiche coerenti: running, slow, offline, error, auth, unknown.
+- Refresh Destinazioni protetto con safeUI per evitare falsi OFFLINE causati da errori frontend.
+- Pannello Lista destinazioni convertito a layout full-height con scroll interno e footer riepilogo basso.
+- Selezione visibile/problematica resa coerente con i filtri della pagina Destinazioni.
+- Core ICMP/scheduler 300+/Packet Loss RAW/WinMTR/storico/eventi/backend import-export non modificati intenzionalmente.
+
+Test statici:
+node --check web/app.js: OK
+HTML parser web/index.html: OK
+JSON parser web/i18n/it.json: OK
+JSON parser web/i18n/en.json: OK
+go test ./...: OK
+go vet ./...: OK
+Verifica assenza self-call in refreshDestinationActionBindings(): OK
+Verifica selettori CSS Engine Status v10.0.9: OK
+Verifica selettori CSS Destinations footer/layout v10.0.9: OK
+
+Build:
+Windows x64 build produzione: OK
+Windows x64 build debug sorgente: OK
+
+Runtime locale eseguito in ambiente Linux per QA API:
+- avvio con --no-browser --access-mode=local --bind=127.0.0.1 --port=18089: OK
+- /api/health: OK
+- /api/app/status con token: OK
+- /api/targets/inventory con token: OK
+- HTML runtime contiene destinationsManagerFooter e v10.0.9: OK
+- import CSV 300 righe: OK, audit backend restituito correttamente
+- import CSV 350 FQDN unici: OK, totale runtime salito a 600 target, profilo Large Scale / 500+ Targets rilevato
+- export CSV: OK
+- export JSON: OK
+- export TXT: OK
+- simulazione backend non raggiungibile dopo stop runtime: OK
+
+Nota ambiente:
+Il controllo Chrome headless tramite CDP è stato tentato, ma l'ambiente container blocca la navigazione verso 127.0.0.1 con policy "Your organization doesn't allow you to view this site". Non sono state rilevate eccezioni Runtime nella sessione CDP, ma la console browser reale su Windows resta consigliata come verifica finale utente.
+
+ZIP:
+ZIP Source integrity: OK
+ZIP WIN_x64_EXE_ONLY integrity: OK
+
+Risultato:
+Build candidata v10.0.9 generata con micro-patch frontend/UI conservativa.

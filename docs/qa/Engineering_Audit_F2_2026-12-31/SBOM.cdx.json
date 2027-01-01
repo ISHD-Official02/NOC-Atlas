@@ -1,0 +1,43 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-12-31T18:00:00Z",
+  "component": {
+   "type": "application",
+   "name": "NOC Atlas",
+   "version": "1.0.0-stable",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5b45aad647372e48cc39209239051e543ddcc2306fdc82590ce0f06df69847af"
+    }
+   ]
+  }
+ },
+ "components": [
+  {
+   "type": "platform",
+   "name": "go",
+   "version": "1.27.5",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91"
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "qrcode-local.js",
+   "version": "vendored",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7a88cbd0c7fa8ad3b95a49de725507fa8cd65f62f77dd4e25a7ac4476e52f5af"
+    }
+   ]
+  }
+ ]
+}

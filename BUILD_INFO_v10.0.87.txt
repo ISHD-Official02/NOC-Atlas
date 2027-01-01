@@ -1,0 +1,14 @@
+BUILD INFO - v10.0.87 Windows NOC Command Center Chrome Android v10.0.45 Native Scroll Path Restore Fix
+
+Versione tecnica:
+10.0.87-windows-chrome-android-v10.0.45-native-scroll-path-restore-fix
+
+Base:
+v10.0.86
+
+Correzione:
+- ripristino letterale delle classi runtime v10.0.38/v10.0.45 note come funzionanti sul dispositivo reale;
+- esclusione delle classi v1038 dal cleanup legacy v10.0.65;
+- rimozione del controller/inline ownership v10.0.86 dal percorso attivo;
+- tabella reale mantenuta anche in portrait solo su Chrome Android;
+- nessun touch/pointer controller, preventDefault o scrollLeft manuale per WinMTR.

@@ -1,0 +1,10 @@
+t=10s baseline inviate=25 saltate=0 | nuova inviate=20 saltate=0
+t=20s baseline inviate=45 saltate=0 | nuova inviate=41 saltate=0
+t=30s baseline inviate=65 saltate=0 | nuova inviate=60 saltate=0
+t=40s baseline inviate=85 saltate=0 | nuova inviate=80 saltate=0
+t=50s baseline inviate=105 saltate=0 | nuova inviate=101 saltate=0
+t=60s baseline inviate=125 saltate=0 | nuova inviate=120 saltate=0
+t=70s baseline inviate=145 saltate=0 | nuova inviate=141 saltate=0
+t=80s baseline inviate=165 saltate=0 | nuova inviate=161 saltate=0
+t=90s baseline inviate=185 saltate=0 | nuova inviate=180 saltate=0
+t=100s baseline inviate=205 saltate=0 | nuova inviate=201 saltate=0

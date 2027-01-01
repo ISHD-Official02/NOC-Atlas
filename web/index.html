@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NOC Atlas v1.0.0 Stable</title>
+  <meta name="theme-color" content="#101827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <script>try{if(/Android|SamsungBrowser/i.test(navigator.userAgent||''))document.documentElement.classList.add('android-device-v1094');}catch(_e){}</script>
+  <link rel="stylesheet" href="/style.css?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213-audit-20261231">
+</head>
+<body class="sentinel-command noc-command-center-v10 comfort helix-ops functional-clean ux-pro adaptive-sidebar right-dock sidebar-expanded rightdock-expanded theme-hybrid mobile-responsive-layout-polish-v1024 mobile-destination-list-chart-axis-polish-v1025">
+  <div class="sentinel-backdrop" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div id="toast" class="toast"></div>
+  <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Navigazione mobile">
+    <button type="button" class="mobile-nav-btn active" data-view="dashboard"><span>▦</span><b>Dashboard</b></button>
+    <button type="button" class="mobile-nav-btn" data-view="latency"><span>⌁</span><b>Monitor</b></button>
+    <button type="button" class="mobile-nav-btn" data-view="mtr"><span>⎇</span><b>WinMTR</b></button>
+    <button type="button" class="mobile-nav-btn" data-view="events"><span>⚠</span><b>Eventi</b></button>
+    <button type="button" class="mobile-nav-btn" data-view="settings" aria-label="Apri Impostazioni"><span>⚙</span><b>Impost.</b></button>
+  </nav>
+  <div id="loginOverlay" class="login-overlay hidden"><section class="login-card"><h2>NOC Atlas</h2><p class="muted">Login richiesto per accesso LAN/remoto.</p><label>Ruolo<select id="loginRole"><option value="admin">Admin</option><option value="readonly">Sola lettura</option></select></label><label>Password<input id="loginPassword" type="password" autocomplete="current-password"></label><button class="btn primary" id="loginBtn" type="button">Accedi</button><p id="loginMsg" class="muted"></p></section></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo sentinel-logo"><span class="shield-mark">▱</span></div>
+        <div><strong>NOC ATLAS</strong><span>NOC COMMAND CENTER v1.0.0 STABLE</span></div>
+        <button class="side-toggle" id="sideToggleBtn" type="button" title="Sidebar: completa / compatta / nascosta" aria-label="Cambia modalità sidebar">⇤</button>
+      </div>
+      <div id="sidebarResizer" class="sidebar-resizer" role="separator" aria-orientation="vertical" aria-label="Ridimensiona sidebar" title="Trascina per regolare la larghezza della sidebar · doppio click per ripristinare"></div>
+      <nav class="functional-nav" aria-label="Navigazione principale">
+        <section class="nav-group" data-section="operativita">
+          <button class="nav-section-toggle" type="button" data-section-toggle="operativita" aria-expanded="true"><span>Operatività</span><i>⌄</i></button>
+          <div class="nav-section-items">
+            <button class="nav active" data-view="dashboard" title="Panoramica"><span>▦</span><b>Panoramica</b><small>centro controllo</small></button>
+          </div>
+        </section>
+        <section class="nav-group" data-section="monitoraggio">
+          <button class="nav-section-toggle" type="button" data-section-toggle="monitoraggio" aria-expanded="true"><span>Monitoraggio</span><i>⌄</i></button>
+          <div class="nav-section-items">
+            <button class="nav" data-view="latency" title="Live Monitor"><span>⌁</span><b>Live Monitor</b><small>latenze live</small></button>
+            <button class="nav" data-view="destinations" title="Destinazioni"><span>▤</span><b>Destinazioni</b><small>aggiungi / rimuovi</small></button>
+          </div>
+        </section>
+        <section class="nav-group" data-section="diagnostica">
+          <button class="nav-section-toggle" type="button" data-section-toggle="diagnostica" aria-expanded="true"><span>Diagnostica</span><i>⌄</i></button>
+          <div class="nav-section-items">
+            <button class="nav" data-view="mtr" title="Diagnostica / WinMTR"><span>⎇</span><b>Diagnostica</b><small>WinMTR / percorso</small></button>
+            <button class="nav" data-view="about" title="Diagnostica app"><span>ⓘ</span><b>Diagnostica app</b><small>versione / percorsi</small></button>
+          </div>
+        </section>
+        <section class="nav-group" data-section="eventi">
+          <button class="nav-section-toggle" type="button" data-section-toggle="eventi" aria-expanded="true"><span>Eventi</span><i>⌄</i></button>
+          <div class="nav-section-items">
+            <button class="nav" data-view="events" title="Eventi"><span>⚠</span><b>Eventi</b><small>log / incidenti</small></button>
+          </div>
+        </section>
+        <section class="nav-group" data-section="gestione">
+          <button class="nav-section-toggle" type="button" data-section-toggle="gestione" aria-expanded="true"><span>Gestione</span><i>⌄</i></button>
+          <div class="nav-section-items">
+            <button class="nav" data-view="settings" title="Impostazioni"><span>⚙</span><b data-i18n="settings">Impostazioni</b><small>performance / tema</small></button>
+          </div>
+        </section>
+      </nav>
+      <div class="side-status"><span class="pulse"></span><span id="serverState">API...</span></div>
+      <div class="sentinel-time"><span>System Time</span><strong id="sentinelClock">--:--:--</strong><small>Local · Secure session</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar sentinel-topbar">
+        <div class="titlebox sentinel-titlebox">
+          <h1 id="pageTitle">NOC Command Center</h1>
+          <p id="pageSubtitle">Centro operativo premium per monitoraggio, diagnostica, eventi, export e impostazioni.</p>
+        </div>
+        <div class="sentinel-secure"><span>▣</span> LOCALHOST SECURE</div>
+        <div class="top-actions sentinel-actions">
+          <button class="iconbtn" id="collapseBtn" title="Sidebar sinistra desktop/tablet · Ctrl+B" aria-label="Sidebar sinistra desktop/tablet">☰</button>
+          <button class="btn ghost screenshot-btn" id="fullScreenshotBtn" type="button" title="Screenshot completo" aria-label="Screenshot completo">📸 <span data-i18n="fullScreenshot">Screenshot completo</span></button>
+          <button class="btn ghost screenshot-btn noc-bulk-topbar-btn" id="bulkScreenshotBtn" type="button" title="Screenshot multipli: seleziona destinazioni e intervalli" aria-label="Screenshot multipli">📷 <span>Screenshot multipli</span></button>
+          <div class="engine-chip"><span class="engine-wave">⌁</span><small>Engine Status</small><b><i id="topPulse" class="top-pulse"></i><span id="topServerState">CHECKING</span></b></div>
+          <select id="langSelect" class="select-small"><option value="it">Italiano</option><option value="en">English</option></select>
+          <select id="layoutMode" class="select-small"><option value="Comfortable">Comfortable</option><option value="Compact">Compact</option></select>
+          <select id="themeMode" class="select-small theme-switch" title="Tema GUI"><option value="hybrid" selected>NOC Command Center</option><option value="dark">Dark Ops</option><option value="light">Light Mode</option><option value="deepblue">Deep Blue</option><option value="auto">Auto</option></select>
+          <button class="btn ghost" id="retryBackendBtn" data-i18n="retryConnection">Riprova</button>
+          <button class="btn ghost" id="diagBtn" data-i18n="showDiagnostics">Diagnostica</button>
+          <button class="btn ghost" id="copyUrlBtn" data-i18n="copyUrl">Copia URL</button>
+          <button class="btn ghost" id="refreshBtn" data-i18n="refresh">Aggiorna</button>
+          <button class="btn danger" id="shutdownBtn" data-i18n="exit">Esci</button>
+        </div>
+      </header>
+
+      <section class="view active dashboard-compact-home dashboard-graph-density dashboard-final-polish dashboard-system-card-cleanup dashboard-scheduler-focus dashboard-no-system-duplicate dashboard-scheduler-layout-fix dashboard-card-proportion-fix dashboard-scheduler-metric-grid-readability-fix dashboard-health-trend-removed dashboard-kpi-focus-polish dashboard-kpi-intelligence-polish dashboard-kpi-text-spacing-readability-fix" id="view-dashboard">
+        <div class="functional-hero panel dashboard-home-hero">
+          <div>
+            <span class="section-kicker">NOC Command Center</span>
+            <h2>Centro controllo monitoraggio</h2>
+            <p>Controllo continuo della rete, diagnostica, eventi e impostazioni.</p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn primary quick-nav" data-view="latency">Apri Latenze Live</button>
+            <button class="btn ghost quick-nav" data-view="mtr">Apri WinMTR</button>
+            <button class="btn ghost quick-nav" data-view="destinations">Gestisci Destinazioni</button>
+          </div>
+        </div>
+        <div class="cards dashboard-cards clean-six-cards dashboard-kpi-row dashboard-kpi-intelligence-row">
+          <div class="card stat health dashboard-intel-kpi dashboard-kpi-health"><span data-i18n="networkHealth">Health globale</span><strong id="statHealth">100 / 100</strong><em id="statHealthText">Ottimo</em><small id="statHealthDetail" class="dashboard-kpi-detail">Cause: N/D</small><div class="dashboard-kpi-meter"><i id="statHealthMeter"></i></div></div>
+          <div class="card stat dashboard-intel-kpi dashboard-kpi-online"><span data-i18n="online">Online</span><strong id="statOnline">0 / 0</strong><em id="statOnlineText">0,0% attivi</em><small id="statOnlineDetail" class="dashboard-kpi-detail">Copertura attiva</small><div class="dashboard-kpi-meter"><i id="statOnlineMeter"></i></div></div>
+          <div class="card stat dashboard-intel-kpi dashboard-kpi-offline"><span data-i18n="offline">Offline</span><strong id="statOffline">0</strong><em id="statOfflineText">DOWN/TIMEOUT</em><small id="statOfflineDetail" class="dashboard-kpi-detail">Ultimo evento: N/D</small><div class="dashboard-kpi-meter"><i id="statOfflineMeter"></i></div></div>
+          <div class="card stat dashboard-intel-kpi dashboard-kpi-warning"><span data-i18n="warning">Warning</span><strong id="statWarning">0</strong><em id="statWarningText">0 reali · 0 geografici</em><small id="statWarningDetail" class="dashboard-kpi-detail">Priorità: N/D</small><div class="dashboard-kpi-meter"><i id="statWarningMeter"></i></div></div>
+          <div class="card stat dashboard-intel-kpi dashboard-kpi-latency"><span data-i18n="avgLatency">Latenza</span><strong id="statAvg">0 ms</strong><em id="statAvgText">avg live</em><small id="statLatencyDetail" class="dashboard-kpi-detail">jitter N/D · loss N/D</small><div class="dashboard-kpi-meter"><i id="statLatencyMeter"></i></div></div>
+          <div class="card stat dashboard-intel-kpi dashboard-kpi-incidents"><span data-i18n="openIncidents">Incidenti aperti</span><strong id="statOpenIncidents">0</strong><em id="statIncidentsText">0 critical · 0 warning</em><small id="statIncidentsDetail" class="dashboard-kpi-detail">Ultimo: N/D</small><div class="dashboard-kpi-meter"><i id="statIncidentsMeter"></i></div></div>
+        </div>
+
+        <section id="dashboardPriorityStrip" class="dashboard-priority-strip" aria-live="polite"></section>
+
+        <div class="dashboard-compact-chart-grid dashboard-graph-density-grid">
+
+          <section class="panel ops-panel dashboard-target-state-card">
+            <div class="panel-head dashboard-compact-panel-head"><div><h2>Stato target</h2><p class="muted">Composizione corrente</p></div></div>
+            <div class="dashboard-donut-layout">
+              <svg id="dashboardTargetStateChart" class="dashboard-target-state-chart" role="img" aria-label="Stato target"></svg>
+              <div id="dashboardTargetStateLegend" class="dashboard-donut-legend"></div>
+            </div>
+          </section>
+
+          <section class="panel ops-panel dashboard-main-problems-card">
+            <div class="panel-head dashboard-compact-panel-head"><div><h2>Problemi principali</h2><p class="muted">Conteggi operativi</p></div></div>
+            <div id="dashboardMainProblemsBars" class="dashboard-problem-bars"></div>
+          </section>
+
+          <section class="panel ops-panel dashboard-health-group-chart-card">
+            <div class="panel-head dashboard-compact-panel-head"><div><h2>Health per gruppo</h2><p class="muted">Top 5 gruppi più critici</p></div><span class="badge cyan">TOP 5</span></div>
+            <div id="dashboardHealthGroupBars" class="dashboard-health-group-bars" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <div class="dashboard-ops-grid dashboard-compact-operational-grid">
+          <section class="panel ops-panel dashboard-scheduler-delay-card">
+            <div class="panel-head"><h2>Scheduler &amp; ritardi</h2><span class="badge violet">fairness</span></div>
+            <div id="operationsSchedulerAudit" class="ops-kv-grid dashboard-scheduler-compact-grid"></div>
+          </section>
+          <section class="panel ops-panel dashboard-delayed-compact-card">
+            <div class="panel-head"><h2>Target non testati / in ritardo</h2><span class="badge">Top 5</span></div>
+            <div id="operationsDelayedTargets" class="clean-list dashboard-top5-list dashboard-top5-compact-list"></div>
+          </section>
+        </div>
+
+        <div class="dashboard-impact-grid dashboard-impact-grid-dense">
+          <section class="panel"><div class="panel-head"><h2 data-i18n="worstDestinations">Peggiori destinazioni</h2><span class="badge violet" data-i18n="last6h">Top 5</span></div><div id="worstDestinations" class="clean-list dashboard-top5-list dashboard-top5-compact-list"></div></section>
+          <section class="panel"><div class="panel-head"><h2 data-i18n="recentIncidents">Incidenti recenti</h2><span class="badge cyan">Top 5</span></div><div id="recentDashboardIncidents" class="clean-list dashboard-top5-list dashboard-top5-compact-list"></div></section>
+          <section class="panel dashboard-quick-actions-compact dashboard-quick-actions-dense">
+            <div class="panel-head"><h2>Azioni rapide</h2><span class="badge cyan">NOC</span></div>
+            <div class="dashboard-quick-actions-grid">
+              <button class="dashboard-quick-action quick-nav" type="button" data-view="latency"><b>Apri Latenze Live</b><small>Grafico in tempo reale</small></button>
+              <button class="dashboard-quick-action quick-nav" type="button" data-view="destinations"><b>Apri Destinazioni filtrate</b><small>Mostra critiche / warning</small></button>
+              <button class="dashboard-quick-action quick-nav" type="button" data-view="mtr"><b>Apri WinMTR</b><small>Diagnostica immediata</small></button>
+              <button class="dashboard-quick-action" type="button" id="dashboardQuickExportBtn"><b>Esporta report NOC</b><small>Report operativo</small></button>
+              <button class="dashboard-quick-action" type="button" id="dashboardQuickRefreshBtn"><b>Refresh dashboard</b><small>Aggiorna tutti i dati</small></button>
+              <button class="dashboard-quick-action quick-nav" type="button" data-view="settings"><b>Impostazioni</b><small>Preferenze e soglie</small></button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-latency">
+        <div class="latency-kuma-page" id="nocLiveLayout">
+          <div class="noc-live-dock-scrim" id="nocLiveDockScrim" aria-hidden="true"></div>
+          <aside class="latency-side panel">
+            <div class="latency-side-head">
+              <div>
+                <h2>Latenze</h2>
+                <p class="muted">Controllo continuo ICMP, grafico live e storico.</p>
+              </div>
+              <div class="control-panel-title-actions">
+                <span id="latencyRunBadge" class="badge">PAUSED</span>
+                <button class="btn mini ghost control-panel-compact-btn" id="controlPanelCompactBtn" type="button" title="Compatta pannello controlli · Ctrl+M">⇤</button>
+                <button class="btn mini ghost control-panel-close-btn" id="controlPanelCloseBtn" type="button" title="Chiudi pannello controlli · Ctrl+M">×</button>
+              </div>
+            </div>
+
+            <div class="latency-side-add" id="latencyAddBox">
+              <button class="btn ghost full latency-add-toggle" id="latencyAddToggle" type="button" aria-expanded="false" aria-controls="latencyAddForm">+ Nuovo monitor</button>
+              <div class="latency-side-form" id="latencyAddForm" aria-hidden="true">
+                <input id="monName" data-i18n-placeholder="name" placeholder="Nome monitor">
+                <input id="monHost" data-i18n-placeholder="host" placeholder="Host/IP es. 8.8.8.8">
+                <input id="monGroup" data-i18n-placeholder="group" placeholder="Gruppo">
+                <input id="monTags" data-i18n-placeholder="tags" placeholder="Tag">
+                <div class="side-form-row">
+                  <select id="monIntervalPreset" class="interval-select" title="Intervallo test">
+                    <option value="global" data-i18n="useGlobalInterval">Usa globale</option>
+                    <option value="1">1 secondo</option><option value="2">2 secondi</option><option value="5">5 secondi</option>
+                    <option value="10">10 secondi</option><option value="20">20 secondi</option><option value="30">30 secondi</option>
+                    <option value="60">60 secondi</option><option value="120">120 secondi</option><option value="300">300 secondi</option>
+                    <option value="custom" data-i18n="custom">Personalizzato</option>
+                  </select>
+                  <input id="monIntervalCustom" class="interval-custom hidden" type="number" value="45" min="1" max="3600" title="Intervallo personalizzato in secondi">
+                </div>
+                <div class="side-form-row">
+                  <input id="monTimeout" type="number" value="1000" title="Timeout ms">
+                  <select id="monMode"><option value="auto">Auto</option><option value="ipv4">IPv4</option><option value="ipv6">IPv6</option></select>
+                </div>
+                <label class="check hidden"><input id="monUseGlobalInterval" type="checkbox" checked> <span data-i18n="useGlobalInterval">Usa globale</span></label>
+                <div class="side-form-row add-form-actions">
+                  <button class="btn primary" id="addMonitorBtn" data-i18n="add">Aggiungi</button>
+                  <button class="btn ghost" id="cancelAddMonitorBtn" type="button">Annulla</button>
+                </div>
+              </div>
+            </div>
+            <div class="side-form-row latency-service-actions">
+              <button class="btn success" id="startLatencyBtn" data-i18n="start">Avvia</button>
+              <button class="btn danger" id="stopLatencyBtn" data-i18n="stop">Ferma</button>
+            </div>
+            <div class="ux-clean-row">
+              <button class="btn mini ghost" id="uxModeBtn" type="button">Modalità base</button>
+              <small id="uxModeHint" class="muted">Solo azioni essenziali</small>
+            </div>
+
+            <div class="latency-side-search">
+              <input id="latencySideSearch" placeholder="Cerca monitor...">
+              <div class="side-form-row filters">
+                <select id="stateFilter"><option value="all" data-i18n="allStates">Tutti</option><option value="UP">Online</option><option value="HIGH LATENCY">Degraded</option><option value="WARNING">Warning</option><option value="TIMEOUT">Timeout</option><option value="DNS ERROR">DNS</option><option value="DOWN">Down</option><option value="PAUSED">Pausa</option></select>
+                <select id="sortBy"><option value="name">Nome</option><option value="latency">Latenza</option><option value="loss">Packet loss</option><option value="jitter">Jitter</option><option value="state">Stato</option><option value="lastCheck">Ultimo check</option><option value="uptime">Uptime</option></select>
+              </div>
+              <details class="ux-advanced-panel destination-manager-panel">
+                <summary>Opzioni avanzate e gestione destinazioni</summary>
+                <div class="side-form-row filters">
+                  <input id="groupFilter" data-i18n-placeholder="group" placeholder="Gruppo">
+                  <input id="tagFilter" data-i18n-placeholder="tags" placeholder="Tag">
+                </div>
+                <div class="latency-side-import">
+                  <input type="file" id="importFile" accept=".txt,.csv,.docx">
+                  <button class="btn mini ghost" id="importBtn"><span data-i18n="import">Importa</span></button>
+                  <a class="btn mini ghost export-link" data-href="/api/latency/export/csv">CSV</a>
+                  <a class="btn mini ghost export-link" data-href="/api/latency/export/json">JSON</a>
+                  <a class="btn mini ghost export-link" data-href="/api/latency/export/txt">TXT</a>
+                </div>
+                <div class="destination-manager-box">
+                  <div class="destination-manager-title"><strong>Destination Manager</strong><small><span id="selectedDestCount">0</span> selezionate</small></div>
+                  <div class="destination-actions-grid">
+                    <button class="btn mini ghost" id="selectVisibleDestBtn" type="button">Seleziona visibili</button>
+                    <button class="btn mini ghost" id="clearSelectedDestBtn" type="button">Deseleziona</button>
+                    <button class="btn mini ghost" id="selectProblemDestBtn" type="button">Seleziona problematiche</button>
+                    <button class="btn mini ghost" id="selectDuplicatesBtn" type="button">Seleziona duplicati</button>
+                    <button class="btn mini danger needs-selection" id="deleteSelectedDestBtn" type="button">Rimuovi selezionate</button>
+                    <button class="btn mini danger" id="deleteProblemDestBtn" type="button">Rimuovi problematiche</button>
+                    <button class="btn mini danger" id="deleteDuplicatesBtn" type="button">Rimuovi duplicati</button>
+                    <button class="btn mini ghost" id="resetSelectedGraphsBtn" type="button">Reset grafici selezionate</button>
+                    <button class="btn mini danger" id="resetAllGraphsPanelBtn" type="button">Reset grafici tutte</button>
+                    <button class="btn mini ghost" id="resetDestinationFiltersBtn" type="button">Reset filtri</button>
+                  </div>
+                  <label class="check destination-history-choice"><input id="deleteHistoryOnRemove" type="checkbox"> elimina anche lo storico dei monitor rimossi</label>
+                  <small class="muted">Di default lo storico resta conservato. Usa l'eliminazione storico solo per pulizia definitiva.</small>
+                </div>
+              </details>
+            </div>
+
+            <div class="control-panel-rail" aria-label="Azioni rapide pannello controlli">
+              <button class="rail-btn" id="railAddMonitorBtn" type="button" title="Nuovo monitor">+</button>
+              <button class="rail-btn" id="railStartLatencyBtn" type="button" title="Avvia monitoraggio">▶</button>
+              <button class="rail-btn" id="railStopLatencyBtn" type="button" title="Ferma monitoraggio">■</button>
+              <button class="rail-btn" id="railSearchBtn" type="button" title="Apri ricerca e filtri">⌕</button>
+              <button class="rail-btn" id="railImportBtn" type="button" title="Importa monitor">⇧</button>
+            </div>
+
+            <div id="latencyMonitorSidebarList" class="latency-monitor-list">
+              <div class="empty-state">Caricamento monitor...</div>
+            </div>
+          </aside>
+          <button class="control-panel-reopen" id="controlPanelReopenBtn" type="button" title="Apri pannello controlli monitor · Ctrl+M">☰ Monitor</button>
+
+          <div class="latency-detail-pane sentinel-center-pane">
+            <!-- Responsive shortcuts, only visible on touch-size viewports. The existing
+                 Monitor/Eventi dock is preserved and opened on demand. -->
+            <div class="noc-live-quickbar" id="nocLiveQuickbar" role="group" aria-label="Pannelli Live Monitor">
+              <button class="btn mini ghost" type="button" id="nocOpenLiveMonitors" aria-controls="rightDock" aria-expanded="false">☷ Destinazioni</button>
+              <button class="btn mini ghost" type="button" id="nocOpenLiveEvents" aria-controls="rightDock" aria-expanded="false">◷ Eventi</button>
+            </div>
+            <section class="panel mobile-latency-action-panel" aria-label="Azioni mobile monitor">
+              <div class="mobile-latency-action-grid">
+                <button class="btn success" id="mobileStartLatencyBtn" type="button">Avvia</button>
+                <button class="btn danger" id="mobileStopLatencyBtn" type="button">Ferma</button>
+                <button class="btn ghost" id="mobileResetGraphBtn" type="button">Reset grafico</button>
+              </div>
+            </section>
+
+            <section class="panel history-panel latency-pro-panel latency-single-page-panel">
+              <div class="panel-head latency-pro-head">
+                <div>
+                  <h2 id="latencyChartTitle">Latency Over Time</h2>
+                  <p id="latencyChartSubtitle" class="muted">Average, minimum and maximum latency with event markers.</p>
+                </div>
+                <div class="chart-controls latency-period-controls">
+                  <label class="toolbar-label"><span>Periodo</span><select id="historyPeriod" class="select-small"><option value="15m">Live · 15 min</option><option value="1h">1 ora</option><option value="3h">3 ore</option><option value="6h">6 ore</option><option value="12h">12 ore</option><option value="24h" selected>24 ore</option><option value="7d">7 giorni</option><option value="30d">30 giorni</option><option value="custom">Personalizzato…</option></select></label>
+                  <label class="toolbar-label graph-motion-label advanced-chart-control" hidden><span>Animazioni</span><select id="graphMotionMode" class="select-small"><option value="auto">Auto</option><option value="reduced">Ridotte</option><option value="off">Disattivate</option></select></label>
+                  <label class="toolbar-label advanced-chart-control" hidden><span>Asse X</span><select id="chartXAxisMode" class="select-small"><option value="realtime" selected>Orario reale</option><option value="samples">Campioni/debug</option></select></label>
+                  <label class="toolbar-label advanced-chart-control" hidden><span>Asse Y</span><select id="chartYAxisMode" class="select-small"><option value="auto">Auto zoom</option><option value="thresholds">Auto + soglie</option><option value="manual">Manuale</option></select></label>
+                  <button class="btn mini ghost" id="chartRefreshBtn">Aggiorna</button><button class="btn mini ghost" id="resetSelectedGraphBtn" type="button">Reset grafico</button><button class="btn mini danger" id="resetAllGraphsBtn" type="button">Reset tutti</button><button class="btn mini primary" id="sentinelOpsBtn" type="button">Actions</button>
+                </div>
+              </div>
+
+              <div id="precisionRange" hidden class="precision-range"><label>Da <input type="datetime-local" id="precisionFrom"></label><label>A <input type="datetime-local" id="precisionTo"></label><button class="btn mini ghost" id="precisionRangeApply">Applica</button></div>
+              <div class="cards compact analytics-cards clean-six-cards latency-metric-cards latency-kuma-metrics sentinel-reference-metrics">
+                <div class="card stat metric-current"><span>Current</span><strong id="anaCurrent">-</strong><em>live</em></div>
+                <div class="card stat metric-average"><span>Average</span><strong id="anaAvg">-</strong><em id="anaPeriod">periodo</em></div>
+                <div class="card stat metric-min"><span>Min</span><strong id="anaMin">-</strong><em>best</em></div>
+                <div class="card stat metric-max"><span>Max</span><strong id="anaMax">-</strong><em>worst</em></div>
+                <div class="card stat metric-loss"><span>Packet loss</span><strong id="anaLoss">-</strong><em>samples</em></div>
+                <div class="card stat metric-jitter"><span>Jitter</span><strong id="anaJitter">-</strong><em>media</em></div>
+              </div>
+
+              <div class="timeline-shell uptime-status-shell uptime-status-compact latency-status-top">
+                <div class="timeline-caption"><span>Stato periodo</span><small>verde online · giallo degraded · rosso down · grigio N/D</small></div>
+                <canvas id="statusTimelineChart" height="24"></canvas>
+              </div>
+
+              <div class="chart-shell pro-latency-chart">
+                <div class="precision-top"><div id="chartLegend" class="chart-legend"></div><div class="precision-buttons"><button type="button" class="btn mini ghost" id="precisionScale" aria-pressed="false">Scala completa</button><button type="button" class="btn mini ghost" id="masterFill" aria-pressed="true">Area: ON</button><button type="button" class="btn mini ghost" id="masterFocus" aria-pressed="false">Focus</button></div></div>
+                <div class="precision-meta"><span id="precisionMode"></span><span id="precisionThresholds"></span><span id="precisionPeaks"></span></div>
+                <canvas id="detailMetricChart" height="300" tabindex="0" aria-label="Latenza RTT, fascia minima e massima"></canvas>
+                <div id="chartReferenceFooter" class="latency-chart-reference-footer"><span id="chartLastSampleFooter">Ultimo campione: -</span></div>
+                <div id="signalHoverLine" class="signal-hover-line" hidden aria-hidden="true"></div><div id="signalHoverPoint" class="signal-hover-point" hidden aria-hidden="true"></div><div id="chartTooltip" class="chart-tooltip"></div>
+              </div>
+
+              <div class="latency-events-shell">
+                <div class="timeline-caption"><span>Event strip</span><small>eventi aggregati del periodo selezionato</small></div>
+                <div id="latencyEventTimeline" class="latency-events-list"><div class="event">Seleziona un monitor.</div></div>
+              </div>
+
+              <details class="technical-table latency-advanced removed-from-live" hidden>
+                <summary>Dettagli avanzati, storico, export e impostazioni monitor</summary>
+                <div class="history-status-line" id="historyStatusLine"><span class="badge cyan" data-i18n="graphHistory">Storico grafici</span><small id="historyStatusText" class="muted">Storico non ancora disponibile.</small></div>
+                <div class="chart-footer"><small id="chartLastUpdate" class="muted">-</small><div class="export-grid history-export"><a class="btn ghost" id="exportHistoryCsv">CSV storico</a><a class="btn ghost" id="exportHistoryJson">JSON storico</a><a class="btn ghost" id="exportHistoryMd">Markdown report</a><button class="btn ghost" id="exportGraphCsv">CSV grafico</button><button class="btn ghost" id="exportGraphJson">JSON grafico</button></div></div>
+                <div class="advanced-monitor-detail">
+                  <div class="panel-head inline"><h2 data-i18n="selectedDetail">Dettaglio host</h2><span id="monitorHealthBadge" class="badge cyan">Health</span></div>
+                  <div id="monitorDetail" class="monitor-detail-clean"><div class="empty-state">Seleziona un monitor.</div></div>
+                </div>
+              </details>
+            </section>
+          </div>
+
+          <aside class="sentinel-right-panel" id="rightDock" aria-label="Pannello operativo destro Monitor ed Eventi">
+            <div class="right-dock-resizer" id="rightDockResizer" role="separator" aria-orientation="vertical" aria-label="Ridimensiona pannello Monitor ed Eventi" title="Trascina per ridimensionare · doppio click per reset"></div>
+            <div class="noc-live-dock-mobile-title">
+              <strong id="nocResponsiveDockTitle">Destinazioni</strong>
+              <button type="button" id="nocCloseLiveDock" aria-label="Chiudi pannello" title="Chiudi pannello">✕</button>
+            </div>
+            <div class="right-dock-toolbar">
+              <div class="right-dock-tabs" role="tablist" aria-label="Monitor ed eventi">
+                <button class="right-dock-tab active" type="button" data-right-tab="monitor" title="Lista monitor">Monitor</button>
+                <button class="right-dock-tab" type="button" data-right-tab="events" title="Timeline eventi">Eventi</button>
+              </div>
+              <button class="btn mini ghost" id="rightDockModeBtn" type="button" title="Pannello destro: visibile / compatto / nascosto">⇥</button>
+            </div>
+            <section class="panel sentinel-monitor-panel right-dock-panel active" data-right-panel="monitor">
+              <div class="panel-head sentinel-panel-title dock-panel-head">
+                <div class="dock-title"><h2>Monitor</h2><small class="muted">Lista operativa</small></div>
+                <div class="dock-actions">
+                  <button class="btn mini ghost" id="sentinelNewMonitorBtn" type="button" title="Nuovo monitor">+</button>
+                  <button class="btn mini ghost" id="sentinelMoreBtn" type="button" title="Apri menu monitor" aria-haspopup="menu" aria-expanded="false">⋮</button>
+                  <div class="right-dock-menu" id="rightDockMenu" role="menu" aria-hidden="true">
+                    <button type="button" role="menuitem" data-dock-action="new">+ Nuovo monitor</button>
+                    <button type="button" role="menuitem" data-dock-action="show-all">Mostra tutti</button>
+                    <button type="button" role="menuitem" data-dock-action="sort-name">Ordina per nome</button>
+                    <button type="button" role="menuitem" data-dock-action="sort-state">Ordina per stato</button>
+                    <button type="button" role="menuitem" data-dock-action="sort-latency">Ordina per latenza</button>
+                    <button type="button" role="menuitem" data-dock-action="open-destinations">Apri Destinazioni</button>
+                    <span class="right-dock-menu-sep"></span>
+                    <button type="button" role="menuitem" data-dock-action="compact">Compatta pannello</button>
+                    <button type="button" role="menuitem" data-dock-action="hide">Nascondi pannello</button>
+                  </div>
+                </div>
+              </div>
+              <div class="sentinel-right-search"><span>⌕</span><input id="sentinelRightSearch" placeholder="Search monitors..."></div>
+              <div class="sentinel-filter-pills"><button data-filter="all" class="active">All</button><button data-filter="UP">Up</button><button data-filter="WARNING">Warn</button><button data-filter="DOWN">Down</button><button data-filter="PAUSED">Paused</button></div>
+              <div class="right-dock-selection-actions" id="rightDockSelectionActions">
+                <span><b id="rightSelectedDestCount">0</b> selezionate</span>
+                <button class="btn mini ghost" id="dockSelectVisibleBtn" type="button">Seleziona</button>
+                <button class="btn mini ghost" id="dockClearSelectionBtn" type="button">Pulisci</button>
+                <button class="btn mini danger needs-selection" id="dockDeleteSelectedBtn" type="button">Rimuovi</button>
+              </div>
+              <div id="sentinelMonitorList" class="sentinel-monitor-list"><div class="empty-state">Caricamento monitor...</div></div>
+              <div class="sentinel-panel-foot noc-monitor-foot" id="sentinelMonitorFooter"><span id="sentinelMonitorCount">0 di 0 monitor</span><button type="button" class="linkish" onclick="switchView('destinations')">Apri Destinazioni</button></div>
+            </section>
+            <section class="panel sentinel-events-panel right-dock-panel" data-right-panel="events">
+              <div class="panel-head sentinel-panel-title dock-panel-head"><div class="dock-title"><h2>Eventi</h2><small class="muted">globali o monitor selezionato</small></div><select class="select-small" id="sentinelEventFilter" aria-label="Filtra eventi Live Monitor"><option value="selected">Monitor selezionato</option><option value="all">Tutti gli eventi</option><option value="critical">Critical</option><option value="recovery">Recovery</option></select></div>
+              <div id="sentinelEventTimeline" class="sentinel-event-list" aria-live="polite"><div class="chart-event ok"><span></span><div><strong>Nessun evento selezionato</strong><small>Seleziona un monitor.</small></div></div></div>
+              <div class="noc-events-foot"><small>Riepilogo rapido · cronologia completa nella sezione Eventi</small><button type="button" class="linkish" id="nocOpenEventsBtn">Apri Eventi</button></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+      </section>
+
+      <section class="view" id="view-events">
+        <div class="functional-page-intro panel"><span class="section-kicker">Eventi</span><h2>Eventi</h2><p>Eventi tecnici e incidenti sono raccolti in una sola vista con filtri chiari, senza duplicare sezioni nella sidebar.</p></div>
+        <section class="panel"><div class="panel-head"><h2>Log eventi e incidenti</h2><div class="event-toolbar"><select id="eventUnifiedFilter"><option value="all">Tutti</option><option value="INFO">Info</option><option value="WARNING">Warning</option><option value="CRITICAL">Critical</option><option value="RECOVERY">Recovery</option><option value="DOWN">Down</option><option value="TIMEOUT">Timeout</option><option value="DNS">DNS Error</option><option value="INCIDENTS">Solo incidenti</option></select><input id="eventUnifiedSearch" class="search-mini" placeholder="Cerca monitor, host, evento..."><a class="btn ghost export-link" data-href="/api/latency/events/export/txt">Export eventi</a><a class="btn ghost export-link" data-href="/api/incidents/export">Export incidenti</a></div></div><div id="unifiedEventList" class="event-list big unified-events"></div></section>
+      </section>
+
+      <section class="view" id="view-destinations">
+        <div class="functional-page-intro panel ux-pro-intro">
+          <span class="section-kicker">Monitoraggio / Gestione</span>
+          <h2>Destinazioni</h2>
+          <p>Gestione separata dei monitor: aggiunta, importazione, selezione multipla, rimozione sicura e pulizia duplicati. La pagina Latenze resta dedicata al live monitor.</p>
+        </div>
+        <div class="ux-pro-workflow panel">
+          <button class="workflow-step active" type="button" onclick="switchView('latency')"><b>01</b><span>Live Monitor</span><small>grafico e stato</small></button>
+          <button class="workflow-step current" type="button"><b>02</b><span>Destinazioni</span><small>gestione monitor</small></button>
+          <button class="workflow-step" type="button" onclick="switchView('mtr')"><b>03</b><span>Diagnostica</span><small>WinMTR</small></button>
+        </div>
+        <div class="destination-manager-layout">
+          <section class="panel destination-command-panel">
+            <div class="panel-head"><h2>Azioni destinazioni</h2><span class="badge cyan" id="destinationsSelectedBadge">0 selezionate</span></div>
+            <div class="destination-command-stack consolidated-actions">
+              <details class="destination-accordion" id="destinationQuickAddPanel">
+                <summary>+ Nuova destinazione</summary>
+                <div class="destination-quick-add-grid">
+                  <input id="destQuickName" placeholder="Nome monitor">
+                  <input id="destQuickHost" placeholder="Host/IP es. 8.8.8.8">
+                  <input id="destQuickGroup" placeholder="Gruppo">
+                  <input id="destQuickTags" placeholder="Tag">
+                  <input id="destQuickInterval" type="number" min="1" max="3600" value="30" title="Intervallo secondi">
+                  <input id="destQuickTimeout" type="number" min="100" max="10000" value="1000" title="Timeout ms">
+                  <select id="destQuickMode"><option value="auto">Auto</option><option value="ipv4">IPv4</option><option value="ipv6">IPv6</option></select>
+                  <button class="btn primary" id="destQuickAddBtn" type="button">Aggiungi</button>
+                  <button class="btn ghost" id="destQuickClearBtn" type="button">Pulisci</button>
+                </div>
+              </details>
+              <div class="destination-action-section target-suspension-section">
+                <h3>Monitoraggio</h3>
+                <div class="target-suspension-status" aria-live="polite">
+                  <span><small>Stato</small><b id="destTargetSuspensionState">Verifica...</b></span>
+                  <span><small>Scheduler</small><b id="destTargetSuspensionScheduler">Verifica...</b></span>
+                  <span><small>Target</small><b id="destTargetSuspensionCount">-</b></span>
+                </div>
+                <div class="destination-command-grid compact">
+                  <button class="btn mini warning" id="destSuspendTargetsBtn" type="button">Ferma monitoraggio</button>
+                  <button class="btn mini success" id="destResumeTargetsBtn" type="button">Avvia monitoraggio</button>
+                </div>
+                <small class="destination-action-hint muted" id="destTargetSuspensionHint">Sospende solo le destinazioni attualmente running, senza cancellare storico o grafici.</small>
+              </div>
+              <div class="destination-action-section">
+                <h3>Import / Export</h3>
+                <input type="file" id="destImportFile" class="destination-import-file" accept=".txt,.csv,.docx">
+                <button class="btn ghost full" id="destImportBtn" type="button">Importa TXT/CSV/DOCX</button>
+                <div class="destination-command-grid compact">
+                  <a class="btn mini ghost export-link destination-export-link" id="destExportCsvBtn" data-href="/api/latency/export/csv" href="/api/latency/export/csv">Export CSV</a>
+                  <a class="btn mini ghost export-link destination-export-link" id="destExportJsonBtn" data-href="/api/latency/export/json" href="/api/latency/export/json">Export JSON</a>
+                  <a class="btn mini ghost export-link destination-export-link" id="destExportTxtBtn" data-href="/api/latency/export/txt" href="/api/latency/export/txt">Export TXT</a>
+                </div>
+                <small class="destination-action-hint muted" id="destImportStatus">Formati supportati: TXT, CSV, DOCX.</small>
+              </div>
+              <div class="destination-action-section">
+                <h3>Selezione</h3>
+                <div class="destination-command-grid">
+                  <button class="btn mini ghost" type="button" onclick="selectVisibleDestinations()">Seleziona visibili</button>
+                  <button class="btn mini ghost" type="button" onclick="selectProblemDestinations()">Seleziona problematiche</button>
+                  <button class="btn mini ghost" type="button" onclick="selectDuplicateDestinations()">Seleziona duplicati</button>
+                  <button class="btn mini ghost" type="button" onclick="clearDestinationSelection()">Deseleziona</button>
+                </div>
+              </div>
+              <div class="destination-action-section danger-zone">
+                <h3>Rimozione</h3>
+                <button class="btn danger full needs-selection" type="button" onclick="deleteSelectedDestinations()">Rimuovi selezionate</button>
+                <button class="btn danger full" type="button" onclick="deleteProblemDestinations()">Rimuovi problematiche</button>
+                <button class="btn danger full" type="button" onclick="deleteDuplicateDestinations()">Rimuovi duplicati</button>
+              </div>
+              <div class="destination-action-section">
+                <h3>Reset</h3>
+                <button class="btn ghost full" type="button" onclick="resetSelectedDestinationGraphs()">Reset grafici selezionate</button>
+                <button class="btn danger full" type="button" onclick="resetAllGraphs()">Reset grafici tutte</button>
+                <button class="btn ghost full" type="button" onclick="resetAllDestinationFilters()">Reset filtri</button>
+              </div>
+              <div class="destination-action-section history-section">
+                <h3>Storico / eliminazione definitiva</h3>
+                <label class="check destination-history-choice"><input id="destPageDeleteHistory" type="checkbox" onchange="const x=$('#deleteHistoryOnRemove'); if(x) x.checked=this.checked"> elimina anche lo storico</label>
+                <small class="muted">Di default la rimozione conserva lo storico. Usa l'eliminazione solo per pulizia definitiva.</small>
+              </div>
+            </div>
+          </section>
+          <section class="panel destination-list-panel">
+            <div class="panel-head"><h2>Lista destinazioni</h2><div class="toolbar-inline"><button class="btn mini ghost" onclick="renderDestinationsPage()">Aggiorna</button><button class="btn mini ghost" onclick="resetDestinationPageFilters()">Reset filtri</button></div></div>
+            <div class="destination-page-filters">
+              <input id="destManagerSearch" placeholder="Cerca nome, IP, gruppo o tag..." oninput="renderDestinationsPage()">
+              <select id="destManagerState" onchange="renderDestinationsPage()"><option value="all">Tutti gli stati</option><option value="UP">Online</option><option value="WARNING">Warning</option><option value="HIGH LATENCY">High latency</option><option value="TIMEOUT">Timeout</option><option value="DNS ERROR">DNS error</option><option value="DOWN">Down</option><option value="PAUSED">Pausa</option></select>
+              <select id="destManagerGroup" onchange="renderDestinationsPage()"><option value="all">Tutti i gruppi</option></select>
+              <select id="destManagerSort" onchange="renderDestinationsPage()"><option value="name">Nome</option><option value="state">Stato</option><option value="latency">Latenza</option><option value="loss">Packet loss</option><option value="group">Gruppo</option></select>
+            </div>
+            <div id="destinationsManagerList" class="destinations-manager-list"><div class="empty-state">Caricamento destinazioni...</div></div>
+            <div id="destinationsManagerFooter" class="destination-manager-footer" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="view-mtr">
+        <div class="toolbar card mtrbar">
+          <input id="mtrName" data-i18n-placeholder="name" placeholder="Nome target">
+          <input id="mtrTarget" data-i18n-placeholder="target" placeholder="Target es. 1.1.1.1 o google.com">
+          <input id="mtrGroup" data-i18n-placeholder="group" placeholder="Gruppo">
+          <input id="mtrInterval" type="number" value="1000" title="Intervallo ms">
+          <input id="mtrTimeout" type="number" value="1000" title="Timeout ms">
+          <input id="mtrMaxHops" type="number" value="30" title="Max hops">
+          <select id="mtrMode"><option value="auto">Auto</option><option value="ipv4">IPv4</option><option value="ipv6">IPv6</option></select>
+          <label class="check"><input id="mtrResolve" type="checkbox"> DNS</label>
+          <button class="btn primary" id="mtrAddTargetBtn" data-i18n="addTarget">Aggiungi target</button>
+        </div>
+        <div class="toolbar card importbar">
+          <input type="file" id="mtrImportFile" accept=".txt,.csv">
+          <button class="btn ghost" id="mtrImportBtn" data-i18n="importTargets">Importa target</button>
+          <button class="btn success" id="mtrStartAllBtn" data-i18n="startAll">Avvia tutti</button>
+          <button class="btn danger" id="mtrStopAllBtn" data-i18n="stopAll">Ferma tutti</button>
+          <a class="btn ghost export-link" data-href="/api/mtr/export/csv?targets=1">Targets CSV</a>
+        </div>
+        <div class="mtr-layout">
+          <section class="panel target-list-panel"><div class="panel-head"><h2 data-i18n="mtrTargets">Target WinMTR</h2><span id="mtrTargetsBadge" class="badge cyan">0</span></div><div id="mtrTargetList" class="target-list"></div></section>
+          <div class="mtr-main winmtr-helix-dashboard">
+            <div class="cards compact mtr-helix-metrics">
+              <div class="card stat mtr-metric-card"><span class="mtr-metric-icon">◎</span><div><span data-i18n="target">Target</span><strong id="mtrHost">-</strong><em id="mtrIp">-</em></div></div>
+              <div class="card stat mtr-metric-card"><span class="mtr-metric-icon blue">◷</span><div><span data-i18n="duration">Durata</span><strong id="mtrDuration">0s</strong><em id="mtrCycles">0 cicli</em></div></div>
+              <div class="card stat mtr-metric-card"><span class="mtr-metric-icon red">⌁</span><div><span data-i18n="lossTotal">Loss totale</span><strong id="mtrLoss">0%</strong><em id="mtrLossSub">verso target</em></div></div>
+              <div class="card stat mtr-metric-card"><span class="mtr-metric-icon green">⌕</span><div><span data-i18n="avgLatency">Avg latenza</span><strong id="mtrAvg">0 ms</strong><em>media</em></div></div>
+              <div class="card stat mtr-metric-card"><span class="mtr-metric-icon amber">△</span><div><span data-i18n="worstHop">Hop peggiore</span><strong id="mtrWorstHop">-</strong><em>score</em></div></div>
+              <div class="card stat mtr-metric-card"><span class="mtr-metric-icon violet">⤨</span><div><span data-i18n="routeChanges">Cambi percorso</span><strong id="mtrRouteChanges">0</strong><em>sessione</em></div></div>
+              <div class="card stat mtr-metric-card"><span class="mtr-metric-icon blue">⌁</span><div><span data-i18n="routeStatus">Stato route</span><strong id="mtrRouteStatus">-</strong><em id="mtrRouteStatusSub">-</em></div></div>
+            </div>
+
+            <section class="panel mtr-route-health-panel" id="mtrRouteHealthPanel">
+              <div class="mtr-health-main"><span class="mtr-health-shield">!</span><div><h2 id="mtrRouteHealthTitle">Percorso in attesa</h2><p id="mtrRouteHealthSubtitle">Avvia un target WinMTR per analizzare la route.</p></div></div>
+              <div class="mtr-health-metrics">
+                <div><span>Route Health</span><strong id="mtrRouteHealthScore">-</strong></div>
+                <div><span data-i18n="lossToTarget">Loss verso target</span><strong id="mtrTargetLoss">-</strong></div>
+                <div><span data-i18n="lastTargetRtt">Ultimo RTT target</span><strong id="mtrTargetLast">-</strong></div>
+                <div><span data-i18n="avgJitter">Jitter medio</span><strong id="mtrJitterAvg">-</strong></div>
+                <div><span data-i18n="lastRouteChange">Ultimo cambio percorso</span><strong id="mtrLastRouteChange">-</strong></div>
+              </div>
+            </section>
+
+            <section class="panel winmtr-table-panel" id="mtrTablePanel">
+              <div class="panel-head winmtr-table-head">
+                <h2>WinMTR Lite Multi Target</h2>
+                <div class="mtr-table-actions">
+                  <span id="mtrRunBadge" class="badge">STOPPED</span>
+                  <label class="toolbar-label" for="mtrTableLayout"><span data-i18n="view">Vista</span><select id="mtrTableLayout"><option value="comfort">Comfort (default)</option><option value="compact">Compact</option><option value="expanded">Expanded table</option></select></label>
+                  <label class="check mtr-compact-toggle"><input id="mtrCompactRows" type="checkbox"> <span data-i18n="compactRows">Righe compatte</span></label>
+                  <label class="toolbar-label mtr-filter-label" for="mtrFilterQuick"><span data-i18n="quickFilters">Filtri rapidi</span><select id="mtrFilterQuick"><option value="all">Tutti</option><option value="problems">Solo problemi</option><option value="loss">Solo loss</option><option value="timeout">Solo timeout</option><option value="rateLimited">Solo no reply</option><option value="target">Solo target finale</option><option value="routeChanges">Solo cambi percorso</option></select></label>
+                  <button class="btn ghost" id="mtrExpandTableBtn" data-i18n="expandTable">Espandi tabella</button>
+                  <button class="btn ghost" id="mtrTogglePanelsBtn" data-i18n="hidePanels">Nascondi pannelli</button>
+                </div>
+              </div>
+              <div class="mtr-workspace">
+                <div id="mtrMobileCards" class="mtr-mobile-cards" aria-live="polite"></div><div class="table-wrap tall mtr-hop-wrap" id="mtrHopWrap"><table class="mtr-hop-table"><thead><tr><th data-i18n="hop">Hop</th><th data-i18n="hostname">Hostname</th><th>IP</th><th>Loss %</th><th data-i18n="sent">Inviati</th><th data-i18n="received">Ricevuti</th><th data-i18n="best">Migliore</th><th>Avg</th><th data-i18n="worst">Peggiore</th><th data-i18n="last">Ultimo</th><th>Jitter</th><th data-i18n="status">Stato</th><th class="mtr-action-head">⚙</th></tr></thead><tbody id="mtrRows"></tbody></table></div>
+                <aside class="mtr-hop-detail-panel" id="mtrHopDetailPanel">
+                  <div class="mtr-detail-head"><h3 id="mtrDetailTitle">Dettaglio Hop</h3><button class="iconbtn" id="mtrCloseDetailBtn" title="Chiudi">×</button></div>
+                  <div id="mtrDetailBody" class="mtr-detail-body"><p class="muted">Seleziona una riga per visualizzare i dettagli tecnici dell'hop.</p></div>
+                  <div class="mtr-detail-note" id="mtrDetailNote">Nessuna perdita verso il target.</div>
+                </aside>
+              </div>
+              <div class="mtr-utility-bar">
+                <div><span class="mtr-footer-title">Legenda stato</span><span class="badge OK">OK</span><span class="badge LOSS">LOSS</span><span class="badge TIMEOUT">TIMEOUT</span><span class="badge NO_REPLY">NO REPLY</span><span class="badge UNKNOWN">N/D</span></div>
+                <div><span class="mtr-footer-title">Filtri attivi</span><span id="mtrActiveFilterText" class="muted">Nessun filtro applicato</span></div>
+                <div class="mtr-export-buttons"><span class="mtr-footer-title">Esporta</span><a class="btn ghost" id="mtrCsvLink">CSV</a><button class="btn ghost" id="mtrHtmlExportBtn">HTML</button><button class="btn ghost" id="mtrPngExportBtn">PNG</button><a class="btn ghost" id="mtrTxtLink">TXT</a><a class="btn ghost" id="mtrMdLink">MD</a></div>
+              </div>
+            </section>
+            <div id="mtrSecondaryPanels">
+              <div class="grid two"><section class="panel"><div class="panel-head"><h2>Hop latency/loss</h2></div><canvas id="mtrHopChart" height="220"></canvas></section><section class="panel"><div class="panel-head"><h2>Session timeline</h2></div><canvas id="mtrSessionChart" height="220"></canvas></section></div>
+              <div class="grid two"><section class="panel"><div class="panel-head"><h2 data-i18n="report">Report</h2><div><button class="btn ghost" id="copyReportBtn" data-i18n="copyReport">Copia report</button><button class="btn ghost" id="saveSessionBtn" data-i18n="saveSession">Salva sessione</button></div></div><pre id="mtrReport" class="report">Nessuna sessione avviata.</pre></section><section class="panel"><div class="panel-head"><h2 data-i18n="sessions">Sessioni salvate</h2></div><div id="sessionList" class="event-list"></div></section></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-alerts">
+        <div class="functional-page-intro panel"><span class="section-kicker">Eventi & Alert</span><h2>Timeline eventi</h2><p>Qui restano gli eventi tecnici: INFO, WARNING, CRITICAL e RECOVERY. Gli incidenti veri sono nella sezione Incidenti.</p></div>
+        <section class="panel"><div class="panel-head"><h2>Timeline eventi tecnica</h2><div><select id="alertFilter"><option value="all">Tutti</option><option>INFO</option><option>WARNING</option><option>CRITICAL</option><option>RECOVERY</option></select><a class="btn ghost export-link" data-href="/api/latency/events/export/txt">Export eventi</a></div></div><div id="alertList" class="event-list big"></div></section>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="functional-page-intro panel"><span class="section-kicker">Gestione</span><h2>Impostazioni ordinate</h2><p>Le opzioni sono divise in categorie: generale, performance, storico, alert e diagnostica.</p></div>
+        <section class="panel android-secondary-nav-panel android-secondary-navigation-v1067" aria-label="Altre sezioni Android smartphone">
+          <div class="panel-head"><h2>Altre sezioni</h2><span class="badge cyan">Android smartphone</span></div>
+          <p class="muted">Su smartphone Android le sezioni secondarie restano raggiungibili da qui, senza drawer laterale e senza pulsante ☰ nella topbar.</p>
+          <div class="android-secondary-nav-grid">
+            <button class="btn ghost quick-nav" type="button" data-view="destinations"><span>▤</span><b>Destinazioni</b><small>Aggiungi, importa e gestisci monitor</small></button>
+            <button class="btn ghost quick-nav" type="button" data-view="about"><span>ⓘ</span><b>Diagnostica app</b><small>Versione, percorsi e salute applicazione</small></button>
+          </div>
+        </section>
+        <div class="settings functional-settings">
+          <section class="panel"><div class="panel-head"><h2>Generale & Tema</h2></div>
+            <label><span data-i18n="language">Lingua</span><select id="setLanguage"><option value="it">Italiano</option><option value="en">English</option></select></label>
+            <label><span>Tema interfaccia</span><select id="setThemeMode"><option value="hybrid">NOC Command Center</option><option value="dark">Dark Ops</option><option value="light">Light Mode</option><option value="deepblue">Deep Blue</option><option value="auto">Auto sistema</option></select><small>Temi Dark Ops, Light Mode e NOC Command Center.</small></label>
+            <label><span>Sidebar</span><select id="setSidebarMode"><option value="expanded">Completa</option><option value="compact">Compatta solo icone</option><option value="hidden">Nascosta</option></select><small>Su desktop/tablet puoi cambiarla dal comando sidebar o con Ctrl+B. Su smartphone Android la sidebar non viene usata: la navigazione resta in basso e le sezioni secondarie sono qui nelle Impostazioni.</small></label>
+            <label><span>Larghezza sidebar</span><input id="setSidebarWidth" type="number" min="208" max="340" step="2"><small>Trascina il bordo destro della sidebar per scegliere tu lo spazio. Doppio click sul bordo = reset.</small></label>
+            <label><span>Pannello destro Monitor/Eventi</span><select id="setRightDockMode"><option value="expanded">Visibile</option><option value="compact">Compatto</option><option value="hidden">Nascosto</option></select><small>Puoi cambiarlo dal comando interno del pannello o con Ctrl+E. Stato salvato localmente.</small></label>
+            <label><span>Pannello controlli monitor</span><select id="setControlPanelMode"><option value="expanded">Aperto</option><option value="compact">Compatto</option><option value="hidden">Chiuso</option></select><small>Gestisce il pannello con Nuovo monitor, Avvia/Ferma, filtri, import e lista. Shortcut: Ctrl+M.</small></label>
+            <label class="mobile-nav-setting"><span>Navigazione mobile</span><select id="setMobileNavMode"><option value="fixed">Fissa in basso</option><option value="autohide">Auto-nascondi durante lo scroll</option><option value="static">Non fissa / scorre con la pagina</option></select><small>Disponibile solo su smartphone. In Android la barra in basso mostra direttamente Impostazioni; le sezioni secondarie sono disponibili dai collegamenti interni in questa pagina.</small></label>
+          </section>
+          <section class="panel"><div class="panel-head"><h2>Performance GUI / 100+ monitor</h2></div>
+            <label class="setting-block"><span data-i18n="performanceProfile">Profilo performance</span><select id="setProfile"><option>Balanced</option><option>Performance</option><option>Realtime</option><option>Low CPU</option><option>Large Scale / 100+ IP</option><option>Large Scale / 200+ Targets</option><option>Large Scale / 300+ Targets</option><option>Large Scale / 500+ Targets</option><option>Large Scale / 1000+ Targets</option><option>Large Scale / 2000+ Targets</option><option>Custom</option></select><small id="profileHint">Balanced · 5s · refresh medio</small></label><label class="setting-block reliability-toggle"><span>Modalità Affidabilità</span><label class="inline"><input id="setReliabilityMode" type="checkbox"> <span>ON/OFF Reliability Mode</span></label><small>Riduce burst e priorità aggressive, distribuisce meglio lo scheduler e aumenta la diagnostica. Non modifica né nasconde dati RAW.</small></label>
+            <label><span data-i18n="uiRefresh">Refresh GUI ms</span><input id="setRefresh" type="number"></label>
+            <label><span data-i18n="graphPoints">Punti grafico</span><input id="setGraphPoints" type="number"></label>
+            <label><span>Asse X grafico</span><select id="setChartXAxisMode"><option value="clean">Timeline pulita</option><option value="realtime">Tempo reale</option><option value="samples">Campioni</option></select><small>Timeline pulita usa tick regolari e arrotondati; Tempo reale usa i timestamp dei campioni.</small></label>
+            <label><span>Asse Y grafico</span><select id="setChartYAxisMode"><option value="auto">Auto zoom</option><option value="thresholds">Auto + soglie</option><option value="manual">Manuale</option></select><small>Auto zoom privilegia leggibilità; Auto + soglie include almeno la soglia Warning.</small></label>
+            <label><span data-i18n="maxPing">Ping simultanei</span><input id="setMaxPing" type="number"></label>
+            <label><span data-i18n="maxMtr">MTR simultanei</span><input id="setMaxMtr" type="number" min="1" max="16"><small>Sessioni richieste (1–16). Nei profili Large Scale con Reliability, i probe MTR restano limitati per proteggere ICMP.</small></label>
+          </section>
+          <section class="panel"><div class="panel-head"><h2>Monitoraggio & Storico</h2></div>
+            <label class="setting-block"><span data-i18n="defaultInterval">Intervallo predefinito</span>
+              <select id="setDefaultIntervalPreset" class="interval-select">
+                <option value="1">1 secondo</option><option value="2">2 secondi</option><option value="5">5 secondi</option>
+                <option value="10">10 secondi</option><option value="20">20 secondi</option><option value="30">30 secondi</option>
+                <option value="60">60 secondi</option><option value="120">120 secondi</option><option value="300">300 secondi</option>
+                <option value="custom" data-i18n="custom">Personalizzato</option>
+              </select>
+              <input id="setDefaultIntervalCustom" class="interval-custom hidden" type="number" min="1" max="3600" value="45">
+              <small data-i18n="intervalHint">Preset rapidi 10/20/30 secondi o valore personalizzato.</small>
+            </label>
+            <label><span data-i18n="historyLimit">Limite storico memoria</span><input id="setHistory" type="number"></label>
+            <label class="inline"><input id="setSaveLatencyHistory" type="checkbox"> <span data-i18n="saveHistoryToDisk">Salva storico su disco</span></label>
+            <label class="inline"><input id="setCompactOldHistory" type="checkbox"> <span data-i18n="compactOldData">Compatta dati vecchi</span></label>
+            <label class="setting-block"><span data-i18n="keepHistory">Conserva storico</span><select id="setHistoryRetention"><option value="0" data-i18n="disabled">Disattivato</option><option value="1">24 ore</option><option value="7">7 giorni</option><option value="30" selected>30 giorni</option><option value="90">90 giorni</option></select><small data-i18n="historyRetentionHint">Lo storico mantiene i grafici disponibili anche dopo la chiusura del programma.</small></label>
+          </section>
+          <section class="panel"><div class="panel-head"><h2>Memoria e storico 24/7</h2></div>
+            <label><span>Campioni recenti in RAM per monitor</span><input id="setInMemoryHistoryPoints" type="number" min="120" max="20000"><small>Finestra recente residente. Lo storico completo rimane su disco in formato incrementale.</small></label>
+            <label><span>Eventi residenti in RAM</span><input id="setEventMemoryLimit" type="number" min="100" max="10000"></label>
+            <label><span>Punti WinMTR recenti per target</span><input id="setMtrHistoryMemoryLimit" type="number" min="60" max="10000"></label>
+            <label><span>Retention WinMTR terminati (minuti)</span><input id="setMtrCompletedRetentionMin" type="number" min="5" max="1440"></label>
+            <label><span>Retention log (giorni)</span><input id="setLogRetentionDays" type="number" min="1" max="365"></label>
+            <label><span>Limite dispositivi LAN</span><input id="setMaxLanClients" type="number" min="1" max="128"><small>Limita i dispositivi/IP attivi e impedisce code client senza controllo.</small></label>
+          </section>
+          <section class="panel"><div class="panel-head"><h2>Alert & Soglie</h2></div>
+            <label>High latency ms<input id="setHighLatency" type="number"></label>
+            <label><span>Soglie RTT del grafico (solo questo browser)</span><select id="setSignalRttMode"><option value="adaptive">Adattive per destinazione</option><option value="fixed">Fisse / assolute</option></select><small>La baseline rimane fissa dopo l'apprendimento; soglie personalizzate non predefinite, alert e misure RAW restano invariati.</small></label>
+            <button type="button" class="btn ghost" id="resetSignalRttBaseline">Ricalibra baseline RTT del monitor selezionato</button>
+            <label>Loss threshold %<input id="setLoss" type="number"></label>
+            <label>Alert after failures<input id="setAfterFailures" type="number"></label>
+            <label>Alert cooldown sec<input id="setCooldown" type="number"></label>
+            <label class="inline"><input id="setSound" type="checkbox"> Alert sound</label>
+          </section>
+          <section class="panel"><div class="panel-head"><h2>Dashboard Access</h2><button class="btn ghost" id="copyLanUrlBtn" type="button">Copia link principale</button></div>
+            <label><span>Modalità accesso</span><select id="setDashboardAccessMode"><option value="local">Solo questo PC · 127.0.0.1</option><option value="lan">Rete locale LAN</option><option value="remote">Remoto sicuro via VPN/Tailscale/WireGuard</option></select><small>LAN/remoto richiedono password admin e non aprono porte pubbliche sul router.</small></label>
+            <label><span>Bind IP</span><select id="setDashboardBindIp"><option value="127.0.0.1">127.0.0.1 · solo PC</option><option value="0.0.0.0">0.0.0.0 · LAN/VPN</option></select></label>
+            <label><span>Protocollo dashboard</span><select id="setDashboardProtocol" aria-label="Protocollo dashboard"><option value="https" selected>Solo HTTPS · predefinito</option></select><small>NOC Atlas utilizza esclusivamente HTTPS. Il supporto HTTP e ogni fallback plaintext sono rimossi.</small></label>
+            <label><span>Porta dashboard HTTPS</span><input id="setDashboardHttpsPort" type="number" min="1" max="65535" placeholder="55281"><small>Predefinita 55281. Il certificato automatico locale cifra la connessione ma può richiedere conferma del browser se la CA non è attendibile.</small></label>
+            <label><span>Certificato TLS personalizzato (opzionale)</span><input id="setDashboardTlsCertFile" type="text" autocomplete="off" placeholder="Vuoto = certificato locale automatico"><small>Usare insieme alla chiave privata. Lascia entrambi vuoti per la modalità automatica.</small></label>
+            <label><span>Chiave privata TLS personalizzata (opzionale)</span><input id="setDashboardTlsKeyFile" type="text" autocomplete="off" placeholder="Vuoto = chiave locale automatica"></label>
+            <label><span>Timeout sessione minuti</span><input id="setDashboardSessionTimeout" type="number" min="5" max="1440"></label>
+            <label><span>Password Admin nuova</span><input id="setDashboardAdminPassword" type="password" autocomplete="new-password" placeholder="Lascia vuoto per non cambiare"></label>
+            <label><span>Password Sola lettura nuova</span><input id="setDashboardReadOnlyPassword" type="password" autocomplete="new-password" placeholder="Opzionale"></label>
+            <label class="inline"><input id="setEnableAutoTrace" type="checkbox"> <span>Trace automatico opzionale su problemi critici</span></label>
+            <div class="lan-access-actions"><button class="btn ghost" id="openLanUrlBtn" type="button">Apri accesso principale</button><button class="btn ghost" id="openHttpsUrlBtn" type="button">Apri HTTPS</button><button class="btn ghost" id="copyHttpsUrlBtn" type="button">Copia HTTPS</button><button class="btn ghost" id="refreshLanInfoBtn" type="button">Aggiorna stato</button></div>
+            <div class="lan-qr-wrap"><canvas id="lanQrCanvas" width="196" height="196" aria-label="QR code accesso LAN"></canvas><small>QR generato localmente: non invia dati a servizi esterni.</small></div>
+            <pre id="dashboardAccessInfo" class="report">Dashboard Access: caricamento...</pre>
+          </section>
+          <section class="panel application-health-panel"><div class="panel-head"><h2>Salute applicazione</h2><button class="btn ghost" id="refreshHealthBtn" type="button">Aggiorna</button></div><p class="muted">Diagnostica Admin: RAM processo, heap, goroutine, campioni residenti, writer storico, client LAN e spazio disco. Non modifica ICMP o WinMTR.</p><pre id="applicationHealthInfo" class="report">Caricamento diagnostica...</pre></section>
+          <section class="panel settings-save-panel"><button class="btn primary" id="saveSettingsBtn" data-i18n="saveSettings">Salva impostazioni</button><p class="muted">Le impostazioni vengono salvate nel profilo locale della suite.</p></section>
+        </div>
+        <section class="panel"><div class="panel-head"><h2 data-i18n="backendPaths">Percorsi backend</h2></div><pre id="pathsInfo" class="report"></pre></section>
+      </section>
+
+      <section class="view" id="view-about"><section class="panel"><div class="panel-head"><h2>NOC Atlas</h2><span class="badge cyan">v1.0.0 Stable</span></div><p data-i18n="aboutText">NOC Atlas v1.0.0 Stable: prima release stabile, derivata dalla linea v10.0.95 e sottoposta a hardening completo di Packet Loss RAW, WinMTR, downtime e storico di lungo periodo. DNS, errori locali del motore ICMP e campioni non inviati non vengono trasformati in perdita di pacchetti o downtime remoto; le viste 24h/7d/30d usano aggregazione temporale e rendering adattivo per restare leggibili anche dopo settimane di monitoraggio.</p><p class="muted" data-i18n="ipv6Note">IPv4 e IPv6 restano attivi per monitoraggio latenze ICMP e WinMTR hop-by-hop su Windows. NOC Atlas v1.0.0 conserva i fix Android cross-browser/landscape della linea v10, con contatori RAW Sent/Received separati dagli errori operativi e dallo scheduler.</p><pre class="report" id="aboutInfo"></pre></section></section>
+  <!-- Acquisizioni massive: finestra separata dalla pagina di monitoraggio. -->
+  <section id="nocBulkOverlay" class="noc-bulk-overlay" role="dialog" aria-modal="true" aria-label="Screenshot automatici" aria-hidden="true" hidden>
+    <div class="noc-bulk-dialog panel">
+      <div class="noc-bulk-head"><div><h2>Screenshot automatici</h2><p class="muted">Seleziona destinazioni, intervalli e configurazioni del grafico. I PNG sono salvati sul PC di NOC Atlas.</p></div><button class="btn ghost" id="nocBulkClose" type="button">Chiudi</button></div>
+      <div class="noc-bulk-periods"><strong>Intervalli</strong><label><input type="checkbox" data-bulk-period="1h"> 1 ora</label><label><input type="checkbox" data-bulk-period="3h"> 3 ore</label><label><input type="checkbox" data-bulk-period="6h"> 6 ore</label><label><input type="checkbox" data-bulk-period="12h"> 12 ore</label><label><input type="checkbox" data-bulk-period="24h"> 24 ore</label><label><input type="checkbox" data-bulk-period="7d" checked> Ultimi 7 giorni</label><label><input type="checkbox" data-bulk-period="30d"> Ultimi 30 giorni</label><label><input type="checkbox" data-bulk-period="custom"> Personalizzato</label><label>Da <input id="nocBulkFrom" type="datetime-local"></label><label>A <input id="nocBulkTo" type="datetime-local"></label></div>
+      <div class="noc-bulk-config" aria-label="Configurazioni grafiche">
+        <fieldset><legend>Tema</legend><label><input type="checkbox" data-bulk-theme="hybrid" checked> Hybrid</label><label><input type="checkbox" data-bulk-theme="dark"> Dark</label><label><input type="checkbox" data-bulk-theme="light"> Light</label><label><input type="checkbox" data-bulk-theme="deepblue"> Deep Blue</label></fieldset>
+        <fieldset><legend>Scala RTT</legend><label><input type="checkbox" data-bulk-scale="adaptive" checked> Adattiva</label><label><input type="checkbox" data-bulk-scale="full"> Completa</label></fieldset>
+        <fieldset><legend>Riempimento</legend><label><input type="checkbox" data-bulk-area="on" checked> Area ON</label><label><input type="checkbox" data-bulk-area="off"> Area OFF</label></fieldset>
+        <small class="muted">Preselezione: aspetto attuale. Ogni combinazione produce un PNG separato; le preferenze originali restano invariate.</small>
+      </div>
+      <div class="noc-bulk-toolbar"><input id="nocBulkSearch" type="search" placeholder="Cerca nome, IP o gruppo" aria-label="Cerca destinazioni"><button class="btn mini ghost" type="button" data-noc-bulk-select id="nocBulkSelectVisible">Seleziona filtrate</button><button class="btn mini ghost" type="button" data-noc-bulk-select id="nocBulkSelectAll">Tutte</button><button class="btn mini ghost" type="button" data-noc-bulk-select id="nocBulkSelectNone">Nessuna</button></div>
+      <p id="nocBulkVisible" class="muted"></p>
+      <div id="nocBulkList" class="noc-bulk-list" role="group" aria-label="Seleziona destinazioni"></div>
+      <div class="noc-bulk-bottom"><strong id="nocBulkCount">0 screenshot</strong><small class="muted">Percorso: data/exports/Screenshot_Automatici · una acquisizione alla volta</small><progress id="nocBulkProgress" value="0" max="1"></progress><div id="nocBulkStatus" aria-live="polite">Pronto</div><div class="noc-bulk-actions"><button class="btn primary" id="nocBulkStart" type="button">Avvia acquisizione</button><button class="btn danger" id="nocBulkStop" type="button" disabled>Interrompi</button></div><pre id="nocBulkSummary" class="noc-bulk-summary" aria-live="polite"></pre></div>
+    </div>
+  </section>
+<script src="/vendor/qrcode-local.js?v=1"></script>
+  <script src="/app.js?v=1.0.0-stable-responsive-premium-phone-final-20261128-signal-master-r10-statistics-deepblue-adaptive-rtt-native-20261209-portrait-capture-gui-fluid-route-clean-20261213-audit-20261231"></script>
+
+
+</body>
+</html>

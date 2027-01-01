@@ -1,0 +1,14 @@
+NOC Atlas v1.0.0 Stable Portable Windows x64 — GUI Fluid
+BUILD DATE: 2026-11-30
+BUILD ID: r10-base-gui-fluid-20261130
+VERSION: 1.0.0-stable
+STATUS: CANDIDATE — FIELD VALIDATION PENDING
+BASE: r10 approved; r11/r12 excluded
+TOOLCHAIN: Go 1.27.4 linux/amd64 -> windows/amd64; CGO_ENABLED=0
+ARTIFACT: PE32+ Windows x64 GUI
+COMMAND: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 GOTOOLCHAIN=local go build -trimpath -buildvcs=false -ldflags=-H=windowsgui -o NOCAtlas.exe .
+SHA256(NOCAtlas.exe)=51cadf280316579b06b4223c79681e305303156a55493072e41b107fc6a9973c
+SHA256(NOCAtlas_DEBUG.exe)=b0f1a89b5a05b30329b2f7482b29071a15cdd8ef31de3c3b2305339759595b0c
+Second GUI build: byte-for-byte identical.
+Renderer SHA256=c1734d1bc36afb4159e7979d4a9bbedc57e7ff9dbb3f7f7550b4b0f0e28e9650
+Report: docs/qa/GUI_Fluid_2026-11-30/REPORT_GUI_FLUID.md

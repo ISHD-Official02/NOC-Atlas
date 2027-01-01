@@ -1,0 +1,64 @@
+v10.0.27 Windows NOC Command Center Android Mobile UX Consolidation
+
+Base usata:
+- NOCMaterialPro_NetworkSuite_v10.0.26_Windows_NOC_Command_Center_Android_Rotation_And_Landscape_UX_Fix_Source.zip
+
+Motivo della patch:
+- Il video Android/Samsung Browser ha mostrato che il problema non era solo rotazione portrait/landscape: l'esperienza mobile risultava ancora troppo desktop adattata al telefono.
+
+Problemi UX mobile rilevati:
+- Topbar e pill NOC Command Center ancora invasive su smartphone.
+- Bottom navigation utile ma pesante, soprattutto in landscape e con toolbar Samsung Browser.
+- Destinazioni ancora lunga, con card target e pulsanti azione troppo alti.
+- WinMTR mobile leggibile ma denso e lungo.
+- Grafici e card da rendere più adattivi con altezza ridotta.
+
+File modificati:
+- web/style.css
+- web/app.js
+- web/index.html
+- web/sw.js
+- internal/core/app.go (solo versione)
+- README/VERSION/BUILD_INFO/BUILD_AUDIT/CHECKSUMS
+
+CSS mobile/Android aggiunto/modificato:
+- Blocco scoped v10.0.27 per Android Mobile UX Consolidation.
+- Modalità mobile-ux-compact, android-mobile, samsung-browser, portrait/landscape/compact-height.
+- Topbar più compatta.
+- Bottom nav più sottile ma cliccabile.
+- Destinazioni mobile-first con card più corte e azioni su riga compatta.
+- Monitor/Latenze Live con grafici più adattivi.
+- WinMTR mobile compact senza modificare dati/calcoli.
+- Landscape compact mode più aggressiva per 800x360, 844x390, 915x412, 932x430.
+
+Helper JS layout/orientation:
+- Aggiunto rilevamento Samsung Browser.
+- Aggiunta classe mobile-ux-compact quando il dispositivo è Android/mobile, narrow o compact-height.
+- Conservata la gestione v10.0.26 di visualViewport, resize, orientationchange e ricalcolo grafici/canvas senza refresh dati aggressivo.
+
+Miglioramenti portrait:
+- Meno padding verticale.
+- Topbar e bottom nav meno invasive.
+- Destinazioni più compatta.
+- Card target più corte.
+- WinMTR più denso ma leggibile.
+
+Miglioramenti landscape:
+- Topbar più bassa.
+- Bottom nav più sottile.
+- Grafici più bassi e adattivi.
+- Layout a 2 colonne dove utile.
+- Compact-height mode per Samsung Browser e toolbar visibile.
+
+Cosa NON è stato toccato:
+- Backend Go funzionale.
+- API operative.
+- API sospensione/ripresa target.
+- Avvia/Ferma monitoraggio.
+- Scheduler 300+.
+- Core ICMP.
+- Packet Loss RAW.
+- WinMTR engine e calcoli.
+- Storico/eventi/import/export/CSV.
+- Sicurezza LAN/token.
+- Layout desktop funzionale.

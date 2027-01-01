@@ -1,0 +1,238 @@
+NOC Atlas v1.0.0 Stable - CSV / CI / LAN hardening audit
+Date: 2026-09-08
+Application version: 1.0.0-stable (UNCHANGED)
+
+Scope
+-----
+This maintenance pass starts from the verified Stop Generation Safety Stable package.
+The application version remains exactly 1.0.0-stable. The ICMP engine, WinMTR engine,
+scheduler pacing, graph renderer and Stop Generation Safety semantics were intentionally
+left unchanged except where required by the export-security fixes described below.
+
+CSV export hardening
+--------------------
+A deep audit found inconsistent spreadsheet-formula neutralization in three export paths.
+The existing CSVSafe logic is now exported internally and reused consistently.
+
+Corrected paths:
+- TargetInventory CSV: Name, Host, Group and textual state are neutralized.
+- ReliabilityInventory CSV: all user/text-derived fields are neutralized.
+- LatencyGraph CSV: replaced manual fmt %%q serialization with encoding/csv and neutralized
+  MonitorID, MonitorName, Host, Period, Metric, Status and Error.
+
+The LatencyGraph change also fixes CSV escaping for commas/quotes according to Go's
+encoding/csv implementation rather than relying on Go string quoting.
+
+Regression tests added:
+- TestStableV100CSVSafeNeutralizesSpreadsheetFormulaPrefixes
+- TestStableV100InventoryAndReliabilityCSVNeutralizeFormulaFields
+- TestStableV100LatencyGraphCSVIsRFC4180AndFormulaSafe
+
+Dedicated repeated CSV security run: 100/100 PASS for core and server test packages.
+
+GitHub Actions supply-chain hardening
+-------------------------------------
+The CI workflow no longer uses mutable major tags for third-party actions. It pins the
+verified official release commits:
+- actions/checkout v7.0.1 -> 3d3c42e5aac5ba805825da76410c181273ba90b1
+- actions/setup-go v7.0.0 -> b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+- actions/setup-node v7.0.0 -> 820762786026740c76f36085b0efc47a31fe5020
+
+LAN / firewall script hardening
+-------------------------------
+- AVVIA_LAN_PRODUZIONE.cmd has been restored byte-for-byte to the known-working
+  2026-09-07 v1.0.0 Stable launcher after two added IPv4 validation variants caused a
+  false rejection on a real Windows system. No extra IPv4 validator remains in the launcher.
+- The application itself still validates --lan-ip, while the launcher keeps the previously
+  proven private-IPv4 auto-detection/manual-entry behavior.
+- CONFIGURA_FIREWALL_PRIVATO.cmd creates rules in the explicit 'NOC Atlas' firewall group.
+- Firewall cleanup no longer removes arbitrary rules by broad 'NOC Atlas*' or legacy
+  display-name wildcard. It removes only rules managed by the NOC Atlas group or the two
+  exact v1.0.0 rule names.
+
+Validation after patch
+----------------------
+- VERSION.txt: exactly 1.0.0-stable.
+- runtime core.Version: exactly 1.0.0-stable.
+- gofmt check: PASS.
+- go vet ./...: PASS.
+- go test ./...: PASS.
+- go test -race ./internal/core ./internal/network ./internal/server: PASS.
+- CSV hardening tests, count=100: PASS.
+- Stop Generation Safety tests, count=100: PASS.
+- node --check web/app.js: PASS.
+- node --check web/sw.js: PASS.
+- node web/stable_v100_graph_test.js: PASS.
+- Windows amd64 GUI and DEBUG cross-build, CGO disabled: PASS.
+
+Windows binaries in this package
+-------------------------------
+Compiler used in this analysis environment: Go 1.23.2 linux/amd64.
+The project CI and BUILD_WINDOWS_X64.cmd remain locked to Go 1.27.1 for the controlled
+public toolchain refresh. This package does NOT falsely claim to be a Go 1.27.1 build.
+
+NOCAtlas.exe SHA-256:
+58f9fc4a0d547ab6f5378192e5b108bbbcf7f37c0d73715acc211fca4f578ef2
+
+NOCAtlas_DEBUG.exe SHA-256:
+e03223cdc795273a40ccca1816ad8a3d470da5abff1e9048501802de1aed76fb
+
+Known external acceptance boundary
+----------------------------------
+Native Windows 10/11 ICMP/ICMPv6, WinMTR, SmartScreen/Authenticode reputation and a long
+physical soak test cannot be fully proven by a Linux cross-build environment. Authenticode
+signing also requires the maintainer's real code-signing identity/certificate and is not
+fabricated by this maintenance process.
+
+Second maintenance pass - /connect access boundary and documentation alignment
+--------------------------------------------------------------------------
+Application version remains exactly 1.0.0-stable.
+
+LAN diagnostic access boundary
+------------------------------
+The previous LAN middleware contained a special /connect bypass before private-client
+validation. That diagnostic page did not expose operational APIs, but a public RemoteAddr
+could receive it if the listener became externally reachable through a manual firewall or
+port-forwarding mistake. The bypass was removed. /connect now remains token-free only after
+the same localhost/private-LAN/private-VPN check used by the rest of the dashboard.
+
+Permanent regression tests added:
+- TestStableV100ConnectAllowsPrivateLANClient: private LAN client -> HTTP 200.
+- TestStableV100ConnectRejectsPublicClient: public IPv4 client -> HTTP 403.
+
+Dedicated /connect regression run: 100/100 PASS.
+Stop Generation Safety dedicated run: 100/100 PASS.
+CSV security dedicated run: 100/100 PASS.
+
+Documentation alignment
+-----------------------
+- TOOLCHAIN_POLICY.md current bundled hashes updated to the actual binaries in this package.
+- REPOSITORY_GUIDE.md now lists docs\maintenance\MAINTENANCE_AUDIT_2026-09-08.txt.
+- LEGGIMI_EXE_ONLY.txt aligned between Source and EXE-only packages.
+- Current release verification and changelog updated for the /connect boundary fix.
+
+Toolchain status
+----------------
+Go 1.27.1 was verified as the controlled target in project policy, but the maintenance
+build environment contained Go 1.23.2 and could not fetch the alternate toolchain. This
+package therefore does not claim a Go 1.27.1 rebuild. The application version is unchanged.
+
+Current Windows binary hashes after the /connect hardening:
+- NOCAtlas.exe: 56ce8e8ff147371efa91a5166f59bc4fb16fd776fbfb1ac8b3616b21737856eb
+- NOCAtlas_DEBUG.exe: 9b0f653f48860b57092ce04e12179e86aebb443bf4248a8ab51331e5882d7d42
+
+Third maintenance pass - AVVIA_LAN_PRODUZIONE IPv4 validation compatibility fix
+-------------------------------------------------------------------------------
+Application version remains exactly 1.0.0-stable.
+
+Regression corrected
+--------------------
+The previous hardening used IPAddress.TryParse with a PowerShell [ref] output variable.
+On at least one real Windows environment the automatically detected private IPv4 was present,
+but that validation command produced no YES result and AVVIA_LAN_PRODUZIONE.cmd stopped before
+launching NOCAtlas.exe. This was a launcher regression, not a NOC Atlas networking failure.
+
+The validator now:
+- keeps the raw selected IPv4 in the child-process environment rather than injecting it into
+  PowerShell source text;
+- trims it and uses IPAddress.Parse inside try/catch;
+- requires AddressFamily InterNetwork;
+- requires round-trip canonical dotted-decimal text via parsed.ToString();
+- returns the canonical IPv4 to the batch script and displays the selected value before launch;
+- contains no [ref]/TryParse dependency.
+
+The NOC Atlas engine, Stop Generation Safety, scheduler, graphs, CSV exports and /connect
+access-boundary logic are unchanged by this launcher-only correction.
+This third-pass validator is historical and was superseded by the known-good rollback below.
+Fourth maintenance pass - AVVIA_LAN_PRODUZIONE known-good launcher rollback
+---------------------------------------------------------------------------
+Application version remains exactly 1.0.0-stable.
+
+Real Windows feedback showed that the Parse/canonical replacement still did not restore the
+previously reliable AVVIA_LAN_PRODUZIONE behavior. The maintenance strategy was therefore
+changed from further validator modification to a strict rollback of the launcher only.
+
+AVVIA_LAN_PRODUZIONE.cmd is now byte-for-byte identical to the known-working launcher from
+NOC_Atlas_v1.0.0_Stable_Source_Stop_Generation_Safety_FINAL_2026-09-07.
+Known-good launcher SHA-256: f62a0289921c7f260c7a94336899326fc03c9f1ea7e64258cd3c832118edd7f3
+
+This rollback removes all IPv4 validation lines added on 2026-09-08 while preserving the
+separate CSV security, CI pinning, firewall cleanup hardening and /connect access-boundary
+changes. NOCAtlas.exe and NOCAtlas_DEBUG.exe are unchanged by this launcher-only rollback.
+
+Fifth maintenance pass - server-owned IDs and API token transport hardening
+-------------------------------------------------------------------------
+Application version remains exactly 1.0.0-stable.
+
+Data-integrity correction
+-------------------------
+CREATE operations for latency monitors and WinMTR targets no longer trust a client-supplied ID.
+The ID field is cleared before normalization and generated by the server. Explicit collision checks
+run while holding the state lock and abort creation without replacing an existing map entry. UPDATE
+operations require a non-empty ID and continue to preserve IDs already loaded from persisted Stable
+data. WinMTR server-generated IDs now use a stable SHA-256-derived target identifier when an ID is
+missing; persisted non-empty legacy IDs are not rewritten.
+
+Authentication transport correction
+-----------------------------------
+Normal frontend API fetches now send the bootstrap token only through X-NOC-Token instead of also
+adding it to every request URL. Query-string token authentication on the backend is restricted to
+an explicit GET/HEAD whitelist of report/export endpoints used through plain browser links or
+window.open, where custom headers cannot be attached. A normal API such as /api/app/info no longer
+authenticates with ?token=, while an authorized download/export endpoint retains that compatibility.
+
+Regression coverage
+-------------------
+- server-owned Monitor IDs; repeated client IDs cannot overwrite another Monitor;
+- server-owned WinMTR IDs; repeated client IDs cannot overwrite another WinMTR target;
+- generated-ID collision aborts without data replacement for both maps;
+- Monitor/WinMTR UPDATE without ID is rejected;
+- normal API query token rejected, download navigation query token accepted;
+- stable_v100_auth_transport_test.js guards the frontend header-only normal API path;
+- AVVIA_LAN_PRODUZIONE.cmd intentionally untouched, preserving the known-good SHA-256
+  f62a0289921c7f260c7a94336899326fc03c9f1ea7e64258cd3c832118edd7f3.
+- Windows x64 GUI rebuild SHA-256: 52864f6d34de1f7743a5d4bd2afc3609cc083fe98a4b137e53d3c8dd4e029209.
+- Windows x64 DEBUG rebuild SHA-256: 1297d0bc12f07d443d2e1f77725bd5f2d06ae18a7fd625b887274056138e4ba1.
+- Effective compiler for these bundled binaries: Go 1.23.2; Go 1.27.1 download was attempted
+  but unavailable from the isolated build environment, so no false 1.27.1 claim is made.
+
+Sixth maintenance pass - Final Closure / Go 1.27.1 toolchain refresh
+------------------------------------------------------------------------
+Application version remains exactly 1.0.0-stable.
+
+The official Go 1.27.1 linux/amd64 archive was supplied and its SHA-256 was verified before use.
+The effective compiler is now Go 1.27.1 and go.mod has been raised to go 1.27.1. Go 1.27.1 vet
+identified two dynamic log format strings; both were corrected using explicit %%s formatting. A
+shuffled test run also exposed a test-only scheduler cleanup race in an import audit test; explicit
+StopLatency cleanup removes that flakiness.
+
+Final Closure also completes Monitor/WinMTR CREATE/UPDATE/DUPLICATE identity lifecycle, live-map
+collision-safe Monitor import, bounded/path-independent rate limiting, query-token removal from all
+API/export endpoints, fetch+Blob authenticated downloads, HttpOnly bootstrap session exchange and
+bounded server-side sessions. Windows-native CI was added alongside Linux CI.
+
+Validation with Go 1.27.1: gofmt PASS; go vet PASS; go test PASS; race root/core/network/server PASS;
+10 shuffled cycles root/core/network/server PASS; Final Closure core/server test groups count=100 PASS;
+JavaScript syntax/graph/auth regressions PASS; local HTTP smoke test PASS.
+
+Two independent Windows amd64 rebuilds are byte-for-byte identical.
+NOCAtlas.exe SHA-256: 74f99ba51d946b4f6747d6b8850ca2a9b5d6971115c2ee7d57aeb877b4980d1b
+NOCAtlas_DEBUG.exe SHA-256: 54531dd7118362d9437251e2adcd5ff2bbd8997ccf02e34a3794f6ccbbd7e044
+AVVIA_LAN_PRODUZIONE.cmd remains byte-for-byte known-good: f62a0289921c7f260c7a94336899326fc03c9f1ea7e64258cd3c832118edd7f3
+
+See docs\release\FINAL_CLOSURE_AUDIT_2026-09-08.txt for the consolidated acceptance record.
+
+
+Seventh maintenance pass - Security & Determinism Closure
+---------------------------------------------------------
+Application version remains 1.0.0-stable. The final post-Go-1.27.1 audit closed the residual
+non-deterministic Monitor import ambiguity and the reusable/query bootstrap-token model. Monitor CSV
+import now refuses ambiguous 2+ existing Host matches instead of selecting a random map entry. The
+launch secret is emitted only as #token=, exchanged once for an HttpOnly SameSite=Lax session, and
+rejected as a normal API/export bearer. Service Worker caching is now exact-static-allowlist only and
+refuses URLs with query parameters or arbitrary paths. BUILD_WINDOWS_X64.cmd includes the auth
+transport regression test. Go 1.27.1 vet/test/race/shuffle/count=100 and real HTTP smoke all PASS.
+
+NOCAtlas.exe SHA-256: 74f99ba51d946b4f6747d6b8850ca2a9b5d6971115c2ee7d57aeb877b4980d1b
+NOCAtlas_DEBUG.exe SHA-256: 54531dd7118362d9437251e2adcd5ff2bbd8997ccf02e34a3794f6ccbbd7e044
+Known-good LAN launcher unchanged: f62a0289921c7f260c7a94336899326fc03c9f1ea7e64258cd3c832118edd7f3

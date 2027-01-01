@@ -1,0 +1,22 @@
+v10.0.51 Windows NOC Command Center Full Screenshot And LAN Access Restore Fix
+
+Modifiche v10.0.51:
+- Abilitato ping ICMPv6 reale su Windows per il monitoraggio latenze principale.
+- Aggiunta chiamata nativa Icmp6CreateFile/Icmp6SendEcho2 nel backend Windows.
+- Separato il motore ICMP in sendICMPEcho4 e sendICMPEcho6, mantenendo invariato il percorso IPv4 esistente.
+- La modalità Auto / IPv4 / IPv6 viene rispettata realmente dal backend per ogni target di monitoraggio.
+- Auto resta IPv4-first quando disponibile, così non cambia il comportamento delle destinazioni già esistenti.
+- Capability backend aggiornata: ipv6Ping=true, ipv6Traceroute=false.
+- Aggiornata pagina About: IPv6 attivo per latenze, WinMTR/traceroute IPv6 separato e non ancora abilitato.
+- Aggiunti test unitari per IPv4/IPv6 literal mode e capability IPv6.
+- Aggiornati titolo pagina, cache-busting frontend, service worker cache, README, BUILD_INFO, VERSION e checksum.
+
+Non modificato:
+- WinMTR/traceroute IPv6: non ancora abilitato in questa build.
+- Core scheduler 300+ target.
+- Dashboard, Live Monitor, Destinazioni, Diagnostica, Eventi, Strumenti & Export, Impostazioni.
+- Sidebar ridimensionabile v10.0.47 e topbar pulita v10.0.48.
+- Grafici 15m/1h/6h/24h/7d/30d.
+- Packet Loss RAW, jitter e storico.
+- Screenshot completo WYSIWYG.
+- Sicurezza locale/LAN/admin/read-only.

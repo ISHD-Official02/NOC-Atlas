@@ -1,0 +1,30 @@
+PATCH REPORT - v2.1 Sentinel Command Stable
+==========================================
+
+Obiettivo:
+Trasformare la preview incompleta in una build completa e graficamente piu curata.
+
+Scelta tecnica:
+La preview v2 precedente non aveva ancora tutte le funzioni. Per questa build e' stata usata come base la v1.8 Security Stable, per conservare tutte le funzioni gia presenti:
+- Latenze
+- Status page
+- Incidenti
+- WinMTR Lite
+- Export
+- Diagnostica
+- Sicurezza locale
+
+Interventi principali:
+1. Aggiornamento versione backend a 2.0.0-complete-sentinel-command-stable.
+2. Aggiornamento versione frontend a 2.0.0-complete-sentinel-command-stable.
+3. Restyling completo CSS con layer Sentinel Command UI.
+4. Nuova identita grafica: dark premium, glass panels, command dashboard.
+5. Compilazione EXE x64 normale senza console.
+6. Compilazione EXE x64 debug con console.
+7. Packaging one-click.
+
+Verifiche eseguite:
+- gofmt completato.
+- go test ./... completato.
+- build Windows x64 normale completata.
+- build Windows x64 debug completata.

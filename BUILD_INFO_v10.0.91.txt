@@ -1,0 +1,23 @@
+BUILD INFO - v10.0.91 Windows NOC Command Center Android Monitor Portrait Landscape Graph Layout Final Fix
+
+Versione tecnica:
+10.0.91-windows-android-monitor-portrait-landscape-graph-layout-final-fix
+
+Base:
+v10.0.90 Windows NOC Command Center Android GUI Responsive Consistency And Navigation Final Fix
+
+Ambito:
+- correzione mirata esclusivamente alla GUI Android Monitor;
+- grafico Monitor realmente full-width dopo rotazione portrait/landscape;
+- backing store canvas dimensionato dalla larghezza reale del contenitore su Android;
+- rimosso il max-height landscape incompatibile con legenda + canvas + footer;
+- footer storico più compatto: 2 colonne portrait, 3 colonne landscape;
+- nessun overflow orizzontale globale della pagina;
+- desktop e motori di rete invariati.
+
+Verifiche chiave:
+- Chromium Android 412x915 / 915x412 / 360x800 / 800x360: PASS;
+- canvas landscape 819 px dentro shell 837 px (~97,8% della shell);
+- rotazione con canvas inizialmente largo 344 px: resize a 899 px su parent 915 px;
+- footer landscape completamente contenuto e non tagliato;
+- node/go/CSS/JSON/build/package audit eseguiti prima del rilascio.

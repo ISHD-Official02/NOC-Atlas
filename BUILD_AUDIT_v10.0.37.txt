@@ -1,0 +1,91 @@
+BUILD AUDIT - v10.0.38 Windows NOC Command Center WinMTR Table And Chrome Android Scroll Fix
+
+Base usata:
+- NOCMaterialPro_NetworkSuite_v10.0.36_Windows_NOC_Command_Center_Screenshot_WYSIWYG_Full_Capture_Fix_Source.zip
+
+Tipo patch:
+- Audit cleanup / packaging cleanup / checksum cleanup / stabilizzazione RC.
+- Non grafica.
+
+Modifiche principali:
+- VERIFY_SHA256.cmd aggiornato a v10.0.38 e corretto per SHA256SUMS.txt/CHECKSUMS.txt.
+- CHECKSUMS.txt e SHA256SUMS.txt rigenerati senza auto-referenzialita.
+- Residui runtime/test rimossi dal Source ZIP prima del packaging.
+- Consolidate le funzioni screenshot duplicate in web/app.js.
+- Screenshot completo WYSIWYG preservato: click singolo, topbar/header/pill/bottom navigation visibili, width lock e grafici non tagliati.
+- Aggiunta retention screenshot non invasiva: PNG NOC_, max 200 file, max 500 MB.
+- Aggiunta CSP soft compatibile con UI embedded, canvas/screenshot e service worker.
+- Documentazione aggiornata.
+
+QA eseguito:
+- node --check web/app.js: OK
+- parsing HTML web/index.html: OK
+- parsing JSON web/i18n: OK
+- controllo CSS braces: OK
+- controllo duplicati funzioni screenshot: OK, una sola definizione finale per funzione target
+- go test -count=1 -timeout=90s ./...: OK
+- go test -race ./internal/core ./internal/server: OK
+- go vet ./...: OK
+- go mod verify: OK
+- build Windows x64 produzione: OK
+- build Windows x64 debug: OK
+- build Linux runtime smoke: OK
+- runtime locale: OK
+- /api/health: OK
+- /api/app/status: OK
+- /api/operations/summary: OK
+- /api/targets/suspension/state: OK
+- /api/targets/suspension/suspend-all: OK
+- /api/targets/suspension/resume: OK
+- 10 cicli suspend/resume: OK
+- import CSV 350 righe: OK
+- export inventory CSV: OK
+- export latency CSV/JSON/TXT: OK
+- operations report: OK
+- screenshot save API PNG smoke: OK
+- index HTML runtime: OK
+
+Security smoke:
+- /api/app/status senza token: 401 OK
+- /api/app/status con token errato: 401 OK
+- suspend-all con metodo GET: 405 OK
+- login rate limit dopo tentativi errati: 429 OK
+- input malevoli su external ping: 400 OK
+- input malevoli su external trace: 400 OK
+- screenshot save con path traversal in section/target: sanitizzato OK
+- file sorgente statico /internal/core/app.go: 404 OK
+- CSP header presente: OK
+- X-Content-Type-Options / Permissions-Policy presenti: OK
+
+Packaging:
+- Source ZIP: da verificare con unzip -t dopo creazione finale.
+- EXE_ONLY ZIP: da verificare con unzip -t dopo creazione finale.
+- Checksum: rigenerati dopo packaging interno.
+
+Cosa NON e stato toccato funzionalmente:
+- layout Windows desktop;
+- layout Android normale;
+- Screenshot completo WYSIWYG come comportamento;
+- pill/dropdown NOC Command Center;
+- bottom navigation mobile;
+- grafico Android landscape;
+- backend measurement core;
+- scheduler 300+;
+- Avvia/Ferma monitoraggio;
+- Packet Loss RAW;
+- WinMTR engine/calcoli;
+- storico, eventi, import/export dati, CSV.
+
+Limiti residui:
+- Non e stato eseguito test reale Windows 24/48 ore in questo ambiente.
+- Non e stata eseguita verifica visuale Android reale su Samsung Browser/Chrome/Edge/Firefox.
+- Scansione antivirus esterna non eseguita in questo ambiente.
+
+Percorso consigliato:
+- Test reale Windows 24 ore con 300+ target.
+- Se OK, test reale Windows 48 ore.
+- Verifica smartphone Samsung Browser, Chrome/Chrome Beta, Edge, Firefox.
+- Verifica Screenshot completo WYSIWYG su Dashboard, Monitor, Destinazioni, WinMTR, Eventi, Impostazioni.
+- Verifica import/export/report dopo ore di runtime.
+- Scansione antivirus finale dei pacchetti.
+- Se tutto e pulito: v10.1.0 Stable Release Lock.

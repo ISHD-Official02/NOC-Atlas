@@ -1,0 +1,5 @@
+NOC Atlas v1.0.0 Stable Portable — Atlas Signal Definitivo
+Candidata integrata; test Windows reali ancora necessari.
+Un solo grafico Signal: area opzionale, Focus, scala adattiva/completa, Live e hover completo. Nessuna animazione artificiale.
+Leggere prima docs/qa/Signal_Definitivo_2026-11-28/REPORT_FASE2.md per aggiornamento e rischi residui.
+Non sovrascrivere la build operativa o la cartella data senza backup.

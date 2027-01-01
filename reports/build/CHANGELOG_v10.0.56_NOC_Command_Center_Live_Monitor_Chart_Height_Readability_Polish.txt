@@ -1,0 +1,16 @@
+NOC Material Pro Network Suite v10.0.56 - Live Monitor Chart Height Readability Polish
+
+Scope: conservative frontend/CSS micro-patch based on v10.0.55.
+
+Fixed:
+- Increased the desktop Live Monitor chart height to improve vertical readability.
+- Preserved the approved v10.0.55 desktop geometry with graph and Monitor/Eventi panel side by side.
+- Preserved the six metric-card row and the text overflow fix from v10.0.55.
+- Updated the canvas resize limits so the taller CSS chart is actually respected by the renderer.
+
+Unchanged:
+- ICMPv6 latency engine remains enabled and unchanged.
+- IPv4 and Auto IPv4-first behavior remain unchanged.
+- LAN access, screenshot WYSIWYG, Dashboard, Destinations, Events, Export, Settings and IPv4 WinMTR remain unchanged.
+- Status Page, NOC Wall, global search and unused topbar button remain removed.
+- Core ICMP, scheduler, Packet Loss RAW, jitter and 15m/1h/6h/24h/7d/30d history logic remain unchanged.

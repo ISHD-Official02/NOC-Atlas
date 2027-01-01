@@ -1,0 +1,8 @@
+PATCH REPORT - v2.1 Sentinel Command Stable
+
+1. Replaced Aurora visual identity with Sentinel Command UI.
+2. Added premium NOC/SOC shell: dark sidebar, secure localhost badge, engine status chip, improved search/topbar.
+3. Added right Monitor List and Event Timeline panels to Latency Monitor view.
+4. Re-skinned latency metric cards, central chart, uptime strip, WinMTR table and monitor rows.
+5. Kept complete v1.8/v2.0 functional engine: latency, WinMTR Lite, status page, incidents, exports, security token and one-click startup.
+6. Version bumped to 2.1.0-complete-sentinel-command-stable.

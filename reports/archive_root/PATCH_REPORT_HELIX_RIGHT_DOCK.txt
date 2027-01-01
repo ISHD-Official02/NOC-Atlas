@@ -1,0 +1,18 @@
+NOC Material Pro Network Suite v2.9 Helix Ops Right Dock Stable
+
+Obiettivo:
+- Spostare e rendere centrale il pannello operativo Monitor/Eventi a destra.
+- Ridurre duplicazioni tra lista monitor laterale e lista monitor operativa.
+- Aggiungere modalità pannello destro: visibile, compatto, nascosto.
+
+Modifiche principali:
+- Right Dock Monitor/Eventi con tab Monitor/Eventi.
+- Ctrl+E per mostrare/nascondere il pannello destro.
+- Stato del pannello destro salvato in localStorage.
+- Lista monitor primaria a destra, con filtri All/Up/Warn/Down/Paused.
+- Pannello sinistro Latenze trasformato in drawer azioni/import/export, richiamabile da Actions.
+- Settings aggiornate con opzione Pannello destro Monitor/Eventi.
+- Empty state migliorato quando ricerca/filtri non trovano monitor.
+
+Versione frontend/backend:
+- 2.9.0-helix-ops-right-dock-stable

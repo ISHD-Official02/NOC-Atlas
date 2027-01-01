@@ -1,0 +1,5 @@
+v10.0.23 Windows NOC Command Center Safe Target Suspension Controls
+
+Base: v10.0.20 stabile.
+Scopo: controlli Ferma/Avvia monitoraggio in Destinazioni con sospensione conservativa dei target running.
+Non usare v10.0.21/v10.0.22 come base.

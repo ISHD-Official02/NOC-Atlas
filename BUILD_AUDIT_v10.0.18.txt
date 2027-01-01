@@ -1,0 +1,31 @@
+BUILD AUDIT v10.0.20 Windows NOC Command Center Dashboard KPI Text Spacing And Readability Fix
+
+Base:
+- v10.0.17 Windows NOC Command Center Dashboard Scheduler Metric Grid Readability Fix
+
+Scope:
+- Home / Dashboard / Centro controllo monitoraggio only.
+
+Rimozione mirata:
+- dashboardHealthTrendPanel rimosso da web/index.html.
+- renderDashboardCompactHome non renderizza più NOC Health Trend.
+
+Preservato:
+- Destinazioni, Live Monitor, WinMTR, Engine Status, backend/API, core ICMP, scheduler reale 300+, Packet Loss RAW, storico/eventi/import-export backend.
+
+QA:
+- Vedi riepilogo test nella risposta finale e nel changelog.
+
+Esecuzione QA locale:
+- node --check web/app.js: OK
+- parsing HTML: OK
+- parsing JSON IT/EN: OK
+- go test ./...: OK
+- go vet ./...: OK
+- build Windows x64 produzione/debug: OK
+- runtime locale Linux di smoke test: OK
+- /api/health: OK
+- /api/app/status: OK
+- /api/operations/summary: OK
+- import CSV QA 350 righe: OK
+- export inventory/latency CSV/JSON/TXT: OK

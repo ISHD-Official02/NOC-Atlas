@@ -1,0 +1,151 @@
+NOC Atlas v1.0.0 Stable
+HTTPS-First Default Transport + Tailscale Loopback + Single-Instance QA Closure
+Data: 10/09/2026
+Versione applicazione: 1.0.0-stable (INVARIATA)
+Toolchain di build/verifica: Go 1.27.1
+
+OBIETTIVO
+=========
+Rendere HTTPS il solo protocollo di rete predefinito di NOC Atlas senza rimuovere le modalita HTTP
+richieste per compatibilita e senza interrompere Tailscale Serve.
+
+MODALITA TRASPORTO
+==================
+1. Solo HTTPS (PREDEFINITO)
+   - HTTPS nativo: attivo, porta predefinita 55281.
+   - HTTP LAN/VPN: non esposto.
+   - Backend HTTP locale: 127.0.0.1:55280, solo loopback, mantenuto per Tailscale Serve e recovery locale.
+   - La porta HTTP locale resta stabile su 55280 salvo conflitto reale con un altro servizio.
+   - Una navigazione HTTP diretta al backend loopback viene temporaneamente reindirizzata a HTTPS.
+   - Le richieste provenienti da un proxy HTTPS locale fidato (es. Tailscale Serve) possono usare il backend loopback.
+
+2. HTTP + HTTPS (selezione manuale)
+   - HTTP e HTTPS sono entrambi esposti sul bind scelto.
+   - Porte predefinite: HTTP 55280, HTTPS 55281.
+
+3. Solo HTTP (selezione manuale, legacy/compatibilita)
+   - HTTP esposto sul bind scelto.
+   - HTTPS disattivato.
+
+TAILSCALE
+=========
+Configurazione raccomandata:
+
+  tailscale serve --bg --https=443 http://127.0.0.1:55280
+
+Con Solo HTTPS, la porta 55280 NON e raggiungibile dalla LAN/VPN: resta esclusivamente su loopback.
+Tailscale Serve termina TLS sul nodo Tailscale e inoltra internamente al backend locale.
+NOC Atlas considera attendibili X-Forwarded-Proto/Host/For soltanto quando il peer TCP immediato e loopback.
+Un client LAN/VPN diretto non puo quindi falsificare questi header per fingersi HTTPS/local.
+Funnel non viene attivato ne integrato.
+
+FALLBACK ANTI-LOCKOUT
+=====================
+Se HTTPS nativo non puo avviarsi o il materiale TLS e invalido, NOC Atlas NON espone automaticamente
+HTTP in rete. Resta disponibile soltanto il backend HTTP locale 127.0.0.1 per recovery dal PC.
+Questo evita sia il lockout completo sia un downgrade plaintext silenzioso in LAN/VPN.
+
+SINGLE INSTANCE
+===============
+E stato aggiunto un guard di singola istanza:
+- Windows: named mutex Local\NOCAtlas_v1.0.0_Stable;
+- Linux QA runtime: file lock non bloccante.
+Una seconda apertura non crea un secondo backend e non forza piu lo scorrimento 55280 -> porte alternative.
+Quando possibile, la seconda apertura tenta di aprire l'URL principale configurato dell'istanza gia attiva.
+
+COMPATIBILITA SETTINGS
+======================
+Nuovo campo persistente:
+  dashboardTransportMode = https | http_https | http
+
+Default:
+  dashboardTransportMode = https
+  dashboardPort = 55280
+  dashboardHttpsEnabled = true (campo legacy mantenuto sincronizzato)
+  dashboardHttpsPort = 55281
+
+Un settings.json proveniente dalla build precedente e privo di dashboardTransportMode conserva la scelta
+legacy gia effettuata: dashboardHttpsEnabled=true -> HTTP + HTTPS; dashboardHttpsEnabled=false -> Solo HTTP.
+Il default Solo HTTPS si applica alle nuove configurazioni. Password, monitor, storico, WinMTR, GUI e gli
+altri settings non vengono rimossi.
+
+CERTIFICATI
+===========
+Il certificato automatico locale continua a essere self-signed e contiene le identita locali rilevate.
+La connessione e cifrata, ma un browser puo mostrare un avviso di attendibilita se la CA non e trusted.
+E sempre possibile configurare manualmente una coppia certificato/chiave valida.
+Tailscale Serve utilizza invece la propria terminazione TLS per l'URL *.ts.net.
+
+SICUREZZA PRESERVATA
+====================
+- autenticazione Admin/Read-only preservata;
+- bootstrap token monouso nel fragment preservato;
+- cookie HTTPS Secure/HttpOnly/SameSite=Lax preservati;
+- sessioni HTTP/HTTPS separate preservate;
+- CSRF same-origin preservato anche dietro Tailscale Serve;
+- X-Forwarded-* ignorati da client LAN/VPN diretti;
+- nessun HSTS globale forzato, cosi l'utente puo tornare manualmente a Solo HTTP;
+- nessun certificato/chiave privata incluso nel pacchetto di release;
+- nessun Funnel, downloader, packer, UPX o offuscamento aggiunto.
+
+FUNZIONALITA PRESERVATE
+=======================
+Questa closure riguarda il trasporto/dashboard. Non rimuove ne modifica intenzionalmente:
+- motore ICMP IPv4/IPv6 Windows;
+- WinMTR hop-by-hop;
+- storico e rendering 24h/7d/30d;
+- import/export e screenshot;
+- eventi/incidenti;
+- GUI desktop e Android;
+- ruoli Admin/Read-only;
+- versione 1.0.0-stable.
+
+REGRESSIONI ESEGUITE
+====================
+- gofmt: PASS
+- go vet ./...: PASS
+- go test ./...: PASS
+- race detector core/network/server: PASS
+- JavaScript syntax + graph/auth transport checks: PASS
+- fresh default: HTTP service 127.0.0.1:55280 + HTTPS 127.0.0.1:55281: PASS
+- HTTP diretto loopback in Solo HTTPS -> 307 temporaneo verso HTTPS: PASS
+- Solo HTTPS remoto -> HTTP bind 127.0.0.1 only, HTTPS bind rete: PASS
+- HTTP + HTTPS remoto -> entrambi i listener di rete: PASS
+- Solo HTTP remoto -> solo listener HTTP di rete: PASS
+- proxy loopback con X-Forwarded-Proto=https -> backend servito: PASS
+- login via proxy HTTPS simulato -> cookie noc_session_secure HttpOnly/Secure/SameSite=Lax: PASS
+- Dashboard Access via proxy HTTPS -> backend HTTP 55280 e HTTPS 55281 riportati separatamente: PASS
+- CSRF mutativo same-origin via proxy HTTPS simulato: PASS
+- TLS failure in Solo HTTPS -> recovery HTTP solo loopback, nessun HTTP LAN: PASS
+- single-instance Linux runtime -> seconda istanza bloccata: PASS
+- Windows firewall helper riallineato a HTTP/backend + HTTPS LocalSubnet: PASS static audit
+- TEST_LAN_CONNECTIVITY / VERIFICA_PORTA_LAN riallineati al transport mode e URL primario: PASS static audit
+- cross-compile Windows amd64 Go 1.27.1: PASS
+- due rebuild Windows indipendenti -> byte-per-byte identici: PASS
+
+HASH BINARI FINALI
+==================
+NOCAtlas.exe:
+  fd8aaa6e2319c3f0b7a17d3e152bfe4e48434d3d25d9b0ff99c3613dd44244b5
+NOCAtlas_DEBUG.exe:
+  7d6590a12309d2a0cf1540b0aa6f4aef6a0954fd48561c59fb9a4d02cf35dad2
+Linux amd64 QA smoke binary (non incluso nei pacchetti):
+  e1eb614dc7e4deea17512aba39abd55e52df42cd7bfc6d3d35574837ef23839c
+
+LIMITE DI VERIFICA
+==================
+L'EXE Windows e stato cross-compilato e verificato strutturalmente, ma non puo essere eseguito nativamente
+nell'ambiente Linux di build. Il test finale su Windows 10/11, Windows Firewall/UAC, ICMP nativo e Tailscale
+reale va quindi confermato sul PC Windows dell'utente.
+
+NOTA VERSIONE
+=============
+Questa e una QA/security closure della stessa Stable: il numero applicazione resta rigorosamente v1.0.0.
+
+Firewall e diagnostica Windows
+-------------------------------
+CONFIGURA_FIREWALL_PRIVATO.cmd gestisce sia la porta HTTP/backend sia la porta HTTPS configurata,
+sempre limitando l'accesso a LocalSubnet. TEST_LAN_CONNECTIVITY.cmd e VERIFICA_PORTA_LAN.cmd sono
+stati riallineati al transport mode HTTPS-first e all'URL LAN principale effettivo. In Solo HTTPS
+l'apertura firewall della porta backend non la rende raggiungibile dalla LAN, perche il listener HTTP
+resta comunque vincolato a 127.0.0.1.

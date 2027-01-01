@@ -1,0 +1,15 @@
+BUILD INFO - v10.0.95 Windows NOC Command Center Android Monitor Landscape Y Axis Gutter Final Fix
+
+Versione tecnica:
+10.0.95-windows-android-monitor-landscape-y-axis-gutter-final-fix
+
+Base:
+v10.0.94 Windows NOC Command Center Android Monitor Cross Browser Rotation Full Width And Footer Fix
+
+Ambito:
+- correzione esclusivamente della colonna asse Y nel Monitor Android landscape;
+- canvas full-width v10.0.94 preservato;
+- gutter sinistro interno portato da 50 a 68 px solo in Android landscape;
+- titolo Y centrato in una colonna dedicata con font 11 px;
+- tick Y, dati, scala, soglie, tooltip, asse X e footer invariati;
+- portrait, desktop, bottom navigation, backend e motori rete invariati.

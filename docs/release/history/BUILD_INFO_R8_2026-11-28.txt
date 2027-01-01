@@ -1,0 +1,12 @@
+NOC Atlas v1.0.0 Stable Portable Windows x64 — Atlas Signal Definitivo — MemoryFix
+BUILD DATE: 2026-11-28
+BUILD ID: signal-master-20261128-r8-memoryfix
+VERSION: 1.0.0-stable
+STATUS: INTEGRATED CANDIDATE — NOT FULLY VALIDATED
+TOOLCHAIN: Go 1.27.4 linux/amd64 -> windows/amd64; CGO_ENABLED=0
+ARTIFACT: PE32+ Windows x64 GUI
+SOURCE BASE: Smartphone GUI Refinement 2026-11-20
+COMMAND: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -buildvcs=false -trimpath -ldflags="-H=windowsgui" -o NOCAtlas.exe .
+SHA256(NOCAtlas.exe)=3f5a8f67778eceb011acdbc8b6220f56afd771ea0f7f33492501b050912114ca
+Previous r7 SHA256=80570f5d568af96dbe17366322a6f2de60461433452de9392d56b5dec9ed5504
+See docs/qa/MemoryFix_r8_2026-11-28/REPORT_R8.md

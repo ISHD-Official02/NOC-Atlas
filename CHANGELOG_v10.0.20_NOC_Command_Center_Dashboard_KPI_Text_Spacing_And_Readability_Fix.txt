@@ -1,0 +1,48 @@
+=== v10.0.20 Windows NOC Command Center Dashboard KPI Text Spacing And Readability Fix ===
+
+Base di partenza:
+- v10.0.19 Windows NOC Command Center Dashboard KPI Intelligence Polish.
+
+Problema rilevato:
+- Le 6 KPI superiori della Home avevano contenuti corretti ma testo troppo compresso.
+- In alcuni casi stato/dettaglio risultavano concatenati visivamente, ad esempio “AttenzioneCause”, “timeoutUltimo evento”, “geograficiPriorità” o “apertiUltimo”.
+
+Obiettivo:
+- correggere solo spaziatura, separazione righe e leggibilità delle KPI superiori.
+- mantenere l’idea delle KPI intelligenti senza modificare il layout sotto.
+
+File modificati:
+- web/index.html: aggiunta classe scoped dashboard-kpi-text-spacing-readability-fix e piccoli placeholder KPI più sicuri.
+- web/app.js: micro-tuning testo KPI Latenza/Incidenti per evitare valori troppo lunghi nella riga principale.
+- web/style.css: nuove regole scoped per display block, line-height, margini, ellissi controllate e meter inferiori.
+- web/sw.js: cache/versione.
+- internal/core/app.go: stringa versione.
+- README/CHANGELOG/BUILD_INFO/VERSION/SHA256/CHECKSUMS: metadati release.
+
+Cosa è stato corretto:
+- Separazione visiva tra valore principale, stato e dettaglio.
+- Latenza ora mantiene “avg live” come dettaglio e lascia il valore principale pulito.
+- Incidenti aperti ora mantiene il numero principale pulito e dettagli critical/warning separati.
+- Le KPI non concatenano più i micro-testi.
+
+Cosa NON è stato toccato:
+- Grafici Dashboard: Stato target, Problemi principali, Health per gruppo.
+- Scheduler & ritardi.
+- Target non testati / in ritardo.
+- Peggiori destinazioni.
+- Incidenti recenti.
+- Azioni rapide.
+- Destinazioni, Lista destinazioni, Azioni destinazioni.
+- Live Monitor e grafico latenze Live Monitor.
+- Storico / Stato.
+- Diagnostica / WinMTR.
+- Engine Status.
+- Topbar/sidebar/navigazione generale.
+- Backend/API.
+- Core ICMP.
+- Scheduler reale 300+.
+- Packet Loss RAW.
+- Storico/eventi/import/export backend.
+
+Risultato:
+- KPI superiori più leggibili e coerenti con la Home v10.0.19, senza nuove funzioni e senza regressioni funzionali fuori dalla Dashboard.

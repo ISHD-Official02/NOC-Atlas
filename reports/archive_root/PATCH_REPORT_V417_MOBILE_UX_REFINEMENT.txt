@@ -1,0 +1,13 @@
+NOC Material Pro Network Suite v4.1.8 Mobile Layout Hard Fix
+
+Base: v4.1.6 Mobile Responsive Dashboard Edition.
+
+Modifiche principali:
+- Navigazione mobile compatta in stile app.
+- Opzione Navigazione mobile: fissa, auto-hide, non fissa/scorre con la pagina.
+- Default mobile: auto-hide durante lo scroll.
+- Migliorato layout smartphone per Overview, Monitor, NOC Wall, Eventi e Settings.
+- Modali/pannelli mobile più sicuri contro overflow.
+- Grafici mobile responsive con redraw su resize/orientamento.
+- Migliorata esperienza touch: pulsanti, checkbox, spaziature.
+- Desktop invariato; LAN plug & play v4.1.5 mantenuta.

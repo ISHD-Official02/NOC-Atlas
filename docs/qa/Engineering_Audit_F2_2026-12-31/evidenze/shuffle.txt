@@ -1,0 +1,4 @@
+ok  	nocmaterialpro.local/suite	0.006s
+ok  	nocmaterialpro.local/suite/internal/core	58.949s
+ok  	nocmaterialpro.local/suite/internal/network	0.167s
+ok  	nocmaterialpro.local/suite/internal/server	0.782s

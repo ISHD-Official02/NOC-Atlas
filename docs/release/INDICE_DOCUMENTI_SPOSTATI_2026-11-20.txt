@@ -1,0 +1,16 @@
+NOC Atlas v1.0.0 Stable - Archivio documentazione storica
+
+Tutti i seguenti file originali sono stati CONSERVATI senza modifica:
+
+BUILD_INFO_DOCKFIX_2026-11-20.txt -> docs/release/history/BUILD_INFO_DOCKFIX_2026-11-20.txt
+BUILD_INFO_PREMIUM_GUI_2026-11-20.txt -> docs/release/history/BUILD_INFO_PREMIUM_GUI_2026-11-20.txt
+LEGGIMI_GUI_DOCKFIX_2026-11-20.txt -> docs/release/history/LEGGIMI_GUI_DOCKFIX_2026-11-20.txt
+LEGGIMI_GUI_UNIFICATA_2026-11-20.txt -> docs/release/history/LEGGIMI_GUI_UNIFICATA_2026-11-20.txt
+LEGGIMI_PREMIUM_GUI_2026-11-20.txt -> docs/release/history/LEGGIMI_PREMIUM_GUI_2026-11-20.txt
+LEGGIMI_TABLET_GUI_CORRECTIVE.txt -> docs/release/history/LEGGIMI_TABLET_GUI_CORRECTIVE.txt
+REPORT_QA_DOCKFIX_2026-11-20.md -> docs/qa/history/REPORT_QA_DOCKFIX_2026-11-20.md
+REPORT_QA_PREMIUM_GUI_2026-11-20.md -> docs/qa/history/REPORT_QA_PREMIUM_GUI_2026-11-20.md
+REPORT_QA_TABLET_GUI_2026-11-20.md -> docs/qa/history/REPORT_QA_TABLET_GUI_2026-11-20.md
+REPORT_QA_UNIFIED_GUI_2026-11-20.md -> docs/qa/history/REPORT_QA_UNIFIED_GUI_2026-11-20.md
+
+Script CMD, dati, impostazioni, LICENSE, VERSION e verifiche SHA rimangono nella posizione originale.

@@ -1,0 +1,10 @@
+SECURITY OVERVIEW - v2.1 Sentinel Command Stable
+===============================================
+
+- Server locale vincolato a 127.0.0.1.
+- Accesso remoto disabilitato.
+- Porta locale casuale libera a ogni avvio.
+- Token casuale a 256 bit nell'URL.
+- API protette da token.
+- Safe mode disponibile tramite RESET_SAFE_MODE.cmd.
+- Data directory locale/portable con fallback se non scrivibile.

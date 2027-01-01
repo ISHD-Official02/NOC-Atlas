@@ -1,0 +1,59 @@
+=== v10.0.17 Windows NOC Command Center Dashboard Scheduler Metric Grid Readability Fix ===
+
+BASE
+- Partenza esclusiva dalla v10.0.16 Windows NOC Command Center Dashboard Scheduler Layout And Card Proportion Fix.
+
+PROBLEMA RILEVATO
+- La card Home/Dashboard "Scheduler & ritardi" era ancora troppo compressa nella riga superiore.
+- Worker, Coda, Burst max/target e Fairness 120s venivano mostrati in 4 colonne strette, con label e valori poco leggibili su alcune risoluzioni.
+
+OBIETTIVO PATCH
+- Rendere la card Scheduler & ritardi più leggibile senza aggiungere nuove funzioni e senza toccare altre sezioni.
+
+MODIFICHE ESEGUITE
+- Aggiunta classe dashboard-only: dashboard-scheduler-metric-grid-readability-fix.
+- Aggiunto override CSS scoped su #view-dashboard per trasformare la riga metriche Scheduler in una griglia 2x2.
+- Mantenuta riga inferiore Profilo / Modalità a 2 colonne.
+- Migliorati padding, spaziature, label, valori e dettagli solo dentro la card Scheduler & ritardi.
+- La card grande Stato sistema rimane rimossa.
+- I 4 grafici Dashboard rimangono invariati: NOC Health Trend, Stato target, Problemi principali, Health per gruppo Top 5.
+
+FILE MODIFICATI
+- web/style.css
+- web/index.html
+- web/app.js solo versione/cache/commento
+- web/sw.js solo cache/versione
+- internal/core/app.go solo stringa versione
+- README.txt / VERSION.txt / LEGGIMI_EXE_ONLY.txt / changelog / build info / checksum
+
+NON MODIFICATO
+- Destinazioni
+- Lista destinazioni
+- Azioni destinazioni
+- Live Monitor
+- Storico / Stato
+- Diagnostica / WinMTR
+- Engine Status
+- topbar/sidebar/navigazione
+- backend/API
+- core ICMP
+- scheduler reale 300+
+- Packet Loss RAW
+- WinMTR
+- storico/eventi/import-export backend
+- grafico latenze Live Monitor
+
+QA
+- node --check web/app.js
+- parsing HTML
+- parsing JSON IT/EN
+- go test ./...
+- go vet ./...
+- build Windows x64 produzione/debug
+- runtime locale API health/status/operations summary
+- import CSV QA 350 righe
+- verifica classi CSS v10.0.17 e card Stato sistema non reintrodotta
+- integrità ZIP finali
+
+RISULTATO
+- v10.0.17 Windows NOC Command Center Dashboard Scheduler Metric Grid Readability Fix pronta per test reale Windows.

@@ -1,0 +1,416 @@
+﻿Suite,Test,Result,Environment,Level
+"Go, solo Windows",.,"COMPILATO, NOT TESTED",windows/amd64,NON VERIFICATO
+"Go, solo Windows",./internal/core,"COMPILATO, NOT TESTED",windows/amd64,NON VERIFICATO
+"Go, solo Windows",./internal/server,"COMPILATO, NOT TESTED",windows/amd64,NON VERIFICATO
+"Go, solo Windows",./internal/network,"COMPILATO, NOT TESTED",windows/amd64,NON VERIFICATO
+JavaScript,web/adaptive_gui_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,web/phase2_history_race_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,web/rtt_native_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,web/stable_v100_adaptive_rtt_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,web/stable_v100_android_xscroll_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,web/stable_v100_auth_transport_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,web/stable_v100_batch_delete_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,web/stable_v100_bulk_android_layout_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,web/stable_v100_bulk_config_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,web/stable_v100_bulk_screenshot_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,web/stable_v100_graph_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,web/stable_v100_phone_compact_qa_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,web/stable_v100_premium_dock_fix_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,web/stable_v100_scale1000_profile_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,web/stable_v100_scale2000_profile_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,web/stable_v100_screenshot_program_folder_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,web/stable_v100_unified_tablet_qa_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,web/statistics_deepblue_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,tests/audit_20261226_web_test.js,PASS,"Linux, Node",SIMULATO
+JavaScript,tests/audit_20261231_web_test.js,PASS,"Linux, Node",SIMULATO
+Go,TestDataDirLockIsExclusiveAndReleased,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestListenNetworkForBind,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnforceSafeLANAccessFallsBackWithoutAdminPassword,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnforceSafeLANAccessAllowsLANWithAdminPassword,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestDesiredBindLocalUsesStableHTTPSPort,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestDesiredBindSafeModeKeepsEphemeralLoopback,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestConfiguredPrimaryLocalURLFromDisk,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAutoTLSMaterialGenerationAndReuse,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestCustomTLSRequiresCertificateAndKey,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestOraclePacketLossExact,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestOraclePacketLossExact/192.0.2.1/0,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestOraclePacketLossExact/192.0.2.1/500,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestOraclePacketLossExact/192.0.2.1/2000,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestOraclePacketLossExact/192.0.2.1/10000,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestOraclePacketLossExact/2001:db8::1/0,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestOraclePacketLossExact/2001:db8::1/500,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestOraclePacketLossExact/2001:db8::1/2000,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestOraclePacketLossExact/2001:db8::1/10000,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestOracleEveryOutcomeClosesOnce,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestOracleJitterOnlyBetweenConsecutiveReplies,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestSuspendedProbeIsNotPacketLoss,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStress533ConcurrentOperationsKeepCountersCoherent,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestOracleWinMTRHopStatistics,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestParityResidentWindowsBitExact,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestParityResidentHistoryEqualsDisk,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestParityPBKDF2AndStreamingExport,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit01CrashWindowKeepsMonitors,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit02IncompleteTailDoesNotStopHistory,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit04UpdateMonitorRejectsOldHostSample,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit05GraphResetCountersCoherent,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit07ThrottleIgnoresStoppedMonitor,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit08DeleteDoesNotSkipCycle,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit09LabelKeepsUTF8,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit10RemoteICMPErrorsCountAsUnanswered,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit12DiagnosticHostRejectsOptions,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit13WindowsPingOrder,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit18NewPingLimitAppliedOnRestart,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit19IncidentStart,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit20DeletedMonitorLeavesNoQueue,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit21DirectProbeUnreachable,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit23HostChangeDoesNotInheritLoss,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit25ResetAbortsWithoutBackup,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit06MTRRetentionKeepsNewestEvents,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAuditCompactionWorksWithWindowsSharing,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAuditCompactionEqualsLinearFilter,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAuditRetentionFirstPassArchivesThenDeletes,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAuditNothingExpiredMeansNoRewrite,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAuditTailRepairPreservesEverything,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAuditTailRepairPreservesEverything/unico_record_tronco,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAuditTailRepairPreservesEverything/manca_solo_il_ritorno_a_capo,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAuditTailRepairPreservesEverything/record_tronco,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAuditTailRepairPreservesEverything/zeri_NTFS,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAuditConfigurationSurvivesFaults,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAuditEventsPersistBetweenSaves,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesWinMTR10000Cycles,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesWinMTR10000Cycles/WinMTR_IPv4_singolo,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesWinMTR10000Cycles/WinMTR_IPv6_singolo,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesWinMTR10000Cycles/WinMTR_IPv4_multi,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesWinMTR10000Cycles/WinMTR_IPv6_multi,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesWinMTRRandomLossIsExact,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesWinMTRRandomLossIsExact/WinMTR_IPv4_singolo,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesWinMTRRandomLossIsExact/WinMTR_IPv6_singolo,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesWinMTRRandomLossIsExact/WinMTR_IPv4_multi,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesWinMTRRandomLossIsExact/WinMTR_IPv6_multi,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/ICMP_IPv4/1000,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/ICMP_IPv6/1000,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/WinMTR_IPv4_singolo,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/WinMTR_IPv6_singolo,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/WinMTR_IPv4_multi,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/WinMTR_IPv6_multi,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/ICMP_IPv4/2000,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/ICMP_IPv6/2000,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/WinMTR_IPv4_singolo#01,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/WinMTR_IPv6_singolo#01,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/WinMTR_IPv4_multi#01,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/WinMTR_IPv6_multi#01,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/ICMP_IPv4/10000,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/ICMP_IPv6/10000,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/WinMTR_IPv4_singolo#02,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/WinMTR_IPv6_singolo#02,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/WinMTR_IPv4_multi#02,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/WinMTR_IPv6_multi#02,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/ICMP_IPv4/100000,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/ICMP_IPv6/100000,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/WinMTR_IPv4_singolo#03,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/WinMTR_IPv6_singolo#03,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/WinMTR_IPv4_multi#03,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesMinimalLossVisible/WinMTR_IPv6_multi#03,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesInitialLossIsKept,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesInitialLossIsKept/ICMP_IPv4,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesInitialLossIsKept/ICMP_IPv6,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesInitialLossIsKept/WinMTR_IPv4_singolo,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesInitialLossIsKept/WinMTR_IPv6_singolo,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesInitialLossIsKept/WinMTR_IPv4_multi,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesInitialLossIsKept/WinMTR_IPv6_multi,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesNoFalseTargetLoss,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesFourTogether,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestEnginesCounterLimits,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPhaseTwo01NotDueIsNotASkippedProbe,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPhaseTwo02ExternalPingUnreachableIsNotAReply,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPhaseTwo03ReportsKeepSmallLoss,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPhaseTwo04HopKeepsResponderIdentity,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPhaseTwo07ZeroMsIsAValidLANValue,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPhaseTwo08PercentNeverHidesLoss,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPhaseTwo09SchedulerPlan,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPhaseTwo10SystemToolExists,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPhaseTwo11StreamedHistoryIsEqual,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV1089SecurityLogWriterRespectsRequestedFile,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV1089MTRThrottleIgnoresHistoricalPressure,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV1089MTRDNSCacheAppliesHostnameWithoutBlockingLookup,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestDeleteMonitorsBatch2000PreservesHistoryAndSavesOnce,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestDeleteMonitorsBatchHistoryOption,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100CSVSafeNeutralizesSpreadsheetFormulaPrefixes,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100InventoryAndReliabilityCSVNeutralizeFormulaFields,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestDefinitiveBackupIntegrityAndUniqueness,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestFinalMasterPreservesRawPeakAndEventTimes,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestFreshInstallKeepsRuntimeDataScaffoldWithoutDefaultDestinationsOrCSV,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100DefaultTransportIsHTTPSOnly,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100TransportNormalizationRejectsLegacyHTTPModes,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100TransportNormalizationRejectsLegacyHTTPModes/#00,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100TransportNormalizationRejectsLegacyHTTPModes/https,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100TransportNormalizationRejectsLegacyHTTPModes/http_https,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100TransportNormalizationRejectsLegacyHTTPModes/http,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100TransportNormalizationRejectsLegacyHTTPModes/dual,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100TransportNormalizationRejectsLegacyHTTPModes/invalid,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100AddMonitorUsesServerOwnedID,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100AddMonitorResolvesGeneratedIDCollisionWithoutOverwrite,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100UpdateMonitorRequiresExistingServerID,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100MonitorLifecycleDuplicateUpdateAndHostReuse,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100AddMTRTargetUsesServerOwnedID,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100AddMTRTargetResolvesGeneratedIDCollisionWithoutOverwrite,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100UpdateMTRTargetRequiresExistingServerID,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100MTRLifecycleDuplicateUpdateAndTargetReuse,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100ServerOwnedIDsRemainSafeAcrossRestart,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100MonitorImportUsesCollisionSafeServerOwnedID,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100MonitorImportSkipsAmbiguousExplicitDuplicatesDeterministically,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestImport500DestinationsUniqueIDs,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestTargetInventoryDistinguishesTotalVisibleAndFilters,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestImportAuditCountsDuplicateAndPreservesFullName,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestRawLossPercentUsesOnlySentReceived,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestICMPRawCountersSeparateDNSAndTimeout,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestWinMTRHopRawCountersAndLoss,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestWinMTRRouteChangesAreNotDoubleCounted,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestWinMTRDecimalPrecisionIsPreserved,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestWinMTRNoReplyKeepsLatencyUnavailable,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV900RawPacketLossRules,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV900ClassifySeparatesOperationalEventsFromLoss,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV900HistoryPointRawRules,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV900DefaultReliabilityModeIsConservative,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV900MTRIntermediateFilteredNotEndToEndLoss,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV900MTRThrottleProtectsMainScheduler,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV900RejectsShellInjectionHosts,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestRAMR8ScaleShrinkAndCapacity,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestRAMR8FailedFlushBound,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestRAMR8ExactMultiplicityAndReaderBoundary,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestRAMR8AcceleratedPlateau,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestRAMR8BucketParity,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestRAMR8HealthyFlushPreservesAll,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAppendBoundedHistoryNeverExceedsLimit,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestIncrementalHistoryFlushWritesOnlyPendingPoints,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestLegacyHistoryMigrationKeepsRollbackAndLoadsBoundedTail,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestCompactHistoryJSONLRemovesExpiredRows,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestApplicationHealthReturnsBoundedRuntimeCounters,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPendingHistoryQueueIsBoundedDuringStorageFailure,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStreamHistoryJSONLReadsNewestFirstAndStopsAtLimit,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAppendBoundedHistoryCapsAndKeepsNewest,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestMemoryHistoryLimitForLargeInstallations,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestMemoryHistoryLimitHonorsSafetyBounds,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestRouteCleanCumulativeFinalAcrossTTL,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestRouteCleanCumulativeFinalAcrossTTL/192.0.2.1,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestRouteCleanCumulativeFinalAcrossTTL/2001:db8::1,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestRouteCleanLegacyFinalRow,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestRouteCleanShorterThenLongerWithoutResponder,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestOperationsCoverage321Targets,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestOperationsGeographicWarningDoesNotZeroHealth,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestCSVImportAuditPreservesFullNamesAndInterval,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestScale1000ProfileNormalization,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestScale1000PacedSchedulingNoNetwork,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestScale1000AutomaticProfileSelectionNoPing,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestScale1000DoesNotAlter500Profile,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestScale2000ProfileNormalizationNoNetwork,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestScale2000PacedSchedulerCompletesThirtySecondPlanningNoNetwork,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestScale2000AutoProfileAndSafeSemaphoreTransitionNoNetwork,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestScale2000PreservesPreviousProfileValuesNoNetwork,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestLargeScale300ProfileNormalizesForThirtySecondDistributedMonitoring,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestLargeScale500ProfileIsMoreConservative,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestMonitorStartSpreadUsesNearlyFullThirtySecondWindowFor300Plus,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestSchedulerDiagnosticsExpose300PlusBackpressureCounters,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPhase2MTRWrongFinalHop,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPhase2MTRUnknownDestination,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPhase2MTRReliabilityPersistence,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPhase2MTRNoResponderAddress,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPhase2MTRLateResultAfterStop,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPhase2HistoryPartialWriteRetry,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPhase2EchoEvidence,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestWriteJSONAtomicCreatesBackupAndReplacesContent,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV820DNSAndBackpressureDoNotIncrementRawLoss,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV820ExternalHostSanitizationRejectsCommandInjection,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV820ReliabilitySummaryExposesConfidenceBuckets,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV821PacketLossWindowExcludesNonICMPOperationalSamples,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV821PacketLossWindowCountsOnlyTimeoutAfterSendAsLoss,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV821WinMTRIntermediateNoReplyIsFilteredNotEndToEndLoss,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV821WinMTRFinalHopLossDegradesEndToEnd,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV821ExternalPingParser,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestRouteComparativeCurrentFinalRow,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestRouteComparativeCurrentFinalRow/192.0.2.1,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestRouteComparativeCurrentFinalRow/2001:db8::1,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestNativeRTTICMPAndHistory,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestNativeRTTICMPAndHistory/192.0.2.1,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestNativeRTTICMPAndHistory/2001:db8::1,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestNativeRTTMTRHopAndCumulative,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestNativeRTTMTRHopAndCumulative/192.0.2.1,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestNativeRTTMTRHopAndCumulative/2001:db8::1,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestScale1000DiagnosticInventoryNoNetwork,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100SchedulerContinuityDetectsDeadSchedulerWhileEngineRunning,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100SchedulerContinuityDetectsStalledProgress,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100SchedulerContinuityDoesNotRepairHealthyScheduler,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100SchedulerContinuityRespectsLongConfiguredIntervals,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestDashboardPasswordPBKDF2AndLegacyMigration,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestMarkdownCellEscapesPipesAndNewlines,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestGroupCoverageCountsDisabledSeparately,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestSignalHistoryLateMemoryOverlap,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestSignalConcurrentMTRProbeSlots,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestSignalActualBucketBounds,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestSignalRawTooltipMetadata,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV902Import315AtomicSpacingAndStats,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV902InFlightGuardDoesNotIncrementRawLoss,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV903StaleGenerationPingResultIgnored,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV903ImportPreservesManuallyPausedExistingTarget,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100PacketLossClassifiesOnlyRealICMPAttempts,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100LegacyHistoryDoesNotInventPacketLoss,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100WinMTRLocalErrorDoesNotCreateFakeLossOrHop,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100WinMTRTargetLocalErrorDoesNotCreateFakeLossOrHop,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100DowntimeUsesSampleDurationNotBucketDuration,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100SummaryAveragesAreWeightedByRealSamples,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100ThirtyDayHistoryBoundedAndRawLossExact,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100LocalICMPErrorIsNoSampleNotRemoteDown,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100DNSErrorIsDiagnosticNotMeasuredDowntime,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100RealTimeoutStillCountsLossAndDowntime,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100RuntimeDowntimeIsSampleBasedAndDoesNotGrowBetweenChecks,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100NoSampleBreaksOpenDowntimeWithoutInflation,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100StopMonitorDoesNotTurnPauseIntoDowntime,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStatisticsDeepBlueSessionContinuity,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStatisticsDeepBlueSessionContinuity/198.51.100.1,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStatisticsDeepBlueSessionContinuity/2001:db8::1,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStatisticsDeepBlueResidentCoverage,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStatisticsDeepBlueTheme,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100GlobalStopInvalidatesInFlightGeneration,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100LastMonitorStopInvalidatesInFlightGeneration,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV1023SafeTargetSuspensionResumeOnlyPreviouslyRunning,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestCoreTestsDoNotLeaveRuntimeHistoryResidues,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV822HistoryWindowUsesOnlySentRecvICMP,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV822HistoryBucketNoICMPShowsLossUnavailable,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV822MTRFinalHopNoReplyIsEndToEndLoss,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestV822MTRIntermediateFilteredDoesNotBecomeEndToEndLoss,PASS,"Linux, rete sintetica",SIMULATO
+Go,FuzzImportAndLabels,PASS,"Linux, rete sintetica",SIMULATO
+Go,FuzzImportAndLabels/seed#0,PASS,"Linux, rete sintetica",SIMULATO
+Go,FuzzImportAndLabels/seed#1,PASS,"Linux, rete sintetica",SIMULATO
+Go,FuzzHistoryTailRepair,PASS,"Linux, rete sintetica",SIMULATO
+Go,FuzzHistoryTailRepair/seed#0,PASS,"Linux, rete sintetica",SIMULATO
+Go,FuzzHistoryTailRepair/seed#1,PASS,"Linux, rete sintetica",SIMULATO
+Go,FuzzHistoryTailRepair/seed#2,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestICMPStatusClassification,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestSendFailureSeparatesIPStatusFromWin32,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestDNSCancellationIsNotCachedOrShared,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestDNSSlowLookupServesNextProbe,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestDNSNegativeTTLDependsOnCause,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestProbeCancelledDuringDNSIsNotDNSError,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestResolveTargetLiteralIPv6HonorsMode,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestResolveTargetLiteralIPv4HonorsMode,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestIPCapabilitiesExposeIPv6Ping,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestWindowsNativeRTTContract,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit14ParallelLoginCannotBypassLockout,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit15LoopbackNotLockedOutByLANClients,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestAudit16SettingsIgnoreClientHash,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestBulkScreenshotPathsAndValidation,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestBulkScreenshotSaveDownloadAndManualIsolation,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestBulkScreenshotRejectsInvalidMonitorAndPeriod,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100LatencyGraphCSVIsRFC4180AndFormulaSafe,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestLatencyDeleteBatchAcceptsMoreThan1000AndReportsFailures,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestLatencyDeleteBatchRejectsAbove5000WithoutDeletion,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestHTTPSOnlyDashboardAccessExposesNoHTTPService,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestHTTPSOnlyDiagnosticsParsesPrimaryPort,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPrivateDashboardIPAllowsExpectedLANRanges,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPrivateDashboardIPRejectsPublicIPv4,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100ConnectAllowsPrivateLANClient,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100ConnectRejectsPublicClient,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPhase2TruncatedScreenshot,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestPhase2BulkRequiredPeriods,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestSanitizeScreenshotPart,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestScreenshotSaveAcceptsPNGAndSanitizesFilename,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestScreenshotDownloadReturnsSavedPNGAsAttachment,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestScreenshotDownloadRejectsTraversal,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestScreenshotDownloadRouteRequiresAndAcceptsSession,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestScreenshotSaveDoesNotOverwriteSameSecond,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestScreenshotSaveRejectsNonPNG,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestScreenshotListReturnsNewestFirstAndLimits,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestTrackClientsEnforcesConfiguredBound,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestDetailedHealthIsAdminOnly,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestSignalLiveAnalyticsServerClock,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100BrowserMutationBoundaryExactOrigin,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100BrowserMutationBoundaryExactOrigin/same_origin,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100BrowserMutationBoundaryExactOrigin/same_host_different_port,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100BrowserMutationBoundaryExactOrigin/cross_site,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100BrowserMutationBoundaryExactOrigin/null_origin,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100BrowserMutationBoundaryExactOrigin/cross_site_metadata_without_origin,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100BrowserMutationBoundaryExactOrigin/native_client_without_browser_metadata,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100BrowserMutationBoundaryRejectsCrossOriginRefererFallback,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100StrictAPIMethodPolicy,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100SecuritySettingsRotateAllSessions,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100NonSecuritySettingsDoNotRotateSession,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100PasswordChangeRevokesPriorSessionsAndRotatesCaller,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100TailscaleServeHTTPSProxyOriginAndSecureCookie,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100ForwardedHTTPSHeadersIgnoredFromLANClient,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100LocalModeRejectsRemoteLoopbackProxyClient,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100HTTPAndHTTPSSessionsRemainSeparated,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100RateLimitCannotBeBypassedWithUniquePaths,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100RateLimitWriteClassIsStricter,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100RateBucketCardinalityIsBounded,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100PublicHealthIsMinimal,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100ProtectedAPIRejectsMissingToken,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100AdminTokenAndBranding,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100SensitivePublicHandlersHaveMethodGuards,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100QueryTokenRejectedOnNormalAPI,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100QueryTokenRejectedOnDownloadEndpointsToo,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100BootstrapExchangesBearerForHttpOnlySession,PASS,"Linux, rete sintetica",SIMULATO
+Go,TestStableV100SessionMapIsBounded,PASS,"Linux, rete sintetica",SIMULATO
+func,seconda istanza rifiutata,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,login richiesto,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,API senza sessione = 401,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,password errata respinta,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,login corretto,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,cookie Secure/HttpOnly/SameSite,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,aggiunta destinazione,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,modifica,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,eliminazione,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,HTML in un nome non eseguito,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,export latency/export/csv,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,export latency/export/json,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,export latency/export/txt,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,export latency/report/md,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,export mtr/export/csv,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,export mtr/export/json,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,export incidents/export,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,export targets/inventory/export/csv,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,export targets/inventory/export/md,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,export latency/history/export/csv,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,export latency/history/export/json,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,export reliability/export/csv,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,export operations/report,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,grafico live,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,grafico 1h,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,grafico 24h,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,grafico 7d,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,grafico 30d,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,screenshot singolo,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,"screenshot multipli, richiesti",3 destinazioni × 1 periodi × 1 configurazioni = 3 PNG,"Programma reale, Chrome o loopback",VERIFICATO
+func,screenshot multipli,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,layout tablet_verticale,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,layout tablet_orizzontale,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,layout telefono,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,layout telefono_stretto,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,chiusura pulita,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,configurazione e password dopo il riavvio,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,password mai scritta in chiaro,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+func,errori JavaScript,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,"API anonime respinte (tutte le rotte, GET e POST)",PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,login admin,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,nessun segreto in /api/settings,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,password sola lettura impostata,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,login sola lettura,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,sola lettura: tutte le scritture respinte,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,sola lettura: lettura consentita,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,POST da altra origine,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,POST con Origin null,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,path traversal,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,host diagnostico con opzioni respinto,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,host diagnostico con metacaratteri,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,corpo da 80 MB respinto,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,intestazioni di sicurezza,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,HTTP in chiaro non serve dati,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,TLS 1.0 rifiutato,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,TLS 1.1 rifiutato,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,TLS 1.2 accettato,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,TLS 1.3 accettato,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,XSS nei nomi non eseguito,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,sessione inutilizzabile dopo il logout,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,limite ai tentativi di accesso,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,password in chiaro assenti dai file,PASS,"Programma reale, Chrome o loopback",VERIFICATO
+dast,permessi chiave TLS,PASS,"Programma reale, Chrome o loopback",VERIFICATO

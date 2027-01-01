@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
+const src=fs.readFileSync(__dirname+'/app.js','utf8'),html=fs.readFileSync(__dirname+'/index.html','utf8');
+const selects=[...html.matchAll(/<select\b[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/select>/g)].filter(m=>m[2].includes('value="deepblue"')).map(m=>m[1]);
+assert.deepEqual(selects,['themeMode','setThemeMode']);
+assert.match(src,/setTimeout\(\(\)=>renderMonitors\(true\), delay\)/);
+assert.match(src,/force!==true && total >= 200/);
+const report=src.slice(src.indexOf('const mtrReportInFlight ='),src.indexOf('async function saveSession('));
+const pending=[],el={textContent:''},ctx={selectedMtrTarget:'a',lastReport:'',api:path=>new Promise((resolve,reject)=>pending.push({path,resolve,reject})),$:()=>el};
+vm.createContext(ctx);vm.runInContext(report,ctx);
+(async()=>{let a=ctx.updateMTRReport(),a2=ctx.updateMTRReport();await Promise.resolve();assert.equal(pending.length,1);ctx.selectedMtrTarget='b';let b=ctx.updateMTRReport();await Promise.resolve();assert.equal(pending.length,2);pending[1].resolve('new b');await b;pending[0].resolve('old a');await Promise.all([a,a2]);assert.equal(el.textContent,'new b');let b2=ctx.updateMTRReport();await Promise.resolve();pending[2].reject(Error('timeout'));await b2;let b3=ctx.updateMTRReport();await Promise.resolve();pending[3].resolve('recovered');await b3;assert.equal(el.textContent,'recovered');console.log('PASS theme selectors, explicit filters, report deduplication, stale response, recovery');})().catch(e=>{console.error(e);process.exitCode=1;});

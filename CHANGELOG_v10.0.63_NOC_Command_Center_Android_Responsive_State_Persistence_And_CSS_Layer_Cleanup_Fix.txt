@@ -1,0 +1,24 @@
+NOC Material Pro Network Suite v10.0.63 Windows NOC Command Center Android Responsive State Persistence And CSS Layer Cleanup Fix
+
+Base: v10.0.62 Windows NOC Command Center Android Tablet Margin And Landscape Breakpoint Final Fix.
+
+Modifiche:
+- Corretto applyShellClasses(): non riscrive più il body in modo distruttivo perdendo le classi responsive Android.
+- Rimosse le classi Android dinamiche dalla classe base fissa del body.
+- Aggiunta riapplicazione sicura dello stato responsive dopo cambio tema, layout, sidebar, right dock e control panel.
+- Aggiunto layer finale Android v10.0.63 basato su android-responsive-state-v1063.
+- Drawer/Menu smartphone Android reso più stabile in verticale e orizzontale.
+- Tablet Android consolidato con sidebar visibile/compatta, main senza margin-left residui e bottom navigation disattivata.
+- Touch target, topbar, tabelle scrollabili e no-scroll orizzontale generale rifiniti in un unico layer finale.
+- Mantenute tutte le sezioni raggiungibili da Android senza reintrodurre sezioni eliminate.
+
+Invariati:
+- IPv6 latenze ICMPv6.
+- WinMTR IPv6 hop-by-hop e normalizzazione indirizzi IPv6.
+- IPv4 e Auto IPv4-first.
+- LAN e pagina /connect.
+- Screenshot WYSIWYG.
+- Dashboard e Live Monitor desktop.
+- Destinazioni, Eventi, Export e Impostazioni desktop.
+- Sidebar regolabile e topbar pulita.
+- Core ICMP, scheduler, Packet Loss RAW, jitter e storico/grafici 15m/1h/6h/24h/7d/30d.

@@ -1,0 +1,17 @@
+BUILD INFO - v10.0.46 Windows NOC Command Center Unused Status Wall And Global Search Removal
+
+Versione:
+10.0.46-windows-noc-command-center-unused-status-wall-and-global-search-removal
+
+Base:
+NOCMaterialPro_NetworkSuite_v10.0.45_Windows_NOC_Command_Center_Long_Range_Graph_Readability_Renderer_Fix_Source.zip
+
+Output:
+- NOCMaterialPro_NetworkSuite_v10.0.46_Windows_NOC_Command_Center_Unused_Status_Wall_And_Global_Search_Removal_Source.zip
+- NOCMaterialPro_NetworkSuite_v10.0.46_Windows_NOC_Command_Center_Unused_Status_Wall_And_Global_Search_Removal_WIN_x64_EXE_ONLY.zip
+
+Tipo patch:
+Micro-patch frontend/backend conservativa di pulizia UI: rimozione Stato servizi / Status Page locale, NOC Wall e ricerca globale topbar.
+
+Data build:
+2026-09-03

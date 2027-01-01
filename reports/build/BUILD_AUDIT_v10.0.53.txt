@@ -1,0 +1,26 @@
+BUILD INFO - v10.0.53 Windows NOC Command Center Live Monitor Previous GUI Balance Restore Fix
+
+Versione tecnica:
+10.0.53-windows-live-monitor-previous-gui-balance-restore-fix
+
+Build prodotta da sorgente v10.0.52 con micro-patch frontend Live Monitor v10.0.53.
+
+File principali:
+- NOCMaterialPro.exe
+- NOCMaterialPro_DEBUG.exe
+- NOCMaterialPro_NetworkSuite_v10.0.53_Windows_NOC_Command_Center_Live_Monitor_Previous_GUI_Balance_Restore_Fix.exe
+- NOCMaterialPro_NetworkSuite_v10.0.53_Windows_NOC_Command_Center_Live_Monitor_Previous_GUI_Balance_Restore_Fix_DEBUG.exe
+
+Verifiche:
+- node --check web/app.js
+- validazione JSON i18n/manifest
+- gofmt
+- go test ./...
+- build Windows amd64 GUI
+- build Windows amd64 DEBUG console
+- smoke test HTTP locale /api/health, /connect e /api/app/info
+- controllo assenza ritorno Status Page, NOC Wall e ricerca globale superiore
+- ZIP integrity
+
+Limite:
+La verifica visiva del Live Monitor va confermata sul PC Windows reale con il tuo profilo localStorage/sidebar/pannello.

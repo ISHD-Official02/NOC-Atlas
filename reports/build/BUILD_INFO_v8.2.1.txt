@@ -1,0 +1,27 @@
+NOCMaterialPro NetworkSuite v8.2.1
+Windows Packet Loss Window And WinMTR EndToEnd Accuracy Fix
+
+Base: v8.2.0 Windows Definitive Measurement Reliability Clean Runtime Stable Edition
+
+Test eseguiti:
+- node --check web/app.js: OK
+- node --check web/sw.js: OK
+- gofmt: OK
+- go test ./...: OK
+- go vet ./...: OK
+- go test -race ./...: OK
+- build Windows x64 GUI: OK
+- build Windows x64 DEBUG: OK
+- verifica PE Windows x64: OK
+
+EXE SHA256:
+- NOCMaterialPro.exe: 9622ca5a90a2c1466bdae89aabc0f854aae095b76533aca118b7bd58c8f597d0
+- NOCMaterialPro_DEBUG.exe: a8e69e85cba3d848f2774aab2e5957aef9020bda4f279d2ef6cdd4b12d75e3a7
+
+Modifiche principali:
+- Packet Loss storico basato su SentICMP/RecvICMP reali.
+- DNS/backpressure/no sample esclusi dal loss ICMP.
+- WinMTR End-to-End Status e Final Hop Loss.
+- UI diagnostica ping/tracert.
+- Toggle Modalità Affidabilità.
+- Reports ordinati in sottocartelle.

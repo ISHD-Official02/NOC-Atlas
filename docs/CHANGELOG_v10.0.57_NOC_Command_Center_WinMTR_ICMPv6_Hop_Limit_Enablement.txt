@@ -1,0 +1,22 @@
+NOC Material Pro Network Suite v10.0.57 - WinMTR ICMPv6 Hop Limit Enablement
+
+Scope: conservative backend/network micro-patch based on v10.0.56.
+
+Fixed / Added:
+- Enabled IPv6 WinMTR hop-by-hop on Windows.
+- ICMPv6 WinMTR uses the existing Windows ICMPv6 engine with Hop Limit control.
+- Icmp6SendEcho2 now receives RequestOptions with TTL/Hop Limit when WinMTR probes each hop.
+- Legacy single WinMTR and multi-target WinMTR now support IPv6 targets.
+- IPv6 literal targets and FQDN targets forced to IPv6 can now be used in WinMTR.
+- Updated network capabilities to ipv6Traceroute=true.
+
+Unchanged:
+- ICMPv6 latency monitoring remains enabled and unchanged.
+- IPv4 WinMTR remains on the existing path.
+- Auto remains IPv4-first to avoid changing existing target behavior.
+- LAN access, screenshot WYSIWYG, Dashboard, Destinations, Events, Export, Settings and Live Monitor v10.0.56 GUI remain unchanged.
+- Status Page, NOC Wall, global search and unused topbar button remain removed.
+- Core scheduler, Packet Loss RAW, jitter and 15m/1h/6h/24h/7d/30d history logic remain unchanged.
+
+Operational note:
+Some IPv6 intermediate routers may filter or rate-limit ICMPv6 Time Exceeded replies. In that case WinMTR can show timeout/filtered intermediate hops while the final IPv6 target still works.

@@ -1,0 +1,15 @@
+NOC Material Pro Network Suite v4.1.1 LAN Access Connectivity Fix
+
+Base: v4.1.0 Full Control Remote Dashboard Edition
+
+Fix principali:
+- Corretto fallback del bind LAN/remoto: se la porta configurata (es. 8080) è occupata, il programma ora resta in modalità LAN/VPN e passa a una porta libera automatica, invece di tornare silenziosamente a 127.0.0.1.
+- Aggiunto messaggio console più chiaro quando porta/bind non sono disponibili.
+- Aggiunto controllo impostazioni: non è più possibile salvare modalità LAN/remoto senza Password Admin configurata.
+- Corretto /api/auth/me: se non autenticato non mostra più ruolo admin.
+- Migliorato messaggio frontend quando il server non è raggiungibile, indicando origin/bind/porta/firewall.
+
+Note operative:
+- Per accesso smartphone/LAN usare l'indirizzo Dashboard LAN stampato nella console DEBUG.
+- Se la porta 8080 è occupata, la console mostrerà la nuova porta effettiva.
+- Windows Firewall deve consentire l'EXE su rete privata o la porta TCP effettiva.

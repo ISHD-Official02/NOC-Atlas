@@ -1,0 +1,19 @@
+v10.0.12 Windows NOC Command Center Dashboard Compact Charts And Short Home Layout
+
+Base:
+v10.0.10 Windows NOC Command Center Destinations Full Height List Layout Fix
+
+Tipo:
+Micro-patch frontend/UI dashboard-only.
+
+Funzioni principali:
+- Home piu' corta e operativa.
+- Barra Priorita' adesso.
+- NOC Health Trend SVG locale con buffer frontend temporaneo.
+- Stato target con grafico ad anello compatto.
+- Problemi principali con barre orizzontali compatte.
+- Liste dashboard ridotte a TOP 5.
+- Azioni rapide compatte.
+
+Non modificato:
+Backend/API, core ICMP, scheduler 300+, Packet Loss RAW, WinMTR, Destinazioni, Live Monitor, Engine Status, storico/eventi/import/export backend.

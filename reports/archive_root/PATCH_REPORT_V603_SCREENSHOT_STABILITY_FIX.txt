@@ -1,0 +1,22 @@
+PATCH REPORT v6.0.3 - Screenshot Stability Fix
+
+Base: v6.0.2 Windows Full Section Screenshot Export
+
+Problemi corretti:
+1. Screenshot grandi potevano fallire per timeout API troppo basso.
+2. Sezioni con tabelle/liste interne scrollabili potevano venire tagliate.
+3. Alcune regole grafiche body-scoped non venivano applicate nel clone SVG, causando screenshot non fedeli alla GUI reale.
+4. CSS dentro SVG non era completamente escapato, con rischio errore su contenuti particolari.
+5. Canvas molto grandi potevano generare errore/memoria elevata.
+
+Interventi:
+- Timeout /api/screenshots portato a 60 secondi.
+- Payload server screenshot portato a 80 MiB JSON / 48 MiB PNG.
+- Espansione controllata dei contenitori scrollabili durante il clone.
+- Calcolo dimensioni screenshot basato anche sui contenuti interni.
+- Rimappatura CSS body/html verso .noc-screenshot-clone.
+- Scaling canvas adattivo con limite pixel.
+- Conversione PNG asincrona via toBlob/FileReader.
+
+Scope:
+Patch limitata alla funzione screenshot/export sezioni e al relativo endpoint di salvataggio.

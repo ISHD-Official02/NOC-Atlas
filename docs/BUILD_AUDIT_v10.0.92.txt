@@ -1,0 +1,46 @@
+BUILD AUDIT - v10.0.92 Windows NOC Command Center Android Monitor Landscape Full Width Plot And Footer Final Fix
+
+BASE AUDITATA
+- v10.0.91 Windows NOC Command Center Android Monitor Portrait Landscape Graph Layout Final Fix.
+
+AMBITO
+Correzione mirata alla GUI Monitor su Android landscape, derivata dagli screenshot reali forniti. Portrait, tablet, desktop e motori di rete non vengono modificati funzionalmente.
+
+CAUSE CORRETTE
+1. La larghezza canvas poteva essere calcolata prima dell'assestamento finale della chart shell dopo rotazione/browser toolbar, lasciando un plot stretto dentro un pannello gia largo.
+2. Il ridisegno dipendeva principalmente dagli eventi resize/orientation; Samsung Internet/Chrome possono completare la geometria del viewport in una fase successiva.
+3. Vincoli legacy overflow/max-height nella catena Monitor landscape potevano sacrificare la seconda riga del footer.
+
+FIX v10.0.92
+- Identita runtime android-client-v1092 e android-landscape-v1092 derivata dal client Android e dal layout viewport, indipendente dalle classi phone/tablet transitorie.
+- androidMonitorLandscapeChartContentWidthV1092 misura il content box reale di .pro-latency-chart.
+- resizeCanvasSafe supporta cssWidthOverride + forceCssWidthPx: CSS box e backing store vengono sincronizzati alla stessa larghezza finale.
+- ResizeObserver dedicato alla chart shell: una variazione reale della larghezza dopo orientation/resize forza un redraw con doppio requestAnimationFrame.
+- Ultimo layer CSS Android landscape rimuove max-height/overflow residui dalla catena del pannello, mantiene canvas full-width e footer a 3 colonne con altezza automatica.
+- Nessun nuovo handler touch, preventDefault o modifica a WinMTR.
+
+TEST MIRATO STALE-WIDTH
+- canvas iniziale simulato: 344 px
+- shell: clientWidth 835 px, padding 8+8 px, border 1+1 px
+- larghezza content box misurata: 819 px
+- resize v10.0.92: cssWidth 819 px
+- style.width / inline-size: 819 px !important
+- backing width a DPR clamp 1.35: 1105 px
+- risultato: PASS
+
+VALIDAZIONI
+- node --check web/app.js: PASS
+- node --check web/sw.js: PASS
+- CSS tinycss2: 0 errori
+- manifest/i18n IT/EN JSON: PASS
+- HTML: 316 ID, 0 duplicati; data-view validi; chiavi i18n valide
+- gofmt: PASS
+- go test ./...: PASS
+- go test -race ./...: PASS
+- go vet ./...: PASS
+- Windows x64 GUI build: PASS
+- Windows x64 DEBUG build: PASS
+- FileVersion/ProductVersion: 10.0.92.0
+
+NOTA
+La verifica conclusiva della resa grafica resta il test sul dispositivo Android reale. La release e progettata specificamente per il comportamento mostrato negli screenshot landscape della v10.0.91.

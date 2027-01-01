@@ -1,0 +1,20 @@
+NOC Material Pro Network Suite v10.0.53 - Live Monitor Previous GUI Balance Restore Fix
+
+Modifiche principali:
+- Micro-patch frontend mirata alla sola vista Live Monitor.
+- Ripristinato un equilibrio visivo più vicino alla GUI precedente che l'utente aveva approvato.
+- Migliorata la gestione di titolo e sottotitolo dei target IPv6 lunghi.
+- Se un target IPv6 viene creato con nome troppo breve/provvisorio, la UI mostra l'indirizzo IPv6 come titolo principale e sposta il nome breve nel sottotitolo.
+- Il titolo del Live Monitor ora può andare a capo correttamente senza tagli brutti o compressioni innaturali.
+- Con sidebar completa aperta, il pannello Monitor/Eventi viene impilato sotto il grafico su larghezze desktop/notebook comuni per evitare lo schiacciamento del grafico e delle metriche.
+- Con sidebar compatta o nascosta resta il layout desktop affiancato, ma con pannello Monitor/Eventi meno invasivo sulle larghezze intermedie.
+- Le card metriche del Live Monitor diventano più elastiche quando lo spazio centrale si riduce.
+
+Invariati:
+- IPv6 ICMPv6 funzionante dalla v10.0.50.
+- Fix screenshot e LAN della v10.0.52.
+- IPv4 e Auto IPv4-first.
+- Core ICMP, scheduler, Packet Loss RAW, jitter e storico.
+- Dashboard, Destinazioni, WinMTR IPv4, Eventi, Strumenti & Export e Impostazioni.
+- Grafici 15m/1h/6h/24h/7d/30d.
+- Sidebar ridimensionabile, topbar pulita, sicurezza LAN/admin/read-only.

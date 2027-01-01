@@ -1,0 +1,16 @@
+NOC Atlas v1.0.0 Stable — BATCH DELETE >1000 / Large Scale 2000+
+Build date: 2026-11-02
+Compiler: Go 1.27.3 (linux/amd64 cross-compiled for windows/amd64)
+Target: Windows 10 Pro x64 Portable, GUI and DEBUG, CGO_ENABLED=0
+Status: TEST CANDIDATE; live Windows bulk removal not verified
+Version: 1.0.0-stable (UNCHANGED)
+Source baseline: NOC Atlas v1.0.0 Stable Go1.27.3 LARGE_SCALE_2000_TARGETS 2026-11-02
+
+Fix: /api/latency/monitors/delete-batch now accepts up to 5000 IDs.
+Bulk deletion performs one persistence pass and reports actual deleted IDs / partial failures.
+History delete remains opt-in. Backup is required before executing the batch.
+Frontend selection updates only for actually deleted IDs.
+Frontend service-worker/cache revision updated.
+No changes to ICMP / WinMTR / scheduler / TLS / screenshots / performance profiles.
+Tests: Go unit & race; go vet on Linux and Windows; JavaScript regressions passed.
+Limitations: native Windows/Android test and operation on 2000 live targets pending.

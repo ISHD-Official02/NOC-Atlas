@@ -1,0 +1,27 @@
+BROWSER SCROLL TEST - v10.0.90 Android GUI Responsive Consistency And Navigation Final Fix
+
+Ambiente simulato:
+- Chromium headless / Android touch emulation
+- viewport 412x915
+- user agent Galaxy S25 Ultra / Chrome Android
+- renderer WinMTR reale estratto da web/app.js
+- CSS reale web/style.css
+- aggiornamenti live forzati ogni 100 ms (10 Hz)
+
+Risultati:
+- touch-action wrapper: pan-x pan-y
+- overflow-x: auto
+- overflow-y: hidden
+- righe WinMTR DOM stabili durante tutti i cicli
+- swipe orizzontale a un dito al caricamento: PASS
+- swipe orizzontale a un dito dopo ~3 s: PASS
+- swipe orizzontale a un dito dopo ~8 s: PASS
+- cambio direzione dopo ~8 s: PASS
+- nessun drag controller JavaScript
+- nessun preventDefault della gesture
+- durante touch il rendering live viene differito e riallineato al rilascio: PASS
+
+Nota:
+Il test alterna il verso dello swipe quando lo scroll è vicino al fine corsa, evitando falsi negativi dovuti al limite massimo di scrollLeft.
+
+Esito: PASS

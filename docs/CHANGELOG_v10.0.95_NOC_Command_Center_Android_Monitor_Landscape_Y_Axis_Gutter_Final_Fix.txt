@@ -1,0 +1,12 @@
+CHANGELOG - v10.0.95 Windows NOC Command Center Android Monitor Landscape Y Axis Gutter Final Fix
+
+Base: v10.0.94.
+Scope: solo asse Y del grafico Monitor Android landscape.
+
+Fix v10.0.95:
+- separata la colonna del titolo verticale dalle etichette numeriche Y;
+- gutter sinistra interna aumentata da 50 a 68 px solo nel percorso Android landscape;
+- titolo "Tempo di risposta (ms)" centrato nella propria colonna con font 11 px;
+- canvas visuale resta width:100% come in v10.0.94;
+- backing store, scala automatica, dati, thresholds, tooltip, asse X, footer e storico invariati;
+- portrait Android, desktop, bottom navigation, backend, ICMPv4/ICMPv6, Packet Loss RAW, scheduler e WinMTR invariati.

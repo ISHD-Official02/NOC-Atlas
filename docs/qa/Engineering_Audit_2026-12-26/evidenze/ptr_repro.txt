@@ -1,0 +1,5 @@
+./main.go:30:13: &ipOptionInformation{...} does not escape
+sonde=20000 puntatore_obsoleto=20000 TTL_letto_errato=0
+sonde=20000 puntatore_obsoleto=20000 TTL_letto_errato=12603
+sonde=20000 puntatore_obsoleto=20000 TTL_letto_errato=12580
+sonde=20000 puntatore_obsoleto=20000 TTL_letto_errato=12762

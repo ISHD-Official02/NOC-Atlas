@@ -1,0 +1,50 @@
+base {"startup_s": 1.282, "cpu_dashboard_pct": 3.93, "cpu_latency_pct": 1.8, "api_changes_ms": 10.9, "api_status_ms": 2.4, "api_mtr_ms": 2.6, "api_ops_ms": 2.5, "api_history_ms": 1474.6, "probes_sent": 642, "elapsed_s": 56.8, "skips": 0, "rss_peak_mb": 1497.1, "exit": 0}
+work {"startup_s": 1.301, "cpu_dashboard_pct": 4.13, "cpu_latency_pct": 2.07, "api_changes_ms": 10, "api_status_ms": 2.5, "api_mtr_ms": 2.2, "api_ops_ms": 1.9, "api_history_ms": 1346.5, "probes_sent": 642, "elapsed_s": 56.1, "skips": 0, "rss_peak_mb": 1315.8, "exit": 0}
+work {"startup_s": 1.48, "cpu_dashboard_pct": 4.13, "cpu_latency_pct": 1.93, "api_changes_ms": 11.8, "api_status_ms": 2.4, "api_mtr_ms": 2.4, "api_ops_ms": 2.4, "api_history_ms": 1329.3, "probes_sent": 641, "elapsed_s": 56.7, "skips": 0, "rss_peak_mb": 1310.4, "exit": 0}
+base {"startup_s": 1.365, "cpu_dashboard_pct": 4.47, "cpu_latency_pct": 1.87, "api_changes_ms": 13, "api_status_ms": 2.4, "api_mtr_ms": 2.4, "api_ops_ms": 2.1, "api_history_ms": 1229.4, "probes_sent": 645, "elapsed_s": 56.5, "skips": 0, "rss_peak_mb": 1266.4, "exit": 0}
+base {"startup_s": 1.407, "cpu_dashboard_pct": 3.87, "cpu_latency_pct": 2.2, "api_changes_ms": 11.9, "api_status_ms": 2.5, "api_mtr_ms": 2, "api_ops_ms": 1.9, "api_history_ms": 1497.1, "probes_sent": 654, "elapsed_s": 57.8, "skips": 0, "rss_peak_mb": 1414.4, "exit": 0}
+work {"startup_s": 1.413, "cpu_dashboard_pct": 4.53, "cpu_latency_pct": 1.8, "api_changes_ms": 10.9, "api_status_ms": 2.5, "api_mtr_ms": 2.6, "api_ops_ms": 2.2, "api_history_ms": 1175.6, "probes_sent": 639, "elapsed_s": 56.6, "skips": 0, "rss_peak_mb": 1371.9, "exit": 0}
+work {"startup_s": 1.425, "cpu_dashboard_pct": 3.73, "cpu_latency_pct": 2.47, "api_changes_ms": 13, "api_status_ms": 2.8, "api_mtr_ms": 2.7, "api_ops_ms": 2.5, "api_history_ms": 1451.1, "probes_sent": 653, "elapsed_s": 57.8, "skips": 0, "rss_peak_mb": 1401.3, "exit": 0}
+base {"startup_s": 1.419, "cpu_dashboard_pct": 4.27, "cpu_latency_pct": 2.13, "api_changes_ms": 10.6, "api_status_ms": 2.4, "api_mtr_ms": 2.5, "api_ops_ms": 2.4, "api_history_ms": 1339.6, "probes_sent": 645, "elapsed_s": 57.0, "skips": 0, "rss_peak_mb": 1410.1, "exit": 0}
+base {"startup_s": 1.306, "cpu_dashboard_pct": 3.47, "cpu_latency_pct": 2.0, "api_changes_ms": 10.8, "api_status_ms": 2.2, "api_mtr_ms": 2.5, "api_ops_ms": 1.8, "api_history_ms": 1048.3, "probes_sent": 619, "elapsed_s": 54.4, "skips": 0, "rss_peak_mb": 1396.0, "exit": 0}
+work {"startup_s": 1.271, "cpu_dashboard_pct": 3.6, "cpu_latency_pct": 2.4, "api_changes_ms": 11.1, "api_status_ms": 2.4, "api_mtr_ms": 2.1, "api_ops_ms": 2.2, "api_history_ms": 1336.6, "probes_sent": 636, "elapsed_s": 56.1, "skips": 0, "rss_peak_mb": 1672.5, "exit": 0}
+metrica                 baseline     nuova     diff   min-max base / nuova
+startup_s                  1.365     1.413    +0.05   1.282-1.419 / 1.271-1.48
+cpu_dashboard_pct           3.93      4.13    +0.20   3.47-4.47 / 3.6-4.53
+cpu_latency_pct              2.0      2.07    +0.07   1.8-2.2 / 1.8-2.47
+api_changes_ms              10.9      11.1    +0.20   10.6-13 / 10-13
+api_status_ms                2.4       2.5    +0.10   2.2-2.5 / 2.4-2.8
+api_mtr_ms                   2.5       2.4    -0.10   2-2.6 / 2.1-2.7
+api_ops_ms                   2.1       2.2    +0.10   1.8-2.5 / 1.9-2.5
+api_history_ms            1339.6    1336.6    -3.00   1048.3-1497.1 / 1175.6-1451.1
+probes_sent                  645       641    -4.00   619-654 / 636-653
+elapsed_s                   56.8      56.6    -0.20   54.4-57.8 / 56.1-57.8
+skips                          0         0    +0.00   0-0 / 0-0
+rss_peak_mb               1410.1    1371.9   -38.20   1266.4-1497.1 / 1310.4-1672.5
+exit                           0         0    +0.00   0-0 / 0-0
+base {"startup_s": 1.816, "cpu_dashboard_pct": 16.33, "cpu_latency_pct": 13.46, "api_changes_ms": 16.6, "api_status_ms": 2.4, "api_mtr_ms": 2.4, "api_ops_ms": 2.1, "api_history_ms": 2162.9, "probes_sent": 1048, "elapsed_s": 65.5, "skips": 0, "rss_peak_mb": 1939.3, "exit": 0}
+work {"startup_s": 1.879, "cpu_dashboard_pct": 16.66, "cpu_latency_pct": 12.27, "api_changes_ms": 16, "api_status_ms": 2.8, "api_mtr_ms": 2.6, "api_ops_ms": 2.3, "api_history_ms": 2124.4, "probes_sent": 1041, "elapsed_s": 65.2, "skips": 0, "rss_peak_mb": 2038.5, "exit": 0}
+work {"startup_s": 1.725, "cpu_dashboard_pct": 16.86, "cpu_latency_pct": 12.87, "api_changes_ms": 15.5, "api_status_ms": 2.4, "api_mtr_ms": 2.7, "api_ops_ms": 2.1, "api_history_ms": 2068, "probes_sent": 1028, "elapsed_s": 63.7, "skips": 0, "rss_peak_mb": 1853.5, "exit": 0}
+base {"startup_s": 2.19, "cpu_dashboard_pct": 16.47, "cpu_latency_pct": 11.93, "api_changes_ms": 13.8, "api_status_ms": 2.4, "api_mtr_ms": 2, "api_ops_ms": 2.1, "api_history_ms": 1866.9, "probes_sent": 1026, "elapsed_s": 64.6, "skips": 0, "rss_peak_mb": 2089.5, "exit": 0}
+base {"startup_s": 1.918, "cpu_dashboard_pct": 14.73, "cpu_latency_pct": 10.06, "api_changes_ms": 15.6, "api_status_ms": 2, "api_mtr_ms": 2.1, "api_ops_ms": 2.1, "api_history_ms": 2028.6, "probes_sent": 1016, "elapsed_s": 63.7, "skips": 0, "rss_peak_mb": 2133.4, "exit": 0}
+work {"startup_s": 1.835, "cpu_dashboard_pct": 13.4, "cpu_latency_pct": 9.93, "api_changes_ms": 13.8, "api_status_ms": 2.1, "api_mtr_ms": 2, "api_ops_ms": 1.8, "api_history_ms": 1851.7, "probes_sent": 995, "elapsed_s": 62.4, "skips": 0, "rss_peak_mb": 2149.0, "exit": 0}
+work {"startup_s": 1.793, "cpu_dashboard_pct": 13.53, "cpu_latency_pct": 10.33, "api_changes_ms": 16.2, "api_status_ms": 2, "api_mtr_ms": 2, "api_ops_ms": 1.9, "api_history_ms": 1811.7, "probes_sent": 994, "elapsed_s": 62.3, "skips": 0, "rss_peak_mb": 2044.3, "exit": 0}
+base {"startup_s": 1.804, "cpu_dashboard_pct": 13.13, "cpu_latency_pct": 9.27, "api_changes_ms": 15.9, "api_status_ms": 2, "api_mtr_ms": 2.2, "api_ops_ms": 1.9, "api_history_ms": 1988.5, "probes_sent": 1017, "elapsed_s": 63.5, "skips": 0, "rss_peak_mb": 2059.4, "exit": 0}
+base {"startup_s": 1.846, "cpu_dashboard_pct": 13.8, "cpu_latency_pct": 10.33, "api_changes_ms": 14.3, "api_status_ms": 2.1, "api_mtr_ms": 2.1, "api_ops_ms": 2.1, "api_history_ms": 1698.7, "probes_sent": 989, "elapsed_s": 62.1, "skips": 0, "rss_peak_mb": 2177.9, "exit": 0}
+work {"startup_s": 1.802, "cpu_dashboard_pct": 12.93, "cpu_latency_pct": 9.53, "api_changes_ms": 16.7, "api_status_ms": 1.9, "api_mtr_ms": 1.9, "api_ops_ms": 2, "api_history_ms": 1849.3, "probes_sent": 1000, "elapsed_s": 62.5, "skips": 0, "rss_peak_mb": 2543.0, "exit": 0}
+metrica                 baseline     nuova     diff   min-max base / nuova
+startup_s                  1.846     1.802    -0.04   1.804-2.19 / 1.725-1.879
+cpu_dashboard_pct          14.73     13.53    -1.20   13.13-16.47 / 12.93-16.86
+cpu_latency_pct            10.33     10.33    +0.00   9.27-13.46 / 9.53-12.87
+api_changes_ms              15.6        16    +0.40   13.8-16.6 / 13.8-16.7
+api_status_ms                2.1       2.1    +0.00   2-2.4 / 1.9-2.8
+api_mtr_ms                   2.1         2    -0.10   2-2.4 / 1.9-2.7
+api_ops_ms                   2.1         2    -0.10   1.9-2.1 / 1.8-2.3
+api_history_ms            1988.5    1851.7  -136.80   1698.7-2162.9 / 1811.7-2124.4
+probes_sent                 1017      1000   -17.00   989-1048 / 994-1041
+elapsed_s                   63.7      62.5    -1.20   62.1-65.5 / 62.3-65.2
+skips                          0         0    +0.00   0-0 / 0-0
+rss_peak_mb               2089.5    2044.3   -45.20   1939.3-2177.9 / 1853.5-2543.0
+exit                           0         0    +0.00   0-0 / 0-0
+
+Nota: in questa prova i valori api_* e rss_peak_mb non vanno usati: due percorsi non erano quelli della GUI e uno scaricava tutto lo storico. I valori validi sono in bench_api.txt. CPU, avvio e sonde inviate sono validi.

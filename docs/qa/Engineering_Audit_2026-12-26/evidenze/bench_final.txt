@@ -1,0 +1,12 @@
+BenchmarkRAMHistoryStatus-2   	       3	  32649582 ns/op	     288 B/op	       4 allocs/op
+BenchmarkRAMHistoryQuery/1h-2 	       3	     63248 ns/op	  131120 B/op	       5 allocs/op
+BenchmarkRAMHistoryQuery/24h-2         	       3	  14717217 ns/op	 4122344 B/op	    4381 allocs/op
+BenchmarkRAMHistoryQuery/7d-2          	       3	  27123370 ns/op	 6105597 B/op	    7265 allocs/op
+BenchmarkAtlas/LatencySnapshots-2      	       3	   2696858 ns/op	  677437 B/op	   10586 allocs/op
+BenchmarkAtlas/StatusSummary-2         	       3	   3113500 ns/op	  962386 B/op	   12196 allocs/op
+BenchmarkAtlas/OperationsSummary-2     	       3	   4234606 ns/op	 2081306 B/op	   18713 allocs/op
+BenchmarkAtlas/ReliabilitySummary-2    	       3	   3024840 ns/op	 1554226 B/op	   26528 allocs/op
+BenchmarkAtlas/WorstDestinations6h-2   	       3	  44958512 ns/op	 1206944 B/op	   15824 allocs/op
+BenchmarkAtlas/Analytics6h-2           	       3	    130456 ns/op	  213594 B/op	      15 allocs/op
+BenchmarkAtlas/ApplicationHealth-2     	       3	   1825694 ns/op	  739976 B/op	   12083 allocs/op
+BenchmarkAtlas/DashboardRefresh-2      	       3	  57447959 ns/op	10137114 B/op	  121513 allocs/op

@@ -1,0 +1,1 @@
+Source package checked. Cmd launcher references updated to v2.11 names. go test ./... OK in audit environment.

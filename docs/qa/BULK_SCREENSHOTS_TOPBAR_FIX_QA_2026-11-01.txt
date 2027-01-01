@@ -1,0 +1,28 @@
+NOC Atlas v1.0.0 Stable -- topbar screenshot multipli
+==========================================================
+Area: web/index.html web/style.css web/app.js web/sw.js; screenshot engine unchanged.
+
+New HTML: fullScreenshotBtn immediately followed by bulkScreenshotBtn in global topbar.
+Removed bulkScreenshotBtn from latency chart period controls.
+UI CSS: desktop >1200px two labeled controls; narrower desktop + Android
+phone/tablet compact icons, with title and aria-label maintained.
+
+Checks performed:
+PASS: single element ID and header adjacency verified by JS regression test.
+PASS: CSS Chromium DOM/layout check at 1800x1024, 390x844, 844x390, 800x1180.
+PASS: no button overlap with neighboring topbar controls in checked layouts.
+PASS: go test Linux, race Linux, go vet Linux/Windows, frontend JS tests.
+PASS: cross-build Windows x64 GUI + DEBUG and GUI binary reproducibility.
+
+Limits:
+The isolated DOM/browser layout checks do not demonstrate real application
+integration on Windows/Android; title full-width under real operational data
+must be verified on user's machine. No ICMP/WinMTR/live-monitor burn-in performed.
+
+Validation requested:
+- Confirm screenshot multipli is adjacent to Screenshot completo in topbar.
+- Confirm monitor title and descriptive text have correct space and wrap.
+- Confirm 7d and 30d selection dialog opens and saving works.
+- Confirm Android portrait/landscape topbar and no horizontal clipping.
+- Confirm existing screenshot full button and one-shot screenshot unchanged.
+- Verify HTTPS LAN/Tailscale from isolated test instance and retain old baseline.

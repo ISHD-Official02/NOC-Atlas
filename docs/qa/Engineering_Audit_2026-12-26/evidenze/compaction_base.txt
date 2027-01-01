@@ -1,0 +1,5 @@
+    zz_hook_test.go:23: kept=1 removed=1 err=rename /tmp/TestBaseCompactionUnderWindowsSharing1406060211/001/m_history.jsonl /tmp/TestBaseCompactionUnderWindowsSharing1406060211/001/m_history.jsonl.replacebak: device or resource busy record ancora presenti=2
+--- FAIL: TestBaseCompactionUnderWindowsSharing (0.00s)
+FAIL
+FAIL	nocmaterialpro.local/suite/internal/core	0.006s
+FAIL

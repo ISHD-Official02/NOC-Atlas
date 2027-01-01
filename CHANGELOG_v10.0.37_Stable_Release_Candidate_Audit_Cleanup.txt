@@ -1,0 +1,54 @@
+CHANGELOG - v10.0.38 Windows NOC Command Center WinMTR Table And Chrome Android Scroll Fix
+
+Base usata:
+- NOCMaterialPro_NetworkSuite_v10.0.36_Windows_NOC_Command_Center_Screenshot_WYSIWYG_Full_Capture_Fix_Source.zip
+
+Motivo della patch:
+- Preparare la v10.0.36 a una release candidate stabile e pulita.
+- Correggere packaging, checksum, VERIFY_SHA256, residui runtime/test e duplicazioni screenshot.
+- Applicare piccoli hardening non invasivi senza cambiare la GUI approvata.
+
+Problemi audit v10.0.36 risolti:
+- VERIFY_SHA256.cmd cercava SHA256.txt e mostrava ancora riferimento v10.0.10.
+- Checksum Source potenzialmente incoerenti su file checksum auto-referenziali.
+- Presenza del residuo runtime/test internal/core/history/monitors/m0_history.jsonl.
+- Duplicazioni/override di funzioni screenshot in web/app.js.
+- Mancanza di retention screenshot per PNG pesanti.
+- CSP non esplicita.
+
+Modifiche:
+- VERIFY_SHA256.cmd aggiornato: usa SHA256SUMS.txt o CHECKSUMS.txt, messaggi v10.0.38, gestione file mancante e assenza PowerShell/certutil.
+- CHECKSUMS.txt e SHA256SUMS.txt rigenerati senza includere i file checksum stessi.
+- Rimozione residui runtime/test dal Source ZIP finale.
+- Consolidamento funzioni screenshot duplicate: activeScreenshotElement, cloneLivePageForScreenshot, screenshotPageMetrics, screenshotSectionName, screenshotTargetName.
+- Screenshot completo WYSIWYG preservato senza modifiche di comportamento.
+- Aggiunta retention screenshot non invasiva lato server: solo PNG con prefisso NOC_, massimo 200 file e 500 MB.
+- Aggiunta CSP soft in security headers compatibile con UI, canvas/screenshot e service worker.
+
+Cosa NON e stato toccato:
+- GUI smartphone Android approvata.
+- Screenshot completo WYSIWYG come comportamento.
+- Header/pill/dropdown NOC Command Center.
+- Bottom navigation mobile.
+- Grafico Android landscape.
+- Layout Windows desktop.
+- Backend measurement core.
+- Scheduler 300+.
+- Avvia/Ferma monitoraggio.
+- Packet Loss RAW.
+- WinMTR engine/calcoli.
+- Storico, eventi, import/export dati, CSV.
+
+Limiti residui:
+- Non e stato eseguito un test reale Windows 24/48 ore in questo ambiente.
+- La verifica visuale finale Android reale resta necessaria su Samsung Browser, Chrome/Chrome Beta, Edge e Firefox.
+- Scansione antivirus finale da fare sui pacchetti distribuiti.
+
+Percorso consigliato verso v10.1.0 Stable Release Lock:
+1. Test Windows reale 24 ore con 300+ target.
+2. Se OK, test Windows reale 48 ore.
+3. Verifica Android reale su Samsung/Chrome/Edge/Firefox.
+4. Verifica screenshot WYSIWYG su Dashboard, Monitor, Destinazioni, WinMTR, Eventi, Impostazioni.
+5. Verifica import/export/report dopo ore di runtime.
+6. Scansione antivirus finale.
+7. Se tutto e pulito: v10.1.0 Stable Release Lock.

@@ -1,0 +1,15 @@
+go version go1.27.5 linux/amd64
+c9eb5bacc767cf79f354a4489db76f6595947292eceaaff1f2077abe0eb83272  release/b1/NOCAtlas.exe
+cb0ca5e259ac3dd993814cc549c98b56170c92ae50a27ccf126d270a63b8f99f  release/b1/NOCAtlas_DEBUG.exe
+c9eb5bacc767cf79f354a4489db76f6595947292eceaaff1f2077abe0eb83272  release/b2/NOCAtlas.exe
+cb0ca5e259ac3dd993814cc549c98b56170c92ae50a27ccf126d270a63b8f99f  release/b2/NOCAtlas_DEBUG.exe
+release/b1/NOCAtlas.exe: go1.27.5
+	path	nocmaterialpro.local/suite
+	mod	nocmaterialpro.local/suite	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=windows
+	build	GOAMD64=v1

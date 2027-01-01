@@ -1,0 +1,43 @@
+BUILD AUDIT - v10.0.82 Windows NOC Command Center Android Native One Finger Horizontal Scroll Gesture Cleanup Fix
+
+Base:
+- v10.0.81, costruita sulla base Android pulita v10.0.68.
+
+Problema concreto corretto:
+- v10.0.81 applicava touch-action:none alle superfici tabellari;
+- installava listener touch e pointer manuali sullo stesso wrapper;
+- chiamava preventDefault() durante il drag;
+- alcuni wrapper gestivano contemporaneamente overflow X e Y.
+Queste condizioni potevano impedire o rendere instabile il pan orizzontale nativo a un dito su Chrome/Edge/Firefox Android.
+
+Correzione v10.0.82:
+- nessun listener touchstart/touchmove/touchend sullo scroll delle tabelle;
+- nessun listener pointerdown/pointermove/pointerup dedicato allo scroll delle tabelle;
+- nessun preventDefault() nella nuova catena di scroll tabellare;
+- nessun touch-action:none nel layer CSS v10.0.82;
+- overflow-x:auto nativo sui wrapper;
+- overflow-y:hidden sui wrapper: lo scorrimento verticale resta affidato alla pagina;
+- touch-action:auto su wrapper, table, th e td;
+- WinMTR rimane una tabella reale sui browser Android non-Samsung;
+- Samsung Internet resta fuori dal layer di compatibilità;
+- nessuna card forzata, transform-pan, rail, slider o pulsante aggiunto.
+
+Funzionalità preservate:
+- bottom navigation Android;
+- pulsante hamburger rimosso su smartphone;
+- Impostazioni > Altre sezioni;
+- Destinazioni / Strumenti & Export / Diagnostica app;
+- backend Go, ICMP/ICMPv6, WinMTR IPv6, scheduler, storico/grafici, LAN, sicurezza, screenshot WYSIWYG;
+- layout desktop/tablet.
+
+Verifiche completate:
+- node --check web/app.js: OK;
+- node --check web/sw.js: OK;
+- JSON i18n IT/EN: OK;
+- manifest JSON: OK;
+- go test ./...: OK;
+- go vet ./...: OK;
+- cross-build Windows amd64 release e debug: OK;
+- audit JS: nessun listener touch custom nella nuova catena v10.0.82;
+- audit CSS: nessun touch-action:none nel layer v10.0.82;
+- test Chromium Android emulato 412x915 con il CSS reale completo: overflow-x=auto, overflow-y=hidden, touch-action=auto su wrapper/table/celle; scrollWidth 2398 > clientWidth 326; gesture a un dito ha portato scrollLeft da 0 a 215; overflow orizzontale globale pagina = 0; window.scrollX = 0.

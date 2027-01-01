@@ -1,0 +1,18 @@
+NOC Material Pro Network Suite v8.0.3
+Build UTC: 2026-07-13 12:42:20 UTC
+Base: v8.0.2 Windows Mobile Landscape Rotation And WinMTR Decimal Precision Fix
+Version string: 8.0.3-windows-300plus-targets-performance-profile-and-scheduler-optimization
+
+Tests:
+- node --check web/app.js: OK
+- node --check web/sw.js: OK
+- go test ./...: OK
+- go vet ./...: OK
+- go test -race ./...: OK
+- Windows x64 GUI build: OK
+- Windows x64 DEBUG build: OK
+SHA256:
+6f8cfb3b9e0f016c493345700261a3d2dded5dda4adf39881748672b41911aae  NOCMaterialPro.exe
+cf1f73f4c4738347ad4bdee302e6668dfb6531f7089bed1dcbed5a91d7a938e4  NOCMaterialPro_DEBUG.exe
+6f8cfb3b9e0f016c493345700261a3d2dded5dda4adf39881748672b41911aae  NOCMaterialPro_NetworkSuite_v8.0.3_Windows_300Plus_Targets_Performance_Profile_And_Scheduler_Optimization.exe
+cf1f73f4c4738347ad4bdee302e6668dfb6531f7089bed1dcbed5a91d7a938e4  NOCMaterialPro_NetworkSuite_v8.0.3_Windows_300Plus_Targets_Performance_Profile_And_Scheduler_Optimization_DEBUG.exe

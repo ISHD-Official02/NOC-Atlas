@@ -169,6 +169,44 @@ The Engineering Audit F2 report documents **21 software corrections** and **2 se
 
 Read the [security policy](SECURITY.md) for access boundaries and confidential vulnerability disclosure.
 
+## Code signing policy
+
+**Status: SignPath Foundation application pending.**
+
+NOC Atlas v1.0.0 currently contains a locally self-signed Authenticode test signature. This signature is not publicly trusted, and no SignPath Foundation certificate has yet been issued for this project.
+
+**Planned signing provider, subject to approval:**
+
+Free code signing provided by SignPath.io, certificate by SignPath Foundation.
+
+### Team roles
+
+- **Authors and committers:** ISHD Official ([ISHD-Official02](https://github.com/ISHD-Official02)).
+- **Reviewers:** ISHD Official, responsible for reviewing external contributions before merging.
+- **Signing approver:** ISHD Official, responsible for reviewing and manually approving official signing requests.
+
+### Build provenance and approvals
+
+Only binaries verifiably built from the official NOC Atlas source repository and maintained build scripts will be eligible for future signing.
+
+The intended signing workflow uses GitHub Actions and requires successful build verification and manual release approval.
+
+SignPath integration has not yet been activated. The current v1.0.0 release must not be represented as signed by SignPath Foundation.
+
+### Privacy and security
+
+NOC Atlas is designed for local monitoring. Diagnostic probes are sent to operator-configured destinations, while monitoring history, settings, and reports are stored locally.
+
+LAN and private-VPN access are optional and must be explicitly configured. Users should remove sensitive information before sharing logs or screenshots.
+
+See [Security Policy](SECURITY.md) for security boundaries and vulnerability reporting.
+
+### Official resources
+
+- [GitHub repository](https://github.com/ISHD-Official02/NOC-Atlas)
+- [Downloads and releases](https://github.com/ISHD-Official02/NOC-Atlas/releases)
+- [SignPath Foundation](https://signpath.org/)
+
 ## Documentation
 
 - [Latest release and downloads](https://github.com/ISHD-Official02/NOC-Atlas/releases/latest)

@@ -77,61 +77,142 @@ NOC Atlas is **portable**: no traditional installer, mandatory cloud account, or
 
 ## Features
 
-| Area | Capabilities |
+NOC Atlas combines continuous network monitoring, route diagnostics, historical analysis and a browser-based command center. Select a category below to see the full feature set.
+
+| Capability | At a glance |
 | --- | --- |
-| **Live ICMP monitoring** | Multiple IPv4/IPv6 destinations, configurable intervals and timeouts, RTT, jitter, packet loss and uptime |
-| **WinMTR diagnostics** | Multi-target sessions, hop-by-hop latency/loss, route health, route changes, timelines and saved reports |
-| **Atlas Signal Master** | Interactive latency charts, adaptive scaling, Min/Max/average, peaks, hover details and historical time ranges |
-| **Measurement reliability** | RAW sent/received/lost accounting; distinction between genuine loss, local errors, cancelled probes and missing samples |
-| **History & analysis** | Persistent local history, historical availability, configurable retention, aggregation and downsampling |
-| **Destinations** | Groups, search, filters, multi-selection, bulk operations and TXT/CSV/DOCX import |
-| **Events & alerts** | Operational events, incidents, recovery tracking, thresholds, alert cooldowns and optional audible notifications |
-| **Screenshot tools** | Manual captures and multi-target automatic PNG capture with configurable ranges and chart presets |
-| **Reporting & export** | CSV, JSON, TXT, Markdown, HTML and PNG exports where supported |
-| **Performance controls** | Scheduler diagnostics, concurrent-probe settings and performance profiles including Large Scale modes |
-| **Secure access** | HTTPS-only dashboard, administrator/read-only roles, session controls and local/LAN/private-VPN access modes |
-| **Responsive interface** | Desktop, phone and tablet layouts; Dark Ops, Light Mode, Deep Blue and system theme options |
+| **ICMP IPv4 / IPv6** | Multi-destination monitoring, native Windows RTT, jitter, loss and availability |
+| **WinMTR** | Multi-target hop-by-hop diagnostics, route health and end-to-end measurements |
+| **Atlas Signal Master** | Live and historical Canvas charts, hover, adaptive scale, peaks and event markers |
+| **Operations dashboard** | Network health, destinations, scheduler, incidents and actionable summaries |
+| **History and reporting** | Local storage, incident timeline, configurable retention and data exports |
+| **Screenshot tools** | Full-view PNG captures and multi-target automated screenshot combinations |
+| **Performance** | Tunable concurrency, Reliability Mode and Large Scale performance profiles |
+| **Security and access** | HTTPS, local/LAN/private VPN access, user roles and portable operation |
 
-### ICMP monitoring: accurate measurements
+<details>
+<summary><strong>Architecture and technologies</strong></summary>
 
-- Continuous monitoring of individual hosts and groups, using automatic, IPv4-only or IPv6-only selection.
-- Configurable target names, probe intervals, timeouts, packet size, high-latency thresholds and loss thresholds.
-- Live and historical RTT, jitter, availability, incident and packet-loss statistics.
-- **Packet Loss RAW** counts actual ICMP probe attempts. DNS failures, cancellations, unsupported operations, and scheduler samples never sent are not automatically represented as remote packet loss.
-- Genuine timeouts remain visible; small nonzero loss values are preserved rather than rounded away.
-- Missing data is distinguished from a valid zero measurement, and monitoring pauses are not treated as network downtime.
+- **Go 1.27.5** build toolchain for the Windows x64 backend, monitoring engines and portable executable.
+- **HTML5, CSS3 and JavaScript** for the embedded browser-based interface.
+- **HTML Canvas** for latency graphs, WinMTR charts and operational visualizations.
+- **Local application API over HTTPS** for communication between the frontend and backend.
+- **Windows IP Helper API** (`IcmpSendEcho` / `Icmp6SendEcho2`) for native ICMP measurements and RTT values.
+- **CMD and PowerShell** for optional launch, diagnostics, firewall and maintenance helpers.
+- **JSON and JSONL** for settings and incremental historical-data storage; **CSV** and other supported formats for import/export.
+- **Portable EXE_ONLY** and separate complete **SOURCE** distribution, under **GPL-3.0-only**.
 
-### WinMTR: investigate the entire route
+</details>
 
-- Run diagnostics for multiple destinations, with separate target controls and configurable hop limits.
-- Inspect intermediate hops, available IP addresses/hostnames, sent/received counters, RTT statistics, jitter and packet loss.
-- Use detailed hop views, route-health indicators, session timelines and saved diagnostic sessions.
-- Filter by loss, timeout, no-reply hops, destination and route changes.
-- Interpret intermediate-hop loss carefully: ICMP filtering or rate limiting at a router does **not** necessarily imply end-to-end loss.
+<details>
+<summary><strong>ICMP monitoring — IPv4 and IPv6</strong></summary>
 
-### Atlas Signal Master: visualize what happened
+- Continuous monitoring of multiple destinations, including large collections of IPv4/IPv6 hosts.
+- Automatic, IPv4-only or IPv6-only address-family selection.
+- Windows-native RTT readings without adding artificial scheduling-time compensation.
+- Current, minimum, maximum and average latency; jitter, packet loss, uptime and availability.
+- Sent, received, lost and timed-out probe counters, with historical statistics where samples exist.
+- **RAW packet-loss accounting:** distinguish transmitted probes from DNS errors, local failures, cancellations and unsent scheduler samples.
+- Preserve real small nonzero loss percentages; distinguish missing data from measured zero.
+- Configurable probe intervals, timeouts, packet sizes, latency and loss thresholds.
+- Per-target naming, groups, tags and notes; search, filtering, sorting and duplicate management.
+- Individual, group and global monitoring actions, including start, stop and suspension controls.
+- Incident and recovery tracking, without treating deliberate monitoring pauses as network outages.
 
-- Interactive live graphs with hover details, event markers and minimum/maximum/average information.
-- Adaptive or full RTT scales, configurable axes, threshold references and optional area fill.
-- Historical ranges: **15 minutes; 1, 3, 6, 12 and 24 hours; 7 and 30 days; custom ranges**.
-- CSV and JSON graph data export.
-- Historical displays depend on the samples actually recorded; missing measurements are not invented.
+</details>
 
-### Screenshots, history and reporting
+<details>
+<summary><strong>WinMTR — multi-target route diagnostics</strong></summary>
 
-- Manual screenshots and full-interface captures.
-- Automatic multi-destination PNG acquisition with **1h, 3h, 6h, 12h, 24h, 7d, 30d and custom** periods.
-- Select different chart appearances, RTT scaling and area-fill modes; track or stop an acquisition.
-- Incremental history stored locally with configurable **24h, 7d, 30d and 90d** retention settings.
-- Incident/event timelines, operational reports, destination inventory and supported export formats.
+- IPv4/IPv6 path diagnostics for multiple independent destinations.
+- **1–16 requested simultaneous sessions**, subject to effective runtime and profile limits.
+- Per-hop IP/hostname identification where available; optional DNS resolution.
+- Sent/received counters, loss percentages, last/minimum/average/maximum RTT and jitter.
+- End-to-end destination reachability, loss accounting and **Route Health Score**.
+- Detection of observed path changes, problematic hops and intermediate no-reply conditions.
+- Distinction between intermediate-router ICMP filtering/rate limiting and confirmed destination loss.
+- Configurable intervals, timeouts, hop limits and individual/global session controls.
+- Compact and expanded table views; filtering for loss, timeouts, missing responses and other conditions.
+- Hop latency/loss charts, session timeline, saved session details and diagnostic exports.
+- Optional automated trace diagnostics when critical conditions are detected.
 
-### Performance and user interface
+</details>
 
-- Configurable probe concurrency, GUI refresh and resident-history limits.
-- **Balanced, Realtime, Low CPU, Large Scale and Custom** performance profiles.
-- Large Scale profiles include configuration options labelled for 100+, 200+, 300+, 500+, 1000+ and 2000+ targets; actual capacity depends on the system, networks and probe settings and is **not guaranteed** by the profile name.
-- Italian and English UI, adjustable panels, responsive navigation and layouts for desktop, phone and tablet browsers.
-- Native local application backend; a browser is used to view the dashboard.
+<details>
+<summary><strong>Dashboard, Atlas Signal Master and interface</strong></summary>
+
+- **NOC Command Center** with network health, online/warning/offline counters, operational incidents and recovery status.
+- Group health summaries, worst-performing destinations, scheduler status, delays and monitoring coverage.
+- **Atlas Signal Master** live graphs, interactive hover details and historical navigation.
+- Adaptive and full-range RTT scales, per-target/adaptive or fixed threshold references.
+- Current/average/min/max information, Min–Max ranges, event markers and preserved latency peaks.
+- **Focus** and optional chart-area fill, plus X/Y-axis presentation and graph reset/refresh controls.
+- RTT baseline recalibration and configurable display density or graph-point limits.
+- Adjustable sidebar and panels, quick actions and responsive layouts for desktop, phone and tablet.
+- **NOC Command Center, Dark Ops, Light Mode and Deep Blue**, with automatic appearance selection where supported.
+- Italian and English interface languages; portrait/landscape layouts and responsive WinMTR tables.
+
+</details>
+
+<details>
+<summary><strong>History, events, alerts and exports</strong></summary>
+
+- Historical chart ranges from **15 minutes** through **1, 3, 6, 12 and 24 hours**, **7 or 30 days**, plus custom windows.
+- Incremental history persisted locally, with configurable retention up to **90 days**.
+- Historical availability analysis, downsampling, compaction and configurable in-memory limits.
+- Event and incident timeline with informational, warning, critical and recovery states.
+- Configurable high-latency and packet-loss thresholds, consecutive-failure triggers and cooldowns.
+- Optional audible alerts and optional trace diagnostics on critical events.
+- Configurable log retention and local reports on monitoring, reliability and operational state.
+- Import target lists from **TXT, CSV and DOCX**; destination inventory and bulk export.
+- Export **CSV, JSON, TXT, Markdown, HTML and PNG** according to the selected feature.
+- Historical displays reflect available recorded samples: NOC Atlas does not fabricate missing measurements.
+
+</details>
+
+<details>
+<summary><strong>Manual and automatic screenshots</strong></summary>
+
+- Manual and full-interface **PNG** screenshots using the application's visual presentation.
+- WYSIWYG-oriented capture of the chart or application view, with local storage.
+- Multiple automatic screenshots for one or several selected monitored destinations.
+- Interval presets: **1h, 3h, 6h, 12h, 24h, 7 days, 30 days**, and custom ranges.
+- Screenshot combinations using available themes, adaptive/full RTT scaling and area fill ON/OFF.
+- Destination search/filtering, acquisition progress and stop controls.
+- Organized local export directories and generated file naming; no external upload is required.
+- Capture content depends on the historical monitoring data actually available.
+
+</details>
+
+<details>
+<summary><strong>Performance and reliability</strong></summary>
+
+- **Balanced, Performance, Realtime, Low CPU, Large Scale and Custom** profiles.
+- Large Scale configuration categories for **100+, 200+, 300+, 500+, 1000+ and 2000+ targets**.
+- **Reliability Mode** to moderate bursts and distribute scheduler work more predictably.
+- Central paced scheduler with configurable ping and WinMTR concurrency.
+- Monitoring queues, scheduling-delay indicators and backpressure-related diagnostics.
+- Configurable dashboard refresh intervals, chart point limits and memory-resident sample limits.
+- Persistent history on disk with retention/compaction controls.
+- Application and monitoring-engine diagnostics, including runtime, memory and storage information.
+- Profile labels indicate configuration options, **not guaranteed target capacity or throughput**.
+
+</details>
+
+<details>
+<summary><strong>Security, access and portable operation</strong></summary>
+
+- **HTTPS-based dashboard**, with locally generated or custom TLS certificates.
+- Localhost operation by default; optional authenticated LAN and private-VPN access.
+- Compatibility with **Tailscale** and its **MagicDNS** naming when configured by the operator.
+- Administrator and read-only access roles, sessions and configurable timeout controls.
+- Configurable HTTPS port and LAN client limits, with local QR-code access helpers.
+- Windows x64 portable executable; no conventional installer or mandatory Windows service.
+- Single-instance management and separate local data, settings, log and export directories.
+- Monitoring probes go to user-configured destinations; stored history and settings remain local.
+- See the [security policy](SECURITY.md) and [code signing policy](#code-signing-policy) for security boundaries and the current signing status.
+
+</details>
 
 ## Download
 

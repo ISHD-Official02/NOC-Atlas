@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  A portable, open-source network monitoring and diagnostics platform for Windows.<br>
+  A portable, open-source network monitoring and diagnostics application for Windows x64.<br>
   Measure connectivity, understand packet loss, inspect network paths, and explore historical performance in one HTTPS dashboard.
 </p>
 
@@ -57,7 +57,7 @@ NOC Atlas is **portable**: no traditional installer, mandatory cloud account, or
 
 #### Atlas Signal Master · Live Monitor
 
-![NOC Atlas Atlas Signal Master showing live RTT, jitter, packet loss and historical latency chart](docs/noc-atlas-2027-live-monitor.png)
+![Atlas Signal Master in NOC Atlas showing live RTT, jitter, packet loss and historical latency charts](docs/noc-atlas-2027-live-monitor.png)
 
 *Live Monitor — interactive latency graph with per-target measurements and monitoring controls.*
 
@@ -99,7 +99,7 @@ NOC Atlas combines continuous network monitoring, route diagnostics, historical 
 - **Local application API over HTTPS** for communication between the frontend and backend.
 - **Windows IP Helper API** (`IcmpSendEcho` / `Icmp6SendEcho2`) for native ICMP measurements and RTT values.
 - **CMD and PowerShell** for optional launch, diagnostics, firewall and maintenance helpers.
-- **JSON and JSONL** for settings and incremental historical-data storage; **CSV** and other supported formats for import/export.
+- **JSON and JSONL** for settings and incremental historical-data storage; **CSV** and other supported formats for data import and export.
 - **Portable EXE_ONLY** and separate complete **SOURCE** distribution, under **GPL-3.0-only**.
 
 </details>
@@ -112,8 +112,8 @@ NOC Atlas combines continuous network monitoring, route diagnostics, historical 
 - Windows-native RTT readings without adding artificial scheduling-time compensation.
 - Current, minimum, maximum and average latency; jitter, packet loss, uptime and availability.
 - Sent, received, lost and timed-out probe counters, with historical statistics where samples exist.
-- **RAW packet-loss accounting:** distinguish transmitted probes from DNS errors, local failures, cancellations and unsent scheduler samples.
-- Preserve real small nonzero loss percentages; distinguish missing data from measured zero.
+- **RAW packet-loss accounting** based on ICMP probes actually transmitted, keeping DNS errors, local failures, cancellations and unsent scheduler samples distinct from measured packet loss.
+- Preserve genuine small, nonzero packet-loss percentages and distinguish missing data from valid zero measurements.
 - Configurable probe intervals, timeouts, packet sizes, latency and loss thresholds.
 - Per-target naming, groups, tags and notes; search, filtering, sorting and duplicate management.
 - Individual, group and global monitoring actions, including start, stop and suspension controls.
@@ -225,7 +225,7 @@ NOC Atlas combines continuous network monitoring, route diagnostics, historical 
 | **SOURCE · GPL-3.0-only** | Project-maintained source package, documentation and supporting audit materials | [Download SOURCE ZIP](https://github.com/ISHD-Official02/NOC-Atlas/releases/download/v1.0.0/NOC_Atlas_v1.0.0_Engineering_Audit_F2_Go1.27.5_SOURCE_GPLv3.zip) |
 | **SHA-256 checksums** | Integrity checksums of both official ZIP archives | [Download SHA256_ARCHIVI_GPLv3.txt](https://github.com/ISHD-Official02/NOC-Atlas/releases/download/v1.0.0/SHA256_ARCHIVI_GPLv3.txt) |
 
-**Which source archive should I use?** The release also displays GitHub-generated **Source code (zip)** and **Source code (tar.gz)**. These are automatic snapshots of the `v1.0.0` Git tag, **not** the project-maintained **SOURCE GPLv3 ZIP** listed above. For the source distribution with its accompanying release documentation, choose the attached **SOURCE** asset. The `main` branch may contain later documentation updates than the fixed release tag.
+**Which source archive should I use?** The release also displays GitHub-generated **Source code (zip)** and **Source code (tar.gz)**. These are automatic snapshots of the `v1.0.0` Git tag, **not** the project-maintained **SOURCE GPLv3 ZIP** listed above. For the source distribution with its accompanying release documentation, choose the attached **SOURCE** asset. The `main` branch is updated independently of the fixed `v1.0.0` release tag and may differ from its source snapshot.
 
 **Authenticode warning:** This v1.0.0 Windows executable has a **self-signed test signature**, **not a publicly trusted code-signing certificate**. It has not been signed by SignPath Foundation. Windows or SmartScreen may show a security warning. SHA-256 checksums help detect changed downloads, but do not establish publisher identity or software safety.
 
@@ -244,7 +244,7 @@ NOC Atlas combines continuous network monitoring, route diagnostics, historical 
 
 For authenticated LAN access, see the included documentation and **`AVVIA_LAN_PRODUZIONE.cmd`**. For remote access, prefer a properly configured **private VPN**, such as Tailscale, rather than exposing the dashboard directly to the public Internet.
 
-> **Two different certificates:** A locally generated TLS certificate protects HTTPS dashboard connections; it does **not** make the Windows executable a publicly trusted signed application.
+> **Two different certificates:** A locally generated TLS certificate enables encrypted HTTPS dashboard connections, but browsers may not trust it automatically. It does **not** make the Windows executable a publicly trusted signed application.
 
 ## Architecture
 
@@ -259,7 +259,9 @@ For authenticated LAN access, see the included documentation and **`AVVIA_LAN_PR
 | Packaging | Portable EXE_ONLY and separate SOURCE distribution |
 | Build baseline | **Engineering Audit F2**, Go **1.27.5**, `CGO_ENABLED=0` |
 
-No Windows Native Service is required. Configuration, histories and exports remain on the host running NOC Atlas.
+No Windows service is required. Configuration, monitoring history and exports remain on the host running NOC Atlas.
+
+The module file declares `go 1.27.1` as its minimum Go version, while the official v1.0.0 release build uses the **Go 1.27.5** toolchain.
 
 ## Security and verification
 
@@ -269,7 +271,7 @@ This test signature must **not** be presented as a publicly trusted code-signing
 
 Release archives have accompanying SHA-256 checksums. These verify integrity, **not** publisher identity or a security certification.
 
-The Engineering Audit F2 report documents **21 software corrections** and **2 security remediations**, together with testing evidence, known limitations and remaining validation work. In particular, its laboratory results should not be mistaken for complete certification of every Windows version, IPv6 environment, network interface or long-running deployment.
+The Engineering Audit F2 report documents **21 software corrections** and **2 security remediations**, together with test evidence and outstanding validation work. The report identifies F2 as a **build candidate** with incomplete native-Windows validation gates. The public **Stable** label is the project's release designation, **not an independent certification** of every Windows version, IPv6 environment, network interface or long-running deployment.
 
 Read the [security policy](SECURITY.md) for access boundaries and confidential vulnerability disclosure.
 

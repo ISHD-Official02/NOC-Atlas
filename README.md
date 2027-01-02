@@ -216,27 +216,35 @@ NOC Atlas combines continuous network monitoring, route diagnostics, historical 
 
 ## Download
 
-**Current public release:** [NOC Atlas v1.0.0 Stable — Engineering Audit F2 (Go 1.27.5)](https://github.com/ISHD-Official02/NOC-Atlas/releases/tag/v1.0.0)
+**Current public release:** [**NOC Atlas v1.0.0 Stable — Windows x64 / Engineering Audit F2**](https://github.com/ISHD-Official02/NOC-Atlas/releases/tag/v1.0.0)  
+**Build toolchain:** Go 1.27.5 · **License:** GPL-3.0-only · **Distribution:** portable (no installer required)
 
-The release contains:
+| Official release asset | Description | Download |
+| --- | --- | --- |
+| **EXE_ONLY · Windows x64** | Portable application, Windows launch scripts and package documentation | [Download EXE_ONLY ZIP](https://github.com/ISHD-Official02/NOC-Atlas/releases/download/v1.0.0/NOC_Atlas_v1.0.0_Engineering_Audit_F2_Go1.27.5_EXE_ONLY_WIN_x64_GPLv3_AUTHENTICODE_TEST.zip) |
+| **SOURCE · GPL-3.0-only** | Project-maintained source package, documentation and supporting audit materials | [Download SOURCE ZIP](https://github.com/ISHD-Official02/NOC-Atlas/releases/download/v1.0.0/NOC_Atlas_v1.0.0_Engineering_Audit_F2_Go1.27.5_SOURCE_GPLv3.zip) |
+| **SHA-256 checksums** | Integrity checksums of both official ZIP archives | [Download SHA256_ARCHIVI_GPLv3.txt](https://github.com/ISHD-Official02/NOC-Atlas/releases/download/v1.0.0/SHA256_ARCHIVI_GPLv3.txt) |
 
-1. **Windows x64 EXE_ONLY ZIP** — portable executable, launchers, documentation and an internal SHA-256 manifest.
-2. **SOURCE GPLv3 ZIP** — complete source distribution and supporting project materials.
-3. **SHA256_ARCHIVI_GPLv3.txt** — SHA-256 checksums for both distribution archives.
+**Which source archive should I use?** The release also displays GitHub-generated **Source code (zip)** and **Source code (tar.gz)**. These are automatic snapshots of the `v1.0.0` Git tag, **not** the project-maintained **SOURCE GPLv3 ZIP** listed above. For the source distribution with its accompanying release documentation, choose the attached **SOURCE** asset. The `main` branch may contain later documentation updates than the fixed release tag.
 
-The repository itself exposes the tracked source files. The attached SOURCE ZIP additionally retains historical QA material and locally bundled artifacts excluded from regular Git tracking by `.gitignore`.
+**Authenticode warning:** This v1.0.0 Windows executable has a **self-signed test signature**, **not a publicly trusted code-signing certificate**. It has not been signed by SignPath Foundation. Windows or SmartScreen may show a security warning. SHA-256 checksums help detect changed downloads, but do not establish publisher identity or software safety.
 
 ### Quick start
 
-1. Download the **EXE_ONLY Windows x64** archive from [Releases](https://github.com/ISHD-Official02/NOC-Atlas/releases/latest).
-2. Verify its SHA-256 using the accompanying checksum file.
-3. Extract the archive into a **new folder**; do not overwrite a working installation or its data.
-4. Start **`AVVIA_LOCALE.cmd`** for local access.
-5. Open the HTTPS dashboard and add your monitoring destinations.
+1. Download the **EXE_ONLY Windows x64 ZIP** and the **SHA-256 checksum file** above.
+2. On Windows, check the downloaded ZIP's SHA-256 hash against the corresponding value in `SHA256_ARCHIVI_GPLv3.txt`. For example, from PowerShell in the download folder:
 
-For authenticated LAN use, consult the bundled guide and **`AVVIA_LAN_PRODUZIONE.cmd`**. For remote use, prefer a properly configured **private VPN**, such as Tailscale, rather than directly exposing the dashboard on the public Internet.
+   ```powershell
+   Get-FileHash -Algorithm SHA256 -Path .\*.zip
+   ```
 
-> **HTTPS and Windows signing are different.** A locally generated TLS certificate encrypts dashboard traffic but does not make the Windows executable a publicly trusted signed application.
+3. Extract the EXE_ONLY ZIP into a **new local folder**. Do not overwrite an existing working installation or its data.
+4. Run **`AVVIA_LOCALE.cmd`** and open the locally hosted **HTTPS dashboard**.
+5. Configure the destinations you wish to monitor.
+
+For authenticated LAN access, see the included documentation and **`AVVIA_LAN_PRODUZIONE.cmd`**. For remote access, prefer a properly configured **private VPN**, such as Tailscale, rather than exposing the dashboard directly to the public Internet.
+
+> **Two different certificates:** A locally generated TLS certificate protects HTTPS dashboard connections; it does **not** make the Windows executable a publicly trusted signed application.
 
 ## Architecture
 

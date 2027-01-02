@@ -171,9 +171,9 @@ NOC Atlas combines continuous network monitoring, route diagnostics, historical 
 </details>
 
 <details>
-<summary><strong>Manual and automatic screenshots</strong></summary>
+<summary><strong>On-demand and automatic screenshots</strong></summary>
 
-- Manual and full-interface **PNG** screenshots using the application's visual presentation.
+- On-demand and full-interface **PNG** screenshots that reflect the application's current visual presentation.
 - WYSIWYG-oriented capture of the chart or application view, with local storage.
 - Multiple automatic screenshots for one or several selected monitored destinations.
 - Interval presets: **1h, 3h, 6h, 12h, 24h, 7 days, 30 days**, and custom ranges.

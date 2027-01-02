@@ -38,7 +38,7 @@
 
 ## Overview
 
-**NOC Atlas** is an independent network observability application, developed and maintained by **ISHD Official**. It combines native Go-based monitoring engines with a responsive HTML, CSS and JavaScript interface served over HTTPS.
+**NOC Atlas** is an independent network observability application. It combines native Go-based monitoring engines with a responsive HTML, CSS and JavaScript interface served over HTTPS.
 
 Designed for connectivity analysis and ongoing diagnostics, it provides continuous **ICMP IPv4/IPv6 monitoring**, **multi-target WinMTR-style route analysis**, the interactive **Atlas Signal Master** chart, persistent monitoring history, incident reporting, and local screenshot/export tools.
 
@@ -353,8 +353,6 @@ See [LICENSE](LICENSE), [COPYING](COPYING) and [COPYRIGHT.txt](docs/licenses/COP
 **Copyright © 2026–2027 ISHD Official.**
 
 ## Acknowledgments
-
-**Developed and maintained by ISHD Official.**
 
 AI-assisted development:
 - **OpenAI — ChatGPT**
